@@ -1,0 +1,13 @@
+# ori-term
+
+> ori-term is a GPU-accelerated terminal emulator written in Rust with native multiplexing, tabs, splits, and floating panes. Developed and maintained by Elucidsoft.
+
+## Canonical Resources
+
+- Website: https://oriterm.com
+- Documentation: https://oriterm.com/docs
+- Roadmap: https://oriterm.com/roadmap
+- Changelog: https://oriterm.com/changelog
+- GitHub: https://github.com/upstat-io/ori-term
+- Creator: Eric Malamisura (https://ericmalamisura.com)
+- Publisher & Maintainer: Elucidsoft (https://elucidsoft.com)

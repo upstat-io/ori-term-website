@@ -32,7 +32,7 @@
     </div>
     <div class="footer-bottom">
       <span class="muted">// ori-term {year}</span>
-      <span class="muted">A project by <a href="https://upstat.io" target="_blank" rel="noopener noreferrer">upstat.io</a></span>
+      <span class="muted">An <a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a> open source project</span>
       <button class="praet-trigger" onclick={() => praet.trigger()} aria-label="Praetorian">π</button>
     </div>
   </div>

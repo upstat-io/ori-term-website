@@ -20,6 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalURL.href} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -47,6 +48,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux, macOS",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": {
+        "@type": "Person",
+        "name": "Eric Malamisura",
+        "url": "https://ericmalamisura.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Elucidsoft",
+        "url": "https://elucidsoft.com",
+        "@id": "https://elucidsoft.com/#organization"
+      }
     })} />
   </head>
   <body>
