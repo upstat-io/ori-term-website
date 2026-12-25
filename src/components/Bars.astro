@@ -32,7 +32,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
   <thead>
     <tr>
       <th scope="col">{words['terminal.label']}</th>
-      <th scope="col" class="number">{!once && words['median.label']} <span data-is>({metric.unit})</span></th>
+      <th scope="col" class="number">{!once && words[metric.statistic === 'mean' ? 'mean.label' : 'median.label']} <span data-is>({metric.unit})</span></th>
       {range && <th scope="col" class="number range">{words['range.label']} <span data-is>({metric.unit})</span></th>}
       {rss && <th scope="col" class="number aside">{words['rss.label']} <span data-is>({metric.unit})</span></th>}
       <td class="level" aria-hidden="true"></td>

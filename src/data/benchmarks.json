@@ -2135,6 +2135,98 @@
    ],
    "missing": [],
    "unproved": false
+  },
+  {
+   "id": "lag",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "mean",
+   "rounds": 10,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "from the key press reaching the compositor to the start of the screen refresh that shows the letter, as the compositor reports it (Wayland presentation time). A virtual keyboard presses one letter at random gaps of 90 to 220 ms, a small program in the terminal gives it back. Laptop, Intel UHD 630, KWin, 144 Hz. 60 keys a round after 120 that do not count. low and high are the lowest and highest mean of a round. The limit is how far foot comes out from itself in 95 of 100 cases with as many rounds: whole rounds were drawn at random, then the keys within each. The mean was chosen after the first run, since a picture waits for the next refresh, which makes the median the less steady of the two",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 7.78,
+     "low": 7.48,
+     "high": 8.03,
+     "rounds": 10,
+     "tie": false,
+     "median": 7.68,
+     "p95": 10.88,
+     "place": 1
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 8.75,
+     "low": 8.23,
+     "high": 9.22,
+     "rounds": 10,
+     "commit": "87a51dc",
+     "median": 8.65,
+     "p95": 11.91,
+     "place": 2
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 9.08,
+     "low": 7.8,
+     "high": 10.94,
+     "rounds": 10,
+     "tie": true,
+     "median": 9.12,
+     "p95": 14.38,
+     "place": 2
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 13.9,
+     "low": 13.29,
+     "high": 14.5,
+     "rounds": 10,
+     "tie": false,
+     "median": 13.92,
+     "p95": 17.02,
+     "place": 4
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 14.74,
+     "low": 12.82,
+     "high": 15.59,
+     "rounds": 10,
+     "tie": false,
+     "median": 14.62,
+     "p95": 18.37,
+     "place": 5
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 17.42,
+     "low": 15.57,
+     "high": 20.08,
+     "rounds": 10,
+     "tie": false,
+     "median": 17.24,
+     "p95": 22.46,
+     "place": 6
+    }
+   ],
+   "missing": [
+    {
+     "name": "Rio",
+     "why": "could not be measured: our recording Wayland library, which all the others load, reported nothing from it"
+    }
+   ],
+   "limit": 0.32,
+   "unproved": false
   }
  ]
 }

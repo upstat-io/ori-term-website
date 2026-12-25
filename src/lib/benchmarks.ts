@@ -21,6 +21,8 @@ export interface Metric {
   unit: string;
   better: string;
   rounds: number;
+  /** What the figures are, where they are no medians. */
+  statistic?: string;
   date: string;
   /** Nobody has checked yet that this way of measuring finds what is there and nothing else. */
   unproved?: boolean;
@@ -53,8 +55,8 @@ export const parts = Object.entries(PARTS)
   .map(([key, ids]) => ({ key, metrics: ids.flatMap((id) => metrics.filter((m) => m.id === id)) }))
   .filter((part) => part.metrics.length > 0);
 
-/** What a person feels most stands on the front page. Launch alone would say too much: the first window may be empty. */
-export const front = parts.filter(({ key }) => ['launch', 'lag'].includes(key));
+/** Both tables on launch stand on the front page. The first alone would say too much, as that window may be empty. */
+export const front = parts.filter(({ key }) => key === 'launch');
 
 /** Where ours stands in the table, and which cannot be told apart from it. */
 export function standing({ results }: Metric) {
