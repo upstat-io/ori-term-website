@@ -67,9 +67,11 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
       <section class="from-source" id="windows">
         <div class="container">
           <h2 class="section-label">// {words['win_first.heading']}</h2>
-          <p class="source-note">{words['win_first.text']}</p>
+          <p class="source-note"><Rich text={words['win_first.text']} /></p>
+          <p class="source-note"><Rich text={words['win_edge.text']} /></p>
+          <p class="source-note"><Rich text={words['win_blue.text']} /></p>
           <ol class="source-note">{words['win_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
-          <p class="source-note">{words['win_other.text']}</p>
+          <p class="source-note"><Rich text={words['win_other.text']} /></p>
         </div>
       </section>
     )}
@@ -78,9 +80,9 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
       <section class="from-source" id="macos">
         <div class="container">
           <h2 class="section-label">// {words['mac_first.heading']}</h2>
-          <p class="source-note">{words['mac_first.text']}</p>
+          <p class="source-note"><Rich text={words['mac_first.text']} /></p>
           <ol class="source-note">{words['mac_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
-          <p class="source-note">{words['mac_other.text']}</p>
+          <p class="source-note"><Rich text={words['mac_other.text']} /></p>
           <p class="source-note"><a href="https://support.apple.com/guide/mac-help/mh40616/mac">{words['mac_guide.label']}</a></p>
         </div>
       </section>
