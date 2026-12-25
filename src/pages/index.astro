@@ -6,27 +6,44 @@ import GlitchText from '../components/GlitchText.svelte';
 import FeatureGrid from '../components/FeatureGrid.svelte';
 import InstallBlock from '../components/InstallBlock.svelte';
 import Footer from '../components/Footer.svelte';
+import Shot from '../components/Shot.astro';
+import ShotViewer from '../components/ShotViewer.astro';
+import Bars from '../components/Bars.astro';
+import Rich from '../components/Rich.astro';
+import { front, provisional } from '../lib/benchmarks';
+import { pictures } from '../lib/pictures';
+import { base } from '../lib/base';
+import { words as common } from '../lib/common';
+import { texts } from '../lib/texts';
+import release from '../data/release.json';
 
-// Fetch latest release tag at build time
-let latestVersion = '';
-try {
-  const res = await fetch(
-    'https://api.github.com/repos/upstat-io/ori-term/releases?per_page=1',
-    { headers: { 'Accept': 'application/vnd.github.v3+json' } }
-  );
-  if (res.ok) {
-    const releases = await res.json();
-    if (releases.length > 0) {
-      // Strip leading 'v' from tag (e.g. "v0.2.0-alpha.20260404" -> "0.2.0-alpha.20260404")
-      latestVersion = releases[0].tag_name.replace(/^v/, '');
-    }
-  }
-} catch {
-  // Build continues with fallback
-}
+const shots = texts('screenshots');
+const bench = texts('benchmarks');
+
+const words = texts('front');
+const others = texts('projects');
+const install = texts('install');
+const cells = [
+  ['renderer', 'gpu-rendering'],
+  ['multiplexer', 'multiplexer'],
+  ['tabs', 'tabs'],
+  ['themes', 'themes'],
+  ['images', 'images'],
+  ['fonts', 'fonts'],
+  ['platform', 'platform'],
+  ['emulation', 'terminal-emulation'],
+  ['search', 'search'],
+].map(([key, page]) => ({
+  label: words[`${key}.label`],
+  value: words[`${key}_word.label`],
+  detail: words[`${key}.point`],
+  href: `${base}/features/${page}`,
+}));
+const statements = ['first', 'second', 'third'];
+const blocks = ['type', 'panes', 'protocols', 'quiet'];
 ---
 
-<Base title="ori-term — GPU-Accelerated Terminal Emulator">
+<Base title={words['page.name']} description={words['page.description']}>
   <Nav client:load />
 
   <main>
@@ -40,47 +57,88 @@ try {
         />
         <GlitchText
           client:load
-          text="GPU-ACCELERATED TERMINAL EMULATOR"
+          text={words['top.label'].toUpperCase()}
           tag="h2"
           delay={400}
           speed={25}
         />
-        <p class="hero-desc">
-          A terminal emulator built from scratch. GPU-accelerated.
-          Splits and tabs built in. Same on Windows, Linux, and macOS.
-        </p>
+        <p class="hero-desc">{words['top.lead']}</p>
       </div>
     </section>
 
-    <TerminalHero client:load version={latestVersion} />
+    <TerminalHero
+      client:load
+      version={release.version}
+      noise={words['noise.message'].split('\n')}
+      words={{
+        name: words['terminal.label'],
+        pictures: words['pictures.label'],
+        dead: words['dead.message'],
+        again: words['again.message'],
+      }}
+    />
 
-    <section class="pitch" aria-label="What it is">
+    <section class="gallery" aria-labelledby="gallery-label">
+      <div class="container">
+        <h2 id="gallery-label" class="section-label">// {shots['front.label']}</h2>
+        <div class="gallery-grid">
+          {pictures.filter((shot) => shot.small && shot.name !== 'dark').map((shot) => <Shot shot={shot} open={shots['open.label']} small />)}
+        </div>
+        <div class="features-cta">
+          <a href={`${base}/screenshots`} class="cta-link">
+            {shots['all.label']}
+            <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pitch" aria-label={words['what.label']}>
       <div class="container">
         <div class="pitch-grid">
-          <div class="pitch-item">
-            <span class="pitch-number">01</span>
-            <p>GPU-accelerated rendering. Smooth scrolling under heavy output, and idle CPU drops to nearly nothing — your fan stays quiet and your battery lasts.</p>
-          </div>
-          <div class="pitch-item">
-            <span class="pitch-number">02</span>
-            <p>Splits, tabs, and floating panes live inside the terminal. No tmux to install, no compatibility layer to fight, no second config language to learn.</p>
-          </div>
-          <div class="pitch-item">
-            <span class="pitch-number">03</span>
-            <p>Windows, Linux, and macOS get the same terminal — same features, same keybindings, same look. No platform was an afterthought.</p>
-          </div>
+          {statements.map((key, i) => (
+            <div class="pitch-item">
+              <span class="pitch-number">0{i + 1}</span>
+              <p>{words[`${key}.text`]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bench" aria-label={bench['page.heading']}>
+      <div class="container">
+        <div class="bench-grid">
+          {front.map(({ key, metrics }) => (
+            <div>
+              <h2 class="section-label">// {bench[`${key}.heading`]}{release.measured !== release.version && ` - ${bench['as_of.label']}`}{provisional && ` - ${bench['provisional.label']}`}</h2>
+              <div class="bench-tables">
+                {metrics.map((m) => <Bars metric={m} />)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="features-cta">
+          <a href={`${base}/benchmarks`} class="cta-link">
+            {common['benchmarks.label']}
+            <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
 
     <section id="features" class="features-section">
       <div class="container">
-        <h2 class="section-label">// SPECS</h2>
+        <h2 class="section-label">// {words['grid.label']}</h2>
       </div>
-      <FeatureGrid client:visible />
+      <FeatureGrid features={cells} name={words['grid.label']} />
       <div class="container features-cta">
-        <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/features`} class="cta-link">
-          ALL FEATURES
+        <a href={`${base}/features`} class="cta-link">
+          {words['grid_all.label']}
           <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
           </svg>
@@ -88,35 +146,25 @@ try {
       </div>
     </section>
 
-    <section class="highlights" aria-label="Capabilities">
+    <section class="highlights" aria-labelledby="blocks-label">
       <div class="container">
-        <h2 class="section-label">// CAPABILITIES</h2>
+        <h2 id="blocks-label" class="section-label">// {words['blocks.label']}</h2>
         <div class="highlight-grid">
-          <div class="highlight-block">
-            <h3>BEAUTIFUL TYPOGRAPHY</h3>
-            <p>Ligatures and contextual alternates render the way your font designer intended. Color emoji, complex scripts, multi-font fallback for missing glyphs, OpenType features, and crisp text at any size on any display.</p>
-          </div>
-          <div class="highlight-block">
-            <h3>BUILT-IN MULTIPLEXING</h3>
-            <p>Splits (<code>Ctrl+Shift+O</code> / <code>Ctrl+Shift+E</code>), floating panes (<code>Ctrl+Shift+P</code>), keyboard navigation between panes, drag-to-resize dividers, zoom, equalize, and undo/redo for layout changes. No tmux required.</p>
-          </div>
-          <div class="highlight-block">
-            <h3>IMAGES &amp; PROTOCOLS</h3>
-            <p>Kitty graphics, Sixel, and iTerm2 inline images render directly in the terminal. OSC 8 explicit hyperlinks, automatic URL detection, shell integration for prompt-aware navigation, mouse reporting, bracketed paste, and the Kitty keyboard protocol.</p>
-          </div>
-          <div class="highlight-block">
-            <h3>FAST AND QUIET</h3>
-            <p>The terminal stays smooth under heavy output and drops to almost no CPU when nothing is happening. Battery and fans stay quiet; long-running sessions don't bog down your machine.</p>
-          </div>
+          {blocks.map((key) => (
+            <div class="highlight-block">
+              <h3>{words[`${key}_block.heading`]}</h3>
+              <p><Rich text={words[`${key}_block.text`]} /></p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
-    <InstallBlock client:visible />
+    <InstallBlock client:load words={install} />
 
-    <section class="other-projects" aria-label="Other projects">
+    <section class="other-projects" aria-labelledby="others-label">
       <div class="container">
-        <h2 class="section-label">// FROM THE TEAM</h2>
+        <h2 id="others-label" class="section-label">// {others['list.label']}</h2>
         <div class="projects-grid">
           <a href="https://upstat.io" target="_blank" rel="noopener" class="project-cell">
             <div class="project-icon">
@@ -131,7 +179,7 @@ try {
               </svg>
             </div>
             <span class="project-name">UPSTAT</span>
-            <p>Incident response & operational intelligence for DevOps and SREs.</p>
+            <p>{others['upstat.point']}</p>
             <span class="project-url">upstat.io</span>
           </a>
           <a href="https://orijs.org" target="_blank" rel="noopener" class="project-cell">
@@ -143,7 +191,7 @@ try {
               </svg>
             </div>
             <span class="project-name">ORIJS</span>
-            <p>NestJS-inspired backend framework for Bun. Provider-based DI, no decorators.</p>
+            <p>{others['orijs.point']}</p>
             <span class="project-url">orijs.org</span>
           </a>
           <a href="https://ori-lang.com" target="_blank" rel="noopener" class="project-cell">
@@ -161,7 +209,7 @@ try {
               </svg>
             </div>
             <span class="project-name">ORI LANG</span>
-            <p>Expression-based language with automatic reference counting. No GC, no borrow checker.</p>
+            <p>{others['ori_lang.point']}</p>
             <span class="project-url">ori-lang.com</span>
           </a>
           <a href="https://warpkit.org" target="_blank" rel="noopener" class="project-cell">
@@ -174,7 +222,7 @@ try {
               </svg>
             </div>
             <span class="project-name">WARPKIT</span>
-            <p>Svelte 5 SPA framework with state-based routing and pluggable providers.</p>
+            <p>{others['warpkit.point']}</p>
             <span class="project-url">warpkit.org</span>
           </a>
           <a href="https://cloudlayer.io" target="_blank" rel="noopener" class="project-cell">
@@ -185,7 +233,7 @@ try {
               </svg>
             </div>
             <span class="project-name">CLOUDLAYER</span>
-            <p>Document conversion API. Generate pixel-perfect PDFs and images from HTML.</p>
+            <p>{others['cloudlayer.point']}</p>
             <span class="project-url">cloudlayer.io</span>
           </a>
         </div>
@@ -193,6 +241,7 @@ try {
     </section>
   </main>
 
+  <ShotViewer />
   <Footer client:load />
 </Base>
 
@@ -229,6 +278,47 @@ try {
     letter-spacing: 0.3em;
     margin-top: 16px;
     font-weight: 400;
+  }
+
+  .gallery {
+    padding: 80px 0;
+    border-top: var(--border-weight) solid var(--border);
+  }
+
+  .gallery-grid {
+    display: grid;
+    /* As wide as the pictures, which are never scaled. */
+    grid-template-columns: repeat(2, 564px);
+    justify-content: center;
+    gap: 40px 24px;
+  }
+
+  .bench {
+    padding: 80px 0;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .bench-grid,
+  .bench-tables {
+    display: grid;
+    gap: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .bench-tables {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .bench .cta-link,
+  .gallery .cta-link {
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1199px) {
+    .gallery-grid {
+      grid-template-columns: minmax(0, 564px);
+    }
   }
 
   .pitch {
@@ -278,6 +368,10 @@ try {
     letter-spacing: 0.2em;
     margin-bottom: 32px;
     font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .features-cta .cta-link {
     text-transform: uppercase;
   }
 

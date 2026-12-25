@@ -3,7 +3,9 @@ import Base from './Base.astro';
 import Nav from '../components/Nav.svelte';
 import DocsSidebar from '../components/DocsSidebar.svelte';
 import Footer from '../components/Footer.svelte';
+import { base } from '../lib/base';
 import { docSections } from '../lib/docs-nav';
+import { texts } from '../lib/texts';
 
 interface TocEntry {
   id: string;
@@ -13,26 +15,29 @@ interface TocEntry {
 
 interface Props {
   title: string;
-  description?: string;
+  /** For the browser's tab. */
+  name: string;
+  description: string;
   toc: TocEntry[];
 }
 
-const { title, description, toc } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { title, name, description, toc } = Astro.props;
+const docs = texts('help');
+const front = texts('features')['home.label'];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<Base title={`${title} — ori-term`} description={description}>
+<Base title={name} description={description}>
   <Nav client:load />
 
   <div class="docs-layout">
     <aside class="docs-sidebar">
-      <DocsSidebar sections={docSections} currentPath={currentPath} toc={toc} client:load />
+      <DocsSidebar sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} client:load />
     </aside>
     <main class="docs-content">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href={`${base}/`}>home</a> / <a href={`${base}/docs`}>docs</a> / <span class="current">{title.toLowerCase()}</span>
-      </nav>
+      <p class="breadcrumb">
+        <a href={`${base}/`}>{front.toLowerCase()}</a> / <a href={`${base}/docs`}>{docs['page.heading'].toLowerCase()}</a> / <span class="current">{title.toLowerCase()}</span>
+      </p>
       <h1 class="docs-title">{title}</h1>
       <slot />
     </main>
@@ -68,6 +73,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
   .docs-content :global(h2:first-child) {
     margin-top: 0;
+  }
+
+  .docs-content :global(.docs-lead) {
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+
+  .docs-content :global(kbd) {
+    white-space: nowrap;
   }
 
   .breadcrumb {

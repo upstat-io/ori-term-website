@@ -2,30 +2,34 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.svelte';
 import Footer from '../../components/Footer.svelte';
+import Rich from '../../components/Rich.astro';
 import { docSections as sections } from '../../lib/docs-nav';
+import { texts } from '../../lib/texts';
+
+const words = texts('help');
 ---
 
-<Base title="Documentation — ori-term">
+<Base title={words['page.name']} description={words['page.description']}>
   <Nav client:load />
 
   <main>
     <header class="page-header">
       <div class="container">
-        <h1>DOCS</h1>
-        <h2 class="page-subtitle">LEARN ORI-TERM</h2>
-        <p class="page-desc">Installation, configuration, keybindings, and everything else you need to use ori-term.</p>
+        <h1>{words['page.heading']}</h1>
+        <p class="page-subtitle">{words['page.lead']}</p>
+        <p class="page-desc">{words['page.text']}</p>
       </div>
     </header>
 
     {sections.map((section) => (
       <section class="doc-section">
         <div class="container">
-          <h3 class="section-label">// {section.label}</h3>
+          <h2 class="section-label">// {section.label}</h2>
           <div class="doc-list">
             {section.pages.map((page) => (
               <a href={page.href} class="doc-row">
                 <span class="doc-title">{page.title}</span>
-                <span class="doc-desc">{page.desc}</span>
+                <span class="doc-desc"><Rich text={page.desc} /></span>
                 <svg class="doc-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                 </svg>
@@ -57,6 +61,7 @@ import { docSections as sections } from '../../lib/docs-nav';
   }
 
   .page-subtitle {
+    text-transform: uppercase;
     font-size: clamp(0.65rem, 1.5vw, 0.85rem);
     color: var(--text-muted);
     letter-spacing: 0.25em;

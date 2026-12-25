@@ -1,75 +1,55 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '../lib/base';
+  import { words as common } from '../lib/common';
+  import { fill } from '../lib/texts-fill';
+  import release from '../data/release.json';
 
-  type Platform = 'windows' | 'macos' | 'linux';
-
-  interface Props {
-    windowsUrl?: string;
-    linuxUrl?: string;
-    macosUrl?: string;
+  interface File {
+    system: string;
+    label: string;
+    url: string;
+    archive: boolean;
   }
 
-  let { windowsUrl, linuxUrl, macosUrl }: Props = $props();
+  let { words }: { words: Record<string, string> } = $props();
 
-  let copied = $state(false);
-  let platform = $state<Platform>('linux');
-
-  const curlCommand = 'curl -fsSL https://oriterm.com/install.sh | sh';
-  const releasesUrl = 'https://github.com/upstat-io/ori-term/releases';
-
-  function detectPlatform(): Platform {
-    const ua = navigator.userAgent.toLowerCase();
-    if (ua.includes('mac')) return 'macos';
-    if (ua.includes('win')) return 'windows';
-    return 'linux';
-  }
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(curlCommand);
-      copied = true;
-      setTimeout(() => { copied = false; }, 2000);
-    } catch {
-      // Clipboard API not available
-    }
-  }
+  // An archive is for packagers; everybody else takes the installer.
+  const files = (release.files as File[]).filter((f) => !f.archive);
+  let system = $state('linux');
+  const file = $derived(files.find((f) => f.system === system));
 
   onMount(() => {
-    platform = detectPlatform();
+    const agent = navigator.userAgent.toLowerCase();
+    if (agent.includes('mac')) system = 'macos';
+    else if (agent.includes('win')) system = 'windows';
   });
 </script>
 
-<section class="install" id="install" aria-label="Installation">
+<section class="install" id="install" aria-labelledby="install-label">
   <div class="install-inner">
-    <h2 class="section-label">// INSTALL <span class="alpha-badge">ALPHA</span></h2>
+    <h2 id="install-label" class="section-label">// {common['install.label']} <span class="alpha-badge">{release.version}</span></h2>
 
-    {#if platform === 'windows'}
-      <div class="install-bar">
-        <a class="bar-main" href={windowsUrl ?? releasesUrl} download>
-          <span class="dollar">&#8595;</span>
-          <span class="cmd-text">Download for Windows (x86_64)</span>
+    <div class="install-bar">
+      {#if file}
+        <a class="bar-main" href={file.url} download>
+          <span class="dollar" aria-hidden="true">&#8595;</span>
+          <span class="cmd-text">{fill(words['front_ready.label'], { system: file.label })}</span>
         </a>
-        <a class="bar-chip" href={releasesUrl} aria-label="GitHub Releases"><svg class="gh-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-      </div>
-      <p class="install-note">
-        Download the <code>.zip</code>, extract, and run <code>oriterm.exe</code>. Or use the install script in WSL.
-      </p>
-    {:else}
-      <div class="install-bar">
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div class="bar-main" onclick={copy}>
-          <span class="dollar">$</span>
-          <span class="cmd-text">{curlCommand}</span>
-          <span class="bar-action">{copied ? 'COPIED' : 'COPY'}</span>
-        </div>
-        <a class="bar-chip" href={releasesUrl} aria-label="GitHub Releases"><svg class="gh-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-      </div>
-      <p class="install-note">
-        Detects your platform and installs to <code>~/.local/bin</code>. See <a href={`${base}/docs/installation`}>installation docs</a> for all options.
-      </p>
-    {/if}
+      {:else}
+        <a class="bar-main" href={`${base}/install`}>
+          <span class="dollar" aria-hidden="true">&#8594;</span>
+          <span class="cmd-text">{words['front_none.label']}</span>
+        </a>
+      {/if}
+    </div>
+    <p class="install-note">
+      {#if files.length}
+        <a href={`${base}/install`}>{words['front_ready.text']}</a>
+      {:else}
+        {words['front_none.text']}
+      {/if}
+    </p>
   </div>
 </section>
 
@@ -84,6 +64,7 @@
   }
 
   .section-label {
+    text-transform: uppercase;
     font-size: 0.75rem;
     color: var(--text-muted);
     letter-spacing: 0.2em;
@@ -107,6 +88,7 @@
   }
 
   .bar-main {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 16px;
@@ -134,6 +116,8 @@
   }
 
   .cmd-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
     flex: 1;
     color: var(--text-bright);
   }

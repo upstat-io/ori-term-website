@@ -1,26 +1,29 @@
 <script lang="ts">
   import Praetorian from './Praetorian.svelte';
   import { base } from '../lib/base';
+  import { words } from '../lib/common';
 
+  const [before, after] = words['maker.text'].split('{maker}');
   const year = new Date().getFullYear();
   let praet: ReturnType<typeof Praetorian>;
 
   const links = [
-    { href: `${base}/features`, label: 'FEATURES' },
-    { href: `${base}/roadmap`, label: 'ROADMAP' },
-    { href: `${base}/changelog`, label: 'CHANGELOG' },
-    { href: `${base}/docs`, label: 'DOCS' },
-    { href: `${base}/install`, label: 'INSTALL' },
-    { href: `${base}/screenshots`, label: 'SCREENSHOTS' },
-    { href: 'https://github.com/sponsors/upstat-io', label: 'SPONSOR', external: true },
-    { href: 'https://github.com/upstat-io/ori-term', label: 'SOURCE', external: true },
+    { href: `${base}/features`, label: words['features.label'] },
+    { href: `${base}/roadmap`, label: words['roadmap.label'] },
+    { href: `${base}/changelog`, label: words['changes.label'] },
+    { href: `${base}/docs`, label: words['help.label'] },
+    { href: `${base}/install`, label: words['install.label'] },
+    { href: `${base}/benchmarks`, label: words['benchmarks.label'] },
+    { href: `${base}/screenshots`, label: words['screenshots.label'] },
+    { href: 'https://github.com/upstat-io/ori-term', label: 'GitHub', external: true },
+    { href: 'https://github.com/sponsors/upstat-io', label: words['sponsor.label'], external: true },
   ];
 </script>
 
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-top">
-      <nav class="footer-links" aria-label="Footer navigation">
+      <nav class="footer-links" aria-label={words['foot.label']}>
         {#each links as link}
           <a
             href={link.href}
@@ -32,7 +35,7 @@
     </div>
     <div class="footer-bottom">
       <span class="muted">// ori-term {year}</span>
-      <span class="muted">An <a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a> open source project</span>
+      <span class="muted">{before}<a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a>{after}</span>
       <button class="praet-trigger" onclick={() => praet.trigger()} aria-label="Praetorian">π</button>
     </div>
   </div>

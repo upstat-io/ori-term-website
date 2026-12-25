@@ -16,7 +16,8 @@
   }: Props = $props();
 
   const glitchChars = '!@#$%^&*_+-=[]{}|;:<>?/~░▒▓█▄▀■□▪▫';
-  let displayText = $state('');
+  // Empty while the text itself is shown: before the script runs, and once the effect is over.
+  let noise = $state('');
 
   function glitch() {
     const original = text;
@@ -24,7 +25,7 @@
     const maxIterations = original.length;
 
     const interval = setInterval(() => {
-      displayText = original
+      noise = original
         .split('')
         .map((char, index) => {
           if (index < iterations) return original[index];
@@ -37,14 +38,13 @@
 
       if (iterations > maxIterations) {
         clearInterval(interval);
-        displayText = original;
+        noise = '';
       }
     }, speed);
   }
 
   onMount(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      displayText = text;
       return;
     }
 
@@ -56,12 +56,25 @@
   });
 </script>
 
-<svelte:element this={tag} class="glitch-text" aria-label={text}>
-  {displayText}
+<!-- The text keeps its place under the noise, whose signs come from fonts of other heights. -->
+<svelte:element this={tag} class="glitch-text">
+  <span class:hidden={noise}>{text}</span>
+  {#if noise}<span class="noise" aria-hidden="true">{noise}</span>{/if}
 </svelte:element>
 
 <style>
   .glitch-text {
     position: relative;
+  }
+
+  /* Not visibility: a screen reader still has to find it. */
+  .hidden {
+    opacity: 0;
+  }
+
+  .noise {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
   }
 </style>

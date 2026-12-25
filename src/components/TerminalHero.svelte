@@ -1,21 +1,22 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '../lib/base';
+  import { words as common } from '../lib/common';
   import TermFrame from './TermFrame.svelte';
 
   type Platform = 'macos' | 'windows' | 'linux';
 
   interface Props {
-    version?: string;
+    version: string;
+    noise: string[];
+    words: { name: string; pictures: string; dead: string; again: string };
   }
 
-  let { version = '' }: Props = $props();
-
-  const versionOutput = version ? `ori-term ${version}` : 'ori-term alpha';
+  let { version, noise, words }: Props = $props();
 
   const lines = [
     { prompt: '~/projects', cmd: 'ori-term --version', delay: 0 },
-    { prompt: '', cmd: versionOutput, delay: 800, isOutput: true },
+    { prompt: '', cmd: `ori-term ${version}`, delay: 800, isOutput: true },
     { prompt: '~/projects', cmd: 'ori-term', delay: 1400 },
   ];
 
@@ -40,21 +41,10 @@
 
   const G = '!@#$%^&*░▒▓█▄▀■□▪▫╔╗╚╝║═╬┼├┤┬┴▲▼◄►';
   const sparkColors = ['#00ff41', '#ff5f57', '#3b8eea', '#febc2e', '#fff'];
-  const errorMsgs = [
-    'SEGFAULT AT 0x00000000',
-    'KERNEL PANIC — NOT SYNCING',
-    'FATAL: MEMORY CORRUPTION',
-    'ERR: STACK OVERFLOW',
-    'CRITICAL: GPU PIPE DESTROYED',
-    'FAULT 0xDEADBEEF',
-    'ABORT: BUFFER OVERRUN',
-    'ILLEGAL INSTRUCTION',
-    '*** PROCESS TERMINATED ***',
-  ];
 
   function rc() { return G[Math.floor(Math.random() * G.length)]; }
   function rline() {
-    if (Math.random() < 0.15) return errorMsgs[Math.floor(Math.random() * errorMsgs.length)];
+    if (Math.random() < 0.15) return noise[Math.floor(Math.random() * noise.length)];
     return Array.from({ length: 15 + Math.floor(Math.random() * 50) }, rc).join('');
   }
 
@@ -280,10 +270,10 @@
   });
 </script>
 
-<section class="hero" aria-label="Terminal hero">
+<section class="hero" aria-label={words.name}>
   <div class="hero-buttons">
-    <a class="hero-btn" href={`${base}/install`}>Install</a>
-    <a class="hero-btn secondary" href={`${base}/changelog`}>Changelog</a>
+    <a class="hero-btn" href={`${base}/install`}>{common['install.label']}</a>
+    <a class="hero-btn secondary" href={`${base}/changelog`}>{common['changes.label']}</a>
   </div>
 
   {#if !dead}
@@ -344,12 +334,12 @@
       {/each}
     </div>
   {:else}
-    <button class="dead-zone" onclick={reboot} aria-label="Reboot terminal">
-      <span class="dead-text">// SIGNAL LOST</span>
-      <span class="dead-sub">[ click to reboot ]</span>
+    <button class="dead-zone" onclick={reboot} aria-label={words.again}>
+      <span class="dead-text">// {words.dead}</span>
+      <span class="dead-sub">[ {words.again} ]</span>
     </button>
   {/if}
-  <a class="hero-note" href={`${base}/screenshots`}>// SEE SCREENSHOTS OF THE REAL THING</a>
+  <a class="hero-note" href={`${base}/screenshots`}>// {words.pictures}</a>
 </section>
 
 <style>
@@ -687,6 +677,7 @@
   }
 
   .hero-note {
+    text-transform: uppercase;
     font-size: 0.65rem;
     color: var(--text-muted);
     letter-spacing: 0.15em;

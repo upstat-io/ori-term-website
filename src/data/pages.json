@@ -1,0 +1,1805 @@
+{
+ "common": {
+  "texts": {
+   "maker.text": "ori-term is a project of {maker}.",
+   "skip.label": "Skip to content",
+   "open_menu.label": "Menu",
+   "menu.label": "Main navigation",
+   "foot.label": "Footer navigation",
+   "features.label": "Features",
+   "help.label": "Docs",
+   "install.label": "Install",
+   "roadmap.label": "Roadmap",
+   "changes.label": "Changelog",
+   "benchmarks.label": "Benchmarks",
+   "screenshots.label": "Screenshots",
+   "sponsor.label": "Sponsor",
+   "others.label": "Other projects",
+   "copy.label": "Copy",
+   "copied.label": "Copied",
+   "search.label": "Filter table",
+   "found.label": "{count} shown",
+   "nothing.label": "No matching rows",
+   "contents.label": "On this page",
+   "next.label": "Next",
+   "lost.name": "Page not found | ori-term",
+   "lost.heading": "Page not found",
+   "moved.name": "Redirecting | ori-term",
+   "moved.label": "Go to the new page",
+   "lost.text": "This address is wrong or out of date. The links below lead to the main pages."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "front": {
+  "texts": {
+   "page.name": "ori-term: GPU terminal emulator in Rust",
+   "page.description": "GPU terminal emulator in Rust for Linux, Windows and macOS. Built-in tabs, splits, floating panes and background sessions. No account, no telemetry.",
+   "top.label": "GPU terminal emulator",
+   "top.lead": "A terminal emulator written in Rust. Tabs, splits, floating panes and background sessions are built in. Runs on Linux, Windows and macOS.",
+   "terminal.label": "Decorative terminal demo",
+   "pictures.label": "See screenshots of the real app",
+   "noise.message": [
+    "KERNEL PANIC: NOT SYNCING",
+    "SEGMENTATION FAULT",
+    "BUS ERROR (CORE DUMPED)",
+    "GENERAL PROTECTION FAULT",
+    "DOUBLE FAULT: CPU HALTED",
+    "FATAL EXCEPTION 0E",
+    "STACK OVERFLOW",
+    "OUT OF MEMORY: KILLED",
+    "ABORT TRAP: 6"
+   ],
+   "dead.message": "NO SIGNAL",
+   "again.message": "Click to restart",
+   "what.label": "Key facts",
+   "first.text": "The processor draws the window while the GPU driver starts, then Vulkan, Metal, DirectX 12 or OpenGL takes over. Nothing is drawn while nothing changes.",
+   "second.text": "Tabs, splits and floating panes are built in, with no extra program to set up. It also works with tmux: windows of a tmux session become tabs and panes become splits.",
+   "third.text": "One app across Linux, Windows and macOS, with the same actions and settings. Shortcuts match on Linux and Windows, and use Command on macOS.",
+   "grid.label": "Features",
+   "grid_all.label": "All features",
+   "renderer.label": "Renderer",
+   "renderer_word.label": "GPU",
+   "renderer.point": "Vulkan, Metal, DirectX 12 and OpenGL, with CPU drawing when no GPU is usable.",
+   "multiplexer.label": "Panes",
+   "multiplexer_word.label": "Built in",
+   "multiplexer.point": "Tabs, splits and floating panes included, with no second program needed.",
+   "tabs.label": "Tabs",
+   "tabs_word.label": "Drag out",
+   "tabs.point": "Drag tabs out into new windows or back into another window while shells run.",
+   "themes.label": "Color schemes",
+   "themes_word.label": "Imported",
+   "themes.point": "Import color scheme files from Alacritty, kitty, Ghostty, WezTerm, iTerm2 and more.",
+   "images.label": "Images",
+   "images_word.label": "3 protocols",
+   "images.point": "Images in the output via kitty, Sixel and iTerm2.",
+   "fonts.label": "Fonts",
+   "fonts_word.label": "Shaped text",
+   "fonts.point": "Ligatures, color emoji, right-to-left and Indic scripts, plus system font fallback.",
+   "platform.label": "Platforms",
+   "platform_word.label": "3 systems",
+   "platform.point": "Linux, Windows and macOS, with the same settings and actions on all three.",
+   "emulation.label": "Emulation",
+   "emulation_word.label": "24-bit color",
+   "emulation.point": "Wavy underlines, mouse reports, bracketed paste, synchronized output, kitty keyboard.",
+   "search.label": "Search",
+   "search_word.label": "{find}",
+   "search.point": "Plain text or regular expression search in scrollback; marks and counts all matches.",
+   "blocks.label": "Details",
+   "type_block.heading": "Fonts and text",
+   "type_block.text": "ori-term shapes ligatures, font features, color emoji, right-to-left scripts and Indic scripts. Characters missing from the chosen font fall back to system fonts. Lines, blocks, Braille and Powerline signs are drawn to fit the cell.",
+   "panes_block.heading": "Tabs, splits and panes",
+   "panes_block.text": "Split right with {split_right}, down with {split_down}, open a floating pane with {float} and expand a pane with {zoom}. Drag dividers with the pointer, or resize and even out panes by key. A closed tab or pane can be brought back for ten seconds with its programs still running.",
+   "protocols_block.heading": "Images, links and prompts",
+   "protocols_block.text": "Programs display images with the kitty, Sixel or iTerm2 protocols. Marked OSC 8 links and plain-text links in the output open with Ctrl and a click. When the shell marks its prompts, you can move from prompt to prompt and copy the output of one command.",
+   "quiet_block.heading": "Memory and idle cost",
+   "quiet_block.text": "ori-term draws nothing while the screen is still, and stops blinking the cursor 15 seconds after the last key. A tab holding 10,000 lines of scrollback uses about 2 MB of memory. There is no account and no telemetry."
+  },
+  "data": {
+   "commands": "155",
+   "find": "Ctrl+Shift+F",
+   "split_right": "Ctrl+Shift+O",
+   "split_down": "Ctrl+Shift+E",
+   "float": "Ctrl+Shift+Y",
+   "zoom": "Ctrl+Shift+Enter"
+  },
+  "keys": [
+   "find",
+   "float",
+   "split_down",
+   "split_right",
+   "zoom"
+  ],
+  "code": {}
+ },
+ "projects": {
+  "texts": {
+   "list.label": "Other projects",
+   "upstat.point": "Incident handling and operations knowledge for DevOps teams and SREs.",
+   "orijs.point": "Bun backend framework like NestJS. Provider dependency injection, no decorators.",
+   "ori_lang.point": "Expression-based language with automatic reference counting. No GC or borrow checker.",
+   "warpkit.point": "Svelte 5 framework for single-page apps: state routing and swappable providers.",
+   "cloudlayer.point": "API service that turns HTML into PDF files and images."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "changes": {
+  "texts": {
+   "page.name": "Changelog - ori-term",
+   "page.description": "Changes in each version of ori-term, a terminal emulator for Linux, Windows, and macOS. Newest first, with dates, source commits, and a feed.",
+   "page.heading": "Changelog",
+   "page.lead": "Each ori-term version, newest first, with its number, date, and changes.",
+   "list.label": "Versions",
+   "count.label": "{count} versions",
+   "commits.label": "Commits",
+   "commits_count.label": "{count} commits",
+   "feed.label": "Changelog feed"
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "features": {
+  "texts": {
+   "page.name": "Features - ori-term",
+   "page.description": "ori-term features for Linux, Windows and macOS: GPU drawing, fonts, splits, tabs, remote hosts, search, color schemes, background sessions and plugins.",
+   "page.heading": "Features",
+   "page.lead": "What ori-term does, one page per feature.",
+   "home.label": "Home",
+   "core.label": "Terminal core",
+   "panes.label": "Panes and tabs",
+   "input.label": "Input and tools",
+   "looks.label": "Appearance",
+   "app.label": "App and system"
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_configuration": {
+  "texts": {
+   "page.heading": "Settings",
+   "page.lead": "No file is needed. Use the settings screen or one TOML file; changes apply without a restart.",
+   "page.description": "ori-term needs no settings file. Use the settings screen or one TOML file. Changes apply on save without a restart. Profiles hold tab overrides.",
+   "screen.heading": "Settings screen",
+   "screen.text": "Press {settings} to open the settings screen. All {settings_all} settings appear here, including plugin settings, and typing searches them. Changes show at once; Save writes them to the settings file, and Cancel reverts them.",
+   "file.heading": "Settings file",
+   "file.text": "Every setting has a default, so no settings file is needed. A TOML file holds only what differs from the defaults, and saving from the settings screen leaves comments and all other lines alone. Its location depends on the system.",
+   "file.point": [
+    "Linux and macOS: `~/.config/ori-term/settings.toml`.",
+    "Windows: `%APPDATA%\\ori-term\\settings.toml`."
+   ],
+   "live.heading": "File changes and errors",
+   "live.text": "Changes in the settings file take effect on save, with no restart. If a line has an error, the status bar names it with its line number, and only that one setting keeps its default.",
+   "what.heading": "Settings by area",
+   "what.point": [
+    "Fonts and colors.",
+    "Window, panes, and tabs.",
+    "Scrollback, cursor, and bell.",
+    "Mouse and keys.",
+    "Links and clipboard.",
+    "Shells and plugins."
+   ],
+   "profiles.heading": "Profiles",
+   "profiles.text": "A profile holds only what differs from the other settings. Open a tab with a profile from the command palette."
+  },
+  "data": {
+   "settings": "Ctrl+,",
+   "settings_all": "121"
+  },
+  "keys": [
+   "settings"
+  ],
+  "code": {}
+ },
+ "feature_daemon": {
+  "texts": {
+   "page.heading": "Background sessions",
+   "page.lead": "Programs in panes survive crashes on Linux, macOS and Windows. They can also keep running without a window.",
+   "page.description": "Background sessions in ori-term keep programs alive after crashes, let them run without a window, and hold closed tabs, panes and windows for reopening.",
+   "crash.heading": "App crashes",
+   "crash.text": "A small background process owns the programs in every pane on Linux, macOS and Windows. If ori-term crashes or is killed, those programs keep running and return to their places on the next start. A computer restart ends them.",
+   "leave.heading": "Programs without a window",
+   "leave.text": "Closing a pane or quitting ends its programs; if something still runs, a question names it with three answers, including leaving it running without a window. Set `app.on_close` to `leave` to do that without asking. The `window.take` action brings back those background sessions, while `window.left` only lists them.",
+   "back.heading": "Accidental closes",
+   "back.text": "Press {reopen} to bring back a closed tab, pane or window. Its programs still run for 10 seconds by default. `tabs.keep_closed` sets a different time.",
+   "off.heading": "Background process off",
+   "off.text": "The background process runs by default. With `app.outlive` set to false in the settings file, ori-term does without it, and programs in panes do not outlive the app."
+  },
+  "data": {
+   "reopen": "Ctrl+Shift+Z"
+  },
+  "keys": [
+   "reopen"
+  ],
+  "code": {}
+ },
+ "feature_floating_panes": {
+  "texts": {
+   "page.heading": "Floating panes",
+   "page.lead": "Panes that sit over a tab. Hide them while programs run, or open one with its own program and shortcut.",
+   "page.description": "ori-term floating panes sit over a tab; programs stay running when hidden. Move or resize them, convert splits, or give one a program and shortcut.",
+   "toggle.heading": "Showing and hiding",
+   "toggle.text": "Press {float} to show or hide a floating pane over the tab. Programs inside keep running while the pane is hidden.",
+   "move.heading": "Position and size",
+   "move.text": "A floating pane opens centered in the tab at 80% of its width and height by default. Set `panes.float_width` and `panes.float_height` to change that size. Drag the top edge to move the pane, and any other edge to resize it.",
+   "switch.heading": "Floating and split panes",
+   "switch.text": "The `pane.float` action turns a split pane into a floating pane, and back. Its program continues running. This action has no shortcut by default.",
+   "named.heading": "Programs on a shortcut",
+   "named.text": "You can give a floating pane its own name, program, and shortcut, for example to run lazygit. When the program exits, the pane closes."
+  },
+  "data": {
+   "float": "Ctrl+Shift+Y"
+  },
+  "keys": [
+   "float"
+  ],
+  "code": {}
+ },
+ "feature_fonts": {
+  "texts": {
+   "page.heading": "Fonts and text",
+   "page.lead": "Font fallback, ligatures, color emoji, Arabic, Hebrew and Indic scripts. Lines and Powerline fit the cell.",
+   "page.description": "Fonts and text in ori-term: font fallback, OpenType ligatures and features, color emoji, Arabic, Hebrew and Indic scripts, weights and font size.",
+   "ligatures.heading": "Ligatures and OpenType features",
+   "ligatures.text": "Ligatures are on when the font has them, and `text.ligatures` turns them off. Other OpenType features are set with `text.features` using their four letters, such as ss01.",
+   "fallback.heading": "Font fallback and defaults",
+   "fallback.text": "`text.family` takes fonts in order; ori-term uses the first installed and pulls missing characters from system fonts. Panes default to the desktop fixed-width font; bundled IBM Plex Mono is used if none exists and can be chosen. Tabs, menus and settings use the desktop interface font, changed with `window.interface_font`.",
+   "scripts.heading": "Emoji and scripts",
+   "scripts.text": "ori-term draws color emoji. Arabic, Hebrew and Indic scripts are shaped and run in their own direction.",
+   "signs.heading": "Lines, blocks, Braille, Powerline",
+   "signs.text": "Lines, blocks, Braille and Powerline signs are drawn by ori-term to fit the cell, whatever font is used.",
+   "styles.heading": "Bold, italic and weights",
+   "styles.text": "If a font family lacks bold or italic, ori-term makes them from the regular font. Use `text.weight` and `text.bold_weight` to choose weights.",
+   "size.heading": "Font choice and size",
+   "size.text": "The `font.choose` action lists installed fonts that fit a terminal and tries each one on. Font size: press {larger} to increase, {smaller} to decrease, and {reset} to return to the starting size."
+  },
+  "data": {
+   "larger": "Ctrl+=",
+   "smaller": "Ctrl+-",
+   "reset": "Ctrl+0"
+  },
+  "keys": [
+   "larger",
+   "reset",
+   "smaller"
+  ],
+  "code": {}
+ },
+ "feature_gpu_rendering": {
+  "texts": {
+   "page.heading": "GPU drawing",
+   "page.lead": "Vulkan, Metal, DirectX 12, or OpenGL draws the window. Without a usable GPU, the processor draws it instead.",
+   "page.description": "ori-term draws with Vulkan, Metal, DirectX 12, or OpenGL, falls back to the processor, prepares only changed rows, and keeps text sharp at any scale.",
+   "start.heading": "Startup before the driver",
+   "start.text": "While the graphics driver starts, the processor draws the first pictures of a window. The window opens without waiting for the driver.",
+   "idle.heading": "Idle state",
+   "idle.text": "Nothing is drawn while nothing changes in the window. The cursor stops blinking 15 seconds after the last key; from then on, no timer runs.",
+   "rows.heading": "Changed rows only",
+   "rows.text": "Changed rows alone are prepared again. A tab out of sight draws nothing, no matter how much output a program prints.",
+   "sharp.heading": "Text at any scale",
+   "sharp.text": "ori-term draws text again for the scale of the screen. It stays sharp at fractional scales and after a window moves to another screen.",
+   "without.heading": "Processor fallback",
+   "without.text": "If a machine has no usable GPU, or if the graphics driver fails, the processor draws the window in the same way. Where the system's drivers allow it, a laptop's second GPU stays asleep."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_hints": {
+  "texts": {
+   "page.heading": "Jump labels",
+   "page.lead": "Copy or open links, paths, commits, and numbers from output with jump labels, without the pointer.",
+   "page.description": "Use jump labels in ori-term to copy or open links, paths, commits, and numbers without the pointer, add custom patterns, and color matching text.",
+   "labels.heading": "Jump labels on screen",
+   "labels.text": "Press {hints} to put a one- or two-letter jump label on every matching piece of visible output. Typing the letters copies the text; holding Shift while typing opens it, all by keys without the pointer. Letters come from `pick.letters`, with the easiest to reach first.",
+   "what.heading": "Jump label matches",
+   "what.point": [
+    "Links.",
+    "Paths.",
+    "Commits.",
+    "Numbers.",
+    "Custom patterns from `pick.patterns`."
+   ],
+   "own.heading": "Custom patterns",
+   "own.text": "Add regular expressions in `pick.patterns` for items such as ticket numbers to give them jump labels. Parentheses inside a pattern take only that part of the match.",
+   "colors.heading": "Pattern coloring",
+   "colors.text": "The `text.highlights` setting colors text in the output that matches a pattern."
+  },
+  "data": {
+   "hints": "Ctrl+Shift+L"
+  },
+  "keys": [
+   "hints"
+  ],
+  "code": {}
+ },
+ "feature_images": {
+  "texts": {
+   "page.heading": "Images in output",
+   "page.lead": "ori-term supports kitty, iTerm2, and Sixel images with no setup. Images scroll with text.",
+   "page.description": "ori-term shows images in output via kitty, iTerm2, and Sixel without setup. Animations work with kitty. Images in a pane use up to 160 MB per screen.",
+   "protocols.heading": "Protocols and commands",
+   "protocols.text": "Programs display images in a pane through the kitty, iTerm2, or Sixel protocol. Each image stays with its line as output scrolls. These commands show an image:",
+   "protocols.point": [
+    "kitty: `kitten icat picture.png`.",
+    "iTerm2: `imgcat picture.png`.",
+    "Sixel: `img2sixel picture.png`."
+   ],
+   "moving.heading": "Animations",
+   "moving.text": "Animated images work with the kitty protocol. The iTerm2 protocol does not read GIF files.",
+   "memory.heading": "Memory and size limits",
+   "memory.text": "Images in a pane use up to 160 MB of memory per screen. When that limit is reached, the oldest images are removed first. Each image can be at most 10,000 pixels on a side."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_keyboard": {
+  "texts": {
+   "page.heading": "Keys and typing",
+   "page.lead": "The kitty keyboard protocol, input methods at the cursor, custom shortcuts, key sequences, and key modes.",
+   "page.description": "How ori-term handles keys: the kitty keyboard protocol, input methods, dead keys, custom shortcuts, key sequences, key modes, and Mac keyboards.",
+   "programs.heading": "Kitty keyboard protocol",
+   "programs.text": "Programs that ask for the kitty keyboard protocol get every modifier, with press, repeat, and release reported separately. Everything else sees what terminals have always sent.",
+   "methods.heading": "Input methods, dead keys",
+   "methods.text": "Input methods for Chinese, Japanese, Korean, and other languages show text at the cursor while it is being composed. Dead keys work.",
+   "own.heading": "Shortcuts",
+   "own.text": "Any of the {commands} actions can have a shortcut in `input.keys` or on the settings screen, including a key sequence of several keys in a row. Setting a key to `false` leaves it to the running program. To turn off all default shortcuts, set `input.default_keys` to `false`.",
+   "modes.heading": "Conditions and key modes",
+   "modes.text": "With `when`, a shortcut applies only in matching panes, such as where vim is not running. A key mode temporarily changes what keys do, for example using h, j, k, and l to resize panes. Escape ends the key mode.",
+   "mac.heading": "Mac keyboards and layouts",
+   "mac.text": "On a Mac, Command replaces Ctrl+Shift, and Command+Option replaces Ctrl+Alt. Shortcuts also work on keyboard layouts that use other letters."
+  },
+  "data": {
+   "commands": "155"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "feature_mouse_selection": {
+  "texts": {
+   "page.heading": "Pointer and clipboard",
+   "page.lead": "Select words, lines, or blocks with the pointer. Copy with {copy} and paste with {paste}.",
+   "page.description": "Pointer selection, clipboard copy and paste, mouse input in programs, prompt clicks, dropped files, and touch pad scrolling in ori-term.",
+   "select.heading": "Text selection",
+   "select.point": [
+    "Drag to select text.",
+    "Double-click to select a word.",
+    "Triple-click to select a line.",
+    "Hold Alt and drag to select a block.",
+    "Hold Shift and click to extend the selection to that position."
+   ],
+   "clipboard.heading": "Copy and paste",
+   "clipboard.text": "Press {copy} to copy the selection and {paste} to paste from the clipboard. When text is selected, {copy_short} also copies; otherwise it interrupts the program as usual.",
+   "clipboard.point": [
+    "`mouse.select_copies` copies on select and is off by default.",
+    "On Linux, the middle button pastes the selection.",
+    "Pasting text with a line break asks first if the program would run each line.",
+    "When a program tries to read the clipboard, ori-term asks in the status bar. Writing to the clipboard is allowed by default."
+   ],
+   "programs.heading": "Mouse in programs",
+   "programs.text": "Programs that use the mouse receive clicks, drags, and scroll wheel input. Hold Shift to select text with the pointer anyway.",
+   "more.heading": "Prompts, files, touch pads",
+   "more.point": [
+    "Click at a prompt to move the cursor there.",
+    "Dropping files onto a pane inserts their paths.",
+    "Touch pads scroll a pane by pixels."
+   ]
+  },
+  "data": {
+   "copy": "Ctrl+Shift+C",
+   "paste": "Ctrl+Shift+V",
+   "copy_short": "Ctrl+C"
+  },
+  "keys": [
+   "copy",
+   "copy_short",
+   "paste"
+  ],
+  "code": {}
+ },
+ "feature_multi_window": {
+  "texts": {
+   "page.heading": "Multiple windows",
+   "page.lead": "Move tabs and panes between windows while programs run. Per-screen scale and a quick terminal.",
+   "page.description": "Multiple windows in ori-term: move tabs and panes while programs run, scale text per screen, show a quick terminal, or keep background sessions.",
+   "move.heading": "Moving tabs and panes",
+   "move.text": "Drag tabs off the tab bar, or drag panes, into a window of their own or any other window or split while their programs run. An outline shows where they will land, and Escape puts them back. {new_window} opens a window; the `tab.to_window` and `pane.to_window` actions move them without the pointer.",
+   "scale.heading": "Screen scales",
+   "scale.text": "Each window uses the scale of the screen it is on. When a window moves to another screen, its text is redrawn for the new scale.",
+   "dropdown.heading": "Quick terminal",
+   "dropdown.text": "The quick terminal hangs from an edge of the screen and appears at once without sliding. While ori-term runs, one key shows and hides it no matter which program is in front; `dropdown.key` sets the key and has no default. On Wayland, only KDE lets the quick terminal choose its place.",
+   "close.heading": "Closing a window",
+   "close.text": "Closing a window ends what runs in it; if something is active, ori-term asks first. Shells and programs can also be left running without a window as a background session."
+  },
+  "data": {
+   "new_window": "Ctrl+Shift+N"
+  },
+  "keys": [
+   "new_window"
+  ],
+  "code": {}
+ },
+ "feature_multiplexer": {
+  "texts": {
+   "page.heading": "Splits, tabs and panes",
+   "page.lead": "Split tabs into panes, drag them or pick a layout, open a floating pane, and show tmux windows as tabs.",
+   "page.description": "Splits, tabs and panes in ori-term: split panes, drag dividers, pick layouts, show a floating pane, use input broadcast, and open tmux windows as tabs.",
+   "splits.heading": "Pane splits",
+   "splits.text": "Any pane splits right or down as deep as needed. Splitting again in the same direction gives equal panes until a size is set by hand.",
+   "splits.point": [
+    "{split_right}: Split the pane to the right.",
+    "{split_down}: Split the pane down.",
+    "{go} with the arrow keys: Move to another pane.",
+    "{resize} with the arrow keys: Resize the pane.",
+    "{even}: Make all panes equal in size.",
+    "{zoom}: Expand the pane to fill the tab; press again to undo.",
+    "{close}: Close the pane."
+   ],
+   "drag.heading": "Pane dragging and layouts",
+   "drag.text": "Drag a divider to resize panes, or drag a pane by the dots above its text to move it beside another pane, onto a tab bar, or out as a window. The `pane.arrange` action sets a layout such as columns, rows, a grid, or one large pane.",
+   "float.heading": "Floating panes",
+   "float.text": "A floating pane sits over the other panes in the middle of a tab instead of beside them, and can be moved. Press {float} to show or hide it.",
+   "all.heading": "Input broadcast",
+   "all.text": "{broadcast} sends each typed key to all panes of the tab at once. Those panes show a red outline while input broadcast is on.",
+   "back.heading": "Reopening after close",
+   "back.text": "Press {reopen} to bring back what was closed last. Within 10 seconds, it returns with its programs still running.",
+   "tmux.heading": "tmux sessions",
+   "tmux.text": "Type `tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, to show tmux windows as tabs and tmux panes as splits with the usual shortcuts. Closing the window detaches, and programs in the tmux session keep running. Requires tmux 3.2 or later."
+  },
+  "data": {
+   "split_right": "Ctrl+Shift+O",
+   "split_down": "Ctrl+Shift+E",
+   "go": "Ctrl+Alt",
+   "resize": "Ctrl+Alt+Shift",
+   "even": "Ctrl+Shift+Backspace",
+   "zoom": "Ctrl+Shift+Enter",
+   "close": "Ctrl+Shift+W",
+   "float": "Ctrl+Shift+Y",
+   "broadcast": "Ctrl+Shift+B",
+   "reopen": "Ctrl+Shift+Z"
+  },
+  "keys": [
+   "broadcast",
+   "close",
+   "even",
+   "float",
+   "go",
+   "reopen",
+   "resize",
+   "split_down",
+   "split_right",
+   "zoom"
+  ],
+  "code": {}
+ },
+ "feature_platform": {
+  "texts": {
+   "page.heading": "Linux, Windows, macOS",
+   "page.lead": "One settings file and the same features on all three systems. Draws on the GPU or the processor.",
+   "page.description": "How ori-term runs on Linux, Windows, and macOS: Wayland and X11, WSL shells, Command shortcuts, one settings file, and GPU or processor drawing.",
+   "linux.heading": "Linux",
+   "linux.point": [
+    "Runs on Wayland and X11.",
+    "Light and dark, window buttons, and the clipboard follow the desktop.",
+    "Drawing uses Vulkan or OpenGL."
+   ],
+   "windows.heading": "Windows",
+   "windows.point": [
+    "Finds every installed shell, including WSL: PowerShell, Command Prompt, and Git Bash.",
+    "Blur behind the window on Windows 11.",
+    "Draws with DirectX 12 or Vulkan.",
+    "So far, ori-term has run on Windows 11 in virtual machines only."
+   ],
+   "macos.heading": "macOS",
+   "macos.point": [
+    "System window with tabs in the title bar, in full screen as well.",
+    "Shortcuts use Command.",
+    "Uses Metal to draw.",
+    "So far, it has run on macOS 14 on an Intel processor in virtual machines only."
+   ],
+   "same.heading": "All three systems",
+   "same.text": "ori-term has the same features and settings file on Linux, Windows, and macOS. Where there is no usable GPU, it draws with the processor on all three systems."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_power_features": {
+  "texts": {
+   "page.heading": "Tools for daily use",
+   "page.lead": "Command palette, notifications, quick terminal, input broadcast, paste confirmation, and scrollback editing.",
+   "page.description": "ori-term includes a command palette, tab notifications and progress, a quick terminal, input broadcast, paste confirmation, and scrollback in an editor.",
+   "palette.heading": "Command palette",
+   "palette.text": "{palette} opens the command palette. A few letters find any of the {commands} actions and show their shortcuts. Pick one to run it.",
+   "told.heading": "Notifications and tab progress",
+   "told.text": "If a command runs longer than 10 seconds and finishes while its pane is unfocused, ori-term marks the tab, in red if it failed, and the desktop shows a notification. Programs that report progress, such as a download, show it on their tab.",
+   "dropdown.heading": "Quick terminal",
+   "dropdown.text": "One shortcut opens the quick terminal from any program and puts it away again. No shortcut is set by default. Set one with `dropdown.key`.",
+   "all.heading": "Input broadcast",
+   "all.text": "Press {broadcast} to toggle input broadcast. While on, every key typed goes to all panes of the current tab at once.",
+   "paste.heading": "Paste confirmation",
+   "paste.text": "Text with a line break does not paste right away if the running program would run each line. ori-term asks first so lines are not run by mistake.",
+   "history.heading": "Scrollback in an editor",
+   "history.text": "The `scrollback.edit` action opens a pane's scrollback in your editor. It can be run from the command palette or given a shortcut."
+  },
+  "data": {
+   "commands": "155",
+   "broadcast": "Ctrl+Shift+B",
+   "palette": "Ctrl+Shift+P"
+  },
+  "keys": [
+   "broadcast",
+   "palette"
+  ],
+  "code": {}
+ },
+ "feature_remote": {
+  "texts": {
+   "page.heading": "Remote hosts",
+   "page.lead": "Open panes on remote hosts over ssh, show tmux sessions as tabs and splits, and use WSL shells on Windows.",
+   "page.description": "ori-term opens panes on remote hosts over ssh, reconnects them after drops, shows tmux sessions as tabs and splits, and lists WSL shells on Windows.",
+   "ssh.heading": "Panes over ssh",
+   "ssh.text": "A `shell.host` profile or the `pane.split` action with `host` opens a pane on a remote host. ori-term uses your ssh, so names, keys, and jump hosts from ssh settings work; passwords or new host keys are asked for in the window. The remote host needs ori-term on Linux or macOS, and splits or tabs from that pane stay there.",
+   "drop.heading": "Connection drops",
+   "drop.text": "A broken connection does not close the pane, and programs on the remote host keep running. Once the host can be reached again, the pane reconnects.",
+   "mixed.heading": "Panes side by side",
+   "mixed.text": "Panes running on this machine and panes on remote hosts sit side by side in the same tab.",
+   "tmux.heading": "tmux sessions",
+   "tmux.text": "Type `tmux -CC` or `tmux -CC attach` in any pane, on this machine or over ssh, to show tmux windows as tabs and tmux panes as splits with the usual shortcuts. Closing the window detaches the tmux session while its programs keep running. This requires tmux 3.2 or later, and the remote host needs only tmux.",
+   "wsl.heading": "WSL",
+   "wsl.text": "On Windows, WSL shells appear in the list of shells."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_scripting": {
+  "texts": {
+   "page.heading": "Plugins, CLI, shaders",
+   "page.lead": "Lua plugins, `ori-term do` from a shell, `ori-term mcp` for language models, and GLSL shaders.",
+   "page.description": "ori-term runs Lua plugins with permissions, exposes actions to shells (`ori-term do`) and language models (`ori-term mcp`), and loads GLSL shaders.",
+   "lua.heading": "Lua plugins",
+   "lua.text": "Plugins are written in Lua and can add actions, lists, panels, and parts of the status bar. ori-term provides {events} events, such as a tab opening or a command ending, and {commands} actions. `plugin.install` fetches a plugin from GitHub or any address git accepts; changing its code reloads it.",
+   "rights.heading": "Plugin permissions",
+   "rights.text": "No plugin runs by default. Each one starts only after you turn it on together with its permissions.",
+   "shell.heading": "Command line",
+   "shell.text": "From a shell, `ori-term do` runs an action by name. By default, external programs have no access; on the settings screen you set what they may do: read, arrange, or everything. The window shows when an external program is using ori-term.",
+   "models.heading": "Language models",
+   "models.text": "`ori-term mcp` exposes the same actions to a language model over the Model Context Protocol. The model stays within what you allow. By default, it can only read.",
+   "shaders.heading": "Shaders",
+   "shaders.text": "GLSL shaders shared for Ghostty and Shadertoy load through `window.effects`. They require the GPU."
+  },
+  "data": {
+   "commands": "155",
+   "events": "32"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "feature_search": {
+  "texts": {
+   "page.heading": "Scrollback search",
+   "page.lead": "Search scrollback with plain text or regular expressions. Step through matches and copy what is found.",
+   "page.description": "ori-term searches scrollback with plain text, smart case, or regular expressions. All matches are marked, counted, and shown on the scrollbar.",
+   "bar.heading": "The search",
+   "bar.text": "Press {find} to open the search at the bottom of the window. Matches are counted and marked in the scrollback and on the scrollbar.",
+   "ways.heading": "Case and regular expressions",
+   "ways.text": "The search matches plain text unless regular expressions are switched on. By default, `find.case` is set to smart, so case matters only when an uppercase letter is typed.",
+   "ways.point": [
+    "Alt+C distinguishes uppercase and lowercase letters.",
+    "Alt+R treats the search text as a regular expression."
+   ],
+   "move.heading": "Match navigation",
+   "move.point": [
+    "Enter moves up to the previous match.",
+    "Shift+Enter moves down to the next match.",
+    "Escape ends the search and selects the match so it can be copied."
+   ]
+  },
+  "data": {
+   "find": "Ctrl+Shift+F"
+  },
+  "keys": [
+   "find"
+  ],
+  "code": {}
+ },
+ "feature_sessions": {
+  "texts": {
+   "page.heading": "Window restore",
+   "page.lead": "Windows, tabs, splits, and folders return on restart. Programs survive app crashes; workspaces save windows.",
+   "page.description": "ori-term restores windows, tabs, splits, and folders after a restart, keeps programs running across app crashes, and saves named workspaces.",
+   "restart.heading": "Windows after a restart",
+   "restart.text": "Restarting ori-term or the computer brings back windows, tabs, splits, names, and folders. What was running in a pane waits at its prompt, and pressing Enter runs it again.",
+   "how_much.heading": "Restore scope",
+   "how_much.text": "The `app.restore` setting controls how much ori-term writes down and brings back on restart. It takes one of three values.",
+   "how_much.point": [
+    "`layout`: restores windows, tabs, splits, names, and folders.",
+    "`text`: restores everything in `layout`, plus the last 2000 lines of each pane.",
+    "`nothing`: writes nothing about the windows and restores nothing."
+   ],
+   "crash.heading": "Programs after a crash",
+   "crash.text": "A small background process owns the programs in each pane on Linux, macOS, and Windows, so they keep running if ori-term crashes or is killed. The next start returns them to their panes, though they do not survive a computer restart. With `app.outlive` set to false, ori-term runs without this process.",
+   "workspaces.heading": "Workspaces",
+   "workspaces.text": "Save one window or all windows as a named workspace with `workspace.save`, and open it with `workspace.open`. Each workspace is a JSON file beside the settings file. A command in it waits at the prompt until Enter, unless the file says it runs by itself."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_shell_integration": {
+  "texts": {
+   "page.heading": "Shell integration",
+   "page.lead": "Jump between prompts, copy or collapse output, and open panes in the same folder. No shell files to edit.",
+   "page.description": "ori-term shell integration for bash, zsh, fish, PowerShell, and cmd: prompt navigation, output copy, same-folder panes, and long command notifications.",
+   "setup.heading": "Shells without setup",
+   "setup.text": "Shells mark their prompts with no edits to your files. This works in bash, zsh, fish, PowerShell, cmd, and bash in WSL. Set `shell.marks` to false to turn all of this off.",
+   "prompts.heading": "Prompt navigation",
+   "prompts.text": "Press {prompt_up} to move to the previous prompt and {prompt_down} for the next one. Clicking on the line being typed moves the cursor there.",
+   "output.heading": "Command output",
+   "output.point": [
+    "{output_copy} copies the output of the last command.",
+    "{output_select} selects the output of the last command.",
+    "{fold} collapses the output of the last command to one line, or opens it again."
+   ],
+   "folder.heading": "Folder tracking",
+   "folder.text": "New tabs, splits, and windows start in the folder of the active pane.",
+   "ended.heading": "Long command notifications",
+   "ended.text": "When a command takes longer than 10 seconds and ends while you are looking elsewhere, its tab is marked and the desktop shows a notification. If it failed, the tab is marked in red. Change the number of seconds with `commands.long`."
+  },
+  "data": {
+   "prompt_up": "Ctrl+Shift+K",
+   "prompt_down": "Ctrl+Shift+J",
+   "output_copy": "Ctrl+Shift+G",
+   "output_select": "Ctrl+Shift+S",
+   "fold": "Ctrl+Shift+X"
+  },
+  "keys": [
+   "fold",
+   "output_copy",
+   "output_select",
+   "prompt_down",
+   "prompt_up"
+  ],
+  "code": {}
+ },
+ "feature_tabs": {
+  "texts": {
+   "page.heading": "Tabs",
+   "page.lead": "Drag tabs between windows or splits while programs run. Reopen closed tabs and put the tab bar on any side.",
+   "page.description": "ori-term tabs: drag them into splits or other windows while programs run, preview hidden tabs, see marks, search all tabs, and reopen closed ones.",
+   "move.heading": "Tab dragging",
+   "move.text": "Drag a tab along the tab bar to reorder it, onto another window's tab bar, into a split, or out into a window of its own. When a window has more tabs than fit on one page, dragging a tab to the end of the tab bar moves it to the next page. Programs in the tab keep running throughout.",
+   "move.point": [
+    "{new_tab} opens a new tab. Right-clicking the plus button lists every installed shell.",
+    "{next_tab} switches to the next tab.",
+    "{last_tab} switches to the previous tab."
+   ],
+   "preview.heading": "Tab preview",
+   "preview.text": "Let the pointer rest on a hidden tab to see a live picture of it.",
+   "marks.heading": "Tab marks",
+   "marks.text": "Marks on a tab report a bell, new output, or a program that ended or failed. Download progress appears on the tab as well.",
+   "many.heading": "Many tabs",
+   "many.text": "Tabs are equally wide down to 80 pixels so short names stay readable. The tab bar shows the active tab's page and ignores the mouse wheel; a button after the last tab counts the rest, with a dot for news. Click it or run List all tabs (`tab.list`) in the command palette to search all tabs, with updates like Failed command.",
+   "names.heading": "Tab names",
+   "names.text": "Double-click a tab to give it a name.",
+   "back.heading": "Closed tabs",
+   "back.text": "Press {reopen} to reopen a closed tab. For 10 seconds after closing, its programs keep running and come back with it.",
+   "side.heading": "Tab bar position",
+   "side.text": "Set `tabs.side` to move the tab bar to the bottom, or show tabs as a list on the left or right. `tabs.bar` can hide the tab bar when only one tab is open. The tab bar also acts as the title bar: drag it to move the window, double-click to maximize it, or use `window.frame` for the desktop's own title bar."
+  },
+  "data": {
+   "reopen": "Ctrl+Shift+Z",
+   "new_tab": "Ctrl+Shift+T",
+   "next_tab": "Ctrl+Tab",
+   "last_tab": "Ctrl+Shift+Tab"
+  },
+  "keys": [
+   "last_tab",
+   "new_tab",
+   "next_tab",
+   "reopen"
+  ],
+  "code": {}
+ },
+ "feature_terminal_emulation": {
+  "texts": {
+   "page.heading": "Terminal emulation",
+   "page.lead": "`xterm-256color`, 24-bit color, text styles, cursor shapes, and 10,000-line scrollback by default.",
+   "page.description": "Terminal emulation in ori-term: 24-bit color, text styles, cursor shapes, kitty keyboard protocol, synchronized output, and 10,000-line scrollback.",
+   "programs.heading": "Programs",
+   "programs.text": "ori-term sets `TERM` to `xterm-256color` and `COLORTERM` to `truecolor`. Vim, htop, tmux, less, and other programs run without extra settings.",
+   "styles.heading": "Text styles",
+   "styles.point": [
+    "Bold, italic, and faint text.",
+    "Inverse, hidden, and blinking text.",
+    "Strikethrough and overline.",
+    "Single, double, curly, dotted, and dashed underlines, in a color of their own."
+   ],
+   "color.heading": "Color",
+   "color.text": "Programs can use 24-bit color, 256 colors, or the 16 colors of the color scheme.",
+   "cursor.heading": "Cursor",
+   "cursor.text": "The cursor appears as a block, bar, or underline. Either you or the running program can set its shape.",
+   "protocols.heading": "Terminal protocols",
+   "protocols.point": [
+    "Bracketed paste, so programs tell pasted text apart from typed keys.",
+    "Focus reports on gaining or losing focus.",
+    "Synchronized output for batched screen updates.",
+    "Mouse reports for programs that ask for mouse input.",
+    "The kitty keyboard protocol when a program requests it.",
+    "Marked links that programs place in their output."
+   ],
+   "history.heading": "Scrollback",
+   "history.text": "Scrollback keeps 10,000 lines by default, and `scrollback.lines` changes the limit. Long lines wrap again when a pane changes width. 10,000 lines of plain text take about 2 MB."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_themes": {
+  "texts": {
+   "page.heading": "Color schemes",
+   "page.lead": "Import schemes from other terminals, preview them live, or make one. Light and dark follow the desktop.",
+   "page.description": "Color schemes in ori-term: import from other terminals, preview live, edit with a color picker, and raise faint text. Light and dark follow the desktop.",
+   "bring.heading": "Schemes from other terminals",
+   "bring.text": "The `theme.bring` action checks where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole and other terminals store their color schemes and imports them. You keep the scheme you have. Run `theme.import` to bring in color scheme files or folders.",
+   "choose.heading": "Scheme preview",
+   "choose.text": "`theme.choose` shows each color scheme on what you have open as you move through the list.",
+   "light.heading": "Light and dark",
+   "light.text": "Light and dark follow the desktop. `colors.light_scheme` names the color scheme used when the desktop is light. ori-term comes with two color schemes: Brutal (dark) and Brutal Light.",
+   "make.heading": "Scheme editor",
+   "make.text": "For a new or edited color scheme, `theme.make` opens a panel with a color picker at the window edge. Open tabs, panes and bars show each color as you pick it; the panel reports contrast against the color behind it and marks hard-to-read pairs. Nothing is written until you save.",
+   "own.heading": "Color scheme files",
+   "own.text": "Each color scheme is a file in the `themes` folder beside the settings file, in the format of any of those terminals. Add your own there, and any change to a file shows at once.",
+   "contrast.heading": "Text contrast",
+   "contrast.text": "Set `colors.contrast` to raise faint text against what is behind it."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "feature_urls": {
+  "texts": {
+   "page.heading": "Links in output",
+   "page.lead": "Addresses, OSC 8 links, and existing file names open by mouse or keyboard.",
+   "page.description": "In ori-term, addresses, OSC 8 links, and existing file names in output open by mouse or jump labels. The status bar shows where each link leads.",
+   "plain.heading": "Addresses in plain text",
+   "plain.text": "Plain-text http, https, and email addresses in the output are links. Ctrl+click opens one, or Command+click on macOS. With `links.click`, a click opens a link without holding a key.",
+   "marked.heading": "OSC 8 links",
+   "marked.text": "Links that programs mark with OSC 8 work, such as those from `ls --hyperlink`. The `links.kinds` setting lists the kinds of addresses that open: http, https, and mailto by default. Marked links of other kinds do not open.",
+   "files.heading": "File names",
+   "files.text": "File names in the output become links when the file exists. If a compiler prints a line number after the name, the link includes it. They open in your editor.",
+   "safe.heading": "Link targets",
+   "safe.text": "Before you open a link, the status bar shows where it leads.",
+   "letters.heading": "Links by keyboard",
+   "letters.text": "Press {hints} to put jump labels on links. Type a link's letters to copy or open it without the mouse."
+  },
+  "data": {
+   "hints": "Ctrl+Shift+L"
+  },
+  "keys": [
+   "hints"
+  ],
+  "code": {}
+ },
+ "feature_vi_mode": {
+  "texts": {
+   "page.heading": "Keyboard selection",
+   "page.lead": "Move through output and scrollback with vi or arrow keys. Select, search, and copy without the mouse.",
+   "page.description": "Select and copy output and scrollback in ori-term without a mouse. Covers vi and arrow keys, search, selecting all text, and jump labels.",
+   "start.heading": "Starting selection",
+   "start.text": "Press {keys} to start selecting with the keyboard. A separate cursor appears in the pane and moves through the output and scrollback.",
+   "move.heading": "Movement and search",
+   "move.point": [
+    "Move and select with vi keys such as `h`, `j`, `k`, `l`, `w`, `b`, and `v`.",
+    "Arrow keys move the cursor, with Shift to select.",
+    "Press `/` to find text.",
+    "The text scrolls along as the cursor moves."
+   ],
+   "copy.heading": "Copy and exit",
+   "copy.point": [
+    "`y` or Enter copies to the clipboard and ends keyboard selection.",
+    "Escape ends keyboard selection without copying."
+   ],
+   "else.heading": "Other selection shortcuts",
+   "else.text": "Press {all} to select everything. For one link, path, or number, {hints} is quicker. Jump labels appear over each match, and typing the letters picks one."
+  },
+  "data": {
+   "keys": "Ctrl+Shift+Space",
+   "hints": "Ctrl+Shift+L",
+   "all": "Ctrl+Shift+A"
+  },
+  "keys": [
+   "all",
+   "hints",
+   "keys"
+  ],
+  "code": {}
+ },
+ "feature_window": {
+  "texts": {
+   "page.heading": "Window",
+   "page.lead": "The tab bar is the title bar. Opacity, blur, a background picture, fractional scaling and window size.",
+   "page.description": "ori-term windows: tab bar as title bar, desktop buttons, pane opacity and blur, PNG or JPEG background, fractional scaling and full screen.",
+   "frame.heading": "Title bar and buttons",
+   "frame.text": "ori-term uses the tab bar as the title bar, with buttons that follow the desktop: the same ones at the same end, in the look of Windows, KDE or GNOME. On macOS, the window is the system's own. Change `window.frame` to use the desktop title bar instead, or none.",
+   "through.heading": "Opacity and blur",
+   "through.text": "`window.opacity` and `window.blur` show the desktop through the background of each pane while keeping text solid. Blur works on KDE, macOS, Windows 11 and some other desktops on Wayland. For screen sharing, the `window.solid` action makes the window solid.",
+   "picture.heading": "Background picture",
+   "picture.text": "The `window.picture` setting puts a PNG or JPEG file behind the text.",
+   "scale.heading": "Screen scaling",
+   "scale.text": "ori-term draws text and the rest of the window at the scale of each screen, including fractional scales.",
+   "size.heading": "Size and full screen",
+   "size.text": "New windows open at the size set by `window.columns` and `window.rows`. `window.interface_size` controls the size of everything around the text. Double-click the tab bar to maximize the window, or press {full} for full screen."
+  },
+  "data": {
+   "full": "F11"
+  },
+  "keys": [
+   "full"
+  ],
+  "code": {}
+ },
+ "install": {
+  "texts": {
+   "page.name": "Install | ori-term",
+   "page.description": "Install ori-term, a terminal emulator for Linux, Windows and macOS. System requirements, update steps, unsigned app notes and source code on GitHub.",
+   "page.heading": "Install",
+   "page.lead": "ori-term for Linux, Windows and macOS.",
+   "front_none.text": "Version {version} cannot be downloaded yet. Installers for Linux, Windows and macOS are planned.",
+   "front_none.label": "Install details",
+   "front_ready.label": "Download for {system}",
+   "front_ready.text": "Version {version}. Other systems and checksums are on the install page.",
+   "none.heading": "No downloads yet",
+   "none.text": "Version {version} has no files to download yet. Installers for Linux, Windows and macOS are planned. Subscribe to the changes feed to hear of new releases.",
+   "none.label": "Changes feed",
+   "ready.heading": "Downloads for {version}",
+   "ready.text": "Pick the file for your system. Size and checksum appear beside each download.",
+   "by_hand.heading": "Updates",
+   "by_hand.text": "ori-term does not update itself or check for newer versions. Download a newer release here and run its installer over the current version. Settings are kept.",
+   "by_hand.label": "Installation steps",
+   "by_hand_feed.label": "Changes feed",
+   "source.heading": "Source code",
+   "source.text": "The source code is public on GitHub under the MIT license. You can build ori-term from it.",
+   "source.label": "Source on GitHub",
+   "archive.label": "Plain archive",
+   "checksum.label": "Checksum",
+   "size.label": "Size",
+   "systems.heading": "Systems and testing",
+   "linux.text": "x86-64, glibc 2.28 or newer, Wayland and X11. Uses a Vulkan or OpenGL GPU, or the processor without one. Run the installer with `sh` and the file name. Installs for your account under `~/.local` without administrator rights.",
+   "windows.text": "So far, ori-term has run on Windows 11 in virtual machines only, without a real GPU. The installer is a program you open; it installs for your account alone, without administrator rights.",
+   "mac.text": "Has run on macOS 14 on an Intel processor in virtual machines only, without a GPU. Apple's own processors have not been tried. Shipped as a disk image containing the app.",
+   "mac_first.heading": "First launch on macOS",
+   "win_first.heading": "Windows installer warning",
+   "win_first.text": "ori-term is not signed yet, so Windows shows a blue window: Windows protected your PC.",
+   "win_first.point": [
+    "Open the downloaded installer file.",
+    "In the warning window, click More info.",
+    "Click Run anyway to launch the installer.",
+    "Click Install in the installer window."
+   ],
+   "win_other.text": "Per Microsoft's documentation, a company can disable Run anyway. Where Smart App Control is on, the installer may not run at all.",
+   "mac_first.text": "ori-term is not signed with an Apple developer certificate yet, so macOS blocks it once and says Apple cannot check it for malicious software.",
+   "mac_first.point": [
+    "Open the disk image, drag Ori Term onto Applications, and eject the image.",
+    "Open Ori Term from Applications; macOS refuses to launch it.",
+    "On macOS 15 and later, open System Settings, go to Privacy & Security, and click Open Anyway within about an hour.",
+    "Enter your password when asked; macOS asks only once."
+   ],
+   "mac_other.text": "On macOS 14, right-click Ori Term in Applications, click Open, and click Open again in the dialog; no password is needed. Only the macOS 14 method has been tried; the macOS 15 steps follow Apple's guide.",
+   "mac_guide.label": "Apple's guide to opening apps",
+   "earlier.heading": "Earlier terminal",
+   "earlier.text": "An earlier terminal named ori-term existed before this one. It is a separate program: its settings and help do not apply here, and this website no longer describes it. Its source code and builds, the last from May 2026, remain on GitHub.",
+   "earlier.label": "Earlier ori-term on GitHub"
+  },
+  "data": {
+   "version": "0.9.1"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "script": {
+  "texts": {
+   "nothing.message": "ori-term has nothing to install yet, so nothing was changed",
+   "news.message": "See {address} for news",
+   "other.message": "This script is for Linux on x86-64 only; nothing was changed, and downloads for all systems are at {address}",
+   "fetch.message": "Could not download the ori-term installer; nothing was changed",
+   "sum.message": "The downloaded installer does not match the release checksum: it was not run and nothing was changed",
+   "earlier.message": "This script used to install an earlier terminal; its builds are still at {earlier}"
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "help_start": {
+  "texts": {
+   "page.name": "First steps with ori-term",
+   "page.description": "ori-term opens in your usual shell with no settings file. See shortcuts for the command palette, tabs, splits, copying, font size, and settings.",
+   "page.heading": "First steps",
+   "page.lead": "ori-term opens a window with your usual shell and needs no settings file.",
+   "palette.heading": "Command palette",
+   "palette.text": "Press {palette} to open the command palette. Type a few letters to find any action and see its shortcut.",
+   "open.heading": "Tabs, windows, and splits",
+   "open.text": "Open a new tab with {new_tab} or a new window with {new_window}, and move to the next tab with {next_tab}. Split a pane to the right with {split_right} or down with {split_down}, and close a pane with {close}.",
+   "shells.heading": "Choosing another shell",
+   "shells.text": "Right-click the plus button after the tabs to list every installed shell and open one in a new tab.",
+   "copy.heading": "Copying and pasting",
+   "copy.text": "Use {copy} to copy and {paste} to paste. {copy_short} also copies while text is selected, and otherwise interrupts the program as usual. Right-clicking inside a pane opens a menu. Hold Shift and right-click to open that menu when a program uses the mouse.",
+   "size.heading": "Font size",
+   "size.text": "Make the font size larger with {larger} or smaller with {smaller}. {reset} returns it to the default.",
+   "settings.heading": "Settings",
+   "settings.text": "To open settings, press {settings} or click the button with three sliders after the last tab. You do not need a settings file.",
+   "mac.heading": "Shortcuts on a Mac",
+   "mac.text": "On a Mac, Command replaces Ctrl+Shift, and Command+Option replaces Ctrl+Alt."
+  },
+  "data": {
+   "settings": "Ctrl+,",
+   "palette": "Ctrl+Shift+P",
+   "new_tab": "Ctrl+Shift+T",
+   "new_window": "Ctrl+Shift+N",
+   "next_tab": "Ctrl+Tab",
+   "split_right": "Ctrl+Shift+O",
+   "split_down": "Ctrl+Shift+E",
+   "close": "Ctrl+Shift+W",
+   "copy": "Ctrl+Shift+C",
+   "copy_short": "Ctrl+C",
+   "paste": "Ctrl+Shift+V",
+   "larger": "Ctrl+=",
+   "smaller": "Ctrl+-",
+   "reset": "Ctrl+0"
+  },
+  "keys": [
+   "close",
+   "copy",
+   "copy_short",
+   "larger",
+   "new_tab",
+   "new_window",
+   "next_tab",
+   "palette",
+   "paste",
+   "reset",
+   "settings",
+   "smaller",
+   "split_down",
+   "split_right"
+  ],
+  "code": {}
+ },
+ "help_installation": {
+  "texts": {
+   "page.name": "Installation - ori-term",
+   "page.description": "Systems ori-term runs on, where it keeps settings and saved data, first start, updates and removal.",
+   "page.heading": "Installation",
+   "page.lead": "Systems, folders, updates and removal; downloads are on the Install page (`/install`).",
+   "systems.heading": "Operating systems",
+   "systems.point": [
+    "Linux: Wayland and X11. A GPU with Vulkan or OpenGL is used when present; without one, the processor draws.",
+    "Windows: ori-term has run on Windows 11 in virtual machines only, without a real GPU.",
+    "macOS: ori-term has run on macOS 14 on an Intel processor in virtual machines only, without a GPU. Apple's own processors have not been tried."
+   ],
+   "files.heading": "Files and folders",
+   "files.text": "ori-term uses two folders. Settings, color schemes, plugins and workspaces are in `~/.config/ori-term` on Linux and macOS, and `%APPDATA%\\ori-term` on Windows. You write these files; copy that folder to move them to another computer. What ori-term saves itself, such as windows to reopen, goes in `~/.local/state/ori-term` on Linux and macOS, and `%LOCALAPPDATA%\\ori-term` on Windows. `XDG_CONFIG_HOME` and `XDG_STATE_HOME` apply when set.",
+   "first.heading": "First start",
+   "first.text": "ori-term starts without a settings file. To print the version, run:",
+   "update.heading": "Updates",
+   "update.point": [
+    "Linux: ori-term has no built-in update. Run the new installer to replace the old version; it asks first unless run with `--quiet`. Settings stay.",
+    "Windows: Run the new installer over the old version, even while ori-term is open. Open windows and their shells keep running; the new version is used from the next start, and settings stay.",
+    "macOS: Quit ori-term first, since Finder does not replace a running app. If something is still running, ori-term asks before quitting. Drag the new app to Applications and choose Replace. Settings stay."
+   ],
+   "menu.heading": "Windows folder menu",
+   "menu.text": "The Windows installer can add Open in Ori Term to the right-click menu on a folder and on the empty space inside one. Windows 11 puts it under Show more options.",
+   "remove.heading": "Removal",
+   "remove.point": [
+    "Linux: Run the installer with `--remove`. Settings, plugins and saved data stay; adding `--settings` deletes them too.",
+    "Windows: Remove ori-term from Installed apps in Windows settings. You are asked whether to delete settings, plugins and saved data; otherwise they stay in the two folders above.",
+    "macOS: Quit ori-term and move it to the Trash. Settings and saved data stay in the two folders above."
+   ]
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "first": "ori-term --version"
+  }
+ },
+ "help_settings": {
+  "texts": {
+   "page.name": "Settings | ori-term",
+   "page.description": "Change ori-term on the settings screen or in the settings file. File edits apply on save, and profiles override chosen settings.",
+   "page.heading": "Settings",
+   "page.lead": "Change ori-term on the settings screen, in the settings file, and with profiles.",
+   "screen.heading": "Settings screen",
+   "screen.text": "Press {settings} to open the settings screen. It includes every ori-term and plugin setting. Type to search. Changes appear at once; Save writes them to the settings file, and Cancel undoes them. The All settings page has the full list.",
+   "file.heading": "Settings file",
+   "file.text": "On Linux and macOS, the settings file is `~/.config/ori-term/settings.toml`. On Windows, it is `%APPDATA%\\ori-term\\settings.toml`. A button on the settings screen opens the file in an editor with every setting listed as a comment. In the file, a setting such as `text.size` is written as `size` under `[text]`.",
+   "live.heading": "Changes on save",
+   "live.text": "Edits to the settings file take effect as soon as it is saved. If the file has a mistake, the status bar names it with its line number, and only that setting keeps its default. Saving from the settings screen updates only the changed lines and leaves comments in place.",
+   "profiles.heading": "Profiles",
+   "profiles.text": "A profile holds only the settings that differ from the rest. Open a tab with a profile from the command palette, or set `app.profile` to use it by default. The example below changes the color scheme and font size."
+  },
+  "data": {
+   "settings": "Ctrl+,"
+  },
+  "keys": [
+   "settings"
+  ],
+  "code": {
+   "file": "[text]\nsize = 14\n\n[colors]\nscheme = \"gruvbox\"",
+   "profiles": "[profiles.night]\ncolors.scheme = \"gruvbox\"\ntext.size = 18"
+  }
+ },
+ "help_keys": {
+  "texts": {
+   "page.name": "Keys and shortcuts - ori-term",
+   "page.description": "Set shortcuts, key modes and pane conditions in ori-term, adjust Option and AltGr, and look up all default shortcuts.",
+   "page.heading": "Keys and shortcuts",
+   "page.lead": "Change shortcuts, add key modes and pane conditions, and look up all default shortcuts.",
+   "own.heading": "Custom shortcuts",
+   "own.text": "In the settings file, a shortcut runs any action. A key sequence of several keys can be one shortcut. The value `false` leaves a key to the program, and `when` limits it to matching panes. Setting `input.default_keys` to `false` turns off all default shortcuts; `input.unbound` lists actions whose default shortcuts go to the program. Shortcuts can also be set on the settings screen by pressing the keys.",
+   "modes.heading": "Key modes",
+   "modes.text": "A key mode gives keys another meaning for a while. While it is active, its name appears in the status bar, and Escape ends it. Below, h and l resize a pane until two seconds pass without a key.",
+   "options.point": [
+    "`timeout`: seconds without a key after which the key mode ends.",
+    "`once`: ends the key mode after the first key.",
+    "`while_held`: ends the key mode when Ctrl, Alt, Shift and Super are all let go.",
+    "`keep`: list of actions whose usual shortcuts still work.",
+    "`others`: all other keys. `nothing`, `usual`, `commands` (usual actions only; nothing reaches the program), or `program` (all go to the program, Escape too; set a key to `keys.leave`)."
+   ],
+   "when.heading": "Pane conditions",
+   "when.text": "With `when`, a shortcut runs only if its pane matches; elsewhere the key goes to the program. Join conditions with `and` to require all of them. If the system does not report in time what runs in the pane, the key goes to the program. A program sets a pane variable by printing OSC 1337 with `SetUserVar` and a base64 value, or clears it with an empty value. An editor can set `editor` to show it is running, including over ssh where ori-term cannot see the program.",
+   "conditions.point": [
+    "`selected`: text is selected.",
+    "`split`: the tab has more than one pane.",
+    "`running:vim`, `not running:vim`: checks the program running in the pane.",
+    "`set:editor`, `unset:editor`: checks if a pane variable is set."
+   ],
+   "layout.heading": "Option and AltGr",
+   "layout.text": "On macOS, `input.option` sets whether Option types keyboard layout characters or acts as Alt for programs: `layout`, `none`, `left`, `right`, or `both`. ori-term shortcuts with Option work either way. On Windows, `input.ctrl_alt_is_altgr` lets Ctrl+Alt type AltGr characters; the AltGr key always does.",
+   "list.heading": "Default shortcuts",
+   "list.text": "The tables below list the shortcuts for Linux and Windows. On macOS, Command replaces Ctrl+Shift, and Command+Option replaces Ctrl+Alt."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "own": "[input.keys]\n\"ctrl+shift+d\" = { run = \"pane.split\", side = \"down\" }\n\"ctrl+a c\" = \"tab.new\"\n\"ctrl+shift+q\" = false\n\"ctrl+h\" = { run = \"pane.go\", side = \"left\", when = \"not running:vim\" }",
+   "modes": "[input.keys]\n\"ctrl+shift+r\" = { run = \"keys.enter\", name = \"resize\" }\n\n[input.modes.resize]\nkeys = { h = { run = \"pane.resize\", side = \"left\" }, l = { run = \"pane.resize\", side = \"right\" } }\ntimeout = 2",
+   "when_1": "[input.keys]\n\"ctrl+h\" = { run = \"pane.go\", side = \"left\", when = \"split and unset:editor\" }",
+   "when_2": "printf '\\e]1337;SetUserVar=editor=MQ==\\a'"
+  }
+ },
+ "help_panes": {
+  "texts": {
+   "page.name": "Panes and splits - ori-term",
+   "page.description": "Split, resize, expand, and drag panes in ori-term. Set pane layouts, open floating panes, and use input broadcast.",
+   "page.heading": "Panes and splits",
+   "page.lead": "Run several shells in one tab with splits, floating panes, layouts, and input broadcast.",
+   "split.heading": "Splits, switching, and resizing",
+   "split.text": "Press {split_right} to split a pane to the right, or {split_down} to split down. Splitting in the same direction again gives equal panes until a size is set by hand. Move to another pane with {go} and the arrow keys. To resize the current pane, use {resize} with the arrow keys.",
+   "zoom.heading": "Expanding and even sizes",
+   "zoom.text": "{zoom} expands the current pane to fill the tab, hiding the others behind it; pressing it again brings them back. Drag a divider to resize panes by hand, or double-click it to make its neighbors even. To make all panes in the tab even, press {even}.",
+   "drag.heading": "Dragging panes and tabs",
+   "drag.text": "Drag a pane by the dots above its text, or hold Ctrl+Alt and drag from anywhere inside it. An outline shows where it will land: beside another pane, along an edge of the tab, on a tab bar, or outside as a window. Press Escape to cancel and put it back. Tabs can be dragged the same way.",
+   "float.heading": "Floating panes",
+   "float.text": "Press {float} to show a floating pane over the tab or hide it again. Programs running inside keep going while it is hidden. A floating pane can also have a name, a program, and a shortcut of its own in the settings file, closing when that program exits. The settings below set up one that opens `lazygit` at 90 percent of the tab.",
+   "arrange.heading": "Pane layouts",
+   "arrange.text": "The `pane.arrange` action sets a tab to one of seven layouts: `columns`, `rows`, `grid`, `main-left`, `main-right`, `main-top`, or `main-bottom`. With `panes.arrangement` set in the settings file, new panes stay in that layout. The example below keeps new panes to a large one on the left and adds a shortcut that steps through all seven.",
+   "together.heading": "Input broadcast",
+   "together.text": "{broadcast} turns on input broadcast so every typed key goes to all panes in the tab at once. While it is on, each pane shows a red outline. Pressing {broadcast} again ends it."
+  },
+  "data": {
+   "split_right": "Ctrl+Shift+O",
+   "split_down": "Ctrl+Shift+E",
+   "go": "Ctrl+Alt",
+   "resize": "Ctrl+Alt+Shift",
+   "even": "Ctrl+Shift+Backspace",
+   "zoom": "Ctrl+Shift+Enter",
+   "float": "Ctrl+Shift+Y",
+   "broadcast": "Ctrl+Shift+B"
+  },
+  "keys": [
+   "broadcast",
+   "even",
+   "float",
+   "go",
+   "resize",
+   "split_down",
+   "split_right",
+   "zoom"
+  ],
+  "code": {
+   "float": "[input.keys]\n\"ctrl+shift+i\" = { run = \"float.toggle\", name = \"git\", command = [\"lazygit\"], width = 90, height = 90 }",
+   "arrange": "[panes]\narrangement = \"main-left\"\n\n[input.keys]\n\"ctrl+shift+u\" = { run = \"pane.arrange\", as = \"next\" }"
+  }
+ },
+ "help_tabs": {
+  "texts": {
+   "page.name": "Tabs, windows, and the quick terminal | ori-term",
+   "page.description": "Manage tabs, windows, and the quick terminal in ori-term: drag tabs into splits or windows, search many tabs, reopen closed ones, and move the tab bar.",
+   "page.heading": "Tabs and windows",
+   "page.lead": "Open, move, search, and reopen tabs across windows, and show the quick terminal from any program.",
+   "open.heading": "Opening and switching tabs",
+   "open.text": "{new_tab} opens a tab in the folder of the active pane; {new_window} opens a new window. Move to the next tab with {next_tab} and the previous one with {last_tab}. A right click on the plus button after the tabs lists every installed shell.",
+   "drag.heading": "Dragging tabs",
+   "drag.text": "Drag a tab along the tab bar, onto the bar of another window, into a split, or out into its own window while its programs keep running. Escape puts it back. Setting `tabs.tear_off` to `false` keeps tabs on the bar. Without the pointer, run the `tab.move` and `tab.to_window` actions.",
+   "names.heading": "Names and live pictures",
+   "names.text": "Double-clicking a tab asks for a name; without the pointer, run the `tab.rename` action. Resting the pointer on a hidden tab shows a live picture of it.",
+   "many.heading": "Finding a tab",
+   "many.text": "Tabs are equal width down to 80 pixels. Beyond that, the tab bar shows the active tab's page; the mouse wheel over it does nothing. A button after the last tab counts the rest, with a dot if one has news. Click it or run List all tabs (`tab.list`) in the command palette to open a searchable list of all tabs, saying what is new, like Failed command. Drag a tab to the end of the bar to move it to the next page.",
+   "closed.heading": "Closed tabs",
+   "closed.text": "Press {reopen} to bring back the last closed tab. Its programs still run for 10 seconds; after that, it opens fresh in the same folder. `tabs.keep_closed` sets that time.",
+   "side.heading": "Tab bar placement",
+   "side.text": "Use `tabs.side` to place the tab bar at the bottom or a side. Setting `tabs.bar` to `several` hides it while only one tab is open. To put the tabs on the left:",
+   "drop.heading": "Quick terminal",
+   "drop.text": "The quick terminal hangs from an edge of the screen. It appears at once without sliding, and the same key hides it. By default it has no key; `dropdown.key` sets one that works in every program while ori-term runs. On Wayland, the desktop may ask first, and only KDE lets the quick terminal choose its place on the screen; on other Wayland desktops, a window rule can place it. This assigns a key:"
+  },
+  "data": {
+   "new_tab": "Ctrl+Shift+T",
+   "next_tab": "Ctrl+Tab",
+   "last_tab": "Ctrl+Shift+Tab",
+   "new_window": "Ctrl+Shift+N",
+   "reopen": "Ctrl+Shift+Z"
+  },
+  "keys": [
+   "last_tab",
+   "new_tab",
+   "new_window",
+   "next_tab",
+   "reopen"
+  ],
+  "code": {
+   "side": "[tabs]\nside = \"left\"",
+   "drop": "[dropdown]\nkey = \"ctrl+alt+t\""
+  }
+ },
+ "help_theming": {
+  "texts": {
+   "page.name": "Colors and appearance - ori-term",
+   "page.description": "Choose, import, or edit color schemes in ori-term, and adjust contrast, window opacity, background pictures, GLSL shaders, and bars.",
+   "page.heading": "Colors and appearance",
+   "page.lead": "Set color schemes, contrast, opacity, background pictures, GLSL shaders, and bar size or placement.",
+   "choose.heading": "Color schemes",
+   "choose.text": "ori-term comes with two color schemes: Brutal (dark) and Brutal Light. Running the action `theme.choose` shows each color scheme on what is open. Light and dark follow the desktop. To stop that, set `colors.mode` to `dark` or `light`. Use `colors.light_scheme` to name the color scheme for light.",
+   "import.heading": "Color scheme import",
+   "import.text": "The action `theme.bring` imports color schemes from where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole and other terminals store them. Any color scheme already there is kept. A color scheme file or a folder can also be brought in from the shell.",
+   "make.heading": "Color scheme editor",
+   "make.text": "The action `theme.make` (Open color scheme editor in the command palette) opens an editor at the right edge of the window. Start from the current color scheme, another, or black and white. Tabs, panes and bars show each color as it is picked. It displays all colors as squares, a picker, and contrast against the color it stands on; below 4.5 to 1 is flagged with the nearest readable color. Nothing is written until saved; Cancel restores the old one. Included color schemes save under a new name and cannot be renamed or deleted. Ones made or added can, with `theme.rename` and `theme.delete`.",
+   "own.heading": "Color scheme files",
+   "own.text": "Each color scheme is a file in the `themes` folder beside the settings file, in the format of any of those terminals. Changes to the file show at once. `theme.export` prints a color scheme in ori-term's own format, where `chrome` holds the colors of tabs, edges and menus.",
+   "contrast.heading": "Text contrast",
+   "contrast.text": "Set `colors.contrast` to raise faint text against the background.",
+   "window.heading": "Opacity and blur",
+   "window.text": "`window.opacity` and `window.blur` show the desktop through the background of panes. Opacity is given in percent and sets how much the window hides what is behind it. While `window.solid` is on, the window stays solid for screen sharing.",
+   "picture.heading": "Background picture",
+   "picture.text": "A PNG or JPEG file set in `window.picture` sits behind the text. How it fits the window comes from `window.picture_fit`: `cover`, `contain`, `stretch`, `centre` or `tile`. `window.picture_dim` sets in percent how much of the picture is covered.",
+   "effects.heading": "GLSL shaders",
+   "effects.text": "`window.effects` takes GLSL shaders like those shared for Ghostty and Shadertoy. A shader that moves all the time keeps the GPU busy, so `window.effects_move` controls when it moves. Its values are `changes` (only while something changes), `focused` (always in the window with the keyboard) and `always`.",
+   "interface.heading": "Tabs, bars and size",
+   "interface.text": "Move or hide the tab bar, status bar and window decorations with `tabs.side`, `tabs.bar`, `window.status_bar` and `window.frame`. `window.interface_size` scales tabs, menus and bars from 80 to 200 percent without changing the font size in panes."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "choose": "[colors]\nscheme = \"gruvbox\"\nlight_scheme = \"Brutal Light\"",
+   "import": "ori-term do theme.import from=~/Downloads/schemes",
+   "own": "ori-term do theme.export name=Brutal > ~/.config/ori-term/themes/mine.toml",
+   "window": "[window]\nopacity = 85\nblur = true",
+   "picture": "[window]\npicture = \"~/Pictures/hills.jpg\"\npicture_fit = \"cover\"\npicture_dim = 80",
+   "effects": "[window]\neffects = [\"~/.config/ori-term/effects/cursor_tail.glsl\"]"
+  }
+ },
+ "help_search": {
+  "texts": {
+   "page.name": "Search, selection, and copying | ori-term",
+   "page.description": "Search output in ori-term for text or regular expressions, and select or copy with the mouse or keys.",
+   "page.heading": "Search and selection",
+   "page.lead": "Find text in output, step through matches, and select or copy with the mouse or keys.",
+   "find.heading": "Search",
+   "find.text": "Press {find} to open search. All matches are marked. By default, `find.case` is `smart`: capital letters matter only when you type one. Ending the search selects the current match.",
+   "find.point": [
+    "Enter: move up to the previous match.",
+    "Shift+Enter: move down to the next match.",
+    "Alt+C: match letter case.",
+    "Alt+R: treat the search text as a regular expression.",
+    "Escape: end the search."
+   ],
+   "mouse.heading": "Selection with the mouse",
+   "mouse.text": "Drag the pointer to select text. Two clicks select a word, and three select a line. Dragging with Alt selects a block. Shift and a click extend the selection to that position. Copying on selection is off by default; turn it on with `mouse.select_copies`.",
+   "keys.heading": "Selection by keys",
+   "keys.text": "{keys} starts selecting by keys. Both vi keys and Shift with the arrow keys work for moving and selecting. Press `y` or Enter to copy, `/` to search, and Escape to exit."
+  },
+  "data": {
+   "find": "Ctrl+Shift+F",
+   "keys": "Ctrl+Shift+Space"
+  },
+  "keys": [
+   "find",
+   "keys"
+  ],
+  "code": {}
+ },
+ "help_shell": {
+  "texts": {
+   "page.name": "Shell integration - ori-term",
+   "page.description": "In ori-term, jump between prompts, copy or collapse command output, reuse the current folder, and get notifications for long commands.",
+   "page.heading": "Shell integration",
+   "page.lead": "ori-term tracks prompts, command output, folders, and long commands with no changes to shell files.",
+   "shells.heading": "Shells and setup",
+   "shells.text": "These shells mark their prompts with no setup and no changes to your files: bash, zsh, fish, PowerShell, cmd, and bash in WSL. Set `shell.marks` to false to turn all of this off.",
+   "prompts.heading": "Prompt navigation",
+   "prompts.text": "Press {prompt_up} to move to the previous prompt, and {prompt_down} to move to the next.",
+   "output.heading": "Command output",
+   "output.text": "{output_copy} copies the output of the last command to the clipboard, and {output_select} selects it. Press {fold} to collapse that output to one line or open it again.",
+   "folder.heading": "Folders in new panes",
+   "folder.text": "New tabs, splits, and windows start in the folder of the pane in front. To use `shell.directory` instead, set `shell.new_tab`, `shell.new_split`, or `shell.new_window` to `start`.",
+   "long.heading": "Notifications for long commands",
+   "long.text": "If a command runs over 10 seconds and ends while you look elsewhere, its tab is marked, in red if it failed, and the desktop shows a notification. Change the time in seconds with `commands.long`, or set `commands.announce` to false to turn this off. To report only commands over 30 seconds:"
+  },
+  "data": {
+   "prompt_up": "Ctrl+Shift+K",
+   "prompt_down": "Ctrl+Shift+J",
+   "output_copy": "Ctrl+Shift+G",
+   "output_select": "Ctrl+Shift+S",
+   "fold": "Ctrl+Shift+X"
+  },
+  "keys": [
+   "fold",
+   "output_copy",
+   "output_select",
+   "prompt_down",
+   "prompt_up"
+  ],
+  "code": {
+   "long": "[commands]\nlong = 30"
+  }
+ },
+ "help_images": {
+  "texts": {
+   "page.name": "Images in the output - ori-term",
+   "page.description": "ori-term shows images in the output with the kitty, iTerm2, and Sixel protocols. No setup is needed. Covers animations, memory, and size limits.",
+   "page.heading": "Images",
+   "page.lead": "ori-term shows images in the output using the kitty, iTerm2, and Sixel protocols.",
+   "show.heading": "Showing images",
+   "show.text": "No setup is needed. Images scroll with the text. Tools for the three protocols: `kitten icat` for kitty, `img2sixel` for Sixel, and `imgcat` for iTerm2.",
+   "moving.heading": "Animations",
+   "moving.text": "Animated images work with the kitty protocol. The iTerm2 protocol does not read GIF files.",
+   "memory.heading": "Limits",
+   "memory.text": "Each pane holds up to 160 MB of images in memory per screen, dropping the oldest first. An image can be at most 10,000 pixels on a side."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "show": "kitten icat picture.png\nimg2sixel picture.png\nimgcat picture.png"
+  }
+ },
+ "help_links": {
+  "texts": {
+   "page.name": "Links and patterns | ori-term",
+   "page.description": "Open links and files in ori-term output, copy matches with jump labels, define custom patterns, and color matching text.",
+   "page.heading": "Links and patterns",
+   "page.lead": "Click links and files in output, pick matches by keyboard with jump labels, and color text by pattern.",
+   "open.heading": "Links",
+   "open.text": "Ctrl-click opens a link or file; on macOS, use Command-click. The status bar shows where a link leads before it opens. With `links.click` set to `plain`, a click works without the key. Web and mail links open by default; list other kinds in `links.kinds`.",
+   "editor.heading": "File links",
+   "editor.text": "`links.files` turns existing file names in output into links, along with any trailing line number. They open in the editor from `links.editor`, or else $VISUAL or $EDITOR. The example below opens them in VS Code at that line.",
+   "letters.heading": "Jump labels",
+   "letters.text": "Press {hints} to draw jump labels over links, file paths, commits, and numbers. Typing a label copies the match; typing it with Shift opens it.",
+   "own.heading": "Custom patterns",
+   "own.text": "Add custom regular expressions in `pick.patterns`. When a pattern uses parentheses, only the text inside them is taken. Below is a pattern for ticket numbers.",
+   "color.heading": "Pattern colors",
+   "color.text": "`text.highlights` colors text matching a pattern. Pick a color from the color scheme or write one like `#ff8800`. Programs that fill the screen are left alone. This setting colors errors red."
+  },
+  "data": {
+   "hints": "Ctrl+Shift+L"
+  },
+  "keys": [
+   "hints"
+  ],
+  "code": {
+   "own": "[pick.patterns]\nticket = '[A-Z]+-[0-9]+'",
+   "editor": "[links]\neditor = [\"code\", \"--goto\", \"{file}:{line}\"]",
+   "color": "[text.highlights]\nerrors = { pattern = 'error|failed', text = \"bright red\" }"
+  }
+ },
+ "help_fonts": {
+  "texts": {
+   "page.name": "Fonts | ori-term",
+   "page.description": "Font settings in ori-term: defaults, font size, line spacing, weights, ligatures, OpenType features, and drawn lines, blocks, Braille, and Powerline.",
+   "page.heading": "Fonts",
+   "page.lead": "Choose pane and interface fonts, set font size, line spacing, weights, ligatures, and OpenType features.",
+   "default.heading": "Default fonts",
+   "default.text": "By default, panes use the desktop fixed-width font on Linux, Cascadia Mono or Consolas on Windows, and SF Mono or Menlo on macOS. IBM Plex Mono comes with ori-term. It is used when the system has no fixed-width font, and can be chosen like any other. Tabs, menus, and settings use the system interface font; `window.interface_font` takes a list of other fonts for them.",
+   "family.heading": "Font choice",
+   "family.text": "The `font.choose` action lists installed fonts that fit a terminal and tries each one on. In the settings file, `text.family` takes a list of fonts in order of preference. ori-term uses the first one that is installed, while characters it lacks come from system fonts. This example lists two fonts and sets a font size:",
+   "features.heading": "Ligatures and OpenType features",
+   "features.text": "Use `text.ligatures` to turn ligatures off. `text.features` sets OpenType features by their four letters. This example turns off ligatures and enables ss01:",
+   "size.heading": "Size and line spacing",
+   "size.text": "Press {larger} to increase font size, {smaller} to decrease it, and {reset} to return to the default. In the settings file, `text.size` defaults to 15 pixels before screen scaling, and `text.line_height` sets line spacing as a multiple of what the font asks for.",
+   "styles.heading": "Bold and italic",
+   "styles.text": "By default, `text.weight` is 400 and `text.bold_weight` is 700, where the font has multiple weights. If a font family lacks bold or italic, ori-term makes them from the regular font.",
+   "signs.heading": "Lines, blocks, and Powerline",
+   "signs.text": "ori-term draws lines, blocks, Braille, and Powerline signs itself, no matter which font is set."
+  },
+  "data": {
+   "larger": "Ctrl+=",
+   "smaller": "Ctrl+-",
+   "reset": "Ctrl+0"
+  },
+  "keys": [
+   "larger",
+   "reset",
+   "smaller"
+  ],
+  "code": {
+   "family": "[text]\nfamily = [\"Iosevka\", \"JetBrains Mono\"]\nsize = 14",
+   "features": "[text]\nligatures = false\nfeatures = { ss01 = 1 }"
+  }
+ },
+ "help_sessions": {
+  "texts": {
+   "page.name": "Background sessions, workspaces, remote hosts | ori-term",
+   "page.description": "Background sessions, crash recovery, window restore after restart, workspaces, shells on remote hosts, and tmux sessions in ori-term.",
+   "page.heading": "Background sessions, remote hosts",
+   "page.lead": "Programs outlive crashes and can stay running without a window; windows return on restart, workspaces save them, and tabs use remote hosts or tmux.",
+   "crash.heading": "Programs after a crash",
+   "crash.text": "A small background process owns the programs in each pane on Linux, macOS, and Windows. If ori-term crashes or is killed, those programs keep running. Starting ori-term again puts them back in their places. Set `app.outlive` to `false` to run without it.",
+   "close.heading": "Background sessions",
+   "close.text": "Closing a pane or quitting ori-term ends its programs. If something is still running, ori-term names it and offers three choices; one leaves it running as a background session without a window. Set `app.on_close` to `leave` to do that without asking. The `window.take` action brings background sessions back, while `window.left` only lists them.",
+   "restart.heading": "Windows after a restart",
+   "restart.text": "After a computer restart, windows, tabs, splits, names, and folders come back. What was running in a pane stands at its prompt, and Enter runs it again. The `app.restore` setting takes `layout`, `text`, or `nothing`. Using `layout` restores that without prior output, `text` also brings back the last 2000 lines of each pane, and `nothing` writes nothing about the windows.",
+   "workspace.heading": "Workspaces",
+   "workspace.text": "A workspace saves one window or all windows under a name with the `workspace.save` action, and `workspace.open` opens it again. Each is a JSON file in the `workspaces` folder beside the settings file. Commands in a workspace wait at the prompt until Enter, unless the file marks them to run on their own. The workspace list shows how many do, so check that count before opening a file from someone else. Running `ori-term --workspace` with a name opens that workspace at startup instead of the windows from last time.",
+   "remote.heading": "Remote hosts",
+   "remote.text": "To open a pane on a remote host, it must run Linux or macOS and have ori-term installed. ori-term uses the local ssh, so host names, keys, and jump hosts from ssh settings work; passwords and new host keys are asked for in the window. Any split or tab opened from that pane stays on the same remote host. A profile with `shell.host` opens tabs on that remote host:",
+   "hosts.text": "The `pane.split`, `tab.new`, and `window.take` actions also take a `host` argument. With `host`, `window.take` brings over a background session from that remote host; without it, a local one. Run them from a shell inside ori-term with `ori-term do`, once Settings, Automation allows other programs to drive ori-term:",
+   "break.text": "If the connection breaks, the pane stays open and its programs keep running on the remote host. Once the remote host can be reached again, the pane reconnects.",
+   "tmux.heading": "tmux sessions",
+   "tmux.text": "Running `tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, shows the windows of a tmux session as tabs and its panes as splits, controlled with the usual shortcuts. Pressing Escape in the pane where it was started, or closing the window, detaches; programs in the tmux session keep running. Requires tmux 3.2 or later."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "remote": "[profiles.server]\nshell.host = \"example.org\"",
+   "hosts": "ori-term do pane.split host=example.org\nori-term do tab.new host=example.org\nori-term do window.take host=example.org",
+   "workspace": "ori-term --workspace shop",
+   "tmux": "tmux -CC attach"
+  }
+ },
+ "help_mouse": {
+  "texts": {
+   "page.name": "Mouse and cursor | ori-term",
+   "page.description": "Settings for mouse buttons, wheel actions, selection, pointer focus, cursor shape and blinking, and the scrollbar in ori-term.",
+   "page.heading": "Mouse and cursor",
+   "page.lead": "Change how mouse buttons, the wheel, selection, the pointer, the cursor, and the scrollbar behave.",
+   "buttons.heading": "Mouse buttons and wheel",
+   "buttons.text": "Assign actions to buttons and the wheel in `input.keys`, the same table as keys, with or without modifiers: `mouse_right`, `mouse_middle`, `mouse_back`, `mouse_forward`, `wheel_up`, and `wheel_down`. The left button selects text and cannot be changed there. In the example below, the right button pastes, the back button switches to the previous tab, and Ctrl with the wheel changes the font size.",
+   "menu.text": "By default, the right button opens a menu. `mouse.menu` lists the actions in it. Programs that take the mouse, such as editors, get the clicks. Hold Shift to keep clicks in ori-term.",
+   "select.heading": "Selection and copying",
+   "select.text": "Double-clicking selects a word: letters, numbers, and the characters in `mouse.word_signs`. `mouse.select_copies` puts text on the clipboard as soon as the mouse selects it; on Linux, the middle button pastes the selection without that setting. The settings below copy on selection and change the characters in a word.",
+   "focus.heading": "Pointer focus and hiding",
+   "focus.text": "`mouse.focus` gives keyboard focus to the pane the pointer moves into, without clicking. A pointer that sits still changes nothing. `mouse.hide_while_typing` hides the pointer while typing until it moves. Both settings are off by default.",
+   "cursor.heading": "Cursor",
+   "cursor.text": "`cursor.shape` is `block`, `bar`, or `underline` when no program, such as an editor, sets one. `cursor.blink` is `program`, `always`, or `never`: `program` leaves blinking to programs, while `never` stops it even when requested. `cursor.thickness` sets how thick a bar or underline is. With `cursor.hollow` set to `false`, unfocused panes keep the cursor shape instead of an outline. Below is a bar that does not blink.",
+   "scrollbar.heading": "Scrollbar",
+   "scrollbar.text": "`panes.scrollbar` is `scrolling`, `always`, or `never`. Marks in the scrollbar show commands, in red when one failed, and search matches. Click a mark to jump there. `panes.scrollbar_width` makes the scrollbar wider."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "buttons": "[input.keys]\nmouse_right = \"edit.paste\"\nmouse_back = { run = \"tab.go\", by = -1 }\n\"ctrl+wheel_up\" = { run = \"view.font_size\", by = 1 }\n\"ctrl+wheel_down\" = { run = \"view.font_size\", by = -1 }",
+   "select": "[mouse]\nselect_copies = true\nword_signs = \"_-./~\"",
+   "cursor": "[cursor]\nshape = \"bar\"\nblink = \"never\""
+  }
+ },
+ "help_plugins": {
+  "texts": {
+   "page.name": "Plugins | ori-term",
+   "page.description": "Turn on, install, update, and write Lua plugins for ori-term. Covers permissions, the three included ones, and reloading edited code.",
+   "page.heading": "Plugins",
+   "page.lead": "Plugins add features to ori-term through Lua, stay off until turned on, and only get the permissions you allow.",
+   "on.heading": "Settings and permissions",
+   "on.text": "No plugin runs until you turn it on with its permissions on the settings screen or in the settings file. If it asks for more than you allowed, it does not run, so an update takes no new ones by itself. Optional permissions cover parts you can leave out; the plugin runs without them. This turns on `clock`:",
+   "rights.point": [
+    "`processes` runs programs. Whatever those programs can do, the plugin can do through them.",
+    "`files` reads and lists files.",
+    "`clipboard` uses the clipboard.",
+    "`input` types for you, so it could answer a password prompt.",
+    "`screens` reads what terminals show.",
+    "`network` is not used by anything yet."
+   ],
+   "install.heading": "Installation and updates",
+   "install.text": "`plugin.install` fetches a plugin from GitHub or any address git accepts, at its newest version tag; git must be installed. The plugin stays at that version until you update it. `plugin.updates` lists newer versions, `plugin.update` installs one, and `plugin.remove` deletes a fetched plugin. Files you changed are never overwritten.",
+   "own.heading": "Included plugins",
+   "own.text": "Three features of ori-term are plugins. `hints` shows what can follow the first key in a key sequence. `projects` lists open tabs and project folders. `projects.folders` names the folders whose subfolders `projects.open` shows, alongside those zoxide knows. `segments` puts the git branch and the time in the status bar and is off by default.",
+   "write.heading": "Custom plugins",
+   "write.text": "A plugin is a folder containing `plugin.toml` and `init.lua` inside the `plugins` folder beside the settings file. These two files make one that runs `date` to tell the time:",
+   "reload.text": "When a plugin's code changes, ori-term loads it again. If the new code is broken, the old code keeps running and the status bar says why. `plugin.log` shows what a plugin wrote, and `plugin.stubs` prints type information for an editor. The Writing plugins page has the rest."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "on": "[plugins.enabled]\nclock = [\"processes\"]",
+   "install": "ori-term do plugin.install from=user/name",
+   "write_1": "# plugins/clock/plugin.toml\ntitle = \"Clock\"\nversion = \"1.0.0\"\napi = 1\nrights = [\"processes\"]",
+   "write_2": "-- plugins/clock/init.lua\nori.command({ id = \"clock.tell\", title = \"Tell the time\", run = function()\n    return ori.run({ \"date\", \"+%H:%M\" }).output\nend })"
+  }
+ },
+ "help_writing": {
+  "texts": {
+   "page.name": "Writing plugins | ori-term",
+   "page.description": "Write Lua plugins for ori-term: manifests, permissions, actions, events, timers, storage, regular expressions, and debugging.",
+   "page.heading": "Writing plugins",
+   "page.lead": "Lua plugin reference for ori-term beyond the first example on the Plugins page, from manifests and events to timers, storage, and debugging.",
+   "parts.heading": "Plugin structure",
+   "parts.text": "A plugin folder name allows only `a` to `z`, `0` to `9`, and `_`. Every action and setting ID begins with that name. In the manifest, `api = 1` sets the plugin interface version, `rights` lists required permissions, and `optional` lists permissions it can do without. An action added with `ori.command` appears in the command palette and can be given a shortcut. `ori.setting` places a setting on the settings screen.",
+   "calls.text": "Every ori-term action can be called in Lua: `ori.tab.new({ ... })` runs `tab.new`. All actions and their arguments are on the Actions page; the Events page lists what `ori.on` can wait for.",
+   "wait.heading": "Loading on demand",
+   "wait.text": "When a manifest lists `[[commands]]` or `events`, ori-term loads the plugin code only when one of those actions runs or one of those events happens. Until then, the plugin uses nothing.",
+   "show.heading": "Areas around panes",
+   "show.text": "`ori.view.show` places text or a small tree at a named position: `status_start` and `status_end` in the status bar, `bar` beside the tabs, `left` and `right` as a side area, or `over` above the panes in the middle. It stays until another call replaces it under the same ID.",
+   "places.text": "Each part of a tree is `text`, `row`, or `column`. Appearance uses `color`, `fill`, `size`, `bold`, `gap`, `padding`, `length`, and `grow`; `click` names an action. Named colors follow the color scheme: `text`, `muted`, `bright`, `accent`, `danger`, `base`, `surface`, `hover`, `border`, and `border_strong`. A color such as `#ff8800` also works.",
+   "events.heading": "Program output",
+   "events.text": "The `pane.printed` event delivers whole lines that programs print. Its `skipped` value counts rows passed over when more arrived than the plugin could take. Using it requires the `screens` permission. Full-screen programs produce no lines.",
+   "time.heading": "Timers and programs",
+   "time.text": "`ori.after` runs a function once after a delay in seconds, and `ori.every` repeats it at that interval. `ori.while_seen` runs immediately and repeats only while a window is visible, so use it for anything shown on screen. `ori.run` starts a program and waits for it. Pass a function as the second argument so the plugin keeps running and that function receives the result. A program is stopped after 30 seconds unless `seconds` sets another limit. `ori.run` requires the `processes` permission.",
+   "pick.heading": "Choice lists",
+   "pick.text": "`ori.pick` opens a list to choose from while the plugin keeps running. `typed` can supply other rows as the user types, `preview` shows more of the current row beside the list, and `actions` adds extra keys. `done` receives the choice, or nothing if none was made.",
+   "keep.heading": "Storage and regular expressions",
+   "keep.text": "`ori.state` keeps values while ori-term runs, even when the plugin code reloads. Values saved with `ori.storage.set` and read with `ori.storage.get` last across restarts, up to 1 MB total. `ori.regex` turns a regular expression into a function. Given text, it returns a table with the parts of the first match, `0` for the whole match, or `nil`. A plugin can hold up to 64 of them, and each checks only the first 64 KB of text.",
+   "answer.heading": "Program questions",
+   "answer.text": "The `pane.asked` event fires when a program prints an unfinished line and waits for an answer. `hidden` is true when typed text is not shown, as for a password, and `nil` when that cannot be known. The question appears in `text` only with the `screens` permission; what the user types is never passed to plugins. To answer, pass the pane to `ori.edit.paste` or `ori.input.key`. If that pane is gone, nothing is typed anywhere. Both require the `input` permission.",
+   "try.heading": "Debugging plugins",
+   "try.text": "`plugin.list` shows each plugin and what is wrong with it, `plugin.log` shows what it wrote with `ori.log` or `print`, and `plugin.stubs` prints type information for an editor. The three plugins included with ori-term can serve as examples. A plugin of your own with the same name replaces one of them."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "parts_1": "# plugins/clock/plugin.toml\ntitle = \"Clock\"\nversion = \"1.0.0\"\napi = 1\nrights = [\"processes\"]",
+   "parts_2": "-- plugins/clock/init.lua\nori.setting({ id = \"clock.format\", title = \"Format\", kind = \"text\", default = \"+%H:%M\" })\nori.command({ id = \"clock.tell\", title = \"Tell the time\", run = function()\n    local format = ori.settings.get({ id = \"clock.format\" })\n    return ori.run({ \"date\", format }).output\nend })",
+   "wait": "# plugin.toml\nevents = [\"keys.begun\"]\n\n[[commands]]\nid = \"clock.tell\"\ntitle = \"Tell the time\"",
+   "show": "ori.view.show({ id = \"clock.now\", place = \"status_end\", view = {\n    text = \"12:30\", color = \"accent\", click = \"clock.tell\",\n} })",
+   "events": "ori.on(\"pane.printed\", function(printed)\n    for _, line in ipairs(printed.lines) do\n        if line:find(\"^error\") then ori.log(line) end\n    end\nend)",
+   "time": "ori.while_seen(60, function()\n    ori.run({ \"uptime\", \"--pretty\" }, function(result)\n        ori.view.show({ id = \"clock.up\", place = \"status_end\", view = result and result.output or \"\" })\n    end)\nend)",
+   "pick": "ori.pick({\n    hint = \"Branch\",\n    items = { { title = \"main\", value = \"main\" }, { title = \"next\", value = \"next\" } },\n    actions = { { keys = \"ctrl+x\", name = \"delete\", title = \"Delete\" } },\n    preview = function(branch) return \"the last commits of \" .. branch end,\n    done = function(branch, action) print(branch, action) end,\n})",
+   "keep": "ori.storage.set(\"starts\", (ori.storage.get(\"starts\") or 0) + 1)\nlocal version = ori.regex([[(\\d+)\\.(\\d+)]])\nlocal parts = version(\"release 1.2\")  -- parts[1] is \"1\"",
+   "answer": "ori.on(\"pane.asked\", function(asked)\n    if asked.text and asked.text:find(\"Continue%?\") then\n        ori.edit.paste({ text = \"yes\", pane = asked.pane })\n        ori.input.key({ keys = \"enter\", pane = asked.pane })\n    end\nend)",
+   "try": "ori-term do plugin.list\nori-term do plugin.log name=clock\nori-term do plugin.stubs > ori.lua"
+  }
+ },
+ "help_scripts": {
+  "texts": {
+   "page.name": "Scripts and language models - ori-term",
+   "page.description": "Run ori-term actions from a shell or a language model through the Model Context Protocol. Covers permissions, shell control, and MCP access.",
+   "page.heading": "Scripts and language models",
+   "page.lead": "Scripts run ori-term actions from a shell with `ori-term do`; language models use them through `ori-term mcp`.",
+   "allow.heading": "Permissions",
+   "allow.text": "By default, other programs cannot use ori-term. `Automation` in Settings sets what they may do until ori-term closes: read, arrange, or everything. This cannot be turned on in the settings file. Starting ori-term with `--control` allows everything. While an external program uses the app, the window says so.",
+   "do.heading": "Actions from a shell",
+   "do.text": "`ori-term do` runs an action from any shell, inside or outside: `name=text` for text, `name:=json` otherwise. List actions and arguments with `app.commands`. `settings.set` edits one line of the settings file; `pane.flag` sets a tab's status label. `view.show` puts text in the status bar or beside panes until replaced under the same name. `pane.wait` waits for text; `window.capture` saves a picture of the window.",
+   "mcp.heading": "Language models",
+   "mcp.text": "`ori-term mcp` is a server for the Model Context Protocol. It gives a language model the same actions as tools. A client starts the server; most clients take a JSON file.",
+   "care.text": "By default, a model may only read windows, tabs, panes, their text, and pictures of them. Passing `--allow arranging` lets it move and show things; `--allow everything` also lets it type, run, and close. What a pane shows comes from programs, and a model may treat it as instructions. Give a model no more permission than it needs."
+  },
+  "data": {},
+  "keys": [],
+  "code": {
+   "do": "ori-term --control\nori-term do input.text text='make test'\nori-term do input.key keys=enter\nori-term do pane.wait text='test result' timeout:=60000\nori-term do window.capture path=/tmp/tests.png",
+   "change": "ori-term do settings.set id=text.size value:=16\nori-term do pane.flag name=me.build text=built\nori-term do view.show id=me.job place=status_end view='build done'",
+   "mcp": "{ \"mcpServers\": { \"ori-term\": { \"command\": \"ori-term\", \"args\": [\"mcp\"] } } }"
+  }
+ },
+ "help": {
+  "texts": {
+   "page.name": "ori-term docs",
+   "page.description": "Docs for ori-term, a terminal emulator for Linux, Windows, and macOS. Installation, settings, panes, tabs, shortcuts, plugins, actions, and events.",
+   "page.heading": "Docs",
+   "page.lead": "Guides and reference.",
+   "page.text": "These pages cover installing and using ori-term, plus lists of all settings, actions, and plugin events generated from version {version}.",
+   "start.label": "Getting started",
+   "use.label": "Daily use",
+   "more.label": "More topics",
+   "lists.label": "Reference",
+   "side.label": "Documentation pages"
+  },
+  "data": {
+   "version": "0.9.1"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "reference": {
+  "texts": {
+   "settings.name": "All settings | ori-term",
+   "settings.description": "Every ori-term setting with its name, what it does, and its default, for the settings file or the settings screen.",
+   "settings.heading": "All settings",
+   "settings.lead": "From ori-term {version}. Change these in the settings file or on the settings screen.",
+   "commands.name": "Actions | ori-term",
+   "commands.description": "Actions in ori-term, their arguments, and what each does. Assign any action a shortcut, or run it with `ori-term do`.",
+   "commands.heading": "Actions",
+   "commands.lead": "Every action in ori-term {version}. Assign a shortcut to any of them, or run one with `ori-term do`.",
+   "keys.name": "Default shortcuts | ori-term",
+   "keys.description": "The shortcuts active in ori-term without any settings. On macOS, Command replaces Ctrl+Shift and Command+Option replaces Ctrl+Alt.",
+   "keys.heading": "Default shortcuts",
+   "keys.lead": "These shortcuts apply in ori-term {version} without any settings. On macOS, Command replaces Ctrl+Shift and Command+Option replaces Ctrl+Alt.",
+   "events.name": "Events | ori-term",
+   "events.description": "Plugins act on ori-term events with `ori.on`. Every event name, when it happens, and the values it carries.",
+   "events.heading": "Events",
+   "events.lead": "Plugins act on these ori-term {version} events with `ori.on`.",
+   "name.label": "Name",
+   "does.label": "Description",
+   "default.label": "Default",
+   "arguments.label": "Arguments",
+   "shortcut.label": "Shortcut",
+   "systems.label": "{systems} only",
+   "empty.label": "None",
+   "selected.label": "Only when text is selected"
+  },
+  "data": {
+   "version": "0.9.1"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "screenshots": {
+  "texts": {
+   "page.name": "Screenshots | ori-term",
+   "page.description": "Screenshots of ori-term running on Linux: split panes, tabs, quick terminal, command palette, search, color schemes, fonts, images, and settings.",
+   "page.heading": "Screenshots",
+   "page.lead": "Taken from ori-term running on Linux by a script, with made-up files and names.",
+   "panes.heading": "Tabs, panes, windows",
+   "find.heading": "Keyboard control",
+   "looks.heading": "Look and settings",
+   "output.heading": "Terminal graphics",
+   "front.label": "Screenshots",
+   "all.label": "All screenshots",
+   "open.label": "Open full size",
+   "close.label": "Close",
+   "next.label": "Next",
+   "previous.label": "Previous",
+   "multiplexer.label": "Split panes",
+   "multiplexer.caption": "Split a tab into panes side by side or stacked.",
+   "multiplexer.alt": "ori-term window with three tabs at the top and three panes: vim with a Python file on the left, and `git log` output and a finished test run on the right.",
+   "tabs.label": "Tab previews",
+   "tabs.caption": "Rest the pointer on an inactive tab to show a live preview below it.",
+   "tabs.alt": "ori-term window with two tabs. The pointer rests on the inactive tab, and a live preview of its contents hangs below it.",
+   "many.label": "Tab switcher",
+   "many.caption": "Click the overflow count in the tab bar to open a searchable list of all tabs.",
+   "many.alt": "ori-term with 23 tabs: ten named in the tab bar, a 13 button with a dot, and a searchable list of all tabs with folders and New activity on tests, over vim.",
+   "floating.label": "Floating panes",
+   "floating.caption": "A pane that sits over the others in a tab and can be moved or hidden.",
+   "floating.alt": "ori-term window where a floating pane showing a finished test run sits over two split panes with vim and `git log` output.",
+   "palette.label": "Command palette",
+   "palette.caption": "Find and run any action by typing a few letters, with shortcuts shown.",
+   "palette.alt": "The command palette open over an ori-term window with split typed, listing matching actions and their shortcuts.",
+   "settings.label": "Settings",
+   "settings.caption": "Change ori-term settings from inside the app.",
+   "settings.alt": "The settings screen inside ori-term.",
+   "themes.label": "Color schemes",
+   "themes.caption": "Search color schemes by typing; the chosen scheme colors the open window.",
+   "themes.alt": "List of color schemes open in ori-term with a few letters typed; the chosen color scheme already colors the window behind it.",
+   "light.label": "Light color scheme",
+   "light.caption": "Light color scheme included with ori-term; light and dark follow the desktop.",
+   "light.alt": "ori-term window in the light color scheme, showing vim and `git log` output.",
+   "dark.label": "Dark color scheme",
+   "dark.caption": "Dark color scheme included with ori-term.",
+   "dark.alt": "ori-term window in the dark color scheme, showing vim and `git log` output.",
+   "images.label": "Inline images",
+   "images.caption": "Images in shell output via the kitty, Sixel, and iTerm2 graphics protocols.",
+   "images.alt": "ori-term pane showing a drawn landscape inside shell output, rendered with the kitty graphics protocol.",
+   "fonts.label": "Text rendering",
+   "fonts.caption": "Ligatures, styles, color emoji, multiple scripts, box characters, and Braille.",
+   "fonts.alt": "ori-term text: ligatures, bold, italic, wavy underlines, color emoji, Greek, Cyrillic, Japanese, Korean, Arabic, Hebrew, Hindi, box characters, Powerline, blocks, and Braille.",
+   "search.label": "Scrollback search",
+   "search.caption": "Search scrollback with every match marked and counted in the bar.",
+   "search.alt": "ori-term pane with the search bar open for the word total; every match in the scrollback is marked and the bar shows the count.",
+   "mark-mode.label": "Keyboard selection",
+   "mark-mode.caption": "Select lines of text in a pane using keys alone.",
+   "mark-mode.alt": "ori-term pane showing a Python file with lines selected by keys alone.",
+   "torn.label": "Draggable tabs",
+   "torn.caption": "Drag a tab or pane out into its own window, or drop it into another window.",
+   "torn.alt": "A tab named log held by the pointer as its own window showing `git log` output, partly over the original ori-term window showing vim with a Python file.",
+   "maker.label": "Color scheme editor",
+   "maker.caption": "Edit colors with a picker and contrast readout while panes update live.",
+   "maker.alt": "Color scheme editor on the right edge of ori-term with color squares, a color picker, and contrast for a chosen green, beside panes with vim and `git log` output.",
+   "dropdown.label": "Quick terminal",
+   "dropdown.caption": "Show or hide from a screen edge with one shortcut, in any program.",
+   "dropdown.alt": "Quick terminal hanging from the top edge of the screen with `git log` output, over a window running vim.",
+   "demo.label": "Notcurses output",
+   "demo.caption": "The Mandelbrot set drawn by `notcurses-demo` from the notcurses library.",
+   "demo.alt": "ori-term window showing the Mandelbrot set in greens, white, and black, drawn by `notcurses-demo`."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
+ "benchmarks": {
+  "texts": {
+   "page.name": "ori-term benchmarks",
+   "page.description": "Measured launch and output times for ori-term, foot, Alacritty, kitty, WezTerm, Rio, and Ghostty, run on one laptop with default settings.",
+   "page.heading": "Benchmarks",
+   "page.lead": "ori-term, foot, Alacritty, kitty, WezTerm, Rio, and Ghostty ran on the same machine. Each used default settings with a window of 100 columns and 45 rows.",
+   "tie.text": "A terminal is marked tied with ori-term when their rounds overlap and either range is wider than the gap between their medians. Neither can be called better then.",
+   "tie.label": "Tied",
+   "as_of.text": "These figures are for ori-term {build_version}. A newer version is out and has not been measured yet; how its figures differ is unknown.",
+   "as_of.label": "ori-term version {build_version}",
+   "build.text": "ori-term {build_version}, measured with a script outside the public source. Other machines give different figures.",
+   "also.text": "An earlier run of {name} the same day ({also_rounds} rounds) had a median of {also} {unit}, not {value}. That run used an earlier version of the script and the terminal's default window size. Neither is known to be the cause.",
+   "unproved.text": "First look: this measurement has not yet been checked by testing a terminal against itself and a slowed one.",
+   "provisional.text": "These figures are provisional until the measurement method is checked against an unchanged terminal and a slowed one.",
+   "provisional.label": "Provisional",
+   "place.text": "ori-term: place {place} of {count}.",
+   "level.text": "Tied with {names}.",
+   "launch.heading": "Launch time",
+   "launch.caption": "Time from start until the desktop has the window with a first image. Median, lower is better.",
+   "launch-answer.caption": "Time from start until a program inside the terminal gets a reply. Median, lower is better.",
+   "launch_how.text": "Terminals take turns in a new random order each round, for {rounds} rounds. Both tables show the median along with the lowest and highest round. The first measures from starting the program until the desktop has its window with a first image. The second measures until a program inside the terminal receives a reply, ready for use.",
+   "launch_mind.text": "A window's first image can still be empty; ori-term draws it before loading the graphics driver. The second table shows when the terminal is ready to use. Because the program run inside it is written in Python, about 20 ms of Python startup is in every figure.",
+   "output.heading": "Output time",
+   "output-ascii-lines.caption": "Plain English lines (32 MB). Lower is better.",
+   "output-unicode.caption": "Chinese characters, umlauts, and Greek letters (32 MB). Lower is better.",
+   "output-true-colour.caption": "Every character in a different 24-bit color (32 MB). Lower is better.",
+   "output-cursor-motion.caption": "Single letters written across the screen (32 MB). Lower is better.",
+   "output-scroll-region.caption": "Lines scrolling in one part of the screen (32 MB). Lower is better.",
+   "output_how.text": "Each terminal received 32 MB of text written at once, timed from the first byte until it answered a query sent right after the last byte. Terminals ran in a new random order each round for {output_rounds} rounds. Tables report the median along with the lowest and highest round.",
+   "output_mind.text": "Terminals reply while reading, so these times do not show whether they drew to the screen in the meantime, or how often.",
+   "memory.heading": "Memory use",
+   "memory-start.caption": "Memory freed by closing one window at rest after launch. Median, lower is better.",
+   "memory-history.caption": "Memory freed by closing after 10,000 lines of scrollback. Median, lower is better.",
+   "rss.label": "RSS",
+   "memory_how.text": "Measured over {memory_rounds} rounds in random order: first with one window at rest after launch, then after 10,000 lines of plain text, 6 to 98 columns long. Tables rank by the memory closing the terminal would free: memory only its own processes wrote to, plus full window images in shared memory or with the graphics driver. All terminal processes count, including any background process. This laptop's GPU has no memory of its own and uses system memory.",
+   "memory_mind.text": "RSS is what most system monitors show; tables do not rank by it. It also includes program code and libraries read from disk, which may be shared with other programs and explain much of why it is larger. Memory shared by two processes of one terminal counts twice, and window images in the graphics driver may be missing. The shell is not counted. Every terminal was set to keep 10,000 lines of scrollback.",
+   "rest.heading": "Processor at rest",
+   "rest-cpu.caption": "Processor use with one idle window in front. Lower is better.",
+   "rest-wakeups.caption": "Processor wakeups with one idle window in front. Lower is better.",
+   "aside-cpu.caption": "Processor use with all windows open and none active. Lower is better.",
+   "aside-wakeups.caption": "Processor wakeups with all windows open and none active. Lower is better.",
+   "rest_how.text": "Nothing happens inside the terminals during these runs. With one window in front, each run lasts 20 seconds (rounds: {rest_rounds}). With all {count} windows open at once, partly overlapping and none active, each run lasts 60 seconds (rounds: {aside_rounds}). A single round shows that one figure, with no median or range. Processor use is in milliseconds per minute; wakeups are per second.",
+   "rest_mind.text": "Work done by the desktop itself to show a blinking cursor is not included. A terminal whose cursor does not blink has less to do.",
+   "terminal.label": "Terminal",
+   "median.label": "Median",
+   "range.label": "Range",
+   "machine.heading": "Test machine",
+   "cpu.label": "Processor",
+   "graphics.label": "GPU",
+   "memory.label": "Memory",
+   "system.label": "Operating system",
+   "desktop.label": "Window system"
+  },
+  "data": {
+   "rounds": "15",
+   "build_version": "0.8.0",
+   "count": "7",
+   "output_rounds": "9",
+   "rest_rounds": "0",
+   "aside_rounds": "0",
+   "memory_rounds": "0"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "roadmap": {
+  "texts": {
+   "page.name": "Roadmap - ori-term",
+   "page.description": "Planned versions for the ori-term terminal emulator: what is done, in progress, or planned in each release from 0.9.0 to 1.6.0.",
+   "page.heading": "Roadmap",
+   "page.lead": "{count} items across {versions} versions. No version has a date, and plans can change.",
+   "all.label": "By version",
+   "order.label": "Release order",
+   "state.label": "By status",
+   "count.label": "{count} items",
+   "part.label": "{percent}% done",
+   "states.label": "Status",
+   "versions.label": "Versions",
+   "version.label": "Version",
+   "progress.label": "Progress",
+   "others.label": "Other items in {version}",
+   "back.label": "Back",
+   "done.label": "Done",
+   "doing.label": "In progress",
+   "planned.label": "Planned",
+   "settings.point": "Reworked settings screen.",
+   "window.point": "Main window reworked: tab bar, status bar, and menus.",
+   "themes.point": "Editor to build a color scheme and see changes at once.",
+   "words.point": "All text across ori-term reworded.",
+   "lean.point": "Lower memory and CPU usage.",
+   "speed.point": "Faster launch and output reading.",
+   "ways.point": "Settings for the cursor, mouse, and bell.",
+   "conform.point": "Behavior tested against standard terminal test suites, plus the remaining sequences of older DEC terminals.",
+   "installers.point": "Installers for Linux, Windows, and macOS.",
+   "icon.point": "Application icon for ori-term.",
+   "updates.point": "Signed updates that can be rolled back.",
+   "packages.point": "Packages built and tested for Linux, Windows, and macOS.",
+   "files.point": "File transfer over ZMODEM and trzsz.",
+   "lines.point": "Serial port and Telnet connections.",
+   "replay.point": "Playback of terminal recordings.",
+   "history.point": "Unwrapped lines and unlimited scrollback kept on disk.",
+   "languages.point": "Menus and messages in your language.",
+   "old.point": "Emulation of older terminals and consoles, including Wyse, HP, and IBM mainframes.",
+   "graphics.point": "Tektronix terminal graphics and ReGIS.",
+   "boards.point": "Bulletin board and videotex support."
+  },
+  "data": {
+   "version": "0.9.1"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "llms": {
+  "texts": {
+   "about.text": "ori-term is a terminal emulator written in Rust for Linux, Windows, and macOS. The current version is {version}.",
+   "none.text": "This release has no files to download yet.",
+   "ready.text": "Installers for all three systems are on the Install page.",
+   "earlier.text": "An earlier terminal emulator of the same name used `config.toml` as its settings file. This is a different program, and instructions for the earlier one do not apply here.",
+   "pages.label": "Pages"
+  },
+  "data": {
+   "version": "0.9.1"
+  },
+  "keys": [],
+  "code": {}
+ },
+ "praetorian": {
+  "texts": {
+   "boot.message": [
+    "BIOS 4.02, 640K BASE RAM OK",
+    "EXTENDED RAM 8192K VERIFIED",
+    "MODEM ON SERIAL PORT 2 READY"
+   ],
+   "dial.message": [
+    "DIAL TONE ACQUIRED",
+    "DIALING PRAETORIAN",
+    "WAITING FOR ANSWER",
+    "ANSWER TONE AT 2100 HZ",
+    "CARRIER DETECTED, TESTING LINE",
+    "NEGOTIATING RATE: 14400, 28800",
+    "V.34 HANDSHAKE, FULL DUPLEX",
+    "ERROR CHECKING: LAPM 8N1"
+   ],
+   "joined.message": "CONNECT 28800, CARRIER LOCKED",
+   "tunnel.message": [
+    "HOP 1: RELAY ALDER-04, MASKING ORIGIN",
+    "HOP 2: RELAY COBALT-19, BOUNCING CIRCUIT",
+    "HOP 3: RELAY VESPERS-7, REACHING PRAETORIAN"
+   ],
+   "refused.message": "PRAETORIAN: ACCESS DENIED",
+   "breach.message": [
+    "INVERTING PARITY LATTICE ON GATE 9",
+    "SKEWING PHANTOM CLOCK REGISTERS",
+    "FLOODING HYPERBOLIC CHECKSUM TREE",
+    "BYPASSING QUANTUM VESTIBULE LOCK"
+   ],
+   "granted.message": "ACCESS GRANTED",
+   "files.message": [
+    "blackbook.enc",
+    "ghostlist.dat",
+    "nightwatch.key",
+    "deadbolt.bin",
+    "manifest.dat",
+    "dossier.enc"
+   ],
+   "copy.message": "EXTRACTING FILE",
+   "traced.message": "TRACE DETECTED",
+   "hunted.message": [
+    "TRACE CLEARED VESPERS-7, CLOSING ON COBALT-19",
+    "ALDER-04 COMPROMISED, LOCAL LINE LOCK IN 3S"
+   ],
+   "wipe.message": [
+    "WIPING AUDIT RECORDS",
+    "DROPPING RELAY CIRCUITS",
+    "CUTTING MODEM LINE"
+   ],
+   "closed.message": "NO CARRIER",
+   "last.message": "You were never here",
+   "ending.message": "Closing in {seconds}s",
+   "exit.label": "Close (Esc)"
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ }
+}

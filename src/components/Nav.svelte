@@ -1,21 +1,21 @@
 <script lang="ts">
   import { base } from '../lib/base';
+  import { words } from '../lib/common';
 
   const links = [
-    { href: `${base}/features`, label: 'FEATURES' },
-    { href: `${base}/roadmap`, label: 'ROADMAP' },
-    { href: `${base}/changelog`, label: 'CHANGELOG' },
-    { href: `${base}/docs`, label: 'DOCS' },
-    { href: `${base}/install`, label: 'INSTALL' },
+    { href: `${base}/features`, label: words['features.label'] },
+    { href: `${base}/roadmap`, label: words['roadmap.label'] },
+    { href: `${base}/changelog`, label: words['changes.label'] },
+    { href: `${base}/docs`, label: words['help.label'] },
+    { href: `${base}/screenshots`, label: words['screenshots.label'] },
+    { href: `${base}/benchmarks`, label: words['benchmarks.label'] },
+    { href: `${base}/install`, label: words['install.label'] },
   ];
 
-  const githubPath = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z';
   const heartPath = 'M8 14.25l-1.45-1.32C2.84 9.54 0 7.07 0 4.28 0 2.04 1.74.25 3.95.25c1.24 0 2.44.58 3.24 1.51h1.62C9.61.83 10.81.25 12.05.25 14.26.25 16 2.04 16 4.28c0 2.79-2.84 5.26-6.55 8.65L8 14.25z';
 
   type GlitchPhase = 'glitched' | 'restoring' | 'restored';
 
-  let ghPhase = $state<GlitchPhase>('glitched');
-  let ghTimeout: ReturnType<typeof setTimeout> | null = null;
   let heartPhase = $state<GlitchPhase>('glitched');
   let heartTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -35,17 +35,21 @@
     };
   }
 
-  const gh = makeHandlers(() => ghPhase, p => ghPhase = p, () => ghTimeout, t => ghTimeout = t);
   const heart = makeHandlers(() => heartPhase, p => heartPhase = p, () => heartTimeout, t => heartTimeout = t);
 </script>
 
-<nav class="nav" aria-label="Main navigation">
+<nav class="nav" aria-label={words['menu.label']}>
   <div class="nav-inner">
-    <a href={`${base}/`} class="logo" aria-label="ori-term home">
-      <span class="logo-bracket">[</span>
+    <a href={`${base}/`} class="logo">
+      <img src={`${base}/favicon.svg`} alt="" width="16" height="16" />
+      <span class="logo-bracket" aria-hidden="true">[</span>
       <span class="logo-name">ori-term</span>
-      <span class="logo-bracket">]</span>
+      <span class="logo-bracket" aria-hidden="true">]</span>
     </a>
+    <!-- On a narrow screen the links fold behind a button, which needs no script. -->
+    <details class="nav-fold">
+      <summary>{words['open_menu.label']}</summary>
+    </details>
     <ul class="nav-links">
       {#each links as link}
         <li>
@@ -81,41 +85,7 @@
               <path d={heartPath} fill="currentColor"/>
             </svg>
           </span>
-          <span>SPONSOR</span>
-        </a>
-      </li>
-      <li>
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <a
-          href="https://github.com/upstat-io/ori-term"
-          class="nav-link icon-link"
-          class:restoring={ghPhase === 'restoring'}
-          class:restored={ghPhase === 'restored'}
-          target="_blank"
-          rel="noopener noreferrer"
-          onmouseenter={gh.enter}
-          onmouseleave={gh.leave}
-        >
-          <span class="glitch-icon">
-            <svg class="gi-glitch" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g clip-path="url(#gs1)"><path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(1,0)"/></g>
-              <g clip-path="url(#gs2)"><path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-1.5,0)"/></g>
-              <g clip-path="url(#gs3)"><path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(1,0)"/></g>
-              <g clip-path="url(#gs4)"><path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-0.5,0)"/></g>
-              <g clip-path="url(#gs5)"><path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" transform="translate(0.5,0)"/></g>
-              <defs>
-                <clipPath id="gs1"><rect x="0" y="0" width="16" height="3.5"/></clipPath>
-                <clipPath id="gs2"><rect x="0" y="3.5" width="16" height="3"/></clipPath>
-                <clipPath id="gs3"><rect x="0" y="6.5" width="16" height="2.5"/></clipPath>
-                <clipPath id="gs4"><rect x="0" y="9" width="16" height="3.5"/></clipPath>
-                <clipPath id="gs5"><rect x="0" y="12.5" width="16" height="3.5"/></clipPath>
-              </defs>
-            </svg>
-            <svg class="gi-real" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d={githubPath} fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
-            </svg>
-          </span>
-          <span>SOURCE</span>
+          <span>{words['sponsor.label']}</span>
         </a>
       </li>
     </ul>
@@ -148,6 +118,11 @@
     font-size: 0.9rem;
     border-bottom: none;
     letter-spacing: 0.05em;
+  }
+
+  .logo img {
+    margin-right: 8px;
+    vertical-align: -2px;
   }
 
   .logo:hover {
@@ -239,18 +214,69 @@
     100% { opacity: 0; }
   }
 
-  @media (max-width: 480px) {
+  .logo {
+    white-space: nowrap;
+  }
+
+  .nav-link,
+  .nav-fold {
+    text-transform: uppercase;
+  }
+
+  .nav-fold {
+    display: none;
+  }
+
+  @media (max-width: 1020px) {
+    .nav-fold {
+      display: block;
+    }
+
+    .nav-fold summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-bright);
+      border: var(--border-weight) solid var(--border-strong);
+      padding: 8px 14px;
+    }
+
+    .nav-fold summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-fold[open] summary {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
     .nav-links {
-      gap: 16px;
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--bg);
+      border-top: var(--border-weight) solid var(--border);
+      border-bottom: var(--border-weight) solid var(--border-strong);
+    }
+
+    .nav-fold[open] + .nav-links {
+      display: flex;
+    }
+
+    .nav-links li + li {
+      border-top: 1px solid var(--border);
     }
 
     .nav-link {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-    }
-
-    .source-link span:last-child {
-      display: none;
+      flex: 1;
+      padding: 14px var(--gutter);
+      font-size: 0.8rem;
     }
   }
 </style>

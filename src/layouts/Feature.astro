@@ -2,6 +2,9 @@
 import Base from './Base.astro';
 import Nav from '../components/Nav.svelte';
 import Footer from '../components/Footer.svelte';
+import Rich from '../components/Rich.astro';
+import { base } from '../lib/base';
+import { texts } from '../lib/texts';
 
 interface Props {
   title: string;
@@ -10,20 +13,20 @@ interface Props {
 }
 
 const { title, subtitle, description } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const list = texts('features');
 ---
 
-<Base title={`${title} — ori-term`} description={description}>
+<Base title={`${title} - ori-term`} description={description}>
   <Nav client:load />
 
   <main>
     <header class="feature-header">
       <div class="container">
         <p class="breadcrumb">
-          <a href={`${base}/`}>home</a> / <a href={`${base}/features`}>features</a> / <span class="current">{title.toLowerCase()}</span>
+          <a href={`${base}/`}>{list['home.label'].toLowerCase()}</a> / <a href={`${base}/features`}>{list['page.heading'].toLowerCase()}</a> / <span class="current">{title.toLowerCase()}</span>
         </p>
         <h1>{title}</h1>
-        <p class="subtitle">{subtitle}</p>
+        <p class="subtitle"><Rich text={subtitle} /></p>
       </div>
     </header>
 
@@ -82,6 +85,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin-bottom: 16px;
     padding-bottom: 8px;
     border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .feature-body :global(kbd) {
+    white-space: nowrap;
   }
 
   .feature-body :global(h2:first-child) {

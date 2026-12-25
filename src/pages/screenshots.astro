@@ -2,53 +2,58 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.svelte';
 import Footer from '../components/Footer.svelte';
+import Shot from '../components/Shot.astro';
+import ShotViewer from '../components/ShotViewer.astro';
+import { pictures } from '../lib/pictures';
+import { texts } from '../lib/texts';
 
-const shots = [
-  { src: '/screenshots/multiplexer.png', label: 'MULTIPLEXER', desc: 'Splits, tabs, and floating panes' },
-  { src: '/screenshots/themes.png', label: 'THEMES', desc: 'Custom color schemes with hot-reload' },
-  { src: '/screenshots/images.png', label: 'IMAGES', desc: 'Kitty graphics and Sixel inline images' },
-  { src: '/screenshots/fonts.png', label: 'FONTS', desc: 'Ligatures, emoji, and fallback chains' },
-  { src: '/screenshots/search.png', label: 'SEARCH', desc: 'Regex search with match highlighting' },
-  { src: '/screenshots/mark-mode.png', label: 'MARK MODE', desc: 'Vi-style keyboard navigation' },
-];
+const words = texts('screenshots');
+
+/** The pictures by subject. The build stops at one that is in none, so that none is lost. */
+const GROUPS: Record<string, string[]> = {
+  panes: ['multiplexer', 'tabs', 'many', 'torn', 'floating', 'dropdown'],
+  find: ['palette', 'search', 'mark-mode'],
+  looks: ['themes', 'maker', 'dark', 'light', 'fonts', 'settings'],
+  output: ['images', 'demo'],
+};
+const groups = Object.entries(GROUPS).map(([key, names]) => ({
+  key,
+  shots: names.flatMap((name) => pictures.filter((one) => one.name === name)),
+}));
+const left = pictures.filter((one) => !Object.values(GROUPS).flat().includes(one.name));
+if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((one) => one.name).join(', ')}`);
 ---
 
-<Base title="Screenshots — ori-term">
+<Base title={words['page.name']} description={words['page.description']}>
   <Nav client:load />
 
   <main>
     <header class="page-header">
       <div class="container">
-        <h1>SCREENSHOTS</h1>
-        <p class="page-desc">Captures of the running terminal. Gallery is under construction during alpha — placeholders below mark the planned shots.</p>
+        <h1>{words['page.heading']}</h1>
+        <p class="page-desc">{words['page.lead']}</p>
       </div>
     </header>
 
-    <section class="gallery">
-      <div class="container">
-        {shots.map((shot, i) => (
-          <figure class="shot" style={`--i: ${i}`}>
-            <div class="shot-frame">
-              <img
-                src={shot.src}
-                alt={`ori-term ${shot.label.toLowerCase()} screenshot`}
-                loading={i < 2 ? 'eager' : 'lazy'}
-                onerror="this.parentElement.classList.add('missing')"
-              />
-              <div class="shot-placeholder">
-                <span>// SCREENSHOT PENDING</span>
+    {groups.map(({ key, shots }, n) => (
+      <section class="gallery" aria-labelledby={key}>
+        <div class="container">
+          <h2 id={key} class="section-label">// {words[`${key}.heading`]}</h2>
+          {shots.filter((shot) => shot.name !== 'light').map((shot, i) =>
+            shot.name === 'dark' ? (
+              <div class="pair">
+                {[shot, shots.find((one) => one.name === 'light')!].map((one) => <Shot shot={one} open={words['open.label']} small />)}
               </div>
-            </div>
-            <figcaption>
-              <span class="shot-label">{shot.label}</span>
-              <span class="shot-desc">{shot.desc}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+            ) : (
+              <Shot shot={shot} open={words['open.label']} eager={n + i < 1} />
+            )
+          )}
+        </div>
+      </section>
+    ))}
   </main>
 
+  <ShotViewer />
   <Footer client:load />
 </Base>
 
@@ -75,7 +80,15 @@ const shots = [
   }
 
   .gallery {
-    padding: 64px 0 120px;
+    padding: 64px 0;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    font-weight: 400;
   }
 
   .gallery .container {
@@ -84,75 +97,15 @@ const shots = [
     gap: 64px;
   }
 
-  .shot {
-    margin: 0;
-  }
-
-  .shot-frame {
-    position: relative;
-    border: var(--border-weight) solid var(--border-strong);
-    background: var(--bg);
-    overflow: hidden;
-  }
-
-  .shot-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .shot-placeholder {
-    display: none;
-    position: absolute;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-  }
-
-  .shot-frame.missing .shot-placeholder {
-    display: flex;
-  }
-
-  .shot-frame.missing img {
-    display: none;
-  }
-
-  .shot-frame.missing {
-    min-height: 300px;
-    border-style: dashed;
-  }
-
-  figcaption {
-    display: flex;
-    gap: 16px;
-    align-items: baseline;
-    padding: 16px 0 0;
-  }
-
-  .shot-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--text-bright);
-    letter-spacing: 0.15em;
-  }
-
-  .shot-desc {
-    font-size: 0.75rem;
-    color: var(--text-muted);
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: 24px;
   }
 
   @media (max-width: 768px) {
     .gallery .container {
       gap: 48px;
-    }
-
-    figcaption {
-      flex-direction: column;
-      gap: 4px;
     }
   }
 </style>

@@ -1,136 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.svelte';
-import InstallBlock from '../components/InstallBlock.svelte';
 import Footer from '../components/Footer.svelte';
+import Rich from '../components/Rich.astro';
 import DownloadButton from '../components/DownloadButton.astro';
+import release from '../data/release.json';
+import { base } from '../lib/base';
+import { texts } from '../lib/texts';
 
-const repo = 'upstat-io/ori-term';
-const releasesUrl = `https://github.com/${repo}/releases`;
-
-// Fetch latest release + asset URLs at build time
-interface Asset {
+interface File {
+  system: string;
+  label: string;
   name: string;
   url: string;
   size: number;
+  sha256: string;
+  archive: boolean;
 }
 
-interface LatestRelease {
-  tag: string;
-  url: string;
-  windows?: Asset;
-  linux?: Asset;
-  macos?: Asset;
-}
-
-let latest: LatestRelease = { tag: '', url: `${releasesUrl}/latest` };
-
-try {
-  const res = await fetch(
-    `https://api.github.com/repos/${repo}/releases?per_page=1`,
-    { headers: { 'Accept': 'application/vnd.github.v3+json' } }
-  );
-  if (res.ok) {
-    const releases = await res.json();
-    if (releases.length > 0) {
-      const data = releases[0];
-      latest.tag = data.tag_name;
-      latest.url = data.html_url;
-      for (const a of data.assets ?? []) {
-        const asset: Asset = { name: a.name, url: a.browser_download_url, size: a.size };
-        if (a.name.includes('windows'))     latest.windows = asset;
-        else if (a.name.includes('linux'))  latest.linux = asset;
-        else if (a.name.includes('macos'))  latest.macos = asset;
-      }
-    }
-  }
-} catch {
-  // Build continues with fallback links
-}
-
-function formatSize(bytes: number): string {
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toFixed(1)} MB`;
-}
-
-const fallback = `${releasesUrl}/latest`;
+const words = texts('install');
+const files = release.files as File[];
+const size = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
+const systems = [
+  { system: 'windows', label: 'Windows', text: words['windows.text'] },
+  { system: 'linux', label: 'Linux', text: words['linux.text'] },
+  { system: 'macos', label: 'macOS', text: words['mac.text'] },
+].map((one) => ({ ...one, files: files.filter((f) => f.system === one.system) }));
+/** What a system asks before it opens an app that is not signed. Each falls away by itself once ours is. */
+const unsigned = (system: string) => release.unsigned.includes(system) && files.some((f) => f.system === system);
 ---
 
-<Base title="Install — ori-term">
+<Base title={words['page.name']} description={words['page.description']}>
   <Nav client:load />
 
   <main>
     <header class="page-header" style="text-align:center">
-      <h1>INSTALL</h1>
-      <h2 class="page-subtitle">GET ORI-TERM <span class="alpha-tag">ALPHA</span></h2>
-      <p class="page-desc">Alpha pre-release. Native compiled binary. No runtime dependencies. Download and run.</p>
-      {latest.tag && <p class="page-version">Latest: <a href={latest.url}>{latest.tag}</a></p>}
+      <h1>{words['page.heading']}</h1>
+      <p class="page-desc">{words['page.lead']}</p>
     </header>
-
-    <InstallBlock
-      client:load
-      windowsUrl={latest.windows?.url}
-      linuxUrl={latest.linux?.url}
-      macosUrl={latest.macos?.url}
-    />
 
     <section class="downloads">
       <div class="container">
-        <h2 class="section-label">// DOWNLOAD {latest.tag || ''}</h2>
-        <p class="section-desc">Alpha pre-release builds from <a href={releasesUrl}>GitHub Releases</a>. Updated at build time.</p>
-        <div class="platform-grid" id="platform-grid">
-          <div class="platform-block" data-platform="windows">
-
-            <h3>WINDOWS</h3>
-            <p>Extract the <code>.zip</code> and run <code>oriterm.exe</code>. Requires Windows 10 or later with a modern GPU.</p>
-            <DownloadButton
-              href={latest.windows?.url ?? fallback}
-              label="Windows x86_64"
-              size={latest.windows ? formatSize(latest.windows.size) : undefined}
-            />
-          </div>
-          <div class="platform-block" data-platform="linux">
-
-            <h3>LINUX</h3>
-            <p>Extract the <code>.tar.gz</code> and place in your PATH. Requires a modern GPU. Works on X11 and Wayland.</p>
-            <DownloadButton
-              href={latest.linux?.url ?? fallback}
-              label="Linux x86_64"
-              size={latest.linux ? formatSize(latest.linux.size) : undefined}
-            />
-          </div>
-          <div class="platform-block" data-platform="macos">
-
-            <h3>MACOS</h3>
-            <p>Extract the <code>.tar.gz</code> for Apple Silicon. Runs on any Mac from 2012 or later.</p>
-            <DownloadButton
-              href={latest.macos?.url ?? fallback}
-              label="macOS aarch64"
-              size={latest.macos ? formatSize(latest.macos.size) : undefined}
-            />
-          </div>
+        <h2 class="section-label">// {files.length ? words['ready.heading'] : words['none.heading']}</h2>
+        <p class="section-desc">{files.length ? words['ready.text'] : words['none.text']}</p>
+        <div class="platform-grid">
+          {systems.map((one) => (
+            <div class="platform-block">
+              <h3>{one.label}</h3>
+              <p><Rich text={one.text} /></p>
+              <div>
+                {one.files.map((f) => (
+                  <Fragment>
+                  <DownloadButton href={f.url} label={f.archive ? words['archive.label'] : f.name} size={size(f.size)} />
+                  <p class="checksum">{words['checksum.label']} <code>{f.sha256}</code></p>
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-        <p class="releases-note">All releases, changelogs, and checksums: <a href={releasesUrl}>{repo}/releases</a></p>
+        {files.length === 0 && <p class="releases-note"><a href={`${base}/changes.xml`}>{words['none.label']}</a></p>}
       </div>
     </section>
 
-    <section class="quick-install" id="quick-install-section">
+    {unsigned('windows') && (
+      <section class="from-source" id="windows">
+        <div class="container">
+          <h2 class="section-label">// {words['win_first.heading']}</h2>
+          <p class="source-note">{words['win_first.text']}</p>
+          <ol class="source-note">{words['win_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
+          <p class="source-note">{words['win_other.text']}</p>
+        </div>
+      </section>
+    )}
+
+    {unsigned('macos') && (
+      <section class="from-source" id="macos">
+        <div class="container">
+          <h2 class="section-label">// {words['mac_first.heading']}</h2>
+          <p class="source-note">{words['mac_first.text']}</p>
+          <ol class="source-note">{words['mac_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
+          <p class="source-note">{words['mac_other.text']}</p>
+          <p class="source-note"><a href="https://support.apple.com/guide/mac-help/mh40616/mac">{words['mac_guide.label']}</a></p>
+        </div>
+      </section>
+    )}
+
+    {release.by_hand && (
+      <section class="from-source" id="updates">
+        <div class="container">
+          <h2 class="section-label">// {words['by_hand.heading']}</h2>
+          <p class="source-note">{words['by_hand.text']}</p>
+          <p class="source-note"><a href={`${base}/docs/installation`}>{words['by_hand.label']}</a></p>
+          <p class="source-note"><a href={`${base}/changes.xml`}>{words['by_hand_feed.label']}</a></p>
+        </div>
+      </section>
+    )}
+
+    <section class="from-source" id="source">
       <div class="container">
-        <h2 class="section-label">// QUICK INSTALL <span class="platform-hint" id="quick-install-hint">(LINUX / MACOS)</span></h2>
-        <p class="source-note">Detects your platform, downloads the latest release, and installs to <code>~/.local/bin</code>:</p>
-        <pre><code>curl -fsSL https://oriterm.com/install.sh | sh</code></pre>
-        <p class="source-note">Or with wget:</p>
-        <pre><code>wget -qO- https://oriterm.com/install.sh | sh</code></pre>
+        <h2 class="section-label">// {words['source.heading']}</h2>
+        <p class="source-note">{words['source.text']}</p>
+        <p class="source-note"><a href="https://github.com/upstat-io/ori-term">{words['source.label']}</a></p>
       </div>
     </section>
 
-    <section class="from-source">
+    <section class="from-source" id="earlier">
       <div class="container">
-        <h2 class="section-label">// BUILD FROM SOURCE</h2>
-        <p class="source-note">The Cargo workspace lives in <code>term_repo/</code>. The toolchain version is pinned in <code>rust-toolchain.toml</code> — <code>rustup</code> picks it up automatically.</p>
-        <pre><code>{`git clone https://github.com/${repo}.git\ncd ori-term/term_repo\ncargo build --release`}</code></pre>
-        <p class="source-note">The binary will be at <code>target/release/oriterm</code> (or <code>oriterm.exe</code> on Windows).</p>
-        <p class="source-note">See <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/docs/installation`}>installation docs</a> for platform-specific build dependencies and the Windows cross-compile flow.</p>
+        <h2 class="section-label">// {words['earlier.heading']}</h2>
+        <p class="source-note">{words['earlier.text']}</p>
+        <p class="source-note"><a href="https://github.com/upstat-io/ori-term/releases">{words['earlier.label']}</a></p>
       </div>
     </section>
   </main>
@@ -148,33 +127,10 @@ const fallback = `${releasesUrl}/latest`;
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .page-header .container {
-    text-align: center;
-  }
-
   .page-header h1 {
     font-size: clamp(2.5rem, 8vw, 5rem);
     letter-spacing: 0.1em;
     line-height: 1;
-  }
-
-  .page-subtitle {
-    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
-    color: var(--text-muted);
-    letter-spacing: 0.25em;
-    margin-top: 16px;
-    font-weight: 400;
-  }
-
-  .alpha-tag {
-    display: inline-block;
-    font-size: 0.55rem;
-    letter-spacing: 0.15em;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
-    padding: 2px 8px;
-    margin-left: 4px;
-    vertical-align: middle;
   }
 
   .page-desc {
@@ -186,33 +142,7 @@ const fallback = `${releasesUrl}/latest`;
     margin-right: auto;
   }
 
-  .page-version {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-top: 12px;
-    letter-spacing: 0.06em;
-    min-width: 100%;
-    text-align: center;
-  }
-
-  .page-version a {
-    color: var(--text-bright);
-    text-decoration: none;
-    border-bottom: none;
-  }
-
-  .page-version a:hover {
-    text-decoration: underline;
-    border-bottom: none;
-  }
-
   .downloads {
-    padding: 80px 0;
-    border-bottom: var(--border-weight) solid var(--border);
-  }
-
-  .quick-install {
     padding: 80px 0;
     border-bottom: var(--border-weight) solid var(--border);
   }
@@ -224,11 +154,6 @@ const fallback = `${releasesUrl}/latest`;
     margin-bottom: 32px;
     font-weight: 400;
     text-transform: uppercase;
-  }
-
-  .platform-hint {
-    color: var(--text-muted);
-    opacity: 0.6;
   }
 
   .section-desc {
@@ -251,19 +176,12 @@ const fallback = `${releasesUrl}/latest`;
   .platform-block {
     border: var(--border-weight) solid var(--border);
     padding: 32px 24px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.15s;
-    position: relative;
-  }
-
-  .platform-tag {
-    display: none;
-  }
-
-  .platform-block.detected {
-    background: var(--bg-surface);
-    order: -1;
+    /* Heading, text and buttons of all three stand on the same lines. */
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    /* A checksum is one long word, which would push the column wider than its share. */
+    min-width: 0;
   }
 
   .platform-block h3 {
@@ -277,7 +195,11 @@ const fallback = `${releasesUrl}/latest`;
     font-size: 0.85rem;
     color: var(--text-muted);
     line-height: 1.7;
-    flex: 1;
+  }
+
+  .platform-block .checksum {
+    margin-top: 8px;
+    font-size: 0.75rem;
   }
 
   .platform-block code {
@@ -287,37 +209,7 @@ const fallback = `${releasesUrl}/latest`;
     padding: 2px 6px;
     border: 1px solid var(--border);
     color: var(--text-bright);
-  }
-
-  .dl-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 20px;
-    padding: 10px 20px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    color: var(--text);
-    background: var(--bg-raised);
-    border: var(--border-weight) solid var(--border-strong);
-    text-decoration: none;
-    transition: all 0.15s;
-  }
-
-  .dl-btn:hover {
-    border-color: var(--text-bright);
-    color: var(--text-bright);
-  }
-
-
-  .dl-icon {
-    font-size: 1.1em;
-  }
-
-  .dl-size {
-    font-size: 0.85em;
-    color: var(--text-muted);
+    overflow-wrap: anywhere;
   }
 
   .releases-note {
@@ -331,7 +223,7 @@ const fallback = `${releasesUrl}/latest`;
   }
 
   .from-source {
-    padding: 80px 0 120px;
+    padding: 64px 0;
   }
 
   .source-note {
@@ -339,6 +231,11 @@ const fallback = `${releasesUrl}/latest`;
     color: var(--text-muted);
     margin-bottom: 16px;
     line-height: 1.6;
+  }
+
+  ol.source-note {
+    max-width: 65ch;
+    padding-left: 3ch;
   }
 
   .source-note a {
@@ -371,24 +268,3 @@ const fallback = `${releasesUrl}/latest`;
     }
   }
 </style>
-
-<script>
-  function detectPlatform(): 'windows' | 'macos' | 'linux' {
-    const ua = navigator.userAgent.toLowerCase();
-    if (ua.includes('mac')) return 'macos';
-    if (ua.includes('win')) return 'windows';
-    return 'linux';
-  }
-
-  const platform = detectPlatform();
-
-  const match = document.querySelector(`.platform-block[data-platform="${platform}"]`);
-  if (match) {
-    match.classList.add('detected');
-  }
-
-  const hint = document.getElementById('quick-install-hint');
-  if (hint && platform === 'windows') {
-    hint.textContent = '(LINUX / MACOS / WSL)';
-  }
-</script>

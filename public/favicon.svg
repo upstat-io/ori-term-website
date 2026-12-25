@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" fill="#0a0a0a" />
-  <rect x="2" y="2" width="28" height="28" stroke="#444" stroke-width="2" fill="none" />
-  <text x="16" y="22" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#00ff41">&gt;_</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+<title>Ori Term</title>
+<rect width="16" height="16" fill="#3a3a48"/>
+<rect x="1" y="4" width="14" height="11" fill="#0e0e12"/>
+<rect x="1" y="1" width="8" height="4" fill="#0e0e12"/>
+<rect width="10" height="2" fill="#6d9be0"/>
+<rect x="3" y="5" width="2" height="1" fill="#eeeeef"/>
+<rect x="4" y="6" width="2" height="1" fill="#eeeeef"/>
+<rect x="5" y="7" width="2" height="1" fill="#eeeeef"/>
+<rect x="6" y="8" width="2" height="1" fill="#eeeeef"/>
+<rect x="5" y="9" width="2" height="1" fill="#eeeeef"/>
+<rect x="4" y="10" width="2" height="1" fill="#eeeeef"/>
+<rect x="3" y="11" width="2" height="1" fill="#eeeeef"/>
+<rect x="10" y="7" width="3" height="5" fill="#6d9be0"/>
 </svg>

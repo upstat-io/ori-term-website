@@ -1,0 +1,43 @@
+{
+ "width": 1148,
+ "height": 700,
+ "small": [
+  560,
+  340
+ ],
+ "scales": [
+  1,
+  1.25,
+  1.5,
+  2,
+  3
+ ],
+ "names": [
+  "multiplexer",
+  "tabs",
+  "many",
+  "floating",
+  "dropdown",
+  "torn",
+  "demo",
+  "palette",
+  "maker",
+  "settings",
+  "themes",
+  "light",
+  "images",
+  "fonts",
+  "search",
+  "mark-mode",
+  "tabs-small",
+  "multiplexer-small",
+  "floating-small",
+  "palette-small",
+  "settings-small",
+  "themes-small",
+  "light-small",
+  "images-small",
+  "dark",
+  "dark-small"
+ ]
+}

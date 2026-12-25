@@ -21,9 +21,10 @@
     sections: DocSection[];
     currentPath: string;
     toc: TocEntry[];
+    name: string;
   }
 
-  let { sections, currentPath, toc }: Props = $props();
+  let { sections, currentPath, toc, name }: Props = $props();
   let activeId = $state('');
 
   function isActive(href: string): boolean {
@@ -51,7 +52,7 @@
   });
 </script>
 
-<nav class="docs-nav" aria-label="Documentation navigation">
+<nav class="docs-nav" aria-label={name}>
   {#each sections as section}
     <div class="nav-section">
       <div class="nav-section-label">// {section.label}</div>

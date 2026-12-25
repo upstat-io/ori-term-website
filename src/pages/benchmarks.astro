@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.svelte';
+import Footer from '../components/Footer.svelte';
+import Bars from '../components/Bars.astro';
+import Rich from '../components/Rich.astro';
+import { machine, parts, provisional } from '../lib/benchmarks';
+import { texts } from '../lib/texts';
+import release from '../data/release.json';
+
+const words = texts('benchmarks');
+---
+
+<Base title={words['page.name']} description={words['page.description']}>
+  <Nav client:load />
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <h1>{words['page.heading']}</h1>
+        <p class="page-desc">{words['page.lead']}</p>
+        {release.measured !== release.version && <p class="page-desc"><strong>{words['as_of.text']}</strong></p>}
+        {provisional && <p class="page-desc"><strong>{words['provisional.text']}</strong></p>}
+        <p class="page-desc">{words['tie.text']}</p>
+      </div>
+    </header>
+
+    {parts.map(({ key, metrics }) => (
+      <section class="part" aria-labelledby={key}>
+        <div class="container">
+          <h2 id={key} class="part-label">// {words[`${key}.heading`]}</h2>
+          <div class="tables">
+            {metrics.map((m) => <Bars metric={m} full />)}
+          </div>
+          <p><Rich text={words[`${key}_how.text`]} /></p>
+          <p><Rich text={words[`${key}_mind.text`]} /></p>
+          <p class="date"><time datetime={metrics[0].date}>{metrics[0].date}</time></p>
+        </div>
+      </section>
+    ))}
+
+    <section class="part" aria-labelledby="machine">
+      <div class="container">
+        <h2 id="machine" class="part-label">// {words['machine.heading']}</h2>
+        <dl>
+          {Object.entries(machine).map(([key, one]) => (
+            <div>
+              <dt>{words[`${key}.label`]}</dt>
+              <dd data-is>{one}</dd>
+            </div>
+          ))}
+        </dl>
+        <p><Rich text={words['build.text']} /></p>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load />
+</Base>
+
+<style>
+  main {
+    padding-top: 56px;
+  }
+
+  .page-header {
+    padding: 80px 0 64px;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .page-header h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  .page-desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 16px;
+  }
+
+  .part {
+    padding: 64px 0;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .part-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .tables {
+    display: grid;
+    gap: 48px;
+  }
+
+  .part p {
+    margin-top: 24px;
+    max-width: 70ch;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  dl {
+    font-size: 0.85rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(110px, 200px) 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+</style>

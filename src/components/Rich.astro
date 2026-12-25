@@ -1,0 +1,10 @@
+---
+interface Props {
+  text: string;
+}
+
+// Names of commands and files are in backticks; keys are told by how they are written.
+const parts = Astro.props.text.split(/(`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command)\+)+(?:[A-Za-z][a-z]+|[^\s.;:)])|\bF\d+\b)/);
+---
+
+{parts.map((one, i) => (i % 2 === 0 ? one : one.startsWith('`') ? <code>{one.slice(1, -1)}</code> : <kbd>{one}</kbd>))}

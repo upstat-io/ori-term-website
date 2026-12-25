@@ -1,0 +1,110 @@
+---
+import type { pictures } from '../lib/pictures';
+
+interface Props {
+  shot: (typeof pictures)[number];
+  open: string;
+  small?: boolean;
+  eager?: boolean;
+}
+
+const { shot, open, small = false, eager = false } = Astro.props;
+const picture = small ? shot.small! : shot.large;
+---
+
+<figure class:list={['shot', { small }]} style={`--w: ${picture.width}px; --h: ${picture.height}px; --x: -${shot.x}px; --y: -${shot.y}px`}>
+  <a
+    class="shot-frame"
+    href={shot.file}
+    data-shot={shot.name}
+    data-src={shot.large.src}
+    data-srcset={shot.large.srcset}
+    data-alt={shot.alt}
+    aria-label={`${open}: ${shot.alt}`}
+  >
+    <!-- Never scaled: a frame that is smaller shows a part, so one pixel of the picture is one of the screen. -->
+    <img
+      src={picture.src}
+      srcset={picture.srcset}
+      sizes={`${picture.width}px`}
+      width={picture.width}
+      height={picture.height}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    <span class="shot-label">{shot.label}</span>
+    <span class="shot-desc">{shot.caption}</span>
+  </figcaption>
+</figure>
+
+<script>
+  import { align } from '../lib/align';
+
+  const shots = document.querySelectorAll<HTMLImageElement>('.shot-frame img');
+  // The page moves them when it is laid out anew: another width or zoom, a font that came late.
+  new ResizeObserver(() => align(shots)).observe(document.body);
+  addEventListener('resize', () => align(shots));
+</script>
+
+<style>
+  .shot {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .shot-frame {
+    display: block;
+    position: relative;
+    height: calc(var(--h) + 2 * var(--border-weight));
+    border: var(--border-weight) solid var(--border-strong);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .shot-frame:hover,
+  .shot-frame:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .shot-frame img {
+    position: absolute;
+    left: var(--dx, 0px);
+    top: var(--dy, 0px);
+    width: var(--w);
+    height: var(--h);
+    max-width: none;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0 0;
+  }
+
+  .shot-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .shot-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .shot:not(.small) .shot-frame {
+      height: 480px;
+    }
+
+    .shot:not(.small) img {
+      left: calc(var(--x) + var(--dx, 0px));
+      top: calc(var(--y) + var(--dy, 0px));
+    }
+  }
+</style>

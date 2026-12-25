@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.svelte';
+import Footer from '../components/Footer.svelte';
+import { words } from '../lib/common';
+---
+
+<Base title={words['lost.name']} description={words['lost.text']}>
+  <Nav client:load />
+
+  <main>
+    <div class="container">
+      <h1>{words['lost.heading']}</h1>
+      <p>{words['lost.text']}</p>
+    </div>
+  </main>
+
+  <Footer client:load />
+</Base>
+
+<style>
+  main {
+    padding: 136px 0 120px;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 24px;
+    max-width: 60ch;
+  }
+</style>

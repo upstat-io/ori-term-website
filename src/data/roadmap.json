@@ -1,0 +1,131 @@
+[
+ {
+  "version": "0.9.0",
+  "until": null,
+  "released": true,
+  "entries": [
+   {
+    "text": "Reworked settings screen.",
+    "state": "done"
+   },
+   {
+    "text": "Editor to build a color scheme and see changes at once.",
+    "state": "done"
+   },
+   {
+    "text": "All text across ori-term reworded.",
+    "state": "done"
+   },
+   {
+    "text": "Settings for the cursor, mouse, and bell.",
+    "state": "done"
+   },
+   {
+    "text": "Installers for Linux, Windows, and macOS.",
+    "state": "done"
+   },
+   {
+    "text": "Application icon for ori-term.",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "version": "0.10.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Main window reworked: tab bar, status bar, and menus.",
+    "state": "doing"
+   },
+   {
+    "text": "Lower memory and CPU usage.",
+    "state": "doing"
+   },
+   {
+    "text": "Signed updates that can be rolled back.",
+    "state": "doing"
+   },
+   {
+    "text": "Faster launch and output reading.",
+    "state": "planned"
+   },
+   {
+    "text": "Behavior tested against standard terminal test suites, plus the remaining sequences of older DEC terminals.",
+    "state": "doing"
+   }
+  ]
+ },
+ {
+  "version": "1.0.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Packages built and tested for Linux, Windows, and macOS.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "1.1.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "File transfer over ZMODEM and trzsz.",
+    "state": "planned"
+   },
+   {
+    "text": "Serial port and Telnet connections.",
+    "state": "planned"
+   },
+   {
+    "text": "Playback of terminal recordings.",
+    "state": "planned"
+   },
+   {
+    "text": "Unwrapped lines and unlimited scrollback kept on disk.",
+    "state": "planned"
+   },
+   {
+    "text": "Menus and messages in your language.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "1.2.0",
+  "until": "1.3.0",
+  "released": false,
+  "entries": [
+   {
+    "text": "Emulation of older terminals and consoles, including Wyse, HP, and IBM mainframes.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "1.4.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Tektronix terminal graphics and ReGIS.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "1.5.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Bulletin board and videotex support.",
+    "state": "planned"
+   }
+  ]
+ }
+]

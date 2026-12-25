@@ -1,0 +1,562 @@
+{
+ "provisional": false,
+ "machine": {
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "graphics": "Intel Corporation CometLake-H GT2 [UHD Graphics] (rev 05)",
+  "memory": "8 GB",
+  "system": "Fedora release 44 (Forty Four), Linux 7.3.6-200.fc44.x86_64",
+  "desktop": "kwin 6.8.3, Wayland, 1920x1080 at 144 Hz"
+ },
+ "metrics": [
+  {
+   "id": "output-ascii_lines",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "until the terminal has taken in 32 MB of the load ascii_lines, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
+   "results": [
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 135.38,
+     "low": 121.78,
+     "high": 152.7,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 164.67,
+     "low": 151.13,
+     "high": 173.57,
+     "rounds": 9,
+     "commit": "a866203"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 194.72,
+     "low": 179.03,
+     "high": 210.63,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 264.05,
+     "low": 254.97,
+     "high": 282.44,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 394.77,
+     "low": 369.88,
+     "high": 404.15,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 450.34,
+     "low": 445.72,
+     "high": 472.08,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 1789.39,
+     "low": 1763.69,
+     "high": 1886.05,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "output-unicode",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "until the terminal has taken in 32 MB of the load unicode, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 233.94,
+     "low": 216.92,
+     "high": 244.37,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 391.6,
+     "low": 367.82,
+     "high": 394.42,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 412.14,
+     "low": 396.15,
+     "high": 425.15,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 414.82,
+     "low": 406.76,
+     "high": 425.5,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 480.12,
+     "low": 464.05,
+     "high": 515.1,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 542.45,
+     "low": 526.55,
+     "high": 567.24,
+     "rounds": 9,
+     "commit": "a866203"
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 1510.92,
+     "low": 1356.17,
+     "high": 1575.76,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "output-true_colour",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "until the terminal has taken in 32 MB of the load true_colour, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 188.13,
+     "low": 182.35,
+     "high": 196.15,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 249.41,
+     "low": 241.95,
+     "high": 270.29,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 304.31,
+     "low": 282.45,
+     "high": 308.85,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 305.98,
+     "low": 287.66,
+     "high": 335.25,
+     "rounds": 9,
+     "commit": "a866203"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 351.3,
+     "low": 306.43,
+     "high": 413.31,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 367.34,
+     "low": 359.74,
+     "high": 388.12,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 1036.6,
+     "low": 1019.09,
+     "high": 1080.17,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "output-cursor_motion",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "until the terminal has taken in 32 MB of the load cursor_motion, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 180.21,
+     "low": 172.64,
+     "high": 198.64,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 240.1,
+     "low": 233.93,
+     "high": 247.8,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 260.58,
+     "low": 249.64,
+     "high": 272.45,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 268.17,
+     "low": 254.84,
+     "high": 289.46,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 305.95,
+     "low": 287.27,
+     "high": 328.51,
+     "rounds": 9,
+     "commit": "a866203"
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 506.1,
+     "low": 501.49,
+     "high": 522.7,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 818.86,
+     "low": 798.26,
+     "high": 851.33,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "output-scroll_region",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "until the terminal has taken in 32 MB of the load scroll_region, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 214.21,
+     "low": 205.68,
+     "high": 225.97,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 254.55,
+     "low": 245.95,
+     "high": 263.55,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 307.7,
+     "low": 291.86,
+     "high": 326.51,
+     "rounds": 9,
+     "commit": "a866203"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 424.61,
+     "low": 409.46,
+     "high": 443.85,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 495.22,
+     "low": 485.55,
+     "high": 503.0,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 556.92,
+     "low": 540.6,
+     "high": 577.98,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 1335.4,
+     "low": 1273.73,
+     "high": 1686.28,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "launch",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 15,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "from starting the program until the desktop has its window with a first picture. That picture may still be empty, and drawn before the graphics driver is loaded, as ours is",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 17.46,
+     "low": 16.23,
+     "high": 21.69,
+     "rounds": 15,
+     "commit": "a866203"
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 29.82,
+     "low": 27.93,
+     "high": 36.25,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 83.58,
+     "low": 82.67,
+     "high": 97.46,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 99.0,
+     "low": 96.66,
+     "high": 105.81,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 127.21,
+     "low": 125.0,
+     "high": 131.17,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 232.27,
+     "low": 190.97,
+     "high": 297.44,
+     "rounds": 15,
+     "tie": false,
+     "also": {
+      "value": 156,
+      "rounds": 9
+     }
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 313.94,
+     "low": 309.29,
+     "high": 324.3,
+     "rounds": 15,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "launch-answer",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 15,
+   "date": "2026-12-24",
+   "settings": "default, 100x45 cells",
+   "script": "tools/ori-bench/compare.py",
+   "how": "from starting the program until a program inside it had an answer from the terminal: it is up and working then, whether or not that was drawn. The program inside is Python, whose own start of some 20 ms is in every figure",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 57.77,
+     "low": 55.89,
+     "high": 63.84,
+     "rounds": 15,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.8.0",
+     "value": 62.1,
+     "low": 55.67,
+     "high": 73.73,
+     "rounds": 15,
+     "commit": "a866203"
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 78.47,
+     "low": 76.05,
+     "high": 89.84,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 113.33,
+     "low": 111.21,
+     "high": 124.96,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 215.31,
+     "low": 211.57,
+     "high": 227.29,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 265.28,
+     "low": 218.04,
+     "high": 322.74,
+     "rounds": 15,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 394.04,
+     "low": 387.95,
+     "high": 407.16,
+     "rounds": 15,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  }
+ ]
+}

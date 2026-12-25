@@ -1,9 +1,7 @@
 <script lang="ts">
-  import { base } from '../lib/base';
-  import { keys } from '../lib/keybindings';
-
   interface Props {
-    features?: Feature[];
+    features: Feature[];
+    name: string;
     columns?: number;
   }
 
@@ -14,67 +12,10 @@
     href: string;
   }
 
-  const defaultFeatures: Feature[] = [
-    {
-      label: 'RENDERER',
-      value: 'GPU',
-      detail: 'Hardware-accelerated rendering. Smooth scrolling, low idle CPU, crisp text.',
-      href: `${base}/features/gpu-rendering`,
-    },
-    {
-      label: 'MULTIPLEXER',
-      value: 'Built-in',
-      detail: 'Splits, tabs, floating panes — no tmux required',
-      href: `${base}/features/multiplexer`,
-    },
-    {
-      label: 'TABS',
-      value: 'Chrome-style',
-      detail: 'Tear off into windows, drag back in, reorder with smooth animation',
-      href: `${base}/features/tabs`,
-    },
-    {
-      label: 'THEMES',
-      value: '100+',
-      detail: 'Built-in color schemes, TOML overrides, hot-reload, auto light/dark',
-      href: `${base}/features/themes`,
-    },
-    {
-      label: 'IMAGES',
-      value: 'GPU',
-      detail: 'Kitty graphics, Sixel, iTerm2 inline images, GPU compositing',
-      href: `${base}/features/images`,
-    },
-    {
-      label: 'FONTS',
-      value: 'Shaped',
-      detail: 'Ligatures, color emoji, complex scripts, multi-font fallback for missing glyphs',
-      href: `${base}/features/fonts`,
-    },
-    {
-      label: 'PLATFORM',
-      value: 'Cross',
-      detail: 'Windows, Linux, macOS — first-class on all three',
-      href: `${base}/features/platform`,
-    },
-    {
-      label: 'EMULATION',
-      value: 'Full VTE',
-      detail: 'SGR, cursor, scroll regions, mouse reporting, Kitty keyboard protocol',
-      href: `${base}/features/terminal-emulation`,
-    },
-    {
-      label: 'SEARCH',
-      value: keys.openSearch,
-      detail: 'Plain text and regex search with match highlighting across scrollback',
-      href: `${base}/features/search`,
-    },
-  ];
-
-  let { features = defaultFeatures, columns = 3 }: Props = $props();
+  let { features, name, columns = 3 }: Props = $props();
 </script>
 
-<section class="features" aria-label="Features">
+<section class="features" aria-label={name}>
   <div class="grid" style="--cols: {columns}">
     {#each features as feature, i}
       <a

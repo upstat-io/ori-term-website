@@ -1,0 +1,76 @@
+{
+ "version": "0.9.1",
+ "date": "2026-12-25",
+ "files": [
+  {
+   "system": "linux",
+   "name": "ori-term-0.9.1-linux-x86_64.sh",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.9.1/ori-term-0.9.1-linux-x86_64.sh",
+   "size": 9891659,
+   "sha256": "8319be3c90e343100e660cf9132229a72f055a7bb2c3ff09032f54ce3fbc6382",
+   "archive": false,
+   "label": "Linux"
+  },
+  {
+   "system": "linux",
+   "name": "ori-term-0.9.1-linux-x86_64.tar.gz",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.9.1/ori-term-0.9.1-linux-x86_64.tar.gz",
+   "size": 11425532,
+   "sha256": "57396b4d52e967cbc2a5a3061cf492c306d0586bfea243249598a40fa6569853",
+   "archive": true,
+   "label": "Linux"
+  },
+  {
+   "system": "windows",
+   "name": "ori-term-0.9.1-windows-x86_64-setup.exe",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.9.1/ori-term-0.9.1-windows-x86_64-setup.exe",
+   "size": 7995000,
+   "sha256": "9386384a44c0df993388609f998167e427d9e8fd0cf6aa1232c7abc69e8a3bcc",
+   "archive": false,
+   "label": "Windows"
+  },
+  {
+   "system": "macos",
+   "name": "ori-term-0.9.1-macos-universal.dmg",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.9.1/ori-term-0.9.1-macos-universal.dmg",
+   "size": 18849072,
+   "sha256": "b3aaf9fcbe05aa732afc5f02106d86c67c0442f8285c35297ff63519be19ce29",
+   "archive": false,
+   "label": "macOS"
+  },
+  {
+   "system": "macos",
+   "name": "ori-term-0.9.1-macos-universal.zip",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.9.1/ori-term-0.9.1-macos-universal.zip",
+   "size": 19316545,
+   "sha256": "72ec9265d13d6e9f7dad6336a2efa6aabad885af04a759492d30a2040885de69",
+   "archive": true,
+   "label": "macOS"
+  }
+ ],
+ "guides": [
+  "installation",
+  "start",
+  "settings",
+  "keys",
+  "mouse",
+  "panes",
+  "tabs",
+  "theming",
+  "search",
+  "shell",
+  "sessions",
+  "images",
+  "links",
+  "fonts",
+  "plugins",
+  "writing",
+  "scripts"
+ ],
+ "unsigned": [
+  "macos",
+  "windows"
+ ],
+ "measured": "0.8.0",
+ "by_hand": true
+}

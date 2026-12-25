@@ -1,0 +1,35 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Code from '../../components/Code.astro';
+import KeyTables from '../../components/KeyTables.astro';
+import Rich from '../../components/Rich.astro';
+import { guides } from '../../lib/docs-nav';
+import { samples, texts } from '../../lib/texts';
+
+export const getStaticPaths = () => guides.map(([page, name]) => ({ params: { page }, props: { name } }));
+
+const { name } = Astro.props;
+const words = texts(`help_${name}`);
+const code = samples(`help_${name}`);
+// The order of the texts is that of the page. A sample stands behind the text of its name.
+const parts = Object.keys(words)
+  .filter((key) => !key.startsWith('page.'))
+  .map((key) => {
+    const [part, kind] = key.split('.');
+    return { key, part, kind, code: kind === 'text' ? Object.keys(code).filter((one) => one.split('_')[0] === part) : [] };
+  });
+const toc = parts.filter(({ kind }) => kind === 'heading').map(({ key, part }) => ({ id: part, text: words[key], level: 2 }));
+---
+
+<Docs title={words['page.heading']} name={words['page.name']} description={words['page.description']} toc={toc}>
+  <p class="docs-lead"><Rich text={words['page.lead']} /></p>
+  {parts.map(({ key, part, kind, code: own }) => (
+    <Fragment>
+      {kind === 'heading' && <h2 id={part}>{words[key]}</h2>}
+      {kind === 'text' && <p><Rich text={words[key]} /></p>}
+      {kind === 'point' && <ul>{words[key].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
+      {own.map((one) => <Code text={code[one]} />)}
+    </Fragment>
+  ))}
+  {name === 'keys' && <KeyTables />}
+</Docs>

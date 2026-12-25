@@ -1,0 +1,176 @@
+---
+import { places, shown, standing, type Metric } from '../lib/benchmarks';
+import { texts } from '../lib/texts';
+import { fill } from '../lib/texts-fill';
+
+interface Props {
+  metric: Metric;
+  full?: boolean;
+}
+
+const { metric, full = false } = Astro.props;
+const words = texts('benchmarks');
+const { place, count, level } = standing(metric);
+const digits = places(metric);
+// One round has a figure, and neither a middle nor a range.
+const once = metric.rounds === 1;
+const range = full && !once;
+const rss = full && metric.results.some((r) => r.rss !== undefined);
+const most = Math.max(...metric.results.map((r) => r.value));
+---
+
+<table class:list={['bars', { full }]}>
+  <caption>{words[`${metric.id.replace('_', '-')}.caption`]}
+    {full && (
+      <strong>
+        {fill(words['place.text'], { place, count })}
+        {level.length > 0 && fill(words['level.text'], { names: level.join(', ') })}
+      </strong>
+    )}
+    {metric.unproved && <span class="note">{words['unproved.text']}</span>}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">{words['terminal.label']}</th>
+      <th scope="col" class="number">{!once && words['median.label']} <span data-is>({metric.unit})</span></th>
+      {range && <th scope="col" class="number range">{words['range.label']} <span data-is>({metric.unit})</span></th>}
+      {rss && <th scope="col" class="number aside">{words['rss.label']} <span data-is>({metric.unit})</span></th>}
+      <td class="level" aria-hidden="true"></td>
+      <td class="bar" aria-hidden="true"></td>
+    </tr>
+  </thead>
+  <tbody>
+    {metric.results.map((r) => (
+      <tr class:list={{ ours: r.name === 'ori-term' }}>
+        <th scope="row" data-is>{r.name}{full && <small>{r.version}</small>}</th>
+        <td class="number">{shown(r.value, digits)}</td>
+        {range && <td class="number range">{shown(r.low, digits)}–{shown(r.high, digits)}</td>}
+        {rss && <td class="number aside">{r.rss === undefined ? '' : shown(r.rss, digits)}</td>}
+        <td class="level">{level.includes(r.name) && words['tie.label']}</td>
+        <td class="bar" aria-hidden="true"><i style={`width: ${(100 * r.value) / (most || 1)}%`}></i></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+{metric.results.filter((r) => r.also).map((r) => (
+  <p class="note">{fill(words['also.text'], { name: r.name, also_rounds: r.also!.rounds, also: shown(r.also!.value), unit: metric.unit, value: shown(r.value) })}</p>
+))}
+
+<style>
+  .bars {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  caption {
+    text-align: left;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding-bottom: 16px;
+  }
+
+  .note {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+
+  strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--text);
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 12px 24px 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  thead span {
+    text-transform: none;
+  }
+
+  small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 601px) {
+    .full tbody th {
+      min-width: 260px;
+    }
+  }
+
+  .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .full .level {
+    min-width: 64px;
+  }
+
+  .level {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+
+  .bar {
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .bar i {
+    display: block;
+    height: 14px;
+    min-width: 2px;
+    background: var(--border-strong);
+  }
+
+  .ours th,
+  .ours td {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .ours .bar i {
+    background: var(--accent);
+  }
+
+  tbody .aside {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  @media (max-width: 600px) {
+    .range {
+      display: none;
+    }
+
+    th,
+    td {
+      padding-right: 14px;
+    }
+
+    th[scope='col'] {
+      white-space: normal;
+      letter-spacing: 0;
+    }
+  }
+</style>

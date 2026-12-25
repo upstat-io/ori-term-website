@@ -1,0 +1,62 @@
+---
+import { words } from '../lib/common';
+
+interface Props {
+  text: string;
+}
+---
+
+<div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']}>
+  <pre tabindex="0"><code>{Astro.props.text}</code></pre>
+</div>
+
+<script>
+  // The button is made here, so that nobody sees one that cannot work.
+  for (const box of document.querySelectorAll<HTMLElement>('.sample')) {
+    if (!navigator.clipboard) break;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = box.dataset.copy!;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(box.querySelector('code')!.textContent!);
+      button.textContent = box.dataset.copied!;
+      setTimeout(() => (button.textContent = box.dataset.copy!), 2000);
+    });
+    box.append(button);
+  }
+</script>
+
+<style>
+  .sample {
+    position: relative;
+  }
+
+  .sample :global(button) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: var(--border-weight) solid var(--border);
+    cursor: pointer;
+  }
+
+  .sample :global(button:hover),
+  .sample :global(button:focus-visible) {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* On a phone a sample is as wide as its box, so the button gets a line of its own. */
+  @media (max-width: 640px) {
+    .sample.sample.sample pre {
+      padding-top: 40px;
+    }
+  }
+</style>
