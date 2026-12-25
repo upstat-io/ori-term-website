@@ -1,4 +1,5 @@
 ---
+import Rich from './Rich.astro';
 import type { pictures } from '../lib/pictures';
 
 interface Props {
@@ -36,7 +37,7 @@ const picture = small ? shot.small! : shot.large;
   </a>
   <figcaption>
     <span class="shot-label">{shot.label}</span>
-    <span class="shot-desc">{shot.caption}</span>
+    <span class="shot-desc"><Rich text={shot.caption} /></span>
   </figcaption>
 </figure>
 

@@ -13,7 +13,7 @@ const versions = tiers.reduce((n, t) => n + (t.id.includes('\u2013') ? 2 : 1), 0
 const count = tiers.reduce((n, t) => n + t.sections.length, 0);
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count, versions })} />
   <div class="container console">
     <TmuxRoadmap tiers={tiers} words={words} client:load />

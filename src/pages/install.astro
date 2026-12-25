@@ -19,7 +19,7 @@ const systems = [
 const unsigned = (system: string) => release.unsigned.includes(system) && files.some((f) => f.system === system);
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']} />
 
   <section class="part">

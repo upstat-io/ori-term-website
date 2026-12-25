@@ -21,7 +21,7 @@ const parts = Object.keys(words)
 const toc = parts.filter(({ kind }) => kind === 'heading').map(({ key, part }) => ({ id: part, text: words[key], level: 2 }));
 ---
 
-<Docs title={words['page.heading']} name={words['page.name']} description={words['page.description']} toc={toc}>
+<Docs title={words['page.heading']} description={words['page.description']} toc={toc}>
   <p class="docs-lead"><Rich text={words['page.lead']} /></p>
   {parts.map(({ key, part, kind, code: own }) => (
     <Fragment>

@@ -14,7 +14,7 @@ export function GET() {
   );
   return new Response(
     `<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>` +
-      `<title>${plain(words['page.name'])}</title><link>https://oriterm.com/changelog/</link><description>${plain(words['page.description'])}</description>` +
+      `<title>${plain(words['page.heading'])} - ori-term</title><link>https://oriterm.com/changelog/</link><description>${plain(words['page.description'])}</description>` +
       `<atom:link href="https://oriterm.com/changes.xml" rel="self" type="application/rss+xml"/>${items.join('')}</channel></rss>\n`
   );
 }

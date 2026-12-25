@@ -23,7 +23,7 @@ const left = pictures.filter((one) => !Object.values(GROUPS).flat().includes(one
 if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((one) => one.name).join(', ')}`);
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']} />
 
     {groups.map(({ key, shots }, n) => (

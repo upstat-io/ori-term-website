@@ -129,9 +129,9 @@
  "changes": {
   "texts": {
    "page.name": "Changelog - ori-term",
-   "page.description": "Changes in each version of ori-term, a terminal emulator for Linux, Windows, and macOS. Newest first, with dates, source commits, and a feed.",
+   "page.description": "Changelog for the ori-term terminal emulator. Versions newest first, with number, date and changes for each. Also available as a feed.",
    "page.heading": "Changelog",
-   "page.lead": "Each ori-term version, newest first, with its number, date, and changes.",
+   "page.lead": "What changed in each version of ori-term, newest first.",
    "list.label": "Versions",
    "count.label": "{count} versions",
    "commits.label": "Commits",

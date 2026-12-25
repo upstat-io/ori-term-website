@@ -10,7 +10,7 @@ import { texts } from '../lib/texts';
 const words = texts('changes');
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']}>
     <p><a href={`${base}/changes.xml`}>{words['feed.label']}</a></p>
   </PageHead>

@@ -13,13 +13,11 @@ interface TocEntry {
 
 interface Props {
   title: string;
-  /** For the browser's tab. */
-  name: string;
   description: string;
   toc: TocEntry[];
 }
 
-const { title, name, description, toc } = Astro.props;
+const { title, description, toc } = Astro.props;
 const docs = texts('help');
 const front = texts('features')['home.label'];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
@@ -27,7 +25,8 @@ const all = docSections.flatMap((section) => section.pages);
 const next = all[all.findIndex((page) => page.href === currentPath) + 1];
 ---
 
-<Base title={name} description={description}>
+<!-- Some features have a page of the same name. -->
+<Base title={`${title} - ${docs['page.heading']} - ori-term`} description={description}>
   <div class="docs-layout">
     <div class="docs-side">
       <DocsNav sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} />

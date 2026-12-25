@@ -34,7 +34,7 @@ const title = (group: string) => rows.find((row) => row.group === group)?.headin
 const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: title(group), level: 2 }));
 ---
 
-<Docs title={words[`${list}.heading`]} name={words[`${list}.name`]} description={words[`${list}.description`]} toc={toc}>
+<Docs title={words[`${list}.heading`]} description={words[`${list}.description`]} toc={toc}>
   <p class="docs-lead"><Rich text={words[`${list}.lead`]} /></p>
   <div class="find" hidden>
     <label for="find">{common['search.label']}</label>
@@ -46,7 +46,10 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
       {group && <h2 id={place(group)}>{title(group)}</h2>}
       <ul class="rows">
         {rows.filter((row) => (row.group ?? '') === group).map((row) => {
-          const more = row.payload ?? row.arguments ?? row.options ?? [];
+          const all = row.payload ?? row.arguments ?? row.options ?? [];
+          const more = all.filter((one) => one.help);
+          // Their names say it all, so they share a line.
+          const bare = all.filter((one) => !one.help);
           return (
             <li id={row.id}>
               <div class="what">
@@ -59,6 +62,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
               <div>
                 {row.title && <p class="title">{row.title}</p>}
                 {row.help && <p><Rich text={row.help} /></p>}
+                {bare.length > 0 && <ul class="bare" aria-label={words['arguments.label']}>{bare.map((one) => <li><code>{one.name}</code></li>)}</ul>}
                 {more.length > 0 && (
                   <dl aria-label={row.options ? undefined : words['arguments.label']}>
                     {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} /></dd></Fragment>)}
@@ -150,6 +154,19 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
   .first {
     color: var(--text-muted);
+  }
+
+  .rows .bare {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bare li {
+    margin: 0;
   }
 
   dl {

@@ -11,7 +11,7 @@ import release from '../data/release.json';
 const words = texts('benchmarks');
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']}>
     {release.measured !== release.version && <p><strong>{words['as_of.text']}</strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
@@ -123,7 +123,7 @@ const words = texts('benchmarks');
 
   dl div {
     display: grid;
-    grid-template-columns: minmax(110px, 200px) 1fr;
+    grid-template-columns: clamp(110px, 32%, 200px) minmax(0, 1fr);
     gap: 16px;
     padding: 9px 0;
     border-bottom: 1px solid var(--border);
