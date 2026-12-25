@@ -1,0 +1,76 @@
+---
+import Rich from './Rich.astro';
+import { base } from '../lib/base';
+import { texts } from '../lib/texts';
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** The page above this one, if it is not the front page. */
+  above?: { label: string; href: string };
+}
+
+const { title, lead, above } = Astro.props;
+const front = texts('features')['home.label'];
+---
+
+<!-- The head of every page but the front page, so that all begin on the same lines. -->
+<header class="page-head">
+  <div class="container">
+    {above && (
+      <p class="breadcrumb">
+        <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={above.href}>{above.label}</a>
+      </p>
+    )}
+    <h1>{title}</h1>
+    {lead && <p class="page-lead"><Rich text={lead} /></p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-head {
+    padding: 64px 0 48px;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  h1 {
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    /* A long word is broken rather than cut off. */
+    overflow-wrap: break-word;
+  }
+
+  .page-head :global(p) {
+    margin-top: 16px;
+    font-size: var(--copy);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .page-head .page-lead {
+    font-size: 1.0625rem;
+    color: var(--text);
+  }
+
+  .page-head .breadcrumb {
+    margin: 0 0 20px;
+    font-size: var(--note);
+  }
+
+  .breadcrumb a {
+    color: var(--text-muted);
+    border-bottom-color: var(--border-strong);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .page-head {
+      padding: 40px 0 32px;
+    }
+  }
+</style>

@@ -5,9 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://oriterm.com',
-  // Addresses that had a page once.
-  redirects: {
-    '/features/tui-client': '/features/multiplexer',
-  },
-  integrations: [svelte(), sitemap()],
+  integrations: [
+    svelte(),
+    // An address that only leads on is not for search engines.
+    sitemap({ filter: (page) => !page.includes('/features/tui-client') }),
+  ],
 });

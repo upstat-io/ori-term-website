@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.svelte';
+import PageHead from '../components/PageHead.astro';
 import TmuxRoadmap from '../components/TmuxRoadmap.svelte';
 import { loadRoadmapTiers } from '../lib/roadmap-data';
 import { texts } from '../lib/texts';
@@ -14,35 +14,15 @@ const count = tiers.reduce((n, t) => n + t.sections.length, 0);
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <Nav client:load />
-  <main class="roadmap-page">
-    <header class="page-header">
-      <h1>{words['page.heading']}</h1>
-      <p class="subtitle">{fill(words['page.lead'], { count, versions })}</p>
-    </header>
+  <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count, versions })} />
+  <div class="container console">
     <TmuxRoadmap tiers={tiers} words={words} client:load />
-  </main>
+  </div>
 </Base>
 
 <style>
-  .roadmap-page {
-    padding: 80px 24px 48px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .page-header {
-    margin-bottom: 32px;
-  }
-
-  .page-header h1 {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    letter-spacing: 0.05em;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    margin-top: 8px;
-    font-size: 0.9rem;
+  .console {
+    padding-top: 40px;
+    padding-bottom: 80px;
   }
 </style>

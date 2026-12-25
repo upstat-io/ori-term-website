@@ -7,12 +7,12 @@ import { groups } from '../../lib/features';
 import { pictures } from '../../lib/pictures';
 import { texts } from '../../lib/texts';
 
-export const getStaticPaths = () => groups.flatMap((g) => g.pages.map(({ page, picture, words }) => ({ params: { page }, props: { picture, words } })));
+export const getStaticPaths = () => groups.flatMap((g) => g.pages.map(({ page, picture, words }) => ({ params: { page }, props: { page, picture, words } })));
 
 /** Pictures that belong to one part of a page, by the name of the part. */
 const WITHIN: Record<string, string> = { many: 'many' };
 
-const { picture, words } = Astro.props;
+const { page, picture, words } = Astro.props;
 const find = (name?: string) => pictures.find((one) => one.name === name);
 const shot = find(picture);
 const open = texts('screenshots')['open.label'];
@@ -21,15 +21,17 @@ const parts = Object.keys(words)
   .map((key) => key.replace('.heading', ''));
 ---
 
-<Feature title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
+<Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
   {shot && <Shot shot={shot} open={open} eager />}
   {parts.map((key) => (
-    <Fragment>
-      <h2>{words[`${key}.heading`]}</h2>
-      {words[`${key}.text`] && <p><Rich text={words[`${key}.text`]} /></p>}
+    <section class="part" aria-labelledby={key}>
+      <h2 id={key}>{words[`${key}.heading`]}</h2>
+      <div>
+        {words[`${key}.text`] && <p><Rich text={words[`${key}.text`]} /></p>}
+        {words[`${key}.point`] && <ul>{words[`${key}.point`].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
+      </div>
       {find(WITHIN[key]) && <Shot shot={find(WITHIN[key])!} open={open} />}
-      {words[`${key}.point`] && <ul>{words[`${key}.point`].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
-    </Fragment>
+    </section>
   ))}
   {shot && <ShotViewer />}
 </Feature>

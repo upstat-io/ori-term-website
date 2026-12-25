@@ -1,0 +1,114 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  features: { label: string; value: string; detail: string; href: string }[];
+}
+
+const { features } = Astro.props;
+---
+
+<ul class="cells">
+  {features.map((feature) => (
+    <li>
+      <a href={feature.href}>
+        <span class="label">{feature.label}</span>
+        <span class="value">{feature.value}</span>
+        <span class="detail">{feature.detail}</span>
+        <Arrow />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 28px 24px;
+    color: inherit;
+    border-bottom: none;
+  }
+
+  a:hover {
+    background: var(--bg-surface);
+  }
+
+  a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .label {
+    padding-right: 24px;
+    font-size: var(--note);
+    color: var(--text-muted);
+  }
+
+  .value {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--text-bright);
+  }
+
+  .detail {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  a :global(svg) {
+    position: absolute;
+    top: 30px;
+    right: 24px;
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+  }
+
+  a:hover .value,
+  a:hover :global(svg) {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1024px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Nine cells in two columns: the last one closes the row. */
+    li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    a {
+      gap: 4px;
+      padding: 20px;
+    }
+
+    a :global(svg) {
+      top: 22px;
+      right: 20px;
+    }
+  }
+</style>

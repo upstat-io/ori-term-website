@@ -1,0 +1,78 @@
+---
+import { base } from '../lib/base';
+import { words as common } from '../lib/common';
+import { texts } from '../lib/texts';
+import { fill } from '../lib/texts-fill';
+import release from '../data/release.json';
+
+const words = texts('install');
+// An archive is for packagers; everybody else takes the installer.
+const files = release.files.filter((f) => !f.archive);
+---
+
+<section class="install" id="install" aria-labelledby="install-label">
+  <div class="container">
+    <h2 id="install-label" class="section-label">// {common['install.label']} {release.version}</h2>
+    {files.length ? (
+      <ul class="files">
+        {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a></li>)}
+      </ul>
+    ) : (
+      <ul class="files"><li><a href={`${base}/install`}>{words['front_none.label']}</a></li></ul>
+    )}
+    <p>{files.length ? <a href={`${base}/install`}>{fill(words['front_ready.text'], release)}</a> : fill(words['front_none.text'], release)}</p>
+  </div>
+</section>
+
+<script>
+  // All systems stand there. That of the visitor stands out, and none does on a phone.
+  const agent = navigator.userAgent;
+  const system = /Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1) ? '' : /Windows/.test(agent) ? 'windows' : /Mac/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : '';
+  document.querySelector(`.install [data-system="${system}"]`)?.classList.add('yours');
+</script>
+
+<style>
+  .install {
+    padding: 80px 0;
+    border-bottom: var(--border-weight) solid var(--border);
+  }
+
+  .files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    list-style: none;
+  }
+
+  .files a {
+    display: flex;
+    gap: 14px;
+    padding: 20px 24px;
+    font-weight: 700;
+    color: var(--text-bright);
+    background: var(--bg-raised);
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  .files a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .files .yours {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .files .yours:hover {
+    color: var(--bg);
+    background: var(--text-bright);
+    border-color: var(--text-bright);
+  }
+
+  p {
+    margin-top: 20px;
+    font-size: var(--copy);
+  }
+</style>

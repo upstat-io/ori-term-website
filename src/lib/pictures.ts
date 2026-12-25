@@ -12,7 +12,7 @@ const SHOWN: Record<string, [number, number]> = {
   dropdown: [160, 0],
   palette: [264, 46],
   settings: [140, 46],
-  themes: [580, 46],
+  themes: [272, 46],
   maker: [760, 0],
   dark: [0, 0],
   light: [0, 0],

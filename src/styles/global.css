@@ -53,6 +53,12 @@
   --border-weight: 2px;
   --gutter: 24px;
   --max-width: 1200px;
+  --nav-height: 56px;
+
+  /* Nothing that is read is smaller than --small. */
+  --small: 0.75rem;
+  --note: 0.8125rem;
+  --copy: 0.9375rem;
 }
 
 /* --- BASE --- */
@@ -64,7 +70,7 @@ html {
 }
 
 [id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
 body {
@@ -72,7 +78,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* --- TYPOGRAPHY --- */
@@ -84,9 +90,10 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.1;
 }
 
+/* Three sizes that cannot be taken for one another. */
 h1 { font-size: clamp(2rem, 6vw, 4rem); }
-h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
-h3 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+h2 { font-size: clamp(1.25rem, 2.5vw, 1.625rem); }
+h3 { font-size: 1.0625rem; }
 
 p {
   max-width: 65ch;
@@ -112,6 +119,17 @@ a:hover {
   border-bottom-color: var(--accent);
 }
 
+/* Within a text, color alone does not tell a link. */
+p a,
+li p a {
+  border-bottom: 1px solid var(--accent-dim);
+}
+
+:focus-visible {
+  outline: var(--border-weight) solid var(--accent);
+  outline-offset: 3px;
+}
+
 ::selection {
   background: #d0d0d0;
   color: #0a0a0a;
@@ -132,12 +150,6 @@ a:hover {
   animation: blink 1s steps(1) infinite;
 }
 
-/* --- SCAN LINE OVERLAY --- */
-@keyframes scanline {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
 /* --- UTILITY --- */
 .container {
   width: 100%;
@@ -146,20 +158,44 @@ a:hover {
   padding: 0 var(--gutter);
 }
 
-.border-box {
+/* The name of a part of a page, written as a comment. */
+.section-label {
+  font-size: var(--note);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+}
+
+/* Cells that share their lines, so that no line is drawn twice. */
+.cells {
+  display: grid;
+  padding: 0 var(--border-weight) var(--border-weight) 0;
+}
+
+.cells > * {
+  min-width: 0;
+  margin: 0 calc(-1 * var(--border-weight)) calc(-1 * var(--border-weight)) 0;
   border: var(--border-weight) solid var(--border);
 }
 
-.border-box-strong {
-  border: var(--border-weight) solid var(--border-strong);
-}
-
-.accent-text {
+/* The way on, at the end of a part. */
+.onward {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: var(--note);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
-.muted-text {
-  color: var(--text-muted);
+.onward svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .sr-only {
@@ -172,4 +208,103 @@ a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --- TEXTS OF THE DOCS, THE FEATURES AND THE INSTALL PAGE --- */
+.prose p,
+.prose li {
+  line-height: 1.7;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 16px;
+}
+
+.prose ul,
+.prose ol {
+  max-width: 65ch;
+  padding-left: 3ch;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.prose li::marker {
+  color: var(--accent-dim);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 1px 6px;
+  color: var(--text-bright);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose a code {
+  color: var(--accent);
+}
+
+.prose kbd {
+  white-space: nowrap;
+}
+
+.prose pre {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  overflow-x: auto;
+  font-size: var(--note);
+  line-height: 1.6;
+  background: var(--bg-raised);
+  border: var(--border-weight) solid var(--border);
+}
+
+.prose pre code {
+  padding: 0;
+  font-size: inherit;
+  color: var(--text);
+  background: none;
+  border: none;
+  overflow-wrap: normal;
+}
+
+.prose table {
+  width: 100%;
+  margin-bottom: 24px;
+  border-collapse: collapse;
+  font-size: var(--note);
+}
+
+.prose th,
+.prose td {
+  padding: 10px 16px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose th {
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--text-muted);
 }

@@ -1,0 +1,58 @@
+---
+import Arrow from './Arrow.astro';
+import { words } from '../lib/common';
+
+interface Props {
+  title: string;
+  href: string;
+}
+
+const { title, href } = Astro.props;
+---
+
+<a class="next" href={href} rel="next">
+  <span class="next-label">{words['next.label']}</span>
+  <span class="next-title">{title}</span>
+  <Arrow />
+</a>
+
+<style>
+  .next {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: center;
+    margin-top: 72px;
+    padding: 20px 24px;
+    border: var(--border-weight) solid var(--border);
+  }
+
+  .next:hover {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
+  }
+
+  .next-label {
+    font-size: var(--small);
+    color: var(--text-muted);
+  }
+
+  .next-title {
+    grid-row: 2;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-bright);
+  }
+
+  .next:hover .next-title {
+    color: var(--accent);
+  }
+
+  .next :global(svg) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 18px;
+    height: 18px;
+  }
+</style>

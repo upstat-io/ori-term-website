@@ -1,157 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.svelte';
-import Footer from '../../components/Footer.svelte';
-import Rich from '../../components/Rich.astro';
+import PageHead from '../../components/PageHead.astro';
+import RowList from '../../components/RowList.astro';
 import { base } from '../../lib/base';
 import { groups } from '../../lib/features';
 import { texts } from '../../lib/texts';
 
 const words = texts('features');
+const lists = groups.map((group) => ({
+  label: group.label,
+  rows: group.pages.map(({ page, words: one }) => ({ title: one['page.heading'], desc: one['page.lead'], href: `${base}/features/${page}` })),
+}));
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <Nav client:load />
-
-  <main>
-    <header class="page-header">
-      <div class="container">
-        <h1>{words['page.heading']}</h1>
-        <p class="page-subtitle">{words['page.lead']}</p>
-      </div>
-    </header>
-
-    {groups.map((group) => (
-      <section class="category">
-        <div class="container">
-          <h2 class="category-label">// {group.label}</h2>
-          <div class="feature-list">
-            {group.pages.map(({ page, words: one }) => (
-              <a href={`${base}/features/${page}`} class="feature-row">
-                <span class="feature-title">{one['page.heading']}</span>
-                <span class="feature-desc"><Rich text={one['page.lead']} /></span>
-                <svg class="feature-arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-                </svg>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    ))}
-  </main>
-
-  <Footer client:load />
+  <PageHead title={words['page.heading']} lead={words['page.lead']} />
+  <RowList groups={lists} />
 </Base>
-
-<style>
-  main {
-    padding-top: 56px;
-  }
-
-  .page-header {
-    padding: 80px 0 64px;
-    border-bottom: var(--border-weight) solid var(--border);
-  }
-
-  .page-header h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    letter-spacing: 0.1em;
-    line-height: 1;
-  }
-
-  .page-subtitle {
-    text-transform: uppercase;
-    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
-    color: var(--text-muted);
-    letter-spacing: 0.25em;
-    margin-top: 16px;
-    font-weight: 400;
-  }
-
-  .category {
-    border-bottom: var(--border-weight) solid var(--border);
-    padding: 48px 0;
-  }
-
-  .category-label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
-    margin-bottom: 24px;
-    font-weight: 400;
-  }
-
-  .feature-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .feature-row {
-    display: grid;
-    grid-template-columns: 200px 1fr auto;
-    gap: 24px;
-    align-items: baseline;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .feature-row:last-child {
-    border-bottom: none;
-  }
-
-  .feature-row:hover {
-    background: var(--bg-raised);
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-left: -16px;
-    margin-right: -16px;
-  }
-
-  .feature-row:hover .feature-title {
-    color: var(--accent);
-  }
-
-  .feature-row:hover .feature-arrow {
-    color: var(--accent);
-  }
-
-  .feature-title {
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--text-bright);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .feature-desc {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    line-height: 1.4;
-  }
-
-  .feature-arrow {
-    width: 14px;
-    height: 14px;
-    color: var(--border-strong);
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 768px) {
-    .feature-row {
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .feature-desc {
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    .feature-arrow {
-      grid-row: 1;
-    }
-  }
-</style>

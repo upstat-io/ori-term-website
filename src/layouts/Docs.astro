@@ -1,8 +1,7 @@
 ---
 import Base from './Base.astro';
-import Nav from '../components/Nav.svelte';
-import DocsSidebar from '../components/DocsSidebar.svelte';
-import Footer from '../components/Footer.svelte';
+import DocsNav from '../components/DocsNav.astro';
+import Next from '../components/Next.astro';
 import { base } from '../lib/base';
 import { docSections } from '../lib/docs-nav';
 import { texts } from '../lib/texts';
@@ -10,7 +9,6 @@ import { texts } from '../lib/texts';
 interface TocEntry {
   id: string;
   text: string;
-  level: number;
 }
 
 interface Props {
@@ -25,180 +23,83 @@ const { title, name, description, toc } = Astro.props;
 const docs = texts('help');
 const front = texts('features')['home.label'];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const all = docSections.flatMap((section) => section.pages);
+const next = all[all.findIndex((page) => page.href === currentPath) + 1];
 ---
 
 <Base title={name} description={description}>
-  <Nav client:load />
-
   <div class="docs-layout">
-    <aside class="docs-sidebar">
-      <DocsSidebar sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} client:load />
-    </aside>
-    <main class="docs-content">
+    <div class="docs-side">
+      <DocsNav sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} />
+    </div>
+    <article class="docs-content prose">
       <p class="breadcrumb">
-        <a href={`${base}/`}>{front.toLowerCase()}</a> / <a href={`${base}/docs`}>{docs['page.heading'].toLowerCase()}</a> / <span class="current">{title.toLowerCase()}</span>
+        <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={`${base}/docs`}>{docs['page.heading']}</a>
       </p>
-      <h1 class="docs-title">{title}</h1>
+      <h1>{title}</h1>
       <slot />
-    </main>
+      {next && <Next title={next.title} href={next.href} />}
+    </article>
   </div>
-
-  <Footer client:load />
 </Base>
 
 <style>
   .docs-layout {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 80px var(--gutter) 120px;
+    padding: 40px var(--gutter) 96px;
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 232px minmax(0, 1fr);
     gap: 48px;
   }
 
-  .docs-sidebar {
-    display: block;
-  }
-
-  .docs-content {
-    min-width: 0;
-  }
-
-  .docs-content :global(h2) {
-    margin-top: 64px;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
+  h1 {
+    padding-bottom: 20px;
+    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .docs-content :global(h2:first-child) {
-    margin-top: 0;
+  .docs-content .breadcrumb {
+    margin-bottom: 16px;
+    font-size: var(--note);
   }
 
-  .docs-content :global(.docs-lead) {
+  .breadcrumb,
+  .breadcrumb a {
     color: var(--text-muted);
-    margin-bottom: 48px;
-  }
-
-  .docs-content :global(kbd) {
-    white-space: nowrap;
-  }
-
-  .breadcrumb {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    margin-bottom: 24px;
   }
 
   .breadcrumb a {
-    color: var(--text-muted);
-    border-bottom: none;
+    border-bottom-color: var(--border-strong);
   }
 
   .breadcrumb a:hover {
     color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 
-  .breadcrumb .current {
-    color: var(--text);
+  .docs-content :global(.docs-lead) {
+    margin: 24px 0 40px;
+    font-size: 1.0625rem;
+    color: var(--text-muted);
   }
 
-  .docs-title {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    margin-bottom: 48px;
-    padding-bottom: 16px;
-    border-bottom: var(--border-weight) solid var(--border);
+  .docs-content :global(h2) {
+    margin: 56px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
 
   .docs-content :global(h3) {
-    margin-top: 40px;
-    margin-bottom: 12px;
+    margin: 32px 0 12px;
   }
 
-  .docs-content :global(p) {
-    margin-bottom: 16px;
-    color: var(--text);
-    line-height: 1.7;
-  }
-
-  .docs-content :global(ul),
-  .docs-content :global(ol) {
-    margin-bottom: 16px;
-    padding-left: 24px;
-  }
-
-  .docs-content :global(li) {
-    margin-bottom: 6px;
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  .docs-content :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background: var(--bg-surface);
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    color: var(--accent);
-  }
-
-  .docs-content :global(pre) {
-    background: var(--bg-raised);
-    border: var(--border-weight) solid var(--border);
-    padding: 20px 24px;
-    margin-bottom: 24px;
-    overflow-x: auto;
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .docs-content :global(pre code) {
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--text);
-  }
-
-  .docs-content :global(table) {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 24px;
-    font-size: 0.85rem;
-  }
-
-  .docs-content :global(th),
-  .docs-content :global(td) {
-    border: var(--border-weight) solid var(--border);
-    padding: 10px 16px;
-    text-align: left;
-  }
-
-  .docs-content :global(th) {
-    background: var(--bg-raised);
-    color: var(--text-bright);
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-  }
-
-  .docs-content :global(kbd) {
-    font-family: var(--font-mono);
-    font-size: 0.8em;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    padding: 2px 8px;
-    color: var(--text-bright);
-  }
-
-  @media (max-width: 768px) {
+  @media (max-width: 860px) {
     .docs-layout {
-      grid-template-columns: 1fr;
-      padding-top: 72px;
-    }
-
-    .docs-sidebar {
-      display: none;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding-top: 24px;
+      padding-bottom: 64px;
     }
   }
 </style>

@@ -1,0 +1,183 @@
+---
+import type { DocSection } from '../lib/docs-nav';
+
+interface Props {
+  sections: DocSection[];
+  currentPath: string;
+  toc: { id: string; text: string }[];
+  name: string;
+}
+
+const { sections, currentPath, toc, name } = Astro.props;
+---
+
+<!-- On a narrow screen the list folds behind a button, which needs no script. -->
+<details class="docs-fold">
+  <summary>{name}</summary>
+</details>
+<nav class="docs-nav" aria-label={name}>
+  {sections.map((section) => (
+    <div class="nav-section">
+      <p class="nav-section-label">// {section.label}</p>
+      <ul class="nav-list">
+        {section.pages.map((page) => (
+          <li>
+            <a href={page.href} class="nav-link" aria-current={currentPath === page.href ? 'page' : undefined}>{page.title}</a>
+            {currentPath === page.href && toc.length > 1 && (
+              <ul class="toc-list">
+                {toc.map((entry) => <li><a href={`#${entry.id}`} class="toc-link">{entry.text}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.docs-nav')!;
+  const fold = document.querySelector<HTMLDetailsElement>('.docs-fold')!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.toc-link')];
+  const parts = links.map((link) => document.getElementById(link.hash.slice(1))!);
+
+  // The list is longer than most screens, so it begins where the reader is.
+  function show(link: HTMLElement) {
+    const inside = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+    if (inside < 0 || inside > nav.clientHeight - 60) nav.scrollTop += inside - nav.clientHeight / 3;
+  }
+  show(nav.querySelector<HTMLElement>('[aria-current]')!);
+
+  let marked: HTMLElement | undefined;
+  function mark() {
+    // The part being read is the last one whose heading has gone past the upper third.
+    const at = parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight / 3);
+    const link = links[at];
+    if (link === marked) return;
+    marked?.classList.remove('active');
+    link?.classList.add('active');
+    marked = link;
+    if (link) show(link);
+  }
+  const watch = new IntersectionObserver(mark, { rootMargin: '0px 0px -66% 0px' });
+  parts.forEach((part) => watch.observe(part));
+
+  links.forEach((link) => link.addEventListener('click', () => (fold.open = false)));
+</script>
+
+<style>
+  .docs-fold {
+    display: none;
+  }
+
+  .docs-nav {
+    position: sticky;
+    top: calc(var(--nav-height) + 40px);
+    max-height: calc(100vh - var(--nav-height) - 64px);
+    overflow-y: auto;
+    padding-right: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .nav-section {
+    margin-bottom: 28px;
+  }
+
+  .nav-section-label {
+    margin-bottom: 8px;
+    font-size: var(--small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  .nav-link,
+  .toc-link {
+    display: block;
+    line-height: 1.45;
+    color: var(--text-muted);
+    border-bottom: none;
+    border-left: var(--border-weight) solid var(--border);
+  }
+
+  .nav-link {
+    padding: 5px 0 5px 12px;
+    font-size: var(--note);
+  }
+
+  .toc-link {
+    margin-left: 12px;
+    padding: 4px 0 4px 12px;
+    font-size: var(--small);
+  }
+
+  .toc-link::first-letter {
+    text-transform: uppercase;
+  }
+
+  .nav-link:hover,
+  .toc-link:hover {
+    color: var(--text-bright);
+  }
+
+  .nav-link:focus-visible,
+  .toc-link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .nav-link[aria-current] {
+    font-weight: 700;
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  .toc-link:global(.active) {
+    color: var(--text-bright);
+    border-left-color: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .docs-fold {
+      display: block;
+    }
+
+    .docs-fold summary {
+      padding: 12px 16px;
+      font-size: var(--note);
+      color: var(--text-bright);
+      border: var(--border-weight) solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .docs-fold[open] summary {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .docs-nav {
+      display: none;
+      position: static;
+      max-height: none;
+      padding: 20px 16px 0;
+      border: var(--border-weight) solid var(--border);
+      border-top: none;
+    }
+
+    .docs-fold[open] + .docs-nav {
+      display: block;
+    }
+
+    .nav-link {
+      padding-block: 9px;
+    }
+
+    .toc-link {
+      padding-block: 7px;
+    }
+  }
+</style>

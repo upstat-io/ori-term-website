@@ -15,7 +15,7 @@
     speed = 40,
   }: Props = $props();
 
-  const glitchChars = '!@#$%^&*_+-=[]{}|;:<>?/~░▒▓█▄▀■□▪▫';
+  const glitchChars = '!@#$%^&*_+-=[]{}|;:<>?/~';
   // Empty while the text itself is shown: before the script runs, and once the effect is over.
   let noise = $state('');
 

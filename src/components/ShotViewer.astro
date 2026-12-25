@@ -55,8 +55,8 @@ const words = texts('screenshots');
   });
   viewer.addEventListener('keydown', (e) => {
     const room = viewer.querySelector('.viewer-room')!;
-    // Where the picture is wider than the screen, the arrows move it.
-    if (room.scrollWidth > room.clientWidth) return;
+    // Where the picture is wider than the screen, the arrows move it. A pixel is what laying it on whole pixels may take.
+    if (room.scrollWidth > room.clientWidth + 2) return;
     if (e.key === 'ArrowRight') show(at + 1);
     if (e.key === 'ArrowLeft') show(at - 1);
   });
@@ -81,7 +81,7 @@ const words = texts('screenshots');
     display: flex;
     align-items: stretch;
     border-bottom: var(--border-weight) solid var(--border);
-    font-size: 0.7rem;
+    font-size: var(--small);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -114,6 +114,18 @@ const words = texts('screenshots');
   .viewer-room {
     overflow: auto;
     max-height: calc(100vh - 48px);
+  }
+
+  /* There the picture fits, but for the part of a pixel by which it is moved. */
+  @media (min-width: 1180px) {
+    .viewer-room {
+      overflow-x: hidden;
+    }
+  }
+
+  button:focus-visible,
+  .viewer-room:focus-visible {
+    outline-offset: -4px;
   }
 
   .viewer-room img {

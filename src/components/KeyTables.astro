@@ -9,9 +9,9 @@ const groupOf = Object.fromEntries(reference.commands.map((one) => [one.id, one.
 const rows = new Map<string, { id: string; title: string; more: string; keys: { keys: string; selected: boolean }[] }>();
 for (const one of reference.keys) {
   const more = Object.entries(one.arguments).map(([name, value]) => `${name}=${value}`).join(' ');
-  const row = rows.get(`${one.id} ${more}`) ?? { id: one.id, title: one.title, more, keys: [] };
+  const row = rows.get(`${one.id} ${one.title} ${more}`) ?? { id: one.id, title: one.title, more, keys: [] };
   row.keys.push(one);
-  rows.set(`${one.id} ${more}`, row);
+  rows.set(`${one.id} ${one.title} ${more}`, row);
 }
 const groups = [...new Set([...rows.values()].map((row) => groupOf[row.id]))];
 ---
@@ -29,7 +29,7 @@ const groups = [...new Set([...rows.values()].map((row) => groupOf[row.id]))];
               {row.more && <code>{row.more}</code>}
             </td>
             <td>
-              {row.keys.map((one) => <span class="key"><kbd>{one.keys}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
+              {row.keys.map((one) => <span class="key"><kbd>{one.keys.split(/(?<=\+)(?=.)/).map((part) => <>{part}<wbr /></>)}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
             </td>
           </tr>
         ))}
@@ -47,6 +47,12 @@ const groups = [...new Set([...rows.values()].map((row) => groupOf[row.id]))];
   .key {
     display: inline-block;
     margin: 2px 12px 2px 0;
+  }
+
+  /* Keys that are longer than half a small phone go on in a second line. */
+  .key kbd {
+    white-space: normal;
+    box-decoration-break: clone;
   }
 
   .key-table a {

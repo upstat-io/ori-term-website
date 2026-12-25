@@ -1,5 +1,5 @@
 {
- "maker.text": "ori-term is a project of {maker}.",
+ "maker.text": "ori-term is a project by {maker}.",
  "skip.label": "Skip to content",
  "open_menu.label": "Menu",
  "menu.label": "Main navigation",
@@ -15,14 +15,14 @@
  "others.label": "Other projects",
  "copy.label": "Copy",
  "copied.label": "Copied",
- "search.label": "Filter table",
+ "search.label": "Filter list",
  "found.label": "{count} shown",
- "nothing.label": "No matching rows",
+ "nothing.label": "No matches",
  "contents.label": "On this page",
  "next.label": "Next",
- "lost.name": "Page not found | ori-term",
+ "lost.name": "Page not found - ori-term",
  "lost.heading": "Page not found",
- "moved.name": "Redirecting | ori-term",
+ "moved.name": "Redirecting - ori-term",
  "moved.label": "Go to the new page",
- "lost.text": "This address is wrong or out of date. The links below lead to the main pages."
+ "lost.text": "This address is wrong or outdated. The main pages are linked below."
 }

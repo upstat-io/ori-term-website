@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.svelte';
-import Footer from '../components/Footer.svelte';
+import PageHead from '../components/PageHead.astro';
 import Shot from '../components/Shot.astro';
 import ShotViewer from '../components/ShotViewer.astro';
 import { pictures } from '../lib/pictures';
@@ -25,15 +24,7 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <Nav client:load />
-
-  <main>
-    <header class="page-header">
-      <div class="container">
-        <h1>{words['page.heading']}</h1>
-        <p class="page-desc">{words['page.lead']}</p>
-      </div>
-    </header>
+  <PageHead title={words['page.heading']} lead={words['page.lead']} />
 
     {groups.map(({ key, shots }, n) => (
       <section class="gallery" aria-labelledby={key}>
@@ -51,61 +42,37 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
         </div>
       </section>
     ))}
-  </main>
 
   <ShotViewer />
-  <Footer client:load />
 </Base>
 
 <style>
-  main {
-    padding-top: 56px;
-  }
-
-  .page-header {
-    padding: 80px 0 64px;
-    border-bottom: var(--border-weight) solid var(--border);
-  }
-
-  .page-header h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    letter-spacing: 0.1em;
-    line-height: 1;
-  }
-
-  .page-desc {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 16px;
-  }
-
   .gallery {
-    padding: 64px 0;
+    padding: 56px 0;
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .section-label {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
-    font-weight: 400;
+  .gallery:last-of-type {
+    border-bottom: none;
+  }
+
+  .gallery h2 {
+    margin-bottom: 0;
   }
 
   .gallery .container {
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .gallery h2 + :global(*) {
+    margin-top: -24px;
   }
 
   .pair {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
     gap: 24px;
-  }
-
-  @media (max-width: 768px) {
-    .gallery .container {
-      gap: 48px;
-    }
   }
 </style>

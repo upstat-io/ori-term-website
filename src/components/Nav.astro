@@ -1,0 +1,246 @@
+---
+import { base } from '../lib/base';
+import { words } from '../lib/common';
+
+const links = [
+  ['features', words['features.label']],
+  ['screenshots', words['screenshots.label']],
+  ['benchmarks', words['benchmarks.label']],
+  ['docs', words['help.label']],
+  ['roadmap', words['roadmap.label']],
+  ['changelog', words['changes.label']],
+].map(([page, label]) => ({ page, label, href: `${base}/${page}` }));
+
+const path = Astro.url.pathname.slice(base.length).replace(/\/$/, '');
+/** The page itself, or the list that it belongs to. */
+const current = (page: string) => (path === `/${page}` ? 'page' : path.startsWith(`/${page}/`) ? 'true' : undefined);
+
+const heart = 'M8 14.25l-1.45-1.32C2.84 9.54 0 7.07 0 4.28 0 2.04 1.74.25 3.95.25c1.24 0 2.44.58 3.24 1.51h1.62C9.61.83 10.81.25 12.05.25 14.26.25 16 2.04 16 4.28c0 2.79-2.84 5.26-6.55 8.65L8 14.25z';
+// The heart is cut into strips that lie beside one another until the pointer is on it.
+const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
+---
+
+<nav class="nav" aria-label={words['menu.label']}>
+  <div class="nav-inner">
+    <a href={`${base}/`} class="logo" aria-current={path === '' ? 'page' : undefined}>
+      <img src={`${base}/favicon.svg`} alt="" width="20" height="20" />
+      <span><span class="logo-bracket" aria-hidden="true">[</span> <span class="logo-name">ori-term</span> <span class="logo-bracket" aria-hidden="true">]</span></span>
+    </a>
+    <!-- On a narrow screen the links fold behind a button, which needs no script. -->
+    <details class="nav-fold">
+      <summary>{words['open_menu.label']}</summary>
+    </details>
+    <ul class="nav-links">
+      {links.map((link) => (
+        <li><a href={link.href} class="nav-link" aria-current={current(link.page)}>{link.label}</a></li>
+      ))}
+      <li>
+        <a href="https://github.com/sponsors/upstat-io" class="nav-link sponsor" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            {strips.map(([y, high], i) => <clipPath id={`strip-${i}`}><rect x="0" y={y} width="16" height={high} /></clipPath>)}
+            {strips.map(([, , aside], i) => (
+              <g clip-path={`url(#strip-${i})`}><path class="strip" d={heart} fill="currentColor" style={`--aside: ${aside}px`} /></g>
+            ))}
+          </svg>
+          <span>{words['sponsor.label']}</span>
+        </a>
+      </li>
+    </ul>
+    <a href={`${base}/install`} class="nav-install" aria-current={current('install')}>{words['install.label']}</a>
+  </div>
+</nav>
+
+<script>
+  // The button works without this. It adds that Escape and a click elsewhere fold the links again.
+  const fold = document.querySelector<HTMLDetailsElement>('.nav-fold')!;
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !fold.open) return;
+    fold.open = false;
+    fold.querySelector('summary')!.focus();
+  });
+  addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.nav')) fold.open = false;
+  });
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    border-bottom: var(--border-weight) solid var(--border);
+    background: var(--bg);
+  }
+
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    height: calc(var(--nav-height) - var(--border-weight));
+  }
+
+  .nav a {
+    border-bottom: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font-weight: 700;
+    font-size: var(--copy);
+    white-space: nowrap;
+  }
+
+  .logo-bracket {
+    color: var(--text-muted);
+  }
+
+  .logo-name {
+    color: var(--text-bright);
+  }
+
+  .logo:hover .logo-name {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-self: stretch;
+    gap: 28px;
+  }
+
+  .nav-links li {
+    display: flex;
+  }
+
+  .nav-link,
+  .nav-install,
+  .nav-fold {
+    font-size: var(--small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    /* A line on the lower edge of the bar, where it does not move the word. */
+    box-shadow: none;
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+  }
+
+  .nav-link[aria-current] {
+    color: var(--text-bright);
+    box-shadow: inset 0 -2px 0 0 var(--accent);
+  }
+
+  .nav-install {
+    margin-left: 28px;
+    padding: 6px 14px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  .nav-install:hover {
+    background: var(--text-bright);
+  }
+
+  .sponsor svg {
+    width: 16px;
+    height: 15px;
+    overflow: visible;
+  }
+
+  .strip {
+    transform: translateX(var(--aside));
+  }
+
+  .sponsor:hover .strip,
+  .sponsor:focus-visible .strip {
+    transform: none;
+  }
+
+  .nav-fold {
+    display: none;
+  }
+
+  @media (max-width: 1060px) {
+    .nav-fold {
+      display: block;
+      order: 1;
+      margin-left: 8px;
+    }
+
+    .nav-install {
+      margin-left: 0;
+      padding: 8px 12px;
+    }
+
+    .nav-fold summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--text-bright);
+      box-shadow: inset 0 0 0 2px var(--border-strong);
+      padding: 8px 12px;
+    }
+
+    .nav-fold summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nav-fold[open] summary {
+      color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - var(--nav-height));
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 0;
+      background: var(--bg);
+      border-top: var(--border-weight) solid var(--border);
+      border-bottom: var(--border-weight) solid var(--border-strong);
+    }
+
+    .nav-fold[open] + .nav-links {
+      display: flex;
+    }
+
+    .nav-links li + li {
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-link {
+      flex: 1;
+      padding: 14px var(--gutter);
+      font-size: var(--note);
+    }
+
+    .nav-link[aria-current] {
+      box-shadow: inset 4px 0 0 0 var(--accent);
+    }
+
+    .nav-link:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+</style>

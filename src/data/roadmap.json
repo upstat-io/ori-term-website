@@ -9,15 +9,15 @@
     "state": "done"
    },
    {
-    "text": "Editor to build a color scheme and see changes at once.",
+    "text": "Color scheme editor that shows each change at once.",
     "state": "done"
    },
    {
-    "text": "All text across ori-term reworded.",
+    "text": "All text in ori-term reworded.",
     "state": "done"
    },
    {
-    "text": "Settings for the cursor, mouse, and bell.",
+    "text": "Settings for cursor, mouse, and bell.",
     "state": "done"
    },
    {
@@ -25,7 +25,7 @@
     "state": "done"
    },
    {
-    "text": "Application icon for ori-term.",
+    "text": "Dedicated icon for ori-term.",
     "state": "done"
    }
   ]
@@ -40,7 +40,7 @@
     "state": "doing"
    },
    {
-    "text": "Lower memory and CPU usage.",
+    "text": "Lower memory and processor use.",
     "state": "doing"
    },
    {
@@ -48,11 +48,11 @@
     "state": "doing"
    },
    {
-    "text": "Faster launch and output reading.",
-    "state": "planned"
+    "text": "Quicker launch and faster reading of output.",
+    "state": "doing"
    },
    {
-    "text": "Behavior tested against standard terminal test suites, plus the remaining sequences of older DEC terminals.",
+    "text": "Terminal behavior tested against standard test suites, plus the remaining sequences of older DEC terminals.",
     "state": "doing"
    }
   ]
@@ -82,11 +82,11 @@
     "state": "planned"
    },
    {
-    "text": "Playback of terminal recordings.",
+    "text": "Playback of recorded sessions.",
     "state": "planned"
    },
    {
-    "text": "Unwrapped lines and unlimited scrollback kept on disk.",
+    "text": "Lines without wrapping, and unlimited scrollback stored on disk.",
     "state": "planned"
    },
    {
@@ -101,7 +101,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Emulation of older terminals and consoles, including Wyse, HP, and IBM mainframes.",
+    "text": "Emulation of older terminals and consoles, such as Wyse, HP, and IBM mainframes.",
     "state": "planned"
    }
   ]
@@ -123,7 +123,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Bulletin board and videotex support.",
+    "text": "Support for bulletin boards and videotex.",
     "state": "planned"
    }
   ]

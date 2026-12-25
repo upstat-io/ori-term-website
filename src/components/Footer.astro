@@ -1,0 +1,115 @@
+---
+import { base } from '../lib/base';
+import { words } from '../lib/common';
+
+const [before, after] = words['maker.text'].split('{maker}');
+const year = new Date().getFullYear();
+
+const links = [
+  { href: `${base}/features`, label: words['features.label'] },
+  { href: `${base}/screenshots`, label: words['screenshots.label'] },
+  { href: `${base}/benchmarks`, label: words['benchmarks.label'] },
+  { href: `${base}/docs`, label: words['help.label'] },
+  { href: `${base}/roadmap`, label: words['roadmap.label'] },
+  { href: `${base}/changelog`, label: words['changes.label'] },
+  { href: `${base}/install`, label: words['install.label'] },
+  { href: 'https://github.com/upstat-io/ori-term', label: 'GitHub', external: true },
+  { href: 'https://github.com/sponsors/upstat-io', label: words['sponsor.label'], external: true },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <nav class="footer-links" aria-label={words['foot.label']}>
+      {links.map((link) => (
+        <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>{link.label}</a>
+      ))}
+    </nav>
+    <div class="footer-bottom">
+      <span>// ori-term {year}</span>
+      <span>{before}<a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a>{after}</span>
+      <button class="praet-trigger" type="button" aria-label="Praetorian">π</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nobody loads what is behind the sign before they click on it.
+  document.querySelector('.praet-trigger')!.addEventListener('click', async () => (await import('../lib/praetorian')).open());
+</script>
+
+<style>
+  .footer {
+    border-top: var(--border-weight) solid var(--border);
+    padding: 40px 0 32px;
+    font-size: var(--small);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 8px 28px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    padding: 4px 0;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .footer-bottom a {
+    color: var(--text);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .footer-bottom a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .praet-trigger {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    text-align: right;
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .praet-trigger:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 480px) {
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      justify-items: start;
+    }
+
+    .footer-bottom {
+      flex-wrap: wrap;
+    }
+  }
+</style>

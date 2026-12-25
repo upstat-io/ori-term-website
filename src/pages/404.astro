@@ -1,32 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.svelte';
-import Footer from '../components/Footer.svelte';
+import PageHead from '../components/PageHead.astro';
+import RowList from '../components/RowList.astro';
+import { base } from '../lib/base';
 import { words } from '../lib/common';
+import { texts } from '../lib/texts';
+
+// The pages that most people look for, each with the sentence it begins with.
+const rows = [
+  { title: words['install.label'], desc: texts('install')['page.lead'], href: `${base}/install/` },
+  { title: words['features.label'], desc: texts('features')['page.lead'], href: `${base}/features/` },
+  { title: words['help.label'], desc: texts('help')['page.lead'], href: `${base}/docs/` },
+  { title: words['screenshots.label'], desc: texts('screenshots')['page.lead'], href: `${base}/screenshots/` },
+];
 ---
 
 <Base title={words['lost.name']} description={words['lost.text']}>
-  <Nav client:load />
-
-  <main>
-    <div class="container">
-      <h1>{words['lost.heading']}</h1>
-      <p>{words['lost.text']}</p>
-    </div>
-  </main>
-
-  <Footer client:load />
+  <PageHead title={words['lost.heading']} lead={words['lost.text']} />
+  <RowList groups={[{ label: words['menu.label'], rows }]} />
 </Base>
-
-<style>
-  main {
-    padding: 136px 0 120px;
-  }
-
-  p {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 24px;
-    max-width: 60ch;
-  }
-</style>

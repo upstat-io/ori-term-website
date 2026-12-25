@@ -1,4 +1,10 @@
 ---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { words } from '../lib/common';
+import { texts } from '../lib/texts';
+
 interface Props {
   title: string;
   description: string;
@@ -7,7 +13,8 @@ interface Props {
 
 const { title, description: told, ogType = 'website' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const description = told.replaceAll('`', '');
+const plain = (text: string) => text.replaceAll('`', '');
+const description = plain(told);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -16,10 +23,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="canonical" href={canonicalURL.href} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} sizes="any" />
+    <link rel="preload" href="/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexMono-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" />
     <link rel="alternate" type="application/rss+xml" title="ori-term" href="/changes.xml" />
@@ -33,6 +45,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={`${Astro.site}og-image.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <!-- It is made from this picture. -->
+    <meta property="og:image:alt" content={plain(texts('screenshots')['multiplexer.alt'])} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +55,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:image" content={`${Astro.site}og-image.png`} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "ori-term",
@@ -63,10 +77,46 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     })} />
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#content">{words['skip.label']}</a>
+    <Nav />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 
-<style is:global>
-  @import '../styles/global.css';
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+    padding-top: var(--nav-height);
+    scroll-margin-top: 0;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip {
+    position: fixed;
+    top: 8px;
+    left: var(--gutter);
+    z-index: 200;
+    padding: 8px 16px;
+    font-size: var(--note);
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
 </style>

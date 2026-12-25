@@ -59,7 +59,6 @@
   }
 </script>
 
-<div class="changelog-shell">
   <TermFrame {tabs} {statusLeft} {statusRight} ontabclick={(i: number) => { view = i === 0 ? 'releases' : 'commits'; }}>
     <div class="content">
 
@@ -82,7 +81,7 @@
           <div class="release-body" class:folded={expanded !== release.version}>
             <div class="md-text">{@html code(release.summary)}</div>
             {#each release.points as point}
-              <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span> {@html code(point)}</div>
+              <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span><span>{@html code(point)}</span></div>
             {/each}
           </div>
           {#if i < releases.length - 1}
@@ -108,106 +107,86 @@
 
     </div>
   </TermFrame>
-</div>
 
 <style>
-  .changelog-shell { width: 100%; }
-
   .content {
-    padding: 14px 16px 24px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 15px;
-    line-height: 1.6;
+    padding: 16px 20px 28px;
+    font-size: var(--copy);
   }
 
-  /* Prompt — the "command" line */
+  .content code {
+    font-family: inherit;
+  }
+
+  /* The command that printed what follows. */
   .prompt-line {
     display: flex;
-    gap: 6px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid #1e1e28;
-    margin-bottom: 12px;
     flex-wrap: wrap;
+    gap: 0 10px;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
   }
 
-  .ps1 { color: #6d9be0; }
-  .sep { color: #6d9be0; }
-  .cmd { color: #eeeeef; font-weight: 700; }
+  .ps1 { color: var(--text-muted); }
+  .sep { color: var(--accent); }
+  .cmd { color: var(--text-bright); font-weight: 700; }
 
-  /* Output area — the list */
+  .output-rule {
+    height: 1px;
+    background: var(--border);
+  }
 
-  .output-rule { height: 1px; background: #1a1a24; margin: 2px 0; }
-  .output-empty { color: #8a8aa0; padding: 8px 0; }
-
-  /* Release rows — one line for each version */
   .release-row {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    padding: 7px 0;
-    background: transparent;
-    border: none;
-    color: inherit;
+    padding: 11px 0;
     font: inherit;
-    font-size: 15px;
-    cursor: pointer;
+    color: inherit;
     text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
   }
 
-  .release-row:hover { background: rgba(255, 255, 255, 0.02); }
+  .release-row:hover .r-tag { color: var(--accent); }
+  .r-arrow { min-width: 1ch; font-weight: 700; color: var(--accent); }
+  .r-tag { font-weight: 700; color: var(--text-bright); }
+  .r-date { margin-left: auto; font-size: var(--note); color: var(--text-muted); }
 
-  .r-arrow { color: #6d9be0; font-weight: 700; min-width: 1ch; }
-  .r-tag { color: #eeeeef; }
-  .r-date { color: #8a8aa0; margin-left: auto; font-size: 14px; }
-
-  /* Release body — indented like piped output */
   .release-body {
-    padding: 6px 0 12px 20px;
-    border-left: 2px solid #1e1e28;
-    margin-left: 6px;
-    margin-bottom: 4px;
-    color: #b0b0bc;
-    font-size: 14px;
-    line-height: 1.5;
+    max-width: 86ch;
+    padding: 2px 0 20px calc(1ch + 12px);
+    font-size: 0.875rem;
+    line-height: 1.65;
   }
 
   .release-body.folded { display: none; }
 
-  .md-text { color: #b0b0bc; margin-bottom: 3px; }
-  .md-li { padding-left: 18px; text-indent: -14px; color: #c4c4d0; margin-bottom: 1px; }
-  .md-bullet { color: #8a8aa0; }
-  .release-body :global(code) { background: #14141c; padding: 1px 5px; color: #c4c4d0; font-size: 0.92em; }
+  .md-text { margin-bottom: 10px; color: var(--text-bright); }
+  .md-li { display: grid; grid-template-columns: 1ch minmax(0, 1fr); gap: 1ch; margin-bottom: 6px; }
+  .md-bullet { color: var(--accent-dim); }
 
-  /* Commit log — looks like `git log --oneline` output */
-  .log-group { margin-bottom: 18px; }
-
-  .log-date {
-    color: #8a8aa0;
-    font-size: 14px;
-    padding-bottom: 3px;
+  .release-body :global(code) {
+    padding: 0 5px;
+    font-size: 0.93em;
+    color: var(--text-bright);
+    background: var(--bg-surface);
   }
+
+  .log-group { margin-bottom: 18px; }
+  .log-date { font-size: var(--note); color: var(--text-muted); }
 
   .log-entry {
     display: grid;
-    grid-template-columns: 7ch 1fr;
-    gap: 0 10px;
+    grid-template-columns: 7ch minmax(0, 1fr);
+    gap: 0 12px;
     padding: 3px 0;
-    align-items: baseline;
   }
-
-  .l-hash a {
-    color: #e0c454;
-    font-size: 14px;
-    text-decoration: none;
-    border: none !important;
-  }
-
-  .l-hash a:hover { color: #f0d870; }
-
-  .l-msg { color: #d4d4dc; min-width: 0; }
 
   @media (max-width: 640px) {
-    .content { padding: 10px 12px; font-size: 13px; }
+    .content { padding: 12px 14px 20px; font-size: 0.875rem; }
   }
 </style>

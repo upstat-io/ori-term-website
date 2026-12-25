@@ -1,15 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { base } from '../lib/base';
-  import { words as common } from '../lib/common';
   import TermFrame from './TermFrame.svelte';
-
-  type Platform = 'macos' | 'windows' | 'linux';
 
   interface Props {
     version: string;
     noise: string[];
-    words: { name: string; pictures: string; dead: string; again: string };
+    words: { name: string; dead: string; again: string };
   }
 
   let { version, noise, words }: Props = $props();
@@ -20,13 +16,12 @@
     { prompt: '~/projects', cmd: 'ori-term', delay: 1400 },
   ];
 
-  let visibleLines = $state<number>(0);
-  let typedChars = $state<number>(0);
+  // At first all of it stands there, so that nothing is missing without this script or without motion.
+  const last = lines.length - 1;
+  let visibleLines = $state<number>(last);
+  let typedChars = $state<number>(lines[last].cmd.length);
   let currentlyTyping = $state<boolean>(false);
-  let cursorLine = $state<number>(0);
-  let platform = $state<Platform>('linux');
-
-  let frameRef: any;
+  let cursorLine = $state<number>(last);
 
   // Visual state
   let dead = $state(false);
@@ -39,8 +34,11 @@
   let sparks = $state<{ id: number; x: number; y: number; dx: number; dy: number; size: number; color: string }[]>([]);
   let tabLabel = $state('zsh');
 
-  const G = '!@#$%^&*░▒▓█▄▀■□▪▫╔╗╚╝║═╬┼├┤┬┴▲▼◄►';
-  const sparkColors = ['#00ff41', '#ff5f57', '#3b8eea', '#febc2e', '#fff'];
+  const G = '!@#$%^&*+=-_/|<>[]{}~';
+  const sparkColors = ['#00ff41', '#ff5f57', '#febc2e', '#fff'];
+
+  /** Nothing shakes or flashes for somebody who asked for less motion. */
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function rc() { return G[Math.floor(Math.random() * G.length)]; }
   function rline() {
@@ -107,7 +105,7 @@
   // ── CLOSE — destroy ──
 
   function triggerDestroy() {
-    if (animating) return;
+    if (animating || still()) return;
     animating = true;
     startDisruption();
     windowClass = 'shaking';
@@ -122,7 +120,7 @@
   // ── MINIMIZE — crush ──
 
   function triggerMinimize() {
-    if (animating) return;
+    if (animating || still()) return;
     animating = true;
     startDisruption();
     windowClass = 'shaking';
@@ -152,7 +150,7 @@
   // ── MAXIMIZE — breach ──
 
   function triggerMaximize() {
-    if (animating) return;
+    if (animating || still()) return;
     animating = true;
     startDisruption();
     windowClass = 'shaking';
@@ -172,7 +170,6 @@
           setTimeout(() => {
             stopDisruption();
             windowClass = 'unbreaching';
-            frameRef?.setMaximized(false);
             setTimeout(() => {
               windowClass = '';
               animating = false;
@@ -199,13 +196,6 @@
     currentlyTyping = false;
     cursorLine = 0;
     startTyping();
-  }
-
-  function detectPlatform(): Platform {
-    const ua = navigator.userAgent.toLowerCase();
-    if (ua.includes('mac')) return 'macos';
-    if (ua.includes('win')) return 'windows';
-    return 'linux';
   }
 
   function getCurrentCmd() {
@@ -264,21 +254,17 @@
   }
 
   onMount(() => {
-    platform = detectPlatform();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    visibleLines = typedChars = cursorLine = 0;
     startTyping();
     return () => cleanupTyping?.();
   });
 </script>
 
-<section class="hero" aria-label={words.name}>
-  <div class="hero-buttons">
-    <a class="hero-btn" href={`${base}/install`}>{common['install.label']}</a>
-    <a class="hero-btn secondary" href={`${base}/changelog`}>{common['changes.label']}</a>
-  </div>
-
+<div class="hero">
   {#if !dead}
-    <div class="terminal-window {windowClass}">
-      <TermFrame bind:this={frameRef} tabs={[{ title: tabLabel, active: true }]} onclose={triggerDestroy} onminimize={triggerMinimize} onmaximize={triggerMaximize}>
+    <div class="terminal-window {windowClass}" role="img" aria-label={words.name}>
+      <TermFrame tabs={[{ title: tabLabel, active: true }]} window={{ close: triggerDestroy, minimize: triggerMinimize, maximize: triggerMaximize }}>
       <div class="terminal-body">
         {#if disrupted}
           {#each glitchLines as gline, i}
@@ -334,13 +320,12 @@
       {/each}
     </div>
   {:else}
-    <button class="dead-zone" onclick={reboot} aria-label={words.again}>
+    <button type="button" class="dead-zone" onclick={reboot}>
       <span class="dead-text">// {words.dead}</span>
       <span class="dead-sub">[ {words.again} ]</span>
     </button>
   {/if}
-  <a class="hero-note" href={`${base}/screenshots`}>// {words.pictures}</a>
-</section>
+</div>
 
 <style>
   .hero {
@@ -348,41 +333,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 48px var(--gutter) 64px;
-  }
-
-  .hero-buttons {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .hero-btn {
-    font-family: inherit;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 10px 28px;
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    background: transparent;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .hero-btn:hover {
-    border-color: var(--text-muted);
-    color: var(--text-bright);
-  }
-
-  .hero-btn.secondary {
-    color: var(--text-muted);
-  }
-
-  .hero-btn.secondary:hover {
-    border-color: var(--text-muted);
-    color: var(--text-bright);
+    width: 100%;
+    padding: 0 var(--gutter);
   }
 
   .terminal-window {
@@ -609,7 +561,7 @@
   .dead-zone {
     width: 100%;
     max-width: 720px;
-    min-height: 280px;
+    min-height: 190px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -623,15 +575,15 @@
   }
 
   .dead-text {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
+    font-size: var(--copy);
+    color: var(--text-bright);
+    letter-spacing: 0.15em;
     animation: deadBlink 1s steps(1) infinite;
   }
 
   .dead-sub {
-    font-size: 0.65rem;
-    color: var(--border-strong);
+    font-size: var(--note);
+    color: var(--text-muted);
     letter-spacing: 0.15em;
   }
 
@@ -643,8 +595,10 @@
   /* ── Terminal body ── */
 
   .terminal-body {
-    padding: 24px;
-    min-height: 200px;
+    padding: 20px 24px;
+    height: 146px;
+    overflow: hidden;
+    text-align: left;
     font-size: clamp(0.85rem, 2vw, 1rem);
     line-height: 1.8;
   }
@@ -659,8 +613,7 @@
   }
 
   .prompt {
-    color: #3b8eea;
-    font-weight: 700;
+    color: var(--text-muted);
   }
 
   .separator {
@@ -674,30 +627,5 @@
 
   .output .cmd {
     color: var(--text-muted);
-  }
-
-  .hero-note {
-    text-transform: uppercase;
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 0.15em;
-    margin-top: 16px;
-    border-bottom: var(--border-weight) solid var(--border);
-    padding-bottom: 2px;
-  }
-
-  .hero-note:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  @media (max-width: 480px) {
-    .tab:not(.active) {
-      display: none;
-    }
-
-    .wc {
-      width: 36px;
-    }
   }
 </style>

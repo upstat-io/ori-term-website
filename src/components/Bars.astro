@@ -60,14 +60,15 @@ const most = Math.max(...metric.results.map((r) => r.value));
   .bars {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
 
   caption {
     text-align: left;
     color: var(--text-muted);
-    font-size: 0.75rem;
-    padding-bottom: 16px;
+    font-size: var(--note);
+    line-height: 1.6;
+    padding-bottom: 12px;
   }
 
   .note {
@@ -86,7 +87,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
   th,
   td {
     text-align: left;
-    padding: 12px 24px 12px 0;
+    padding: 7px 20px 7px 0;
     border-bottom: 1px solid var(--border);
     font-weight: 400;
     white-space: nowrap;
@@ -94,9 +95,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
 
   thead th {
     color: var(--text-muted);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: var(--small);
   }
 
   thead span {
@@ -106,14 +105,14 @@ const most = Math.max(...metric.results.map((r) => r.value));
   small {
     display: block;
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: var(--small);
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   @media (min-width: 601px) {
     .full tbody th {
-      min-width: 260px;
+      min-width: 150px;
     }
   }
 
@@ -128,7 +127,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
 
   .level {
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: var(--small);
   }
 
   .bar {

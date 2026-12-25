@@ -10,6 +10,8 @@ import reference from '../../data/reference.json';
 interface Row {
   id: string;
   group?: string;
+  /** What stands over the group, where its own name is one of the app's settings file. */
+  heading?: string;
   title?: string;
   help?: string;
   default?: string | null;
@@ -28,7 +30,7 @@ const words = texts('reference');
 const rows: Row[] = reference[list];
 const groups = [...new Set(rows.map((row) => row.group ?? ''))];
 const place = (group: string) => `group-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`;
-const title = (group: string) => group.split('/').filter((part, i, both) => part !== both[i - 1]).join(': ');
+const title = (group: string) => rows.find((row) => row.group === group)?.heading ?? group;
 const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: title(group), level: 2 }));
 ---
 
@@ -78,7 +80,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
     align-items: center;
     gap: 8px 16px;
     margin-bottom: 32px;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
   }
 
   .find[hidden],
@@ -97,9 +99,8 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
     border: var(--border-weight) solid var(--border-strong);
   }
 
-  .find input:focus-visible {
-    outline: none;
-    border-color: var(--accent);
+  .find [role='status']:empty {
+    display: none;
   }
 
   .group {
@@ -108,18 +109,18 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
   .group .rows {
     list-style: none;
+    max-width: none;
     padding: 0;
   }
 
   .rows > li {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 8px 24px;
     margin: 0;
     padding: 16px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 0.8rem;
-    scroll-margin-top: 80px;
+    font-size: 0.875rem;
   }
 
   .rows > li:target {

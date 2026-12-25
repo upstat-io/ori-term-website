@@ -1,556 +1,409 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { tick } from 'svelte';
   import TermFrame from './TermFrame.svelte';
-
   import type { Section, Status, Tier } from '../lib/roadmap-data';
   import { fill } from '../lib/texts-fill';
 
   interface Props {
+    /** Oldest first. */
     tiers: Tier[];
     words: Record<string, string>;
   }
 
   let { tiers, words }: Props = $props();
 
-  const all = tiers.flatMap(t => t.sections);
-  const total = all.length;
-  const counts: Record<string, number> = {};
-  for (const s of all) counts[s.status] = (counts[s.status] || 0) + 1;
-  const pctDone = Math.round(((counts['complete'] || 0) / total) * 100);
+  type Entry = { section: Section; tier: Tier };
+  interface Group {
+    id: string;
+    label: string;
+    status?: Status;
+    done?: number;
+    entries: Entry[];
+  }
 
-  function tierDone(t: Tier) { return t.sections.filter(s => s.status === 'complete').length; }
-  function tierPct(t: Tier) { return Math.round((tierDone(t) / t.sections.length) * 100); }
-  function ic(s: Status) { return { complete: '*', 'in-progress': '~', 'not-started': '-' }[s]; }
-  function statusLabel(s: Status) { return { complete: words['done.label'], 'in-progress': words['doing.label'], 'not-started': words['planned.label'] }[s]; }
-  const statusOrder: Status[] = ['in-progress', 'not-started', 'complete'];
+  const MARKS: Record<Status, string> = { complete: '*', 'in-progress': '~', 'not-started': '-' };
+  const names: Record<Status, string> = { complete: words['done.label'], 'in-progress': words['doing.label'], 'not-started': words['planned.label'] };
+  const order: Status[] = ['in-progress', 'not-started', 'complete'];
+
+  // What comes next stands first, then what is out, newest first.
+  const shown = [...tiers.filter((t) => !t.released), ...tiers.filter((t) => t.released).reverse()];
+  const all: Entry[] = shown.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
+  const of = (status: Status) => all.filter((one) => one.section.status === status);
+  const done = (tier: Tier) => tier.sections.filter((s) => s.status === 'complete').length;
+  const part = (some: number, whole: number) => Math.round((100 * some) / whole);
+
+  const views: Group[][] = [
+    shown.map((tier) => ({ id: tier.id, label: tier.id, done: done(tier), entries: tier.sections.map((section) => ({ section, tier })) })),
+    order.filter((status) => of(status).length).map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
+  ];
+  // What each version stands on is the one before it.
+  const flow = tiers.map((t) => t.id).join('\n  |\n');
+  const tabs = [words['all.label'], words['state.label'], words['order.label']];
+  // What is released is folded at first, so that the page opens on the work under way.
+  const folded = () => new Set<string>([...tiers.filter((t) => t.released).map((t) => t.id), 'complete']);
+
+  let view = $state(0);
+  let closed = $state(folded());
+  let detail = $state<Entry | null>(null);
+  let body: HTMLDivElement;
+  let from: string | null = null;
+
+  const left = [{ label: fill(words['count.label'], { count: all.length }) }, { label: fill(words['part.label'], { percent: part(of('complete').length, all.length) }) }];
+  const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
 
   const plain = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const code = (s: string) => plain(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const key = (one: Entry) => `${one.tier.id}/${one.section.num}`;
 
-  // ── State ──
-  let screen = $state<'list' | 'detail'>('list');
-  let win = $state(0);
-  let cur = $state(0);
-  // What is released is folded at first, so that the page opens on the work under way.
-  const folded = () => new Set(tiers.filter(t => t.released).map(t => t.id));
-  let collapsed = $state(folded());
-  let detailSection = $state<Section | null>(null);
-  let detailTier = $state<Tier | null>(null);
-  let tick = $state(0);
-  let root: HTMLDivElement | undefined = $state();
-
-  const wins = [words['all.label'], words['state.label'], words['order.label']];
-
-  // What stands on what: each version is built on the one before it.
-  const flow = tiers.map((t, i) => (i ? '  |\n' : '') + `  ${t.id}`).join('\n');
-
-  let frameTabs = $derived(wins.map((w, i) => ({ title: w, active: win === i })));
-  let frameStatusLeft = $derived([
-    { label: fill(words['count.label'], { count: total }), accent: false },
-    { label: fill(words['part.label'], { percent: pctDone }), accent: false },
-  ]);
-  let frameStatusRight = $derived([
-    { label: 'ori-term', accent: true },
-    { label: words['page.heading'], accent: false },
-  ]);
-
-  function handleFrameTab(i: number) { switchWin(i); }
-
-  type NavItem =
-    | { type: 'tier'; tier: Tier }
-    | { type: 'section'; section: Section; tierId: string }
-    | { type: 'status-header'; status: Status; count: number };
-
-  let nav = $derived.by((): NavItem[] => {
-    if (win === 0) {
-      const items: NavItem[] = [];
-      for (const t of tiers) {
-        items.push({ type: 'tier', tier: t });
-        if (!collapsed.has(t.id)) for (const s of t.sections) items.push({ type: 'section', section: s, tierId: t.id });
-      }
-      return items;
-    }
-    if (win === 1) {
-      const items: NavItem[] = [];
-      for (const st of statusOrder) {
-        const secs = all.filter(s => s.status === st);
-        if (secs.length) {
-          items.push({ type: 'status-header', status: st, count: secs.length });
-          if (!collapsed.has(st)) for (const s of secs) {
-            const t = tiers.find(t => t.sections.includes(s))!;
-            items.push({ type: 'section', section: s, tierId: t.id });
-          }
-        }
-      }
-      return items;
-    }
-    return [];
-  });
-
-  function switchWin(i: number) {
-    win = i; cur = 0; collapsed = i === 0 ? folded() : new Set(); screen = 'list'; tick++;
+  function turn(to: number) {
+    view = to;
+    detail = null;
   }
 
-  function toggleCollapse(id: string) {
-    const n = new Set(collapsed);
-    n.has(id) ? n.delete(id) : n.add(id);
-    collapsed = n;
-    if (cur >= nav.length) cur = Math.max(0, nav.length - 1);
+  function toggle(id: string) {
+    const now = new Set(closed);
+    now.has(id) ? now.delete(id) : now.add(id);
+    closed = now;
   }
 
-  function openDetail(section: Section, tierId: string) {
-    detailSection = section;
-    detailTier = tiers.find(t => t.id === tierId) || null;
-    screen = 'detail';
+  async function open(one: Entry) {
+    from ??= key(one);
+    detail = one;
+    await tick();
+    body.querySelector<HTMLElement>('.back')?.focus();
   }
 
-  function closeDetail() {
-    screen = 'list';
-    detailSection = null;
-    detailTier = null;
+  async function back() {
+    const to = from;
+    detail = from = null;
+    await tick();
+    body.querySelector<HTMLElement>(`[data-key="${to}"]`)?.focus();
   }
 
-  function activate() {
-    const item = nav[cur];
-    if (!item) return;
-    if (item.type === 'tier') toggleCollapse(item.tier.id);
-    else if (item.type === 'status-header') toggleCollapse(item.status);
-    else openDetail(item.section, item.tierId);
+  async function go(id: string) {
+    turn(0);
+    if (closed.has(id)) toggle(id);
+    await tick();
+    const head = body.querySelector<HTMLElement>(`[data-key="${id}"]`);
+    head?.focus();
+    head?.scrollIntoView({ block: 'center' });
   }
 
-  function clickRow(i: number) { cur = i; activate(); }
-
-  function scrollToTier(id: string) {
-    if (win !== 0) switchWin(0);
-    const idx = nav.findIndex(n => n.type === 'tier' && n.tier.id === id);
-    if (idx >= 0) { cur = idx; scrollCur(); }
-  }
-
-  function scrollCur() {
-    requestAnimationFrame(() => {
-      root?.querySelector(`[data-nav="${cur}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'instant' as ScrollBehavior });
-    });
-  }
-
-  function handleKey(e: KeyboardEvent) {
+  // Arrows and the keys of vi step through the rows; everything can be reached with Tab too.
+  function step(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    if (screen === 'detail') {
-      if (e.key === 'Escape' || e.key === 'q' || e.key === 'Backspace') { e.preventDefault(); closeDetail(); }
-      return;
+    if (e.key === 'Escape' && detail) {
+      e.preventDefault();
+      return void back();
     }
-
-    switch (e.key) {
-      case 'j': case 'ArrowDown':
-        e.preventDefault(); cur = Math.min(cur + 1, nav.length - 1); scrollCur(); break;
-      case 'k': case 'ArrowUp':
-        e.preventDefault(); cur = Math.max(cur - 1, 0); scrollCur(); break;
-      case 'Enter': case ' ':
-        e.preventDefault(); activate(); break;
-      case 'h': case 'ArrowLeft': {
-        e.preventDefault();
-        const it = nav[cur];
-        if (it?.type === 'tier' && !collapsed.has(it.tier.id)) toggleCollapse(it.tier.id);
-        else if (it?.type === 'status-header' && !collapsed.has(it.status)) toggleCollapse(it.status);
-        break;
-      }
-      case 'l': case 'ArrowRight': {
-        e.preventDefault();
-        const it = nav[cur];
-        if (it?.type === 'tier' && collapsed.has(it.tier.id)) toggleCollapse(it.tier.id);
-        else if (it?.type === 'status-header' && collapsed.has(it.status)) toggleCollapse(it.status);
-        else if (it?.type === 'section') openDetail(it.section, it.tierId);
-        break;
-      }
-      case 'g': e.preventDefault(); cur = 0; scrollCur(); break;
-      case 'G': e.preventDefault(); cur = nav.length - 1; scrollCur(); break;
-      case '1': e.preventDefault(); switchWin(0); break;
-      case '2': e.preventDefault(); switchWin(1); break;
-      case '3': e.preventDefault(); switchWin(2); break;
-      case 'Escape': case 'q': break;
-    }
+    const by = ({ ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 } as Record<string, number>)[e.key];
+    if (!by) return;
+    const rows = [...body.querySelectorAll<HTMLElement>('[data-row]')];
+    const at = rows.indexOf(document.activeElement as HTMLElement);
+    if (at < 0) return;
+    e.preventDefault();
+    rows[Math.min(Math.max(at + by, 0), rows.length - 1)].focus();
   }
-
-  onMount(() => { root?.focus({ preventScroll: true }); });
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="roadmap-shell">
-<TermFrame tabs={frameTabs} statusLeft={frameStatusLeft} statusRight={frameStatusRight} ontabclick={handleFrameTab}>
-<div class="tui" bind:this={root} tabindex="0" onkeydown={handleKey}>
+{#snippet bar(some: number, whole: number)}
+  <span class="bar" aria-hidden="true"><i style="width: {part(some, whole)}%"></i></span>
+{/snippet}
 
-  {#if screen === 'detail' && detailSection && detailTier}
-    <!-- ═══ DETAIL SCREEN ═══ -->
-    <div class="detail-screen">
-      <div class="detail-header">
-        <button class="detail-back" onclick={closeDetail}><kbd>Esc</kbd> {words['back.label']}</button>
-        <span class="detail-title">{detailTier.id} / {detailSection.num}</span>
-      </div>
+{#snippet row(one: Entry, tail: string)}
+  <button type="button" class="row {one.section.status}" data-row data-key={key(one)} onclick={() => open(one)}>
+    <span class="mark" aria-hidden="true">{MARKS[one.section.status]}</span>
+    <span class="number" aria-hidden="true">{one.section.num}</span>
+    <span class="name">{@html code(one.section.text)}</span>
+    <span class="tail">{tail}</span>
+  </button>
+{/snippet}
 
-      <div class="detail-body">
-        <div class="detail-card">
-          <div class="dc-row">
-            <span class="dc-value bright">{@html code(detailSection.text)}</span>
-          </div>
-          <div class="dc-divider"></div>
-          <div class="dc-row">
-            <span class="dc-label">{words['states.label']}</span>
-            <span class="dc-value st-{detailSection.status}">{statusLabel(detailSection.status)}</span>
-          </div>
-          <div class="dc-divider"></div>
-          <div class="dc-row">
-            <span class="dc-label">{words['version.label']}</span>
-            <span class="dc-value">{detailTier.id}</span>
-          </div>
-          <div class="dc-divider"></div>
-          <div class="dc-row">
-            <span class="dc-label">{words['progress.label']}</span>
-            <span class="dc-value">
-              <span class="pbar pbar-wide"><span class="pbar-fill st-bg-{tierPct(detailTier) === 100 ? 'complete' : 'in-progress'}" style="width:{tierPct(detailTier)}%"></span></span>
-              {tierDone(detailTier)}/{detailTier.sections.length} ({tierPct(detailTier)}%)
-            </span>
-          </div>
-        </div>
-
-        <div class="detail-siblings">
-          <div class="ds-title">{fill(words['others.label'], { version: detailTier.id })}</div>
-          {#each detailTier.sections as s}
-            <!-- svelte-ignore a11y_no_static_element_interactions -->
-            <!-- svelte-ignore a11y_click_events_have_key_events -->
-            <div
-              class="ds-row st-{s.status}"
-              class:ds-current={s.num === detailSection.num}
-              onclick={() => { if (s.num !== detailSection!.num) openDetail(s, detailTier!.id); }}
-            >
-              <span class="ds-ic">{ic(s.status)}</span>
-              <span class="ds-num">{s.num}</span>
-              <span class="ds-name">{@html code(s.text)}</span>
-              <span class="ds-st">{statusLabel(s.status)}</span>
-            </div>
+<TermFrame tabs={tabs.map((title, i) => ({ title, active: view === i }))} statusLeft={left} statusRight={right} ontabclick={turn}>
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="body" bind:this={body} onkeydown={step}>
+    {#if detail}
+      <div class="detail">
+        <button type="button" class="back" onclick={back}><kbd>Esc</kbd> {words['back.label']}</button>
+        <p class="what">{@html code(detail.section.text)}</p>
+        <dl>
+          <dt>{words['states.label']}</dt>
+          <dd class={detail.section.status}><span class="mark" aria-hidden="true">{MARKS[detail.section.status]}</span> {names[detail.section.status]}</dd>
+          <dt>{words['version.label']}</dt>
+          <dd>{detail.tier.id}</dd>
+          <dt>{words['progress.label']}</dt>
+          <dd class="progress">{@render bar(done(detail.tier), detail.tier.sections.length)} {done(detail.tier)}/{detail.tier.sections.length}</dd>
+        </dl>
+        {#if detail.tier.sections.length > 1}
+          <h2>{fill(words['others.label'], { number: detail.tier.id })}</h2>
+          {#each detail.tier.sections.filter((s) => s !== detail!.section) as section}
+            {@render row({ section, tier: detail.tier }, names[section.status])}
           {/each}
-        </div>
+        {/if}
       </div>
-    </div>
+    {:else}
+      <div class="main">
+        {#if view === 2}
+          <pre>{flow}</pre>
+        {:else}
+          {#each views[view] as group (group.id)}
+            <h2>
+              <button type="button" class="head {group.status ?? ''}" data-row data-key={group.id} aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
+                <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
+                <span class="name">{group.label}</span>
+                {#if group.done !== undefined}
+                  {@render bar(group.done, group.entries.length)}
+                  <span class="count">{group.done}/{group.entries.length}</span>
+                {:else}
+                  <span class="count">{group.entries.length}</span>
+                {/if}
+              </button>
+            </h2>
+            {#if !closed.has(group.id)}
+              <div class="rows">
+                {#each group.entries as one}
+                  {@render row(one, view === 0 ? names[one.section.status] : one.tier.id)}
+                {/each}
+              </div>
+            {/if}
+          {/each}
+        {/if}
+      </div>
 
-  {:else}
-    <!-- ═══ LIST SCREENS ═══ -->
-    <div class="tui-content">
-      <!-- MAIN PANE (scrolls) -->
-      <!-- svelte-ignore a11y_click_events_have_key_events -->
-      <div class="pane pane-main">
-        <div class="pane-scroll" id="main-scroll">
-          {#key tick}
-          <div class="view-enter">
-
-          {#if win === 0}
-            {#each nav as item, i}
-              {#if item.type === 'tier'}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <div class="row tier-head" class:row-cur={cur === i} data-nav={i} onclick={() => clickRow(i)}>
-                  <span class="arrow">{collapsed.has(item.tier.id) ? '>' : 'v'}</span>
-                  <span class="cyan tier-label">{item.tier.id}</span>
-                  <span class="tier-bar"><span class="pbar pbar-tier"><span class="pbar-fill st-bg-{tierPct(item.tier) === 100 ? 'complete' : 'in-progress'}" style="width:{tierPct(item.tier)}%"></span></span></span>
-                  <span class="tier-frac">{tierDone(item.tier)}/{item.tier.sections.length}</span>
-                </div>
-              {:else if item.type === 'section'}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <div class="row sec-row st-{item.section.status}" class:row-cur={cur === i} data-nav={i} onclick={() => clickRow(i)}>
-                  <span class="s-ic">{ic(item.section.status)}</span>
-                  <span class="s-num">{item.section.num}</span>
-                  <span class="s-name">{@html code(item.section.text)}</span>
-                  <span class="s-st">{statusLabel(item.section.status)}</span>
-                </div>
-              {/if}
-            {/each}
-
-          {:else if win === 1}
-            {#each nav as item, i}
-              {#if item.type === 'status-header'}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <div class="row status-head st-{item.status}" class:row-cur={cur === i} data-nav={i} onclick={() => clickRow(i)}>
-                  <span class="arrow">{collapsed.has(item.status) ? '>' : 'v'}</span>
-                  <span class="sh-label">{statusLabel(item.status)}</span>
-                  <span class="sh-count">({item.count})</span>
-                </div>
-              {:else if item.type === 'section'}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <div class="row sec-row st-{item.section.status}" class:row-cur={cur === i} data-nav={i} onclick={() => clickRow(i)}>
-                  <span class="s-ic">{ic(item.section.status)}</span>
-                  <span class="s-num">{item.section.num}</span>
-                  <span class="s-name">{@html code(item.section.text)}</span>
-                  <span class="s-tier-tag">{item.tierId}</span>
-                </div>
-              {/if}
-            {/each}
-
-          {:else}
-            <pre class="dep-graph">{flow}</pre>
-          {/if}
-
+      <div class="side">
+        <h2>{words['states.label']}</h2>
+        {#each order as status}
+          <div class="line {status}">
+            <span class="mark" aria-hidden="true">{MARKS[status]}</span>
+            <span class="name">{names[status]}</span>
+            {@render bar(of(status).length, all.length)}
+            <span class="count">{of(status).length}</span>
           </div>
-          {/key}
-        </div>
+        {/each}
+        <h2>{words['versions.label']}</h2>
+        {#each shown as tier}
+          <button type="button" class="line" onclick={() => go(tier.id)}>
+            <span class="name">{tier.id}</span>
+            {@render bar(done(tier), tier.sections.length)}
+            <span class="count">{done(tier)}/{tier.sections.length}</span>
+          </button>
+        {/each}
       </div>
-
-      <!-- DIVIDER -->
-      <div class="div-v" aria-hidden="true"></div>
-
-      <!-- RIGHT SIDEBAR (static, no scroll) -->
-      <div class="sidebar">
-        <div class="side-panel">
-          <div class="sp-title">{words['states.label']}</div>
-          {#each statusOrder as st}
-            {@const c = counts[st] || 0}
-            {@const p = Math.round((c / total) * 100)}
-            <div class="sp-row st-{st}">
-              <span class="sp-ic">{ic(st)}</span>
-              <span class="sp-label">{statusLabel(st)}</span>
-              <span class="sp-ct">{c}</span>
-              <span class="pbar"><span class="pbar-fill st-bg-{st}" style="width:{p}%"></span></span>
-              <span class="sp-pct">{p}%</span>
-            </div>
-          {/each}
-        </div>
-
-        <div class="div-h" aria-hidden="true"></div>
-
-        <div class="side-panel">
-          <div class="sp-title">{words['versions.label']}</div>
-          {#each tiers as t}
-            {@const p = tierPct(t)}
-            <!-- svelte-ignore a11y_click_events_have_key_events -->
-            <!-- svelte-ignore a11y_no_static_element_interactions -->
-            <div class="tp-row" onclick={() => scrollToTier(t.id)}>
-              <span class="tp-id cyan">{t.id}</span>
-              <span class="pbar pbar-wide"><span class="pbar-fill st-bg-{p === 100 ? 'complete' : p > 0 ? 'in-progress' : 'not-started'}" style="width:{p}%"></span></span>
-              <span class="tp-pct">{p}%</span>
-              <span class="tp-ratio dim">{tierDone(t)}/{t.sections.length}</span>
-            </div>
-          {/each}
-        </div>
-      </div>
-    </div>
-  {/if}
-
-</div>
+    {/if}
+  </div>
 </TermFrame>
-</div>
 
 <style>
-  /* ── TUI Shell ─────────────────────────────────────── */
-  .roadmap-shell { width: 100%; height: 100%; }
-
-  .tui {
-    --navy-lt: rgba(255,255,255,0.02);
-    --border-color: #2a2a36;
-    --border-bright: #3a3a48;
-    --text: #d4d4dc;
-    --bright: #eeeeef;
-    --dim: #8a8aa0;
-    --cyan: #6d9be0;
-    --green: #4dba8a;
-    --yellow: #e0c454;
-    --red: #c87878;
-    --cursor-bg: rgba(255,255,255,0.03);
-
+  .body {
     display: flex;
-    flex-direction: column;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text);
-    outline: none;
+    font-size: 0.875rem;
   }
 
-  /* ── Layout ────────────────────────────────────────── */
-  .tui-content { display: flex; }
-  .pane-main { flex: 1; min-width: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
-  .pane-scroll { padding: 16px 20px; }
-  .pane-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
-  .pane-scroll::-webkit-scrollbar-thumb { background: var(--border-color); }
-  .pane-scroll::-webkit-scrollbar-track { background: transparent; }
-
-  .sidebar { flex: 0 0 300px; display: flex; flex-direction: column; }
-  .side-panel { padding: 16px 18px; }
-  .side-panel::-webkit-scrollbar { width: 4px; height: 4px; }
-  .side-panel::-webkit-scrollbar-thumb { background: var(--border-color); }
-  .side-panel::-webkit-scrollbar-track { background: transparent; }
-
-  .div-v { width: 1px; background: var(--border-color); flex-shrink: 0; display: none; }
-  .div-h { height: 1px; background: var(--border-color); flex-shrink: 0; }
-
-  /* ── Colors ────────────────────────────────────────── */
-  .cyan { color: var(--cyan); }
-  .green { color: var(--green); }
-  .bright { color: var(--bright); }
-  .dim { color: var(--dim); }
-
-  /* ── Rows ──────────────────────────────────────────── */
-  .row {
-    display: flex; align-items: baseline; gap: 8px;
-    padding: 3px 8px; cursor: pointer;
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
   }
-  .row:hover { background: var(--navy-lt); }
-  .row-cur { background: var(--cursor-bg) !important; }
-  .row-cur::before {
-    content: '>';
-    position: absolute;
-    left: 4px;
-    color: var(--cyan);
+
+  .side {
+    flex: 0 0 320px;
+    padding: 20px;
+    border-left: 1px solid var(--border);
+  }
+
+  button {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--bg-surface);
+  }
+
+  button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .main h2 {
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .head {
+    padding: 9px 8px;
     font-weight: 700;
+    color: var(--text-bright);
+    border-bottom: 1px solid var(--border);
   }
-  .row { position: relative; padding-left: 20px; }
 
-  /* ── Tier Header ───────────────────────────────────── */
-  .tier-head { border-bottom: 1px solid var(--border-color); margin-top: 6px; padding-bottom: 3px; }
-  .arrow { width: 12px; color: var(--dim); flex-shrink: 0; }
-  .tier-label { color: var(--dim); font-size: 0.85rem; letter-spacing: 0.06em; flex: 1; overflow: hidden; text-overflow: ellipsis; }
-  .tier-bar { flex-shrink: 0; }
-  .tier-frac { color: var(--dim); font-size: 0.85rem; min-width: 48px; text-align: right; }
+  .fold {
+    width: 1ch;
+    color: var(--accent);
+  }
 
-  /* ── Section Row ───────────────────────────────────── */
-  .s-ic { width: 14px; text-align: center; flex-shrink: 0; }
-  .s-num { color: var(--dim); min-width: 24px; flex-shrink: 0; font-size: 0.9rem; }
-  .s-name { flex: 1; min-width: 0; }
-  .s-st { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; min-width: 90px; text-align: right; flex-shrink: 0; }
-  .s-tier-tag { font-size: 0.8rem; min-width: 48px; text-align: right; flex-shrink: 0; color: var(--cyan); }
+  .rows {
+    padding: 6px 0 14px;
+  }
 
-  .st-complete .s-ic { color: var(--green); }
-  .st-complete .s-st { color: var(--green); }
-  .st-in-progress .s-ic, .st-in-progress .s-st, .st-in-progress .s-name { color: var(--yellow); }
-  .st-not-started .s-ic, .st-not-started .s-name, .st-not-started .s-st { color: var(--dim); }
+  .row {
+    padding: 5px 8px 5px 28px;
+  }
 
-  /* ── Status Header ─────────────────────────────────── */
-  .status-head { border-bottom: 1px solid var(--border-color); margin-top: 8px; padding-bottom: 3px; }
-  .sh-label { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; }
-  .sh-count { font-size: 0.85rem; color: var(--dim); }
-  .status-head.st-complete .sh-label { color: var(--green); }
-  .status-head.st-in-progress .sh-label { color: var(--yellow); }
-  .status-head.st-not-started .sh-label { color: var(--dim); }
-
-  /* ── Progress Bars ──────────────────────────────────── */
-  .pbar {
-    display: inline-block;
-    width: 100px;
-    height: 12px;
-    background: #1e1e28;
-    border: 1px solid var(--border-color);
-    vertical-align: middle;
-    overflow: hidden;
+  .mark {
+    width: 1ch;
     flex-shrink: 0;
   }
-  .pbar-wide { width: 120px; }
-  .pbar-tier { width: 100px; }
-  .pbar-fill { display: block; height: 100%; }
-  .st-bg-complete { background: var(--green); }
-  .st-bg-in-progress { background: var(--yellow); }
-  .st-bg-not-started { background: transparent; }
 
-  /* ── Order ─────────────────────────────────────────── */
-  .dep-graph { color: var(--dim); font-size: 0.95rem; line-height: 1.5; margin: 0; padding: 0; background: none; border: none; white-space: pre; }
-
-  /* ── Sidebar: Status Panel ─────────────────────────── */
-  .sp-title, .dc-label, .ds-title, .sh-label { text-transform: uppercase; }
-  .sp-title { color: var(--cyan); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
-  .sp-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; padding: 3px 0; }
-  .sp-ic { width: 12px; text-align: center; flex-shrink: 0; }
-  .sp-label { min-width: 90px; font-size: 0.85rem; }
-  .sp-ct { min-width: 18px; text-align: right; font-weight: 700; color: var(--bright); }
-  .sp-pct { min-width: 32px; text-align: right; font-size: 0.8rem; color: var(--dim); }
-
-  .sp-row.st-complete .sp-ic, .sp-row.st-complete .sp-label { color: var(--green); }
-  .sp-row.st-in-progress .sp-ic, .sp-row.st-in-progress .sp-label { color: var(--yellow); }
-  .sp-row.st-not-started .sp-ic, .sp-row.st-not-started .sp-label { color: var(--dim); }
-
-  /* ── Sidebar: Tier Panel ───────────────────────────── */
-  .tp-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; padding: 4px 6px; cursor: pointer; }
-  .tp-row:hover { background: var(--navy-lt); }
-  .tp-id { min-width: 48px; white-space: nowrap; font-weight: 700; font-size: 0.85rem; }
-  .tp-pct { min-width: 32px; text-align: right; font-size: 0.8rem; }
-  .tp-ratio { font-size: 0.75rem; min-width: 28px; text-align: right; }
-
-  /* ── View Transition ───────────────────────────────── */
-  .view-enter { animation: redraw 0.1s steps(3); }
-  @keyframes redraw { 0% { opacity: 0.15; } 100% { opacity: 1; } }
-
-
-  /* ── Detail Screen ─────────────────────────────────── */
-  .detail-screen { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 0; }
-  .detail-header {
-    display: flex; align-items: center; gap: 16px;
-    padding: 12px 20px; border-bottom: 1px solid var(--border-color);
-    border-left: 2px solid var(--border-bright);
-  }
-  .detail-back { color: var(--cyan); cursor: pointer; font: inherit; font-size: 0.85rem; background: none; border: 0; padding: 0; }
-  .detail-back:hover { color: var(--bright); }
-  .detail-title { color: var(--bright); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.05em; }
-
-  .detail-body { padding: 28px 32px; flex: 1; overflow-y: auto; border-left: 2px solid var(--border-bright); }
-
-  .detail-card { margin-bottom: 28px; border: 1px solid var(--border-color); background: var(--navy-panel); }
-  .dc-row { display: flex; gap: 16px; padding: 12px 20px; }
-  .dc-label { min-width: 140px; color: var(--cyan); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; flex-shrink: 0; }
-  .dc-value { font-size: 0.92rem; flex: 1; }
-  .dc-value.st-complete { color: var(--green); }
-  .dc-value.st-in-progress { color: var(--yellow); }
-  .dc-value.st-not-started { color: var(--dim); }
-  .dc-divider { border-bottom: 1px solid var(--border-color); }
-
-  .detail-siblings { border: 1px solid var(--border-color); background: var(--navy-panel); }
-  .ds-title { padding: 10px 20px; font-size: 0.82rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; border-bottom: 1px solid var(--border-color); }
-  .ds-row { display: flex; gap: 10px; padding: 6px 20px; cursor: pointer; font-size: 0.9rem; }
-  .ds-row:hover { background: var(--navy-lt); }
-  .ds-current { background: var(--cursor-bg) !important; }
-  .ds-ic { width: 14px; text-align: center; }
-  .ds-num { min-width: 24px; color: var(--dim); font-size: 0.85rem; }
-  .ds-name { flex: 1; }
-  .ds-st { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.06em; min-width: 90px; text-align: right; }
-  .ds-row.st-complete .ds-ic { color: var(--green); }
-  .ds-row.st-complete .ds-st { color: var(--green); }
-  .ds-row.st-in-progress .ds-ic, .ds-row.st-in-progress .ds-name, .ds-row.st-in-progress .ds-st { color: var(--yellow); }
-  .ds-row.st-not-started .ds-ic, .ds-row.st-not-started .ds-name, .ds-row.st-not-started .ds-st { color: var(--dim); }
-
-  /* ── Responsive ────────────────────────────────────── */
-
-  /* Narrow sidebar on medium screens */
-  @media (max-width: 1024px) {
-    .sidebar { flex: 0 0 260px; }
-    .pbar-wide { width: 90px; }
-    .sp-label { min-width: 70px; font-size: 0.8rem; }
+  .number,
+  .count,
+  .tail {
+    flex-shrink: 0;
+    color: var(--text-muted);
   }
 
-  /* Stack layout on tablets */
-  @media (max-width: 768px) {
-    .tui { font-size: 0.88rem; }
-    .tui-content { flex-direction: column; }
-    .div-v { width: auto; height: 1px; }
-    .sidebar { flex: 0 0 auto; max-height: 35vh; flex-direction: row; overflow: hidden; }
-    .side-panel { flex: 1; min-width: 0; overflow-x: auto; overflow-y: auto; }
-    .div-h { width: 1px; height: auto; }
-    .pane-main { border-left: none; border-top: 2px solid var(--border-bright); }
-    .bar-hints { display: none; }
-    .detail-body { padding: 20px; }
-    .dc-row { flex-direction: column; gap: 4px; padding: 10px 16px; }
-    .dc-label { min-width: 0; }
+  .count {
+    min-width: 6ch;
+    font-weight: 400;
+    text-align: right;
   }
 
-  /* Phone — hide sidebar entirely */
+  .tail {
+    font-size: var(--small);
+  }
+
+  /* One green for what is done, white for what is being worked on, and gray for the rest. */
+  .complete .mark { color: var(--accent); }
+  .in-progress .mark,
+  .in-progress .name,
+  .in-progress .tail { color: var(--text-bright); }
+  .not-started .mark { color: var(--text-muted); }
+
+  .bar {
+    flex: 0 0 96px;
+    align-self: center;
+    height: 10px;
+    background: var(--border);
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .side h2 {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    font-size: var(--note);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .side .line + h2 {
+    margin-top: 28px;
+  }
+
+  .line {
+    display: flex;
+    gap: 12px;
+    padding: 5px 0;
+  }
+
+  .in-progress .bar i { background: var(--text-bright); }
+  .not-started .bar i { background: var(--text-muted); }
+
+  pre {
+    padding: 8px;
+    font: inherit;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  .detail {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 24px 32px;
+  }
+
+  .back {
+    width: auto;
+    margin-left: -8px;
+    padding: 6px 8px;
+    color: var(--accent);
+  }
+
+  .what {
+    margin: 20px 0;
+    font-size: 1.125rem;
+    color: var(--text-bright);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 32px;
+    margin-bottom: 36px;
+  }
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  .progress {
+    display: flex;
+    gap: 12px;
+  }
+
+  .detail h2 {
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail .row {
+    padding-left: 0;
+  }
+
+  @media (max-width: 900px) {
+    /* The list has the same bars, so the side is left out where there is no room beside it. */
+    .side {
+      display: none;
+    }
+  }
+
   @media (max-width: 580px) {
-    .tui { font-size: 0.82rem; }
-    .sidebar { display: none; }
-    .div-v { display: none; }
-    .pane-main { border-left: 2px solid var(--border-bright); }
-    .s-st, .ds-st { display: none; }
-    .pane-scroll { padding: 12px 14px; }
-    .detail-body { padding: 16px; }
-    .detail-header { padding: 10px 14px; }
-    .ds-row { padding: 5px 14px; }
-    .bar { padding: 0 10px; font-size: 0.75rem; height: 28px; }
-    .bar-r { display: none; }
-  }
+    .main {
+      padding: 8px;
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .view-enter { animation: none; }
+    .row {
+      gap: 8px;
+      padding-left: 8px;
+    }
+
+    .row .number,
+    .row .tail {
+      display: none;
+    }
+
+    .detail {
+      padding: 12px 16px 24px;
+    }
   }
 </style>

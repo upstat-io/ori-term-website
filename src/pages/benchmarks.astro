@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.svelte';
-import Footer from '../components/Footer.svelte';
+import PageHead from '../components/PageHead.astro';
 import Bars from '../components/Bars.astro';
 import Rich from '../components/Rich.astro';
 import { machine, parts, provisional } from '../lib/benchmarks';
+import { words as common } from '../lib/common';
 import { texts } from '../lib/texts';
 import release from '../data/release.json';
 
@@ -12,28 +12,28 @@ const words = texts('benchmarks');
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <Nav client:load />
-
-  <main>
-    <header class="page-header">
-      <div class="container">
-        <h1>{words['page.heading']}</h1>
-        <p class="page-desc">{words['page.lead']}</p>
-        {release.measured !== release.version && <p class="page-desc"><strong>{words['as_of.text']}</strong></p>}
-        {provisional && <p class="page-desc"><strong>{words['provisional.text']}</strong></p>}
-        <p class="page-desc">{words['tie.text']}</p>
-      </div>
-    </header>
+  <PageHead title={words['page.heading']} lead={words['page.lead']}>
+    {release.measured !== release.version && <p><strong>{words['as_of.text']}</strong></p>}
+    {provisional && <p><strong>{words['provisional.text']}</strong></p>}
+    <p>{words['tie.text']}</p>
+    <nav class="contents" aria-label={common['contents.label']}>
+      <ul>
+        {[...parts.map(({ key }) => key), 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
+      </ul>
+    </nav>
+  </PageHead>
 
     {parts.map(({ key, metrics }) => (
       <section class="part" aria-labelledby={key}>
         <div class="container">
-          <h2 id={key} class="part-label">// {words[`${key}.heading`]}</h2>
-          <div class="tables">
+          <h2 id={key} >{words[`${key}.heading`]}</h2>
+          <div class:list={['tables', { many: metrics.length > 2 }]}>
             {metrics.map((m) => <Bars metric={m} full />)}
           </div>
-          <p><Rich text={words[`${key}_how.text`]} /></p>
-          <p><Rich text={words[`${key}_mind.text`]} /></p>
+          <div class="told">
+            <p><Rich text={words[`${key}_how.text`]} /></p>
+            <p><Rich text={words[`${key}_mind.text`]} /></p>
+          </div>
           <p class="date"><time datetime={metrics[0].date}>{metrics[0].date}</time></p>
         </div>
       </section>
@@ -41,7 +41,7 @@ const words = texts('benchmarks');
 
     <section class="part" aria-labelledby="machine">
       <div class="container">
-        <h2 id="machine" class="part-label">// {words['machine.heading']}</h2>
+        <h2 id="machine" >{words['machine.heading']}</h2>
         <dl>
           {Object.entries(machine).map(([key, one]) => (
             <div>
@@ -53,68 +53,79 @@ const words = texts('benchmarks');
         <p><Rich text={words['build.text']} /></p>
       </div>
     </section>
-  </main>
 
-  <Footer client:load />
 </Base>
 
 <style>
-  main {
-    padding-top: 56px;
+  .contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 28px;
+    list-style: none;
+    font-size: var(--copy);
   }
 
-  .page-header {
-    padding: 80px 0 64px;
-    border-bottom: var(--border-weight) solid var(--border);
-  }
-
-  .page-header h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    letter-spacing: 0.1em;
-    line-height: 1;
-  }
-
-  .page-desc {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 16px;
+  .contents a {
+    border-bottom: 1px solid var(--accent-dim);
   }
 
   .part {
-    padding: 64px 0;
+    padding: 56px 0;
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .part-label {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
-    margin-bottom: 32px;
-    font-weight: 400;
+  .part:last-child {
+    border-bottom: none;
+  }
+
+  h2 {
+    margin-bottom: 28px;
+    line-height: 1.3;
   }
 
   .tables {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
 
+  @media (min-width: 1100px) {
+    .tables.many {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 64px;
+      align-items: end;
+    }
+  }
+
+  .told {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px 64px;
+    margin-top: 32px;
+  }
+
   .part p {
-    margin-top: 24px;
-    max-width: 70ch;
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-size: 0.875rem;
     line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .part .date {
+    margin-top: 16px;
+    font-size: var(--note);
   }
 
   dl {
-    font-size: 0.85rem;
+    margin-bottom: 24px;
+    font-size: 0.875rem;
   }
 
   dl div {
     display: grid;
     grid-template-columns: minmax(110px, 200px) 1fr;
     gap: 16px;
-    padding: 12px 0;
+    padding: 9px 0;
     border-bottom: 1px solid var(--border);
   }
 

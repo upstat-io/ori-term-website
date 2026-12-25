@@ -1,29 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.svelte';
-import Footer from '../components/Footer.svelte';
+import PageHead from '../components/PageHead.astro';
 import Rich from '../components/Rich.astro';
-import DownloadButton from '../components/DownloadButton.astro';
 import release from '../data/release.json';
 import { base } from '../lib/base';
 import { texts } from '../lib/texts';
-
-interface File {
-  system: string;
-  label: string;
-  name: string;
-  url: string;
-  size: number;
-  sha256: string;
-  archive: boolean;
-}
+import { fill } from '../lib/texts-fill';
 
 const words = texts('install');
-const files = release.files as File[];
+const files = release.files;
 const size = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
 const systems = [
-  { system: 'windows', label: 'Windows', text: words['windows.text'] },
   { system: 'linux', label: 'Linux', text: words['linux.text'] },
+  { system: 'windows', label: 'Windows', text: words['windows.text'] },
   { system: 'macos', label: 'macOS', text: words['mac.text'] },
 ].map((one) => ({ ...one, files: files.filter((f) => f.system === one.system) }));
 /** What a system asks before it opens an app that is not signed. Each falls away by itself once ours is. */
@@ -31,242 +20,231 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <Nav client:load />
+  <PageHead title={words['page.heading']} lead={words['page.lead']} />
 
-  <main>
-    <header class="page-header" style="text-align:center">
-      <h1>{words['page.heading']}</h1>
-      <p class="page-desc">{words['page.lead']}</p>
-    </header>
-
-    <section class="downloads">
-      <div class="container">
-        <h2 class="section-label">// {files.length ? words['ready.heading'] : words['none.heading']}</h2>
-        <p class="section-desc">{files.length ? words['ready.text'] : words['none.text']}</p>
-        <div class="platform-grid">
-          {systems.map((one) => (
-            <div class="platform-block">
-              <h3>{one.label}</h3>
-              <p><Rich text={one.text} /></p>
-              <div>
-                {one.files.map((f) => (
-                  <Fragment>
-                  <DownloadButton href={f.url} label={f.archive ? words['archive.label'] : f.name} size={size(f.size)} />
-                  <p class="checksum">{words['checksum.label']} <code>{f.sha256}</code></p>
-                  </Fragment>
-                ))}
-              </div>
+  <section class="part">
+    <div class="container">
+      <h2 class="section-label">// {fill(words[files.length ? 'ready.heading' : 'none.heading'], release)}</h2>
+      <p class="intro">{fill(words[files.length ? 'ready.text' : 'none.text'], release)}</p>
+      <div class="cells systems">
+        {systems.map((one) => (
+          <div>
+            <h3 id={`for-${one.system}`}>{one.label}</h3>
+            <div class="files">
+              {one.files.map((f) => (
+                <div>
+                  <a class:list={['file', { main: !f.archive }]} href={f.url} download>
+                    <span aria-hidden="true">&#8595;</span>
+                    <span class="what">{f.archive ? words['archive.label'] : fill(words['front_ready.label'], { system: one.label })}</span>
+                    <span class="size">{size(f.size)}</span>
+                  </a>
+                  <p class="name"><code>{f.name}</code></p>
+                  <details>
+                    <summary>{words['checksum.label']}</summary>
+                    <code>{f.sha256}</code>
+                  </details>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        {files.length === 0 && <p class="releases-note"><a href={`${base}/changes.xml`}>{words['none.label']}</a></p>}
+            <p class="about"><Rich text={one.text} /></p>
+          </div>
+        ))}
+      </div>
+      {files.length === 0 && <p><a href={`${base}/changes.xml`}>{words['none.label']}</a></p>}
+    </div>
+  </section>
+
+  {(unsigned('windows') || unsigned('macos')) && (
+    <section class="part prose">
+      <div class="container two">
+        {unsigned('windows') && (
+          <div id="windows">
+            <h2>{words['win_first.heading']}</h2>
+            <p><Rich text={words['win_first.text']} /></p>
+            <p><Rich text={words['win_edge.text']} /></p>
+            <p><Rich text={words['win_blue.text']} /></p>
+            <ol>{words['win_first.point'].split('\n').map((step) => <li><Rich text={step} /></li>)}</ol>
+            <p><Rich text={words['win_other.text']} /></p>
+          </div>
+        )}
+        {unsigned('macos') && (
+          <div id="macos">
+            <h2>{words['mac_first.heading']}</h2>
+            <p><Rich text={words['mac_first.text']} /></p>
+            <ol>{words['mac_first.point'].split('\n').map((step) => <li><Rich text={step} /></li>)}</ol>
+            <p><Rich text={words['mac_other.text']} /></p>
+            <p><a href="https://support.apple.com/guide/mac-help/mh40616/mac">{words['mac_guide.label']}</a></p>
+          </div>
+        )}
       </div>
     </section>
+  )}
 
-    {unsigned('windows') && (
-      <section class="from-source" id="windows">
-        <div class="container">
-          <h2 class="section-label">// {words['win_first.heading']}</h2>
-          <p class="source-note"><Rich text={words['win_first.text']} /></p>
-          <p class="source-note"><Rich text={words['win_edge.text']} /></p>
-          <p class="source-note"><Rich text={words['win_blue.text']} /></p>
-          <ol class="source-note">{words['win_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
-          <p class="source-note"><Rich text={words['win_other.text']} /></p>
+  <section class="part prose">
+    <div class="container three">
+      {release.by_hand && (
+        <div id="updates">
+          <h2>{words['by_hand.heading']}</h2>
+          <p><Rich text={words['by_hand.text']} /></p>
+          <p><a href={`${base}/docs/installation`}>{words['by_hand.label']}</a></p>
+          <p><a href={`${base}/changes.xml`}>{words['by_hand_feed.label']}</a></p>
         </div>
-      </section>
-    )}
-
-    {unsigned('macos') && (
-      <section class="from-source" id="macos">
-        <div class="container">
-          <h2 class="section-label">// {words['mac_first.heading']}</h2>
-          <p class="source-note"><Rich text={words['mac_first.text']} /></p>
-          <ol class="source-note">{words['mac_first.point'].split('\n').map((step) => <li>{step}</li>)}</ol>
-          <p class="source-note"><Rich text={words['mac_other.text']} /></p>
-          <p class="source-note"><a href="https://support.apple.com/guide/mac-help/mh40616/mac">{words['mac_guide.label']}</a></p>
-        </div>
-      </section>
-    )}
-
-    {release.by_hand && (
-      <section class="from-source" id="updates">
-        <div class="container">
-          <h2 class="section-label">// {words['by_hand.heading']}</h2>
-          <p class="source-note">{words['by_hand.text']}</p>
-          <p class="source-note"><a href={`${base}/docs/installation`}>{words['by_hand.label']}</a></p>
-          <p class="source-note"><a href={`${base}/changes.xml`}>{words['by_hand_feed.label']}</a></p>
-        </div>
-      </section>
-    )}
-
-    <section class="from-source" id="source">
-      <div class="container">
-        <h2 class="section-label">// {words['source.heading']}</h2>
-        <p class="source-note">{words['source.text']}</p>
-        <p class="source-note"><a href="https://github.com/upstat-io/ori-term">{words['source.label']}</a></p>
+      )}
+      <div id="source">
+        <h2>{words['source.heading']}</h2>
+        <p><Rich text={words['source.text']} /></p>
+        <p><a href="https://github.com/upstat-io/ori-term">{words['source.label']}</a></p>
       </div>
-    </section>
-
-    <section class="from-source" id="earlier">
-      <div class="container">
-        <h2 class="section-label">// {words['earlier.heading']}</h2>
-        <p class="source-note">{words['earlier.text']}</p>
-        <p class="source-note"><a href="https://github.com/upstat-io/ori-term/releases">{words['earlier.label']}</a></p>
+      <div id="earlier">
+        <h2>{words['earlier.heading']}</h2>
+        <p><Rich text={words['earlier.text']} /></p>
+        <p><a href="https://github.com/upstat-io/ori-term/releases">{words['earlier.label']}</a></p>
       </div>
-    </section>
-  </main>
-
-  <Footer client:load />
+    </div>
+  </section>
 </Base>
 
 <style>
-  main {
-    padding-top: 56px;
-  }
-
-  .page-header {
-    padding: 80px 0 64px;
+  .part {
+    padding: 56px 0;
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .page-header h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    letter-spacing: 0.1em;
-    line-height: 1;
+  .part:last-child {
+    border-bottom: none;
   }
 
-  .page-desc {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 16px;
-    max-width: 40ch;
-    margin-left: auto;
-    margin-right: auto;
+  .part h2 {
+    margin-bottom: 20px;
   }
 
-  .downloads {
-    padding: 80px 0;
-    border-bottom: var(--border-weight) solid var(--border);
+  .intro {
+    margin-bottom: 28px;
   }
 
-  .section-label {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.2em;
-    margin-bottom: 32px;
-    font-weight: 400;
-    text-transform: uppercase;
-  }
-
-  .section-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-bottom: 32px;
-    line-height: 1.6;
-  }
-
-  .section-desc a {
-    color: var(--text-bright);
-  }
-
-  .platform-grid {
-    display: grid;
+  .systems {
     grid-template-columns: repeat(3, 1fr);
-    gap: 0;
   }
 
-  .platform-block {
-    border: var(--border-weight) solid var(--border);
-    padding: 32px 24px;
-    /* Heading, text and buttons of all three stand on the same lines. */
+  /* Heading, files and text of all three stand on the same lines. */
+  .systems > div {
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 3;
-    /* A checksum is one long word, which would push the column wider than its share. */
+    gap: 20px;
+    padding: 28px 24px;
+  }
+
+  .files {
+    display: grid;
+    align-content: start;
+    gap: 24px;
     min-width: 0;
   }
 
-  .platform-block h3 {
-    font-size: 1rem;
+  .files > div {
+    min-width: 0;
+  }
+
+  .file {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 16px;
+    font-size: var(--copy);
     color: var(--text-bright);
-    margin-bottom: 12px;
-    letter-spacing: 0.1em;
+    border: var(--border-weight) solid var(--border-strong);
   }
 
-  .platform-block p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.7;
+  .file:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
-  .platform-block .checksum {
+  .file.main {
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .file.main:hover {
+    background: var(--text-bright);
+    border-color: var(--text-bright);
+  }
+
+  .what {
+    flex: 1;
+  }
+
+  .size {
+    font-size: var(--note);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .name,
+  details {
     margin-top: 8px;
-    font-size: 0.75rem;
+    font-size: var(--small);
+    line-height: 1.5;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
   }
 
-  .platform-block code {
+  .systems code {
     font-family: var(--font-mono);
-    font-size: 0.85em;
-    background: var(--bg-surface);
-    padding: 2px 6px;
-    border: 1px solid var(--border);
+  }
+
+  summary {
+    width: max-content;
+    cursor: pointer;
+  }
+
+  summary:hover {
+    color: var(--accent);
+  }
+
+  .about {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .about :global(code) {
     color: var(--text-bright);
     overflow-wrap: anywhere;
   }
 
-  .releases-note {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-top: 32px;
+  .two,
+  .three {
+    display: grid;
+    gap: 48px 64px;
   }
 
-  .releases-note a {
-    color: var(--text-bright);
+  .two {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
 
-  .from-source {
-    padding: 64px 0;
+  .three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 48px;
   }
 
-  .source-note {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-    line-height: 1.6;
+  .three h2,
+  .two h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
   }
 
-  ol.source-note {
-    max-width: 65ch;
-    padding-left: 3ch;
+  .prose p,
+  .prose li {
+    font-size: var(--copy);
   }
 
-  .source-note a {
-    color: var(--text-bright);
-  }
-
-  .source-note code {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    background: var(--bg-surface);
-    padding: 2px 6px;
-    border: 1px solid var(--border);
-    color: var(--text-bright);
-  }
-
-  pre {
-    background: var(--bg-raised);
-    border: var(--border-weight) solid var(--border);
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    overflow-x: auto;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--text);
-  }
-
-  @media (max-width: 768px) {
-    .platform-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 960px) {
+    .systems {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
