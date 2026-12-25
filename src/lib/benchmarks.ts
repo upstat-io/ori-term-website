@@ -22,7 +22,6 @@ export interface Metric {
   better: string;
   rounds: number;
   date: string;
-  script: string;
   /** Nobody has checked yet that this way of measuring finds what is there and nothing else. */
   unproved?: boolean;
   results: Result[];
@@ -44,6 +43,8 @@ const PARTS: Record<string, string[]> = {
   launch: ['launch', 'launch-answer'],
   lag: ['lag'],
   output: ['output-ascii_lines', 'output-unicode', 'output-true_colour', 'output-cursor_motion', 'output-scroll_region'],
+  vtebench: ['cursor_motion', 'dense_cells', 'light_cells', 'medium_cells', 'sync_medium_cells', 'unicode', 'scrolling', 'scrolling_fullscreen', 'scrolling_top_region', 'scrolling_top_small_region', 'scrolling_bottom_region', 'scrolling_bottom_small_region'].map((load) => `vtebench-${load}`),
+  kitten: ['ascii', 'unicode', 'csi', 'long_escape_codes'].map((load) => `kitten-${load}`),
   rest: ['rest-cpu', 'rest-wakeups', 'aside-cpu', 'aside-wakeups'],
   memory: ['memory-start', 'memory-history'],
 };

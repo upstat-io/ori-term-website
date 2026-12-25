@@ -20,7 +20,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
 ---
 
 <table class:list={['bars', { full }]}>
-  <caption>{words[`${metric.id.replace('_', '-')}.caption`]}
+  <caption>{words[`${metric.id.replaceAll('_', '-')}.caption`]}
     {full && (
       <strong>
         {fill(words['place.text'], { place, count })}

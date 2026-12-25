@@ -9,76 +9,278 @@
  },
  "metrics": [
   {
+   "id": "memory-start",
+   "unit": "MB",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, history of 10,000 lines, 100x45 cells",
+   "how": "what would be free again without the terminal, with one window and once it has come to rest: the memory that its processes alone have written to, and the pictures of its window whole, whether they lie in shared memory (both in held) or with the graphics driver (gpu). On this machine the driver has no memory of its own but takes the machine's. The shell is not counted. rss is what most system monitors show",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 6.9,
+     "low": 6.89,
+     "high": 6.93,
+     "rounds": 9,
+     "held": 6.9,
+     "gpu": 0.0,
+     "rss": 18.56,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 9.78,
+     "low": 9.76,
+     "high": 9.8,
+     "rounds": 9,
+     "held": 9.78,
+     "gpu": 0.0,
+     "rss": 63.6,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 40.92,
+     "low": 40.78,
+     "high": 40.95,
+     "rounds": 9,
+     "held": 19.27,
+     "gpu": 21.65,
+     "rss": 85.64,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 43.06,
+     "low": 42.91,
+     "high": 47.27,
+     "rounds": 9,
+     "held": 19.67,
+     "gpu": 23.37,
+     "rss": 75.15,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 51.36,
+     "low": 51.32,
+     "high": 57.68,
+     "rounds": 9,
+     "held": 25.77,
+     "gpu": 25.57,
+     "rss": 108.38,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 76.79,
+     "low": 76.53,
+     "high": 77.17,
+     "rounds": 9,
+     "held": 61.86,
+     "gpu": 14.93,
+     "rss": 160.45,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 108.01,
+     "low": 106.95,
+     "high": 118.07,
+     "rounds": 9,
+     "held": 57.02,
+     "gpu": 50.56,
+     "rss": 116.25,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "memory-history",
+   "unit": "MB",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, history of 10,000 lines, 100x45 cells",
+   "how": "the same after 10,000 lines of plain text, 6 to 98 columns long, have gone through; every terminal is set to keep 10,000",
+   "results": [
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 18.7,
+     "low": 18.65,
+     "high": 18.81,
+     "rounds": 9,
+     "held": 18.7,
+     "gpu": 0.0,
+     "rss": 72.54,
+     "added": 8.91,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 19.39,
+     "low": 19.37,
+     "high": 19.42,
+     "rounds": 9,
+     "held": 19.39,
+     "gpu": 0.0,
+     "rss": 31.04,
+     "added": 12.49,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 46.84,
+     "low": 46.81,
+     "high": 46.86,
+     "rounds": 9,
+     "held": 21.04,
+     "gpu": 25.8,
+     "rss": 87.61,
+     "added": 5.91,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 72.9,
+     "low": 70.72,
+     "high": 73.02,
+     "rounds": 9,
+     "held": 44.24,
+     "gpu": 28.72,
+     "rss": 99.73,
+     "added": 29.88,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 77.19,
+     "low": 72.29,
+     "high": 84.2,
+     "rounds": 9,
+     "held": 32.58,
+     "gpu": 44.6,
+     "rss": 115.45,
+     "added": 21.82,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 108.74,
+     "low": 107.63,
+     "high": 110.7,
+     "rounds": 9,
+     "held": 57.92,
+     "gpu": 50.56,
+     "rss": 117.35,
+     "added": 0.73,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 111.08,
+     "low": 110.74,
+     "high": 111.39,
+     "rounds": 9,
+     "held": 96.08,
+     "gpu": 14.93,
+     "rss": 194.67,
+     "added": 34.22,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
    "id": "output-ascii_lines",
    "unit": "ms",
    "better": "lower",
    "statistic": "median",
    "rounds": 9,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "until the terminal has taken in 32 MB of the load ascii_lines, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 110.75,
+     "low": 97.29,
+     "high": 136.54,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 135.38,
-     "low": 121.78,
-     "high": 152.7,
+     "value": 137.0,
+     "low": 127.92,
+     "high": 162.94,
      "rounds": 9,
      "tie": true
     },
     {
-     "name": "ori-term",
-     "version": "0.8.0",
-     "value": 164.67,
-     "low": 151.13,
-     "high": 173.57,
-     "rounds": 9,
-     "commit": "a866203"
-    },
-    {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 194.72,
-     "low": 179.03,
-     "high": 210.63,
+     "value": 206.03,
+     "low": 174.61,
+     "high": 230.49,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "foot",
      "version": "1.27.0",
-     "value": 264.05,
-     "low": 254.97,
-     "high": 282.44,
+     "value": 265.31,
+     "low": 255.7,
+     "high": 296.41,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 394.77,
-     "low": 369.88,
-     "high": 404.15,
+     "value": 389.71,
+     "low": 364.23,
+     "high": 397.41,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 450.34,
-     "low": 445.72,
-     "high": 472.08,
+     "value": 448.91,
+     "low": 439.56,
+     "high": 464.04,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 1789.39,
-     "low": 1763.69,
-     "high": 1886.05,
+     "value": 1794.0,
+     "low": 1746.57,
+     "high": 1861.66,
      "rounds": 9,
      "tie": false
     }
@@ -92,71 +294,70 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 9,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "until the terminal has taken in 32 MB of the load unicode, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 198.59,
+     "low": 187.16,
+     "high": 229.12,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 233.94,
-     "low": 216.92,
-     "high": 244.37,
+     "value": 233.35,
+     "low": 221.35,
+     "high": 258.13,
      "rounds": 9,
-     "tie": false
+     "tie": true
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 391.6,
-     "low": 367.82,
-     "high": 394.42,
+     "value": 390.13,
+     "low": 379.2,
+     "high": 395.71,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 412.14,
-     "low": 396.15,
-     "high": 425.15,
+     "value": 401.92,
+     "low": 398.06,
+     "high": 436.06,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "foot",
      "version": "1.27.0",
-     "value": 414.82,
-     "low": 406.76,
-     "high": 425.5,
+     "value": 408.82,
+     "low": 399.57,
+     "high": 431.91,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 480.12,
-     "low": 464.05,
-     "high": 515.1,
+     "value": 473.06,
+     "low": 456.65,
+     "high": 497.63,
      "rounds": 9,
      "tie": false
     },
     {
-     "name": "ori-term",
-     "version": "0.8.0",
-     "value": 542.45,
-     "low": 526.55,
-     "high": 567.24,
-     "rounds": 9,
-     "commit": "a866203"
-    },
-    {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 1510.92,
-     "low": 1356.17,
-     "high": 1575.76,
+     "value": 1521.74,
+     "low": 1349.34,
+     "high": 1670.07,
      "rounds": 9,
      "tie": false
     }
@@ -170,71 +371,70 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 9,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "until the terminal has taken in 32 MB of the load true_colour, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 166.11,
+     "low": 147.32,
+     "high": 175.64,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
      "name": "foot",
      "version": "1.27.0",
-     "value": 188.13,
-     "low": 182.35,
-     "high": 196.15,
+     "value": 184.65,
+     "low": 179.85,
+     "high": 192.69,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 249.41,
-     "low": 241.95,
-     "high": 270.29,
+     "value": 250.9,
+     "low": 236.19,
+     "high": 260.4,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 304.31,
-     "low": 282.45,
-     "high": 308.85,
+     "value": 296.48,
+     "low": 283.36,
+     "high": 301.51,
      "rounds": 9,
-     "tie": true
-    },
-    {
-     "name": "ori-term",
-     "version": "0.8.0",
-     "value": 305.98,
-     "low": 287.66,
-     "high": 335.25,
-     "rounds": 9,
-     "commit": "a866203"
+     "tie": false
     },
     {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 351.3,
-     "low": 306.43,
-     "high": 413.31,
+     "value": 351.64,
+     "low": 307.38,
+     "high": 364.99,
      "rounds": 9,
-     "tie": true
+     "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 367.34,
-     "low": 359.74,
-     "high": 388.12,
+     "value": 362.9,
+     "low": 349.03,
+     "high": 374.65,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 1036.6,
-     "low": 1019.09,
-     "high": 1080.17,
+     "value": 1028.1,
+     "low": 977.51,
+     "high": 1066.94,
      "rounds": 9,
      "tie": false
     }
@@ -248,71 +448,70 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 9,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "until the terminal has taken in 32 MB of the load cursor_motion, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 174.26,
+     "low": 162.1,
+     "high": 182.26,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
      "name": "foot",
      "version": "1.27.0",
-     "value": 180.21,
-     "low": 172.64,
-     "high": 198.64,
+     "value": 177.98,
+     "low": 166.88,
+     "high": 180.35,
      "rounds": 9,
-     "tie": false
+     "tie": true
     },
     {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 240.1,
-     "low": 233.93,
-     "high": 247.8,
+     "value": 235.69,
+     "low": 224.32,
+     "high": 241.59,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 260.58,
-     "low": 249.64,
-     "high": 272.45,
+     "value": 259.5,
+     "low": 245.28,
+     "high": 265.32,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 268.17,
-     "low": 254.84,
-     "high": 289.46,
+     "value": 261.44,
+     "low": 247.67,
+     "high": 275.33,
      "rounds": 9,
-     "tie": true
-    },
-    {
-     "name": "ori-term",
-     "version": "0.8.0",
-     "value": 305.95,
-     "low": 287.27,
-     "high": 328.51,
-     "rounds": 9,
-     "commit": "a866203"
+     "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 506.1,
-     "low": 501.49,
-     "high": 522.7,
+     "value": 504.22,
+     "low": 497.82,
+     "high": 516.51,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 818.86,
-     "low": 798.26,
-     "high": 851.33,
+     "value": 814.63,
+     "low": 784.78,
+     "high": 834.69,
      "rounds": 9,
      "tie": false
     }
@@ -326,71 +525,70 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 9,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "until the terminal has taken in 32 MB of the load scroll_region, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 176.29,
+     "low": 160.97,
+     "high": 185.48,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 214.21,
-     "low": 205.68,
-     "high": 225.97,
+     "value": 211.54,
+     "low": 197.3,
+     "high": 213.82,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "foot",
      "version": "1.27.0",
-     "value": 254.55,
-     "low": 245.95,
-     "high": 263.55,
+     "value": 258.76,
+     "low": 235.74,
+     "high": 295.94,
      "rounds": 9,
      "tie": false
     },
     {
-     "name": "ori-term",
-     "version": "0.8.0",
-     "value": 307.7,
-     "low": 291.86,
-     "high": 326.51,
-     "rounds": 9,
-     "commit": "a866203"
-    },
-    {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 424.61,
-     "low": 409.46,
-     "high": 443.85,
+     "value": 419.03,
+     "low": 400.79,
+     "high": 424.06,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 495.22,
-     "low": 485.55,
-     "high": 503.0,
+     "value": 490.41,
+     "low": 484.05,
+     "high": 503.58,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 556.92,
-     "low": 540.6,
-     "high": 577.98,
+     "value": 554.96,
+     "low": 541.91,
+     "high": 558.15,
      "rounds": 9,
      "tie": false
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 1335.4,
-     "low": 1273.73,
-     "high": 1686.28,
+     "value": 1309.43,
+     "low": 1239.07,
+     "high": 1731.38,
      "rounds": 9,
      "tie": false
     }
@@ -404,75 +602,70 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 15,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
    "how": "from starting the program until the desktop has its window with a first picture. That picture may still be empty, and drawn before the graphics driver is loaded, as ours is",
    "results": [
     {
      "name": "ori-term",
-     "version": "0.8.0",
-     "value": 17.46,
-     "low": 16.23,
-     "high": 21.69,
+     "version": "0.9.1",
+     "value": 19.18,
+     "low": 16.82,
+     "high": 22.76,
      "rounds": 15,
-     "commit": "a866203"
+     "commit": "87a51dc"
     },
     {
      "name": "foot",
      "version": "1.27.0",
-     "value": 29.82,
-     "low": 27.93,
-     "high": 36.25,
+     "value": 30.89,
+     "low": 28.39,
+     "high": 37.02,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 83.58,
-     "low": 82.67,
-     "high": 97.46,
+     "value": 83.99,
+     "low": 82.84,
+     "high": 88.99,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 99.0,
-     "low": 96.66,
-     "high": 105.81,
+     "value": 97.29,
+     "low": 95.82,
+     "high": 108.46,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 127.21,
-     "low": 125.0,
-     "high": 131.17,
+     "value": 128.72,
+     "low": 126.15,
+     "high": 135.45,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 232.27,
-     "low": 190.97,
-     "high": 297.44,
+     "value": 217.1,
+     "low": 150.44,
+     "high": 302.61,
      "rounds": 15,
-     "tie": false,
-     "also": {
-      "value": 156,
-      "rounds": 9
-     }
+     "tie": false
     },
     {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 313.94,
-     "low": 309.29,
-     "high": 324.3,
+     "value": 311.23,
+     "low": 307.35,
+     "high": 317.29,
      "rounds": 15,
      "tie": false
     }
@@ -486,72 +679,1457 @@
    "better": "lower",
    "statistic": "median",
    "rounds": 15,
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "settings": "default, 100x45 cells",
-   "script": "tools/ori-bench/compare.py",
-   "how": "from starting the program until a program inside it had an answer from the terminal: it is up and working then, whether or not that was drawn. The program inside is Python, whose own start of some 20 ms is in every figure",
+   "how": "from starting the program until a program inside it had an answer from the terminal: it is up and working then, whether or not that was drawn. The program inside is Python, whose own start is in every figure",
    "results": [
     {
      "name": "foot",
      "version": "1.27.0",
-     "value": 57.77,
-     "low": 55.89,
-     "high": 63.84,
+     "value": 39.72,
+     "low": 33.96,
+     "high": 47.26,
      "rounds": 15,
      "tie": true
     },
     {
      "name": "ori-term",
-     "version": "0.8.0",
-     "value": 62.1,
-     "low": 55.67,
-     "high": 73.73,
+     "version": "0.9.1",
+     "value": 40.75,
+     "low": 37.88,
+     "high": 44.18,
      "rounds": 15,
-     "commit": "a866203"
+     "commit": "87a51dc"
     },
     {
      "name": "WezTerm",
      "version": "20261223-231546-5bd1a6af",
-     "value": 78.47,
-     "low": 76.05,
-     "high": 89.84,
+     "value": 57.76,
+     "low": 56.92,
+     "high": 66.64,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "Alacritty",
      "version": "0.17.0",
-     "value": 113.33,
-     "low": 111.21,
-     "high": 124.96,
+     "value": 85.9,
+     "low": 84.45,
+     "high": 90.55,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "kitty",
      "version": "0.47.1",
-     "value": 215.31,
-     "low": 211.57,
-     "high": 227.29,
+     "value": 199.63,
+     "low": 194.15,
+     "high": 205.85,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "Rio",
      "version": "0.5.32",
-     "value": 265.28,
-     "low": 218.04,
-     "high": 322.74,
+     "value": 224.57,
+     "low": 159.39,
+     "high": 310.76,
      "rounds": 15,
      "tie": false
     },
     {
      "name": "Ghostty",
      "version": "1.4.0",
-     "value": 394.04,
-     "low": 387.95,
-     "high": 407.16,
+     "value": 366.78,
+     "low": 362.08,
+     "high": 380.05,
      "rounds": 15,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "rest-cpu",
+   "unit": "ms a minute",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "processor time of all processes of the terminal in 20 seconds, taken as a minute, from 10 seconds after its start or later, with one active window and nothing going on, the cursor blinking or not as each has it by default. What the desktop does to show it is not in it",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "tie": true
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "tie": true
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 0.72,
+     "low": 0.65,
+     "high": 0.92,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 13.31,
+     "low": 12.38,
+     "high": 15.63,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 95.12,
+     "low": 93.09,
+     "high": 95.42,
+     "rounds": 3,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "rest-wakeups",
+   "unit": "a second",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "how often a thread of the terminal was woken in the same 20 seconds",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "tie": true
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 3,
+     "tie": true
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.05,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 2.75,
+     "low": 2.4,
+     "high": 2.75,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 16.63,
+     "low": 16.58,
+     "high": 16.63,
+     "rounds": 3,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "kitten-ascii",
+   "unit": "MB/s",
+   "better": "higher",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "kitty's own benchmark, kitten __benchmark__ --render --repetitions=20 ascii, run inside each terminal. It too stops at the answer to a question sent after the output",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 246.8,
+     "low": 242.5,
+     "high": 257.0,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 214.0,
+     "low": 200.9,
+     "high": 225.8,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 187.9,
+     "low": 164.9,
+     "high": 199.0,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 119.0,
+     "low": 114.6,
+     "high": 120.8,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 97.4,
+     "low": 96.7,
+     "high": 97.8,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 87.0,
+     "low": 79.8,
+     "high": 88.5,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 14.0,
+     "low": 13.9,
+     "high": 14.9,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "kitten-unicode",
+   "unit": "MB/s",
+   "better": "higher",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "kitty's own benchmark, kitten __benchmark__ --render --repetitions=20 unicode, run inside each terminal. It too stops at the answer to a question sent after the output",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 269.3,
+     "low": 239.1,
+     "high": 296.6,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 173.1,
+     "low": 159.8,
+     "high": 178.3,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 107.7,
+     "low": 97.2,
+     "high": 110.1,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 75.7,
+     "low": 70.6,
+     "high": 78.0,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 73.8,
+     "low": 71.5,
+     "high": 76.1,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 67.5,
+     "low": 66.7,
+     "high": 68.3,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 27.4,
+     "low": 25.9,
+     "high": 28.2,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "kitten-csi",
+   "unit": "MB/s",
+   "better": "higher",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "kitty's own benchmark, kitten __benchmark__ --render --repetitions=20 csi, run inside each terminal. It too stops at the answer to a question sent after the output",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 124.9,
+     "low": 120.6,
+     "high": 129.8,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 88.5,
+     "low": 76.4,
+     "high": 90.7,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 47.7,
+     "low": 46.5,
+     "high": 49.0,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 45.6,
+     "low": 45.3,
+     "high": 46.3,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 44.4,
+     "low": 42.9,
+     "high": 45.1,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 40.6,
+     "low": 38.9,
+     "high": 40.8,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 10.8,
+     "low": 10.6,
+     "high": 10.9,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "kitten-long_escape_codes",
+   "unit": "MB/s",
+   "better": "higher",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "kitty's own benchmark, kitten __benchmark__ --render --repetitions=20 long_escape_codes, run inside each terminal. It too stops at the answer to a question sent after the output",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 505.6,
+     "low": 400.9,
+     "high": 538.6,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 416.0,
+     "low": 395.4,
+     "high": 435.0,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 329.7,
+     "low": 327.7,
+     "high": 330.3,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 272.7,
+     "low": 258.6,
+     "high": 283.5,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 252.8,
+     "low": 191.5,
+     "high": 284.2,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 136.5,
+     "low": 125.0,
+     "high": 145.7,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 116.6,
+     "low": 105.8,
+     "high": 143.9,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-cursor_motion",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load cursor_motion. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 26.79,
+     "low": 25.67,
+     "high": 28.4,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 28.15,
+     "low": 25.79,
+     "high": 37.63,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 32.87,
+     "low": 27.06,
+     "high": 35.06,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 37.61,
+     "low": 35.81,
+     "high": 43.12,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 40.1,
+     "low": 39.76,
+     "high": 48.36,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 75.04,
+     "low": 73.74,
+     "high": 77.33,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 127.94,
+     "low": 123.38,
+     "high": 140.87,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-dense_cells",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load dense_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 29.29,
+     "low": 26.95,
+     "high": 37.34,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 42.2,
+     "low": 38.23,
+     "high": 45.52,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 44.48,
+     "low": 41.46,
+     "high": 45.87,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 45.95,
+     "low": 39.02,
+     "high": 49.75,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 45.99,
+     "low": 39.9,
+     "high": 47.65,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 74.37,
+     "low": 74.01,
+     "high": 75.91,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 183.69,
+     "low": 164.44,
+     "high": 200.12,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-light_cells",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load light_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 7.98,
+     "low": 6.65,
+     "high": 8.64,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 10.47,
+     "low": 9.34,
+     "high": 11.5,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 14.55,
+     "low": 11.87,
+     "high": 16.51,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 33.12,
+     "low": 31.62,
+     "high": 34.8,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 35.63,
+     "low": 34.62,
+     "high": 37.06,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 37.4,
+     "low": 27.17,
+     "high": 40.48,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 230.62,
+     "low": 227.26,
+     "high": 233.45,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-medium_cells",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load medium_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 26.38,
+     "low": 24.84,
+     "high": 31.66,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 35.0,
+     "low": 32.85,
+     "high": 69.33,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 37.59,
+     "low": 32.33,
+     "high": 39.92,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 40.1,
+     "low": 33.35,
+     "high": 42.66,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 44.1,
+     "low": 42.4,
+     "high": 49.22,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 67.44,
+     "low": 66.33,
+     "high": 68.9,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 361.49,
+     "low": 344.92,
+     "high": 392.86,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 67.47,
+     "low": 66.24,
+     "high": 71.5,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 78.26,
+     "low": 76.99,
+     "high": 105.66,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 80.2,
+     "low": 76.53,
+     "high": 84.79,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 91.62,
+     "low": 89.66,
+     "high": 128.66,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 316.81,
+     "low": 299.87,
+     "high": 355.55,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 378.51,
+     "low": 373.26,
+     "high": 386.17,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 449.56,
+     "low": 281.66,
+     "high": 462.02,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling_bottom_region",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_bottom_region. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 56.61,
+     "low": 55.19,
+     "high": 59.36,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 77.74,
+     "low": 74.73,
+     "high": 79.92,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 81.77,
+     "low": 79.28,
+     "high": 92.94,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 94.79,
+     "low": 85.78,
+     "high": 102.06,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 132.1,
+     "low": 127.55,
+     "high": 140.68,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 140.26,
+     "low": 137.2,
+     "high": 142.84,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 399.8,
+     "low": 391.76,
+     "high": 420.06,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling_bottom_small_region",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_bottom_small_region. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 88.0,
+     "low": 81.01,
+     "high": 93.19,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 101.18,
+     "low": 95.57,
+     "high": 111.19,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 103.98,
+     "low": 94.59,
+     "high": 110.78,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 112.73,
+     "low": 109.71,
+     "high": 114.52,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 133.83,
+     "low": 130.77,
+     "high": 140.83,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 241.82,
+     "low": 240.89,
+     "high": 245.47,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 395.1,
+     "low": 387.64,
+     "high": 412.27,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling_fullscreen",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_fullscreen. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 13.68,
+     "low": 11.74,
+     "high": 16.19,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 16.49,
+     "low": 12.26,
+     "high": 22.47,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 18.99,
+     "low": 15.79,
+     "high": 23.22,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 34.01,
+     "low": 31.37,
+     "high": 35.68,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 50.54,
+     "low": 48.93,
+     "high": 51.07,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 55.79,
+     "low": 53.43,
+     "high": 57.46,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 207.37,
+     "low": 199.23,
+     "high": 210.97,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling_top_region",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_top_region. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 75.14,
+     "low": 66.02,
+     "high": 80.05,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 79.72,
+     "low": 77.36,
+     "high": 110.94,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 88.95,
+     "low": 78.06,
+     "high": 99.33,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 133.29,
+     "low": 125.61,
+     "high": 142.11,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 158.88,
+     "low": 157.37,
+     "high": 169.6,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 389.07,
+     "low": 378.75,
+     "high": 421.5,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 400.84,
+     "low": 398.18,
+     "high": 408.68,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-scrolling_top_small_region",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_top_small_region. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 85.4,
+     "low": 77.23,
+     "high": 96.25,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 93.87,
+     "low": 90.15,
+     "high": 95.11,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 99.42,
+     "low": 97.57,
+     "high": 104.81,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 109.32,
+     "low": 107.29,
+     "high": 113.9,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 134.16,
+     "low": 123.53,
+     "high": 141.68,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 236.86,
+     "low": 233.49,
+     "high": 241.58,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 391.86,
+     "low": 384.72,
+     "high": 400.2,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-sync_medium_cells",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load sync_medium_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 27.24,
+     "low": 24.01,
+     "high": 33.36,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 34.98,
+     "low": 32.77,
+     "high": 39.64,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 35.18,
+     "low": 32.47,
+     "high": 37.03,
+     "rounds": 9,
+     "tie": true
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 43.74,
+     "low": 42.01,
+     "high": 50.2,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 48.17,
+     "low": 39.46,
+     "high": 60.43,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 114.38,
+     "low": 111.94,
+     "high": 116.19,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 511.18,
+     "low": 448.65,
+     "high": 540.48,
+     "rounds": 9,
+     "tie": false
+    }
+   ],
+   "missing": [],
+   "unproved": false
+  },
+  {
+   "id": "vtebench-unicode",
+   "unit": "ms",
+   "better": "lower",
+   "statistic": "median",
+   "rounds": 9,
+   "date": "2026-12-25",
+   "settings": "default, 100x45 cells",
+   "how": "until the terminal has taken in 4 MB or a little more of vtebench's load unicode. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
+   "results": [
+    {
+     "name": "Ghostty",
+     "version": "1.4.0",
+     "value": 11.62,
+     "low": 10.19,
+     "high": 15.38,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "ori-term",
+     "version": "0.9.1",
+     "value": 22.51,
+     "low": 20.37,
+     "high": 23.54,
+     "rounds": 9,
+     "commit": "87a51dc"
+    },
+    {
+     "name": "Alacritty",
+     "version": "0.17.0",
+     "value": 81.25,
+     "low": 71.03,
+     "high": 88.81,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "foot",
+     "version": "1.27.0",
+     "value": 267.78,
+     "low": 216.02,
+     "high": 331.38,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "WezTerm",
+     "version": "20261223-231546-5bd1a6af",
+     "value": 911.88,
+     "low": 845.2,
+     "high": 1059.74,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "kitty",
+     "version": "0.47.1",
+     "value": 2057.89,
+     "low": 1102.24,
+     "high": 2145.14,
+     "rounds": 9,
+     "tie": false
+    },
+    {
+     "name": "Rio",
+     "version": "0.5.32",
+     "value": 2327.78,
+     "low": 2304.32,
+     "high": 2337.57,
+     "rounds": 9,
      "tie": false
     }
    ],
