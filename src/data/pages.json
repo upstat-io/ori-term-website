@@ -59,7 +59,7 @@
    "again.message": "Click to restart",
    "what.label": "Overview",
    "first.text": "ori-term draws on the GPU, or on the CPU when there is no usable GPU. Nothing is drawn while nothing changes, so an idle window spares the fan and the battery.",
-   "second.text": "Tabs, splits, and floating panes are part of ori-term. No second program to set up. With tmux, windows become tabs and panes become splits on all three systems.",
+   "second.text": "Tabs, splits, and floating panes are built in, with no separate program to set up. If you already use tmux, its windows become tabs and its panes become splits in tmux control mode.",
    "third.text": "Linux, Windows, and macOS share one plain text settings file. Edit it by hand and changes show at once. Light and dark follow the desktop.",
    "grid.label": "Features",
    "grid_all.label": "See all features",
@@ -418,8 +418,8 @@
  "feature_fonts": {
   "texts": {
    "page.heading": "Fonts and text",
-   "page.lead": "Fonts, weights, and font size. Color emoji, signs drawn to fit cells, and Arabic, Hebrew, and Indic scripts.",
-   "page.description": "ori-term fonts and text: ligatures, OpenType features, font lists, weights, font size, color emoji, Powerline signs, and Arabic, Hebrew, and Indic scripts.",
+   "page.lead": "Choose fonts, weights, and font size. Color emoji, shaped scripts, and symbols drawn to fit the cell.",
+   "page.description": "Ligatures, OpenType features, font choice, weights, font size, and drawn symbols in ori-term. Panes show color emoji and Arabic, Hebrew, and Indic scripts.",
    "ligatures.heading": "Ligatures and OpenType features",
    "ligatures.text": "Ligatures are on by default when the font has them, and `text.ligatures` turns them off. Use `text.features` to set OpenType features by their four-character codes, such as ss01.",
    "fallback.heading": "Pane and interface fonts",
@@ -427,7 +427,7 @@
    "scripts.heading": "Emoji and scripts",
    "scripts.text": "Panes show color emoji. Arabic, Hebrew, and Indic scripts are shaped and run in their own direction.",
    "signs.heading": "Lines, blocks, Braille, Powerline",
-   "signs.text": "ori-term draws lines, blocks, Braille, and Powerline signs itself to fit each cell, regardless of the font.",
+   "signs.text": "Programs build frames, bars, and prompts from line, block, Braille, and Powerline symbols. ori-term draws these symbols itself to fit the cell, regardless of the font.",
    "styles.heading": "Bold, italic, and weights",
    "styles.text": "When a font family lacks bold or italic styles, ori-term makes them from the regular font. `text.weight` and `text.bold_weight` set the regular and bold weights.",
    "size.heading": "Font choice and size",
@@ -513,7 +513,7 @@
  "feature_gpu_rendering": {
   "texts": {
    "page.heading": "GPU rendering",
-   "page.lead": "Vulkan, Metal, DirectX 12, or OpenGL draws windows. A laptop's second GPU stays asleep where drivers allow.",
+   "page.lead": "Vulkan, Metal, DirectX 12, or OpenGL, with CPU fallback. Sharp text at any scale and no drawing while idle.",
    "page.description": "GPU rendering in ori-term uses Vulkan, Metal, DirectX 12, or OpenGL, with CPU fallback, sharp text at any scale, and no drawing when nothing changes.",
    "start.heading": "Startup drawing",
    "start.text": "When a window opens, the CPU draws it while the graphics driver starts, so the window does not wait. The GPU takes over once the driver is ready.",
@@ -523,6 +523,8 @@
    "rows.text": "To draw a row of text, ori-term picks each character's shape and places it along the line. If a program changes one row, only that row is reworked; every other row reuses the earlier work. A tab that is not visible draws nothing, no matter how much a program prints in it.",
    "sharp.heading": "Screen scaling",
    "sharp.text": "Text is drawn for the screen's scale and redrawn when the scale changes. It stays sharp at fractional scales and after a window moves to another screen.",
+   "laptop.heading": "Dual-GPU laptops",
+   "laptop.text": "On a Linux laptop with two GPUs, ori-term starts only the driver for the one that brings up the screen at boot. That GPU is usually built into the CPU. If the boot GPU is from Intel or AMD, ori-term draws with OpenGL so the second GPU stays asleep; Vulkan would wake it. Set the `ORI_TERM_GRAPHICS` variable to `vulkan` or `opengl` before starting ori-term to make another choice.",
    "without.heading": "CPU fallback",
    "without.text": "A usable GPU is not required. When none is available, or when the graphics driver fails, the CPU draws the same window."
   },
@@ -1148,7 +1150,7 @@
    "page.lead": "Run shells on remote hosts, attach to tmux sessions, or open WSL shells in the same window as local panes.",
    "page.description": "ori-term opens panes on remote hosts over ssh alongside local panes, reconnects after drops, works with tmux over ssh, and lists WSL shells on Windows.",
    "ssh.heading": "Panes over ssh",
-   "ssh.text": "A profile that sets `shell.host` or the `pane.split` action with `host` opens a pane on a remote host; splits and tabs from it stay there. ori-term uses your ssh and ssh settings for names, keys, and jump hosts, and asks for a password or new host key in the window. The remote host needs Linux or macOS and ori-term installed.",
+   "ssh.text": "A profile with `shell.host` or the `pane.split` action with `host` opens a pane on a remote host. Splits and tabs opened from that pane stay there. ori-term uses your own ssh, so names, keys, and jump hosts from ssh settings work; it asks for a password or new host key in the window. The remote host must run Linux or macOS and have ori-term. If it is not there and both machines have the same system and processor type, ori-term asks to copy itself over ssh into `~/.local/bin`; otherwise install it by hand first.",
    "drop.heading": "Connection drops",
    "drop.text": "If the connection breaks, the pane stays open and its programs keep running. The pane reconnects once the remote host can be reached again.",
    "mixed.heading": "Panes across hosts",
@@ -1253,13 +1255,15 @@
     "keys": [
      {
       "keys": "Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      }
     ],
     "mac": [
      {
       "keys": "Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      },
      {
       "keys": "Command+G",
@@ -1273,13 +1277,15 @@
     "keys": [
      {
       "keys": "Shift+Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      }
     ],
     "mac": [
      {
       "keys": "Shift+Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      },
      {
       "keys": "Command+Shift+G",
@@ -1896,7 +1902,7 @@
    "earlier.label": "0.2.0-alpha builds on GitHub"
   },
   "data": {
-   "version": "0.10.1"
+   "version": "0.10.2"
   },
   "keys": [],
   "code": {}
@@ -2268,8 +2274,13 @@
    "update.text": "ori-term has no built-in updater; install the new version over the old one. Settings stay, and on Linux and Windows, shells running during the update continue in the new version.",
    "update.point": [
     "Linux: the new installer asks before replacing the old version. Run it with `--quiet` to skip the question.",
-    "Windows: you can run the new installer while ori-term is open. Open windows and their shells keep running; the new version is used from the next start.",
-    "macOS: quit ori-term. If programs are running, it asks first; if `app.on_close` is `leave`, they continue and idle shells close. Drag the new app to Applications and choose Replace; Finder cannot replace open apps, even on retry. On next start, macOS warns as on first start (see {install}), and windows reopen whatever `app.on_close` is."
+    "Windows: you can run the new installer while ori-term is open. Existing windows and their shells keep running, and the new version is used from the next start."
+   ],
+   "update_mac.text": "To update ori-term on macOS:",
+   "update_mac.point": [
+    "Quit ori-term; it asks before quitting if a program is still running. Idle shells close. Running programs continue only with `app.on_close` set to `leave`.",
+    "Drag the new app to Applications and choose Replace. Because Finder does not replace a running app, ori-term must be quit first. Trying again while ori-term is open does not help.",
+    "Open ori-term. macOS asks about the new version as on first start; see {install} for how to open it. Your previous windows and tabs reopen regardless of `app.on_close`."
    ],
    "update.seek": "upgrade upgrading update updating newer latest releases reinstall overwrite automatic auto autoupdate check",
    "menu.heading": "Windows folder menu",
@@ -2888,13 +2899,15 @@
     "keys": [
      {
       "keys": "Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      }
     ],
     "mac": [
      {
       "keys": "Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      },
      {
       "keys": "Command+G",
@@ -2908,13 +2921,15 @@
     "keys": [
      {
       "keys": "Shift+Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      }
     ],
     "mac": [
      {
       "keys": "Shift+Enter",
-      "selected": false
+      "selected": false,
+      "within": true
      },
      {
       "keys": "Command+Shift+G",
@@ -3100,7 +3115,7 @@
    "open.heading": "Links",
    "open.text": "Hold Ctrl and click a link or file to open it. On a Mac, use Command. The status bar shows the target before you click. Web links, email addresses, and local file links marked by a program open by default; other kinds must be listed in `links.kinds`. Set `links.click` to `plain` to open links without holding a key.",
    "editor.heading": "File names",
-   "editor.text": "With `links.files`, names of existing files in output also become links, including a line number after the name. They open in the editor set in `links.editor`, falling back to `$VISUAL` or `$EDITOR`. The example below opens files in VS Code at the given line.",
+   "editor.text": "Names of existing files are links by default, including any line number after the name. To turn file links off, set `links.files` to `false`. Files open in the editor set by `links.editor`, or else `$VISUAL` or `$EDITOR`. The settings below open them in VS Code at that line.",
    "letters.heading": "Jump labels",
    "letters.text": "Press {hints} to show jump labels on every visible match of a known kind. Typing a label copies the text; holding Shift opens it. Known by default: links, email addresses, file paths and names, commits, UUIDs, hexadecimal and IP addresses, colors like `#ff8800`, options like `--help`, and numbers with four or more digits.",
    "own.heading": "Custom patterns",
@@ -3262,7 +3277,8 @@
    "workspace.heading": "Workspaces",
    "workspace.text": "A workspace is one window or all windows saved under a name. The command palette lists the {save} and {open} actions. Each workspace is a JSON file in the `workspaces` folder beside the settings file. Commands wait at the prompt until you press Enter, unless the workspace file sets them to run automatically. The workspace list shows how many run automatically; check that count before opening a file from someone else. `ori-term --workspace` with a name opens that workspace at startup instead of the windows from last time. To start ori-term with the shop workspace:",
    "remote.heading": "Remote hosts",
-   "remote.text": "Panes can open shells on a remote host, which must run Linux or macOS and have ori-term installed. ori-term uses your own ssh, so host names, keys, and jump hosts from your ssh settings work. Passwords and new host keys are asked for in the window. Splits and tabs opened from a pane on a remote host stay there. Set `shell.host` in a profile to start shells on a remote host, as in this profile for example.org:",
+   "remote.text": "Set `shell.host` in a profile to open a pane on a remote host. A split or tab opened from that pane stays on the same remote host. ori-term uses your own ssh, so names, keys, and jump hosts from your ssh settings work. A password or a new host key is asked for in the window. The remote host must run Linux or macOS and also have ori-term. This profile for example.org goes in the settings file:",
+   "copy.text": "If ori-term is not on a remote host with the same operating system and kind of processor as yours, it asks to copy itself to `~/.local/bin/ori-term`. Confirm to copy it over ssh and open the pane; nothing is copied otherwise. It does not ask if you cannot write to the `~/.local/bin` folder. For another operating system or kind of processor, and always from Windows, install ori-term on the remote host by hand first.",
    "hosts.text": "The `pane.split`, `tab.new`, and `window.take` actions take a `host` argument; without it, `window.take` restores local background sessions. `ori-term do` runs actions from any of your shells, inside or outside ori-term, and needs the External control permission (see {scripts}). These commands split a pane, open a tab, and bring over background sessions from example.org:",
    "break.text": "If the connection drops, the pane stays open and its programs keep running on the remote host. When the remote host can be reached again, the pane reconnects.",
    "tmux.heading": "tmux sessions",
@@ -3360,7 +3376,7 @@
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
   "data": {
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.1/extensions)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.2/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)",
    "writing": "[Writing plugins](/docs/writing-plugins/)"
   },
@@ -3412,8 +3428,8 @@
   "data": {
    "commands": "[Actions](/docs/all-commands/)",
    "events": "[Events](/docs/all-events/)",
-   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.10.1/assets/plugins)",
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.1/extensions)",
+   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.10.2/assets/plugins)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.2/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3478,7 +3494,7 @@
    "side.label": "Documentation pages"
   },
   "data": {
-   "version": "0.10.1"
+   "version": "0.10.2"
   },
   "keys": [],
   "code": {}
@@ -3509,10 +3525,11 @@
    "systems.label": "{systems} only",
    "empty.label": "None",
    "selected.label": "Only when text is selected",
+   "within.label": "Only in the search bar",
    "no_keys.label": "No default"
   },
   "data": {
-   "version": "0.10.1",
+   "version": "0.10.2",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3898,7 +3915,7 @@
    "boards.point": "Connections to bulletin boards and videotex services such as Minitel and Prestel, showing pages with their own characters, colors, and block graphics, including ANSI art."
   },
   "data": {
-   "version": "0.10.1"
+   "version": "0.10.2"
   },
   "keys": [],
   "code": {}
@@ -3912,7 +3929,7 @@
    "pages.label": "Pages"
   },
   "data": {
-   "version": "0.10.1"
+   "version": "0.10.2"
   },
   "keys": [],
   "code": {}

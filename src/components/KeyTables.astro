@@ -1,13 +1,14 @@
 ---
 import KeyTable from './KeyTable.astro';
 import reference from '../data/reference.json';
+import { keysWithin } from '../lib/texts';
 
 // One row for each action, with all its keys on each kind of computer, in the groups of the commands.
 const groupOf = Object.fromEntries(reference.commands.map((one) => [one.id, one.group]));
-type Key = (typeof reference.keys)[number];
+type Key = { keys: string; selected: boolean; within?: boolean };
 const rows = new Map<string, { id: string; title: string; more: string; keys: Key[][] }>();
 [reference.keys, reference.mac_keys].forEach((keys, n) => {
-  for (const one of keys) {
+  for (const one of [...keys, ...keysWithin]) {
     const more = Object.entries(one.arguments).map(([name, value]) => `${name}=${value}`).join(' ');
     const name = `${one.id} ${one.title} ${more}`;
     const row = rows.get(name) ?? { id: one.id, title: one.title, more, keys: [[], []] };

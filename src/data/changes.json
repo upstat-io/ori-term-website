@@ -1,5 +1,16 @@
 [
  {
+  "version": "0.10.2",
+  "date": "2026-12-26",
+  "summary": "This small release fixes ori-term startup on Linux under X11.",
+  "points": [
+   "Linux under X11 only: ori-term now starts on desktops without the `libxkbcommon-x11` package, such as plain Fedora 44 with Xfce or MATE. On those desktops, 0.10.0 and 0.10.1 exited at startup before a window opened, with the message `Library libxkbcommon-x11.so could not be loaded`.",
+   "Without `libxkbcommon-x11`, ori-term reads the keyboard layout from the desktop and follows layout changes while running. Tested in virtual machines on Fedora 44 with Xfce and MATE: Shift, Caps Lock, AltGr, dead keys, Compose, Ctrl shortcuts, several layouts at once, and the quick terminal shortcut.",
+   "Keyboard changes made with `xmodmap` or `xkbcomp` have no effect in ori-term without `libxkbcommon-x11`. ori-term prints a note about that limit to the terminal it was started from. With `libxkbcommon-x11` installed, behavior matches 0.10.1, so anyone who installed the package by hand can keep it.",
+   "Nothing changed in ori-term under Wayland, on Windows, or on macOS."
+  ]
+ },
+ {
   "version": "0.10.1",
   "date": "2026-12-26",
   "summary": "This small release after 0.10.0 fixes bugs when restoring windows and shells.",

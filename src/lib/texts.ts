@@ -15,6 +15,8 @@ interface Key {
   keys: string;
   /** It counts only while text is selected. */
   selected: boolean;
+  /** It counts only in the search bar. */
+  within?: boolean;
 }
 
 /** The texts of a page, with what is known when the site is built filled in. */
@@ -29,6 +31,13 @@ export function texts(name: string): Record<string, string> {
 /** The keys that the texts of a page name, as rows of a table that has those of a Mac too. */
 export const keysOf = (name: string) =>
   ((pages as unknown as Record<string, Page>)[name].on_mac ?? []).map(({ id, title, keys, mac }) => ({ id, title, keys: [keys, mac] }));
+
+/** The keys that count only in a part of the app, which are the same on all systems. The app's list of default keys has
+ *  none of them, and a full table without them would say that there is no key. */
+export const keysWithin = Object.values(pages as unknown as Record<string, Page>)
+  .flatMap((page) => page.on_mac ?? [])
+  .flatMap(({ id, title, keys }) => keys.filter((one) => one.within).map((one) => ({ ...one, id, title, arguments: {} as Record<string, string> })))
+  .filter((one, n, all) => all.findIndex((other) => other.id === one.id && other.keys === one.keys) === n);
 
 const onMac: Record<string, string> = Object.assign({}, ...Object.values(pages as unknown as Record<string, Page>).map((page) => page.mac ?? {}));
 

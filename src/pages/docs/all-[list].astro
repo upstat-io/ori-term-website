@@ -3,7 +3,7 @@ import Docs from '../../layouts/Docs.astro';
 import Rich from '../../components/Rich.astro';
 import { LISTS } from '../../lib/docs-nav';
 import { words as common } from '../../lib/common';
-import { texts } from '../../lib/texts';
+import { keysWithin, texts } from '../../lib/texts';
 import { fill } from '../../lib/texts-fill';
 import reference from '../../data/reference.json';
 
@@ -38,7 +38,7 @@ const groups = [...new Set(rows.map((row) => row.group ?? ''))];
 /** The names that the command palette and the tables of shortcuts have for an action, each with its keys, so that whoever
  *  comes from there finds the same words. First comes the action's own name, which stands above them already. */
 const ways = (row: Row) => {
-  const both = [reference.keys, reference.mac_keys].map((keys) => keys.filter((one) => one.id === row.id));
+  const both = [reference.keys, reference.mac_keys].map((keys) => [...keysWithin, ...keys].filter((one) => one.id === row.id) as { keys: string; title: string; selected: boolean; within?: boolean }[]);
   const named = new Map((row.names ?? []).map((one) => [one.name, one.value]));
   return [...new Set([...named.keys(), ...both.flat().map((one) => one.title)])]
     .sort((a, b) => Number(b === row.title) - Number(a === row.title))
@@ -91,7 +91,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
                     {/* Where keys do different things, one without a name would be read as another key of the one above it. */}
                     {one.title !== row.title && <span class="whose">{one.title}{one.value && <Fragment> <code>{one.value}</code></Fragment>}</span>}
                     {/* A system without a key is named too, or its readers would think that they had overlooked it. */}
-                    {one.keys.some((keys) => keys.length > 0) && one.keys.map((keys, n) => <span class="on">{keys.length > 0 ? keys.map((key) => <Fragment>{key.selected ? <span class="only"><kbd>{key.keys}</kbd> <small>{words['selected.label']}</small></span> : <kbd>{key.keys}</kbd>}{' '}</Fragment>) : words['no_keys.label']}{' '}<small data-is>{systems[n]}</small></span>)}
+                    {one.keys.some((keys) => keys.length > 0) && one.keys.map((keys, n) => <span class="on">{keys.length > 0 ? keys.map((key) => <Fragment>{key.selected || key.within ? <span class="only"><kbd>{key.keys}</kbd> <small>{words[key.selected ? 'selected.label' : 'within.label']}</small></span> : <kbd>{key.keys}</kbd>}{' '}</Fragment>) : words['no_keys.label']}{' '}<small data-is>{systems[n]}</small></span>)}
                   </p>
                 ))}
               </div>

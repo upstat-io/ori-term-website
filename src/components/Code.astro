@@ -4,10 +4,20 @@ import { words } from '../lib/common';
 interface Props {
   text: string;
 }
+
+const lines = Astro.props.text.split(/(?<=\n)/);
+/** Where no line is set in, a small step is enough to tell what goes on from what begins. */
+const step = lines.some((line) => /^\s+\S/.test(line)) ? 4 : 2;
+/** Names and paths, which a browser would else break at a hyphen or a slash. In two pieces they look like two. */
+const pieces = lines.map((line) => line.split(/(\s+)/).filter(Boolean).map((text) => ({ text, whole: /\S[-/]\S/.test(text) })));
+/** A path that no line of a phone can hold goes on after a slash, and not after a hyphen. */
+const folders = (path: string) => path.split(/(?<=\/)(?=[^/])/);
+const SHORT = 20;
+const longest = Math.max(0, ...pieces.flat().filter((one) => one.whole).map((one) => one.text.length));
 ---
 
 <div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']} data-refused={words['copy_refused.label']}>
-  <pre tabindex="0"><code>{Astro.props.text.split(/(?<=\n)/).map((line) => <span class="line">{line}</span>)}</code></pre>
+  <pre tabindex="0" style={`--step: ${step}ch; --signs: ${longest + step}`}><code>{pieces.map((line) => <span class="line">{line.map((one) => (one.whole ? <span class="piece">{folders(one.text).map((part, n) => <Fragment>{n > 0 && <wbr />}{part.length > SHORT ? part : <span class="whole">{part}</span>}</Fragment>)}</span> : one.text))}</span>)}</code></pre>
 </div>
 
 <script>
@@ -61,7 +71,13 @@ interface Props {
 
   /* On a phone a sample is as wide as its box, so the button gets a line of its own. */
   @media (max-width: 640px) {
+    .sample {
+      container-type: inline-size;
+    }
+
     .sample.sample.sample pre {
+      /* A long name gets letters that are a little smaller, if it then fits. A letter is 0.6 of its size wide. */
+      font-size: clamp(var(--small), (100cqw - 46px) / (var(--signs) * 0.6), var(--note));
       padding-top: 40px;
       /* A line that goes on in the next is read whole. What is copied stays as it was written. */
       white-space: pre-wrap;
@@ -71,8 +87,15 @@ interface Props {
     /* What goes on in the next line stands further in than any line begins, so it is not taken for one of its own. */
     .line {
       display: block;
-      padding-left: 4ch;
-      text-indent: -4ch;
+      padding-left: var(--step);
+      text-indent: calc(-1 * var(--step));
+    }
+
+    .piece {
+      display: inline-block;
+      max-width: 100%;
+      text-indent: 0;
+      vertical-align: top;
     }
   }
 </style>

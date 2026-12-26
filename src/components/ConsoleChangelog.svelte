@@ -91,7 +91,7 @@
             </button>
           </h2>
           <!-- Always in the page, so that it can be found and read without scripts. -->
-          <div class="release-body" class:grouped={!!release.groups} class:folded={!expanded.has(release.version)}>
+          <div class="release-body" class:folded={!expanded.has(release.version)}>
             <div class="md-text">{@html rich(release.summary)}</div>
             {#each release.groups ?? [{ label: '', points: release.points }] as group}
               {#if group.label}<h3>{group.label}</h3>{/if}
@@ -181,7 +181,6 @@
   .r-date { margin-left: auto; font-size: var(--note); color: var(--text-muted); }
 
   .release-body {
-    max-width: 86ch;
     padding: 2px 0 20px calc(1ch + 12px);
     font-size: 0.875rem;
     line-height: 1.65;
@@ -196,11 +195,10 @@
     .r-arrow { visibility: hidden; }
   }
 
-  /* Many short entries stand in two columns, whose lines are easier to read than those of one across the page. */
-  .release-body.grouped { max-width: none; }
-  .grouped .md-text { max-width: 86ch; }
-  .grouped .points { columns: 2 44ch; column-gap: 48px; }
-  .grouped .md-li { break-inside: avoid; }
+  /* Entries stand in two columns, whose lines are easier to read than those of one across the page. */
+  .release-body .md-text { max-width: 86ch; }
+  .points { columns: 2 44ch; column-gap: 48px; }
+  .md-li { break-inside: avoid; }
 
   h3 {
     margin: 26px 0 10px;

@@ -13,6 +13,8 @@ export const getStaticPaths = () => guides.map(([page, name]) => ({ params: { pa
 const { name } = Astro.props;
 const words = texts(`help_${name}`);
 const code = samples(`help_${name}`);
+/** Lists whose entries are done one after the other. */
+const STEPS = ['update_mac.point'];
 // The order of the texts is that of the page. A sample stands behind the text of its name.
 const parts = Object.keys(words)
   .filter((key) => !key.startsWith('page.'))
@@ -35,7 +37,8 @@ const toc = [
     <Fragment>
       {kind === 'heading' && <h2 id={part}>{words[key]}</h2>}
       {kind === 'text' && <p><Rich text={words[key]} /></p>}
-      {kind === 'point' && <ul>{words[key].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
+      {kind === 'point' && !STEPS.includes(key) && <ul>{words[key].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
+      {STEPS.includes(key) && <ol>{words[key].split('\n').map((one) => <li><Rich text={one} /></li>)}</ol>}
       {own.map((one) => <Code text={code[one]} />)}
     </Fragment>
   ))}

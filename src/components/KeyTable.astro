@@ -4,7 +4,7 @@ import { texts } from '../lib/texts';
 
 interface Props {
   /** One for each action, with its keys on each of the two kinds of computer. */
-  rows: { id: string; title: string; more?: string; keys: { keys: string; selected?: boolean }[][] }[];
+  rows: { id: string; title: string; more?: string; keys: { keys: string; selected?: boolean; within?: boolean }[][] }[];
 }
 
 const { rows } = Astro.props;
@@ -31,7 +31,7 @@ const systems = ['Linux, Windows', 'macOS'];
           <td>
             <span class="system" aria-hidden="true" data-is>{systems[n]}</span>
             {keys.length > 0 ? (
-              <ul class="held">{keys.map((one) => <li class="key"><kbd>{one.keys}</kbd>{one.selected && <span>{words['selected.label']}</span>}</li>)}</ul>
+              <ul class="held">{keys.map((one) => <li class="key"><kbd>{one.keys}</kbd>{one.selected && <span>{words['selected.label']}</span>}{one.within && <span>{words['within.label']}</span>}</li>)}</ul>
             ) : (
               <span class="none">{words['no_keys.label']}</span>
             )}
