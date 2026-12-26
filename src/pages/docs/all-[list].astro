@@ -91,7 +91,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
                     {/* Where keys do different things, one without a name would be read as another key of the one above it. */}
                     {one.title !== row.title && <span class="whose">{one.title}{one.value && <Fragment> <code>{one.value}</code></Fragment>}</span>}
                     {/* A system without a key is named too, or its readers would think that they had overlooked it. */}
-                    {one.keys.some((keys) => keys.length > 0) && one.keys.map((keys, n) => <span class="on">{keys.length > 0 ? keys.map((key) => <Fragment>{key.selected || key.within ? <span class="only"><kbd>{key.keys}</kbd> <small>{words[key.selected ? 'selected.label' : 'within.label']}</small></span> : <kbd>{key.keys}</kbd>}{' '}</Fragment>) : words['no_keys.label']}{' '}<small data-is>{systems[n]}</small></span>)}
+                    {one.keys.some((keys) => keys.length > 0) && one.keys.map((keys, n) => <span class="on"><small class="system" data-is>{systems[n]}</small>{' '}{keys.length > 0 ? keys.map((key) => <Fragment>{key.selected || key.within ? <span class="only"><kbd>{key.keys}</kbd> <small>{words[key.selected ? 'selected.label' : 'within.label']}</small></span> : <kbd>{key.keys}</kbd>}{' '}</Fragment>) : <span>{words['no_keys.label']}</span>}</span>)}
                   </p>
                 ))}
               </div>
@@ -189,9 +189,21 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   .shortcut {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 6px 24px;
     max-width: none;
     color: var(--text-muted);
+  }
+
+  /* Boxes of keys in a line of text would touch those of the line above. */
+  .shortcut .on {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+  }
+
+  .shortcut kbd {
+    white-space: nowrap;
   }
 
   /* The keys are those of the action, and not of the last argument above them. */
@@ -212,7 +224,9 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
   /* When a key works is said of that key, and not of the next. */
   .shortcut .only {
-    margin-right: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
   }
 
   .shortcut small {
@@ -241,6 +255,14 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   @media (max-width: 1020px) {
     .rows > li {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Its keys take more than one line there, so the system stands over them, as in the tables of shortcuts. */
+  @media (max-width: 640px) {
+    .shortcut .on,
+    .shortcut .system {
+      flex-basis: 100%;
     }
   }
 </style>

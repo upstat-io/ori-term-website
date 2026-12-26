@@ -268,8 +268,12 @@ const macs = ['mac_14', 'mac_15'];
     overflow-wrap: anywhere;
   }
 
-  .systems :global(pre) {
+  /* On the whole box: its button is placed from the top of it, and would stand above a frame that begins further down. */
+  .systems :global(.sample) {
     margin-top: 16px;
+  }
+
+  .systems :global(pre) {
     padding: 44px 16px 14px;
     overflow-x: auto;
     font-size: var(--note);

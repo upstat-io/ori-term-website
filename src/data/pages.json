@@ -1060,10 +1060,10 @@
    ],
    "macos.heading": "macOS",
    "macos.point": [
-    "System window with tabs in the title bar, in full screen as well.",
-    "Shortcuts use the Command key.",
+    "Uses a native macOS window with tabs in the title bar, including in full screen.",
+    "Most shortcuts use Command, but not all. Ctrl+Tab switches to the next tab, for example.",
     "GPU drawing with Metal.",
-    "Finished packages were tried on macOS 14 in virtual machines on an Intel processor. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1."
+    "Finished packages were tried in macOS 14 virtual machines on an Intel processor. Development builds of 0.10.0 ran on a Mac with an Apple M4 processor and macOS 27.0.1."
    ],
    "same.heading": "Settings and shared features",
    "same.text": "The settings file and most features are the same on all three systems, with CPU drawing when no GPU is usable. On Windows, kitty-protocol and Sixel images, text in several sizes, and `tmux -CC` need the newer Microsoft console that the installer includes. ori-term uses that console unless `shell.console` says otherwise."
@@ -2271,16 +2271,16 @@
    "first.heading": "First start",
    "first.text": "Open ori-term like any other app, under the name Ori Term: from the desktop menu on Linux, the Start menu on Windows, or Applications on macOS. A window opens with your usual shell; no settings file is needed. If macOS warns on first start or Windows warns on the installer, read {get}. For what comes next, see {start}. In a shell, the command below prints the installed version.",
    "update.heading": "Updates",
-   "update.text": "ori-term has no built-in updater; install the new version over the old one. Settings stay, and on Linux and Windows, shells running during the update continue in the new version.",
+   "update.text": "ori-term has no built-in update. Install the new version over the old one; your settings stay. On Linux and Windows, ori-term can stay open while you update. Its windows and shells keep running in the old version until you quit ori-term. The next start uses the new version.",
    "update.point": [
-    "Linux: the new installer asks before replacing the old version. Run it with `--quiet` to skip the question.",
-    "Windows: you can run the new installer while ori-term is open. Existing windows and their shells keep running, and the new version is used from the next start."
+    "Linux: run the installer for the new version. It asks before replacing the old version; with `--quiet`, it skips the question.",
+    "Windows: open the installer for the new version and click Install, as when you first installed ori-term. If Windows or Edge warns again, see {install}."
    ],
    "update_mac.text": "To update ori-term on macOS:",
    "update_mac.point": [
-    "Quit ori-term; it asks before quitting if a program is still running. Idle shells close. Running programs continue only with `app.on_close` set to `leave`.",
-    "Drag the new app to Applications and choose Replace. Because Finder does not replace a running app, ori-term must be quit first. Trying again while ori-term is open does not help.",
-    "Open ori-term. macOS asks about the new version as on first start; see {install} for how to open it. Your previous windows and tabs reopen regardless of `app.on_close`."
+    "Quit ori-term. If a program is still running, ori-term asks before quitting; choose Keep running in background to keep it. Idle shells close.",
+    "Drag the new app to Applications and choose Replace. Finder does not replace a running app, so this step works only after you quit ori-term.",
+    "Open ori-term. macOS asks about the new version, as on first start; see {install} for how to continue. Your previous windows and tabs open again."
    ],
    "update.seek": "upgrade upgrading update updating newer latest releases reinstall overwrite automatic auto autoupdate check",
    "menu.heading": "Windows folder menu",
@@ -3761,11 +3761,11 @@
    "tie.heading": "Rules for ties",
    "tie.text": "A terminal marked tied cannot be told apart from ori-term in that table. Their figures are too close to put either one ahead.",
    "tie.point": [
-    "Two terminals tie when their rounds overlap and one terminal's lowest and highest rounds sit further apart than the two medians.",
-    "Two terminals also tie when their medians are within one percent of each other.",
-    "When ori-term ties with others, its place is a span: from the place it takes ahead of all tied terminals to the place it takes behind them all.",
-    "Each terminal is compared with ori-term alone, so a terminal that does not tie with ori-term can sit between ori-term and one that does.",
-    "The key-to-screen time table uses a stricter tie rule, explained under that table."
+    "A terminal ties with ori-term when two conditions hold: their rounds overlap, and either terminal's range from lowest to highest round is wider than the gap between their medians.",
+    "When a terminal and ori-term have medians within 1% of each other, they tie even if their rounds do not overlap.",
+    "In a table with ties, ori-term's place is shown as a span: from the place it would have if ahead of all terminals tied with it to the one it would have if behind them all.",
+    "Each terminal is compared with ori-term alone, so a terminal that does not tie with it can stand between ori-term and one that does.",
+    "Key-to-screen time has a rule of its own, explained under its table. That rule is the same whichever terminal leads; with these figures, it took a lead away from ori-term."
    ],
    "cut.text": "Bars with a gap are longer than drawn. The numbers beside them are not cut off.",
    "tie.label": "Tied",
