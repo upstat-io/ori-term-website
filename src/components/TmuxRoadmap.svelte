@@ -109,10 +109,10 @@
   <span class="bar" aria-hidden="true"><i style="width: {part(some, whole)}%"></i></span>
 {/snippet}
 
-{#snippet row(one: Entry, tail: string)}
+{#snippet row(one: Entry, tail: string, numbered = true)}
   <button type="button" class="row {one.section.status}" data-row data-key={key(one)} onclick={() => open(one)}>
     <span class="mark" aria-hidden="true">{MARKS[one.section.status]}</span>
-    <span class="number" aria-hidden="true">{one.section.num}</span>
+    {#if numbered}<span class="number" aria-hidden="true">{one.section.num}</span>{/if}
     <span class="name">{@html rich(one.section.text, false)}</span>
     <span class="tail">{tail}</span>
   </button>
@@ -168,7 +168,8 @@
             {#if !closed.has(group.id)}
               <div class="rows">
                 {#each group.entries as one}
-                  {@render row(one, view === 0 ? names[one.section.status] : one.tier.id)}
+                  <!-- The numbers count within a version, so by status they would say nothing. -->
+                  {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
                 {/each}
               </div>
             {/if}
@@ -187,7 +188,7 @@
           </div>
         {/each}
         <h2>{words['versions.label']}</h2>
-        {#each shown as tier}
+        {#each tiers as tier}
           <button type="button" class="line" onclick={() => go(tier.id)}>
             <span class="name">{tier.id}</span>
             {@render bar(done(tier), tier.sections.length)}

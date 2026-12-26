@@ -63,6 +63,12 @@ const { sections, currentPath, toc, name } = Astro.props;
   parts.forEach((part) => watch.observe(part));
 
   links.forEach((link) => link.addEventListener('click', () => (fold.open = false)));
+
+  // Many systems hide the bar beside a list until it moves, so its foot fades while there is more of it.
+  const more = () => nav.classList.toggle('more', nav.scrollTop + nav.clientHeight < nav.scrollHeight - 4);
+  nav.addEventListener('scroll', more, { passive: true });
+  new ResizeObserver(more).observe(nav);
+  more();
 </script>
 
 <style>
@@ -80,8 +86,16 @@ const { sections, currentPath, toc, name } = Astro.props;
     scrollbar-color: var(--border-strong) transparent;
   }
 
+  .docs-nav.more {
+    mask-image: linear-gradient(to top, transparent 4px, #000 72px);
+  }
+
   .nav-section {
     margin-bottom: 28px;
+  }
+
+  .nav-section:last-child {
+    margin-bottom: 0;
   }
 
   .nav-section-label {
@@ -163,7 +177,8 @@ const { sections, currentPath, toc, name } = Astro.props;
       display: none;
       position: static;
       max-height: none;
-      padding: 20px 16px 0;
+      padding: 20px 16px;
+      mask-image: none;
       border: var(--border-weight) solid var(--border);
       border-top: none;
     }

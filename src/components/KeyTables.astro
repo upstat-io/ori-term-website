@@ -1,22 +1,16 @@
 ---
-import { base } from '../lib/base';
-import { texts } from '../lib/texts';
+import KeyTable from './KeyTable.astro';
 import reference from '../data/reference.json';
 
 // One row for each action, with all its keys on each kind of computer, in the groups of the commands.
-const words = texts('reference');
 const groupOf = Object.fromEntries(reference.commands.map((one) => [one.id, one.group]));
-const systems = [
-  { name: 'Linux, Windows', keys: reference.keys },
-  { name: 'macOS', keys: reference.mac_keys },
-];
 type Key = (typeof reference.keys)[number];
 const rows = new Map<string, { id: string; title: string; more: string; keys: Key[][] }>();
-systems.forEach(({ keys }, n) => {
+[reference.keys, reference.mac_keys].forEach((keys, n) => {
   for (const one of keys) {
     const more = Object.entries(one.arguments).map(([name, value]) => `${name}=${value}`).join(' ');
     const name = `${one.id} ${one.title} ${more}`;
-    const row = rows.get(name) ?? { id: one.id, title: one.title, more, keys: systems.map(() => []) };
+    const row = rows.get(name) ?? { id: one.id, title: one.title, more, keys: [[], []] };
     row.keys[n].push(one);
     rows.set(name, row);
   }
@@ -27,92 +21,6 @@ const groups = [...new Set([...rows.values()].map((row) => groupOf[row.id]))];
 {groups.map((group) => (
   <Fragment>
     <h3>{group}</h3>
-    <table class="key-table">
-      <thead>
-        <tr>
-          <th scope="col">{words['does.label']}</th>
-          {systems.map((one) => <th scope="col">{words['shortcut.label']} <span class="on" data-is>{one.name}</span></th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {[...rows.values()].filter((row) => groupOf[row.id] === group).map((row) => (
-          <tr>
-            <td>
-              <a href={`${base}/docs/all-commands#${row.id}`}>{row.title}</a>
-              {row.more && <code>{row.more}</code>}
-            </td>
-            {row.keys.map((keys, n) => (
-              <td>
-                {keys.length > 0 && <span class="system" aria-hidden="true" data-is>{systems[n].name}</span>}
-                {keys.map((one) => <span class="key"><kbd>{one.keys.split(/(?<=\+)(?=.)/).map((part) => <>{part}<wbr /></>)}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <KeyTable rows={[...rows.values()].filter((row) => groupOf[row.id] === group)} />
   </Fragment>
 ))}
-
-<style>
-  .key-table {
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  .key {
-    display: inline-block;
-    margin: 2px 12px 2px 0;
-  }
-
-  /* Keys that are longer than their column go on in a second line. */
-  .key kbd {
-    white-space: normal;
-    box-decoration-break: clone;
-  }
-
-  .key-table a {
-    margin-right: 8px;
-    border-bottom: 1px solid var(--accent-dim);
-  }
-
-  .on {
-    display: block;
-    font-weight: 400;
-  }
-
-  .system {
-    display: none;
-  }
-
-  @media (max-width: 640px) {
-    /* Three columns are too narrow there, so the keys stand under what they do, each kind with its name. */
-    thead {
-      position: absolute;
-      clip-path: inset(50%);
-    }
-
-    tr {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .key-table td {
-      padding: 0;
-      border: none;
-    }
-
-    td:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .system {
-      display: block;
-      font-size: var(--small);
-      color: var(--text-muted);
-    }
-  }
-</style>

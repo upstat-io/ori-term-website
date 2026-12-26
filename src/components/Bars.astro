@@ -1,5 +1,5 @@
 ---
-import { places, shown, standing, type Metric } from '../lib/benchmarks';
+import { bars, places, shown, standing, type Metric } from '../lib/benchmarks';
 import { texts } from '../lib/texts';
 import { fill } from '../lib/texts-fill';
 
@@ -16,9 +16,11 @@ const digits = places(metric);
 const once = metric.rounds === 1;
 const range = full && !once;
 const rss = full && metric.results.some((r) => r.rss !== undefined);
-const most = Math.max(...metric.results.map((r) => r.value));
+const long = bars(metric);
 ---
 
+<!-- One piece, so that what is told about a table stays with it wherever several stand side by side. -->
+<div>
 <table class:list={['bars', { full }]}>
   <caption>{words[`${metric.id.replaceAll('_', '-')}.caption`]}
     {full && (
@@ -28,6 +30,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
       </strong>
     )}
     {metric.unproved && <span class="note">{words['unproved.text']}</span>}
+    {long.some((one) => one.cut) && <span class="note">{words['cut.text']}</span>}
   </caption>
   <thead>
     <tr>
@@ -40,21 +43,23 @@ const most = Math.max(...metric.results.map((r) => r.value));
     </tr>
   </thead>
   <tbody>
-    {metric.results.map((r) => (
+    {metric.results.map((r, i) => (
       <tr class:list={{ ours: r.name === 'ori-term' }}>
         <th scope="row" data-is>{r.name}{full && <small>{r.version}</small>}</th>
         <td class="number">{shown(r.value, digits)}{range && <small class="below">{shown(r.low, digits)}–{shown(r.high, digits)}</small>}</td>
         {range && <td class="number range">{shown(r.low, digits)}–{shown(r.high, digits)}</td>}
         {rss && <td class="number aside">{r.rss === undefined ? '' : shown(r.rss, digits)}</td>}
         <td class="level">{level.includes(r.name) && words['tie.label']}</td>
-        <td class="bar" aria-hidden="true"><i style={`width: ${(100 * r.value) / (most || 1)}%`}></i></td>
+        <td class="bar" aria-hidden="true">{r.value > 0 && <i class:list={{ cut: long[i].cut }} style={`width: ${long[i].wide}%`}></i>}</td>
       </tr>
     ))}
   </tbody>
 </table>
+
 {metric.results.filter((r) => r.also).map((r) => (
   <p class="note">{fill(words['also.text'], { name: r.name, also_rounds: r.also!.rounds, also: shown(r.also!.value), unit: metric.unit, value: shown(r.value) })}</p>
 ))}
+</div>
 
 <style>
   .bars {
@@ -145,6 +150,11 @@ const most = Math.max(...metric.results.map((r) => r.value));
     height: 14px;
     min-width: 2px;
     background: var(--border-strong);
+  }
+
+  /* The gap says that the bar goes on beyond the scale. */
+  .bar .cut {
+    clip-path: polygon(0 0, 88% 0, calc(88% - 6px) 100%, 0 100%, 0 0, 100% 0, 100% 100%, calc(88% + 2px) 100%, calc(88% + 8px) 0, 100% 0);
   }
 
   .ours th,

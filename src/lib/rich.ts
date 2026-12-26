@@ -2,7 +2,7 @@ import { base } from './base';
 
 /** What stands in a text beside plain words: a link to a page of ours, code in backticks, keys, and our own name. */
 const PARTS =
-  /(\[[^\]]+\]\(\/[^)]*\)|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your)\b)|\bori-term\b)/;
+  /(\[[^\]]+\]\(\/[^)]*\)|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your|how|names|what|which|one|each)\b)|\bori-term\b)/;
 
 const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

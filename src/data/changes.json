@@ -2,10 +2,10 @@
  {
   "version": "0.9.1",
   "date": "2026-12-25",
-  "summary": "ori-term 0.9.1 brings a new icon to Linux, Windows, and macOS, shown in Linux taskbars even when the app is not installed.",
+  "summary": "This small release after 0.9.0 gives ori-term a new icon.",
   "points": [
-   "New icon: a prompt arrow folded from a paper strip, white with a gray shaded side, and a green cursor, on black. A thin light edge sets it apart from dark taskbars.",
-   "On Linux, windows display the app icon in the taskbar even if ori-term was only copied to the computer and never installed. An installed icon or one from your icon set still comes first."
+   "The icon on Linux, Windows, and macOS has a white prompt arrow folded from a strip of paper with a gray shaded side, and a green cursor, on black. A thin light edge keeps it distinct from dark task bars.",
+   "On Linux, windows show the app icon in the task bar even if ori-term was copied to the computer without being installed. An installed icon or one from your icon set still takes priority."
   ]
  },
  {

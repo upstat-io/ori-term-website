@@ -17,7 +17,7 @@ interface Row {
   default?: string | null;
   /** Where it does something, if not everywhere. */
   systems?: string[];
-  arguments?: { name: string; help: string }[];
+  arguments?: { name: string; help: string; options?: string[] }[];
   /** The words a setting takes, with what each does. */
   options?: { name: string; help: string }[];
   payload?: { name: string; help: string }[];
@@ -48,9 +48,10 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
       <ul class="rows">
         {rows.filter((row) => (row.group ?? '') === group).map((row) => {
           const all = row.payload ?? row.arguments ?? row.options ?? [];
-          const more = all.filter((one) => one.help);
+          const values = (one: (typeof all)[number]) => ('options' in one && one.options) || [];
+          const more = all.filter((one) => one.help || values(one).length);
           // Their names say it all, so they share a line.
-          const bare = all.filter((one) => !one.help);
+          const bare = all.filter((one) => !more.includes(one));
           return (
             <li id={row.id}>
               <div class="what">
@@ -66,7 +67,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
                 {bare.length > 0 && <ul class="bare" aria-label={row.options ? undefined : words['arguments.label']}>{bare.map((one) => <li><code>{one.name}</code></li>)}</ul>}
                 {more.length > 0 && (
                   <dl aria-label={row.options ? undefined : words['arguments.label']}>
-                    {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} /></dd></Fragment>)}
+                    {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} />{values(one).map((value) => <Fragment> <code>{value}</code></Fragment>)}</dd></Fragment>)}
                   </dl>
                 )}
               </div>

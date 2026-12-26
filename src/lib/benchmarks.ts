@@ -58,13 +58,23 @@ export const parts = Object.entries(PARTS)
 /** Both tables on launch stand on the front page. The first alone would say too much, as that window may be empty. */
 export const front = parts.filter(({ key }) => key === 'launch');
 
-/** Where ours stands in the table, and which cannot be told apart from it. */
-export function standing({ results }: Metric) {
-  const ours = results.find((r) => r.name === 'ori-term')?.value;
-  const row = results.findIndex((r) => r.name === 'ori-term');
-  // The same figure is the same place, whichever row comes first.
-  const place = results[row]?.place ?? results.findIndex((r) => r.value === ours) + 1;
-  return { place, count: results.length, level: results.filter((r) => r.name !== 'ori-term' && (r.tie || r.value === ours)).map((r) => r.name) };
+/** Where ours stands in the table, and which cannot be told apart from it. With those nobody can rank it, so its place
+ *  is a span: from ahead of all that are level with it to behind them all. */
+export function standing({ results, better }: Metric) {
+  const ours = results.find((r) => r.name === 'ori-term')!.value;
+  const level = results.filter((r) => r.name !== 'ori-term' && (r.tie || r.value === ours));
+  const ahead = results.filter((r) => !level.includes(r) && (better === 'lower' ? r.value < ours : r.value > ours)).length;
+  const place = level.length ? `${ahead + 1}\u2013${ahead + 1 + level.length}` : `${ahead + 1}`;
+  return { place, count: results.length, level: level.map((r) => r.name) };
+}
+
+/** How long the bars are, in percent. Where the slowest would leave ours too short to be told from others, the scale
+ *  ends early, and `cut` says which bars are longer than there is room for. */
+export function bars({ results }: Metric) {
+  const ours = results.find((r) => r.name === 'ori-term')!.value;
+  const most = Math.max(...results.map((r) => r.value));
+  const end = ours > 0 && ours < most / 20 ? 10 * ours : most;
+  return results.map((r) => ({ wide: (100 * Math.min(r.value, end)) / (end || 1), cut: r.value > end }));
 }
 
 export const shown = (value: number, places = 1) => (value >= 100 ? value.toFixed(0) : value.toFixed(places));

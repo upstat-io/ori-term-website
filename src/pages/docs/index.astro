@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Rich from '../../components/Rich.astro';
 import RowList from '../../components/RowList.astro';
 import { docSections } from '../../lib/docs-nav';
 import { texts } from '../../lib/texts';
@@ -11,7 +12,7 @@ const lists = docSections.map((section) => ({ label: section.label, rows: sectio
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']}>
-    <p>{words['page.text']}</p>
+    <p><Rich text={words['page.text']} /></p>
   </PageHead>
   <RowList groups={lists} />
 </Base>

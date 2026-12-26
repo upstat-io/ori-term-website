@@ -7,7 +7,7 @@ const SHOWN: Record<string, [number, number]> = {
   multiplexer: [0, 0],
   tabs: [0, 0],
   many: [556, 0],
-  torn: [440, 130],
+  torn: [400, 130],
   floating: [244, 182],
   dropdown: [160, 0],
   palette: [264, 46],

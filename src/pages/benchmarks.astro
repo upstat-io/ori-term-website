@@ -15,7 +15,7 @@ const words = texts('benchmarks');
   <PageHead title={words['page.heading']} lead={words['page.lead']}>
     {release.measured !== release.version && <p><strong>{words['as_of.text']}</strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
-    <p>{words['tie.text']}</p>
+    <p><Rich text={words['tie.text']} /></p>
     <nav class="contents" aria-label={common['contents.label']}>
       <ul>
         {[...parts.map(({ key }) => key), 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
@@ -32,7 +32,10 @@ const words = texts('benchmarks');
           </div>
           <div class="told">
             <p><Rich text={words[`${key}_how.text`]} /></p>
-            <p><Rich text={words[`${key}_mind.text`]} /></p>
+            <div class="mind">
+              <p><Rich text={words[`${key}_mind.text`]} /></p>
+              {words[`${key}_missing.text`] && <p><Rich text={words[`${key}_missing.text`]} /></p>}
+            </div>
           </div>
           <p class="date"><time datetime={metrics[0].date}>{metrics[0].date}</time></p>
         </div>
@@ -96,6 +99,33 @@ const words = texts('benchmarks');
       gap: 48px 64px;
       align-items: end;
     }
+
+    /* The last of an uneven number has the whole width, so that nothing is empty beside it. */
+    .many > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* On a phone the heads of all tables of a part are the same, so only the first shows its own; it is still read aloud. */
+  @media (max-width: 600px) {
+    .many {
+      gap: 32px;
+    }
+
+    .many > :global(:not(:first-child) thead) {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .many :global(.bars :is(th, td)) {
+      padding-block: 4px;
+    }
+  }
+
+  .mind {
+    display: grid;
+    gap: 12px;
+    align-content: start;
   }
 
   .told {

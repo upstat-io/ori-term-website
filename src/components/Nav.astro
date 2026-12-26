@@ -46,21 +46,24 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
         </a>
       </li>
     </ul>
-    <a href={`${base}/install`} class="nav-install" aria-current={current('install')}>{words['install.label']}</a>
+    <span class:list={['nav-get', { here: current('install') }]}>
+      <a href={`${base}/install`} class="nav-install" aria-current={current('install')}>{words['install.label']}</a>
+    </span>
   </div>
 </nav>
 
 <script>
-  // The button works without this. It adds that Escape and a click elsewhere fold the links again.
+  // The button works without this. It adds that Escape, a click elsewhere and going on by keyboard fold the links again.
   const fold = document.querySelector<HTMLDetailsElement>('.nav-fold')!;
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !fold.open) return;
     fold.open = false;
     fold.querySelector('summary')!.focus();
   });
-  addEventListener('click', (e) => {
-    if (!(e.target as HTMLElement).closest('.nav')) fold.open = false;
-  });
+  for (const what of ['click', 'focusin'])
+    addEventListener(what, (e) => {
+      if (!(e.target as HTMLElement).closest('.nav')) fold.open = false;
+    });
 </script>
 
 <style>
@@ -146,8 +149,19 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
     box-shadow: inset 0 -2px 0 0 var(--accent);
   }
 
-  .nav-install {
+  .nav-get {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
     margin-left: 28px;
+  }
+
+  /* The same line that the other links have on the lower edge of the bar. */
+  .nav-get.here {
+    box-shadow: inset 0 -2px 0 0 var(--accent);
+  }
+
+  .nav-install {
     padding: 6px 14px;
     font-weight: 700;
     color: var(--bg);
@@ -184,8 +198,11 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
       margin-left: 8px;
     }
 
-    .nav-install {
+    .nav-get {
       margin-left: 0;
+    }
+
+    .nav-install {
       padding: 8px 12px;
     }
 

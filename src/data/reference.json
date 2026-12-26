@@ -4,7 +4,7 @@
    "id": "colors.scheme",
    "group": "colors/scheme",
    "title": "Main",
-   "help": "Name of the color scheme for dark. Also used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action shows each color scheme on what is open. Add more as files in the `themes` folder beside the settings file.",
+   "help": "Color scheme for dark, given by name. Used for light too, unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action shows each on what is open. Put more color scheme files in the `themes` folder beside the settings file.",
    "default": "\"Brutal\"",
    "heading": "Color scheme"
   },
@@ -240,7 +240,7 @@
    "id": "window.picture",
    "group": "background/picture",
    "title": "File",
-   "help": "One background image behind the text across all panes. Takes PNG, JPEG, BMP, and the first image of a GIF. Uses about 4 bytes of memory per pixel of the window.",
+   "help": "Picture behind the text; one background spans all panes. Takes PNG, JPEG, BMP, and the first image of a GIF. Uses about 4 bytes of memory per window pixel.",
    "default": null,
    "heading": "Background image"
   },
@@ -696,7 +696,7 @@
    "id": "shell.command",
    "group": "shell/program",
    "title": "Program",
-   "help": "Program started in new tabs and panes, given as a list: the program first, then one entry per argument. An empty list uses the system shell. A profile can set its own.",
+   "help": "Program started in new tabs and panes, as a list with the program first and one entry per argument. An empty list starts the system shell. A profile can set its own.",
    "default": null,
    "heading": "Shell"
   },
@@ -712,7 +712,7 @@
    "id": "shell.environment",
    "group": "shell/program",
    "title": "Environment variables",
-   "help": "Variables set for programs in panes, as a table of names and values, such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
+   "help": "Variables for programs in panes, as a table of names and values such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
    "default": null,
    "heading": "Shell"
   },
@@ -877,7 +877,7 @@
    "id": "app.on_close",
    "group": "start/close",
    "title": "Running programs",
-   "help": "Applies only to whole windows. Closing a single tab or pane always stops its programs.",
+   "help": "What happens to running programs when a whole window closes or ori-term quits. Does not apply when closing a single tab or pane; its programs keep running as long as `tabs.keep_closed` allows, then end.",
    "options": [
     {
      "name": "end",
@@ -927,7 +927,7 @@
    "id": "mouse.motion",
    "group": "scrolling/wheel",
    "title": "Scroll animation",
-   "help": "By default, scrolling jumps straight to the new position. One value makes each mouse wheel step slide smoothly instead of jumping by whole lines. The last value also lets text coast briefly after your fingers leave the touchpad on Linux; macOS already does this. Extra redraws happen only while text moves, and stop once it rests.",
+   "help": "How text moves when scrolling. `nothing`: moves to the new position at once. `wheel`: each wheel step glides into place. `everything`: like `wheel`, and on Linux text keeps moving briefly after fingers leave the touchpad; macOS does that on its own. Extra redraws happen only while text is moving.",
    "options": [
     {
      "name": "nothing",
@@ -1001,7 +1001,7 @@
    "id": "bell.sound",
    "group": "bell/bell",
    "title": "Sound",
-   "help": "Sets whether a program's bell makes a sound. The tab is marked in any case. Short melodies played by a program are heard too, unless set to `none`.",
+   "help": "Whether a program's bell makes a sound. The tab is marked in any case. Short melodies a program plays are heard too, unless set to `none`.",
    "options": [
     {
      "name": "none",
@@ -1085,7 +1085,7 @@
    "id": "input.unbound",
    "group": "keys/defaults",
    "title": "Disabled",
-   "help": "Actions whose default shortcuts are off, as a list of names such as `tab.new`. Those keys go to the program in the pane.",
+   "help": "Actions whose default shortcuts are turned off, listed by name such as `tab.new`. Those keys go to the program in the pane.",
    "default": null,
    "heading": "Default shortcuts"
   },
@@ -1220,7 +1220,7 @@
    "id": "mouse.menu",
    "group": "mouse/right-button",
    "title": "Menu items",
-   "help": "Entries in the right-click menu, as a list of action names such as `edit.copy`, or `pane.split right` with a direction. In programs that use the mouse, Shift and a right click open the menu.",
+   "help": "Right-click menu entries, as a list of action names such as `edit.copy`, or `pane.split right` with a direction. In programs that use the mouse, Shift and a right click open the menu.",
    "default": "[\"edit.copy\", \"edit.paste\", \"select.all\", \"find.open\", \"pane.split right\", \"pane.split down\", \"pane.zoom\", \"pane.close\", \"palette.open\"]",
    "heading": "Right-click menu"
   },
@@ -1294,7 +1294,7 @@
    "id": "links.editor",
    "group": "links/openers",
    "title": "Editor",
-   "help": "Program for opening file names, written as a list: the program first, then one entry per argument. In those entries, `{file}`, `{line}`, and `{column}` are replaced. When empty, the editor from `$VISUAL` or `$EDITOR` opens in a new tab.",
+   "help": "Program that opens file links, given as a list: the program first, then one entry per argument. In those entries, `{file}`, `{line}`, and `{column}` are replaced. An empty list opens the editor from `$VISUAL` or `$EDITOR` in a new tab.",
    "default": null,
    "heading": "Browser and editor"
   },
@@ -1310,7 +1310,7 @@
    "id": "pick.patterns",
    "group": "links/picking",
    "title": "Extra patterns",
-   "help": "Links, files, and words always match. Use a name and regular expression, like `ticket = #[0-9]+`. Parentheses pick only what is inside.",
+   "help": "Extra patterns for jump labels in the output, as a table of names and regular expressions, such as `ticket = '#[0-9]+'`. The quotes are required. Links, file names, and words are always found without a pattern. Parentheses in a pattern keep only what is inside them.",
    "default": null,
    "heading": "Jump labels"
   },
@@ -1362,7 +1362,7 @@
    "id": "transfer.receive",
    "group": "permissions/files",
    "title": "Incoming",
-   "help": "Whether programs may save files on this computer, including over ssh, such as with `kitten transfer`. Files are saved only in the folder for received files. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages. Files sent by iTerm2's protocol arrive.",
+   "help": "Whether programs, including over ssh, may save files on this computer, such as with `kitten transfer`. Files go only into the folder for received files. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages; files sent with iTerm2's protocol arrive.",
    "options": [
     {
      "name": "ask",
@@ -1384,7 +1384,7 @@
    "id": "transfer.send",
    "group": "permissions/files",
    "title": "Outgoing",
-   "help": "Controls whether programs, including over ssh, may fetch files from this computer, such as with `kitten transfer`. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages.",
+   "help": "Whether programs, including over ssh, may fetch files from this computer, such as with `kitten transfer`. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages.",
    "options": [
     {
      "name": "ask",
@@ -1432,7 +1432,7 @@
    "id": "control.outside",
    "group": "permissions/outside",
    "title": "Access",
-   "help": "What outside programs, such as scripts, test tools, and language models, may do with ori-term. Nothing is allowed at first. Changed only by hand on the settings screen under Permissions, External control. It cannot be set in the settings file. Resets to nothing when ori-term quits. The window shows while outside control is in use.",
+   "help": "What external programs, such as scripts, test tools, and language models, may do with ori-term. Nothing is allowed at first, and it resets to nothing when ori-term quits. Changed only by hand in the app's settings screen under Permissions, External control, not in the settings file. The window shows while it is in use.",
    "options": [
     {
      "name": "nothing",
@@ -1496,7 +1496,7 @@
    "id": "plugins.enabled",
    "group": "plugins/plugins",
    "title": "Enabled",
-   "help": "User-added plugins that are on, each with the permissions given to it, such as `clock = [\"processes\"]`. Plugins go in the `plugins` folder beside the settings file. A plugin that asks for more permissions than it is given stays off.",
+   "help": "User-added plugins that are enabled, each with the permissions it is given, such as `clock = [\"processes\"]`. Plugins are kept in the `plugins` folder beside the settings file. A plugin that asks for more than it is given stays off.",
    "default": null,
    "heading": "Plugins"
   },
@@ -1583,7 +1583,13 @@
    "arguments": [
     {
      "name": "answer",
-     "help": "Decision for the request. If omitted, the question is shown to the user."
+     "help": "Decision for the request. If omitted, the question is shown to the user.",
+     "options": [
+      "once",
+      "always",
+      "refuse",
+      "never"
+     ]
     },
     {
      "name": "pane",
@@ -1928,15 +1934,36 @@
     },
     {
      "name": "mods",
-     "help": "Modifier keys held down during the action."
+     "help": "Modifier keys held down during the action.",
+     "options": [
+      "shift",
+      "alt",
+      "ctrl",
+      "super"
+     ]
     },
     {
      "name": "action",
-     "help": "What the mouse does at that position."
+     "help": "What the mouse does at that position.",
+     "options": [
+      "move",
+      "press",
+      "release",
+      "click"
+     ]
     },
     {
      "name": "button",
-     "help": "Mouse button to use."
+     "help": "Mouse button to use.",
+     "options": [
+      "left",
+      "middle",
+      "right",
+      "back",
+      "forward",
+      "tenth",
+      "eleventh"
+     ]
     }
    ]
   },
@@ -1962,7 +1989,13 @@
     },
     {
      "name": "mods",
-     "help": "Modifier keys held down during the action."
+     "help": "Modifier keys held down during the action.",
+     "options": [
+      "shift",
+      "alt",
+      "ctrl",
+      "super"
+     ]
     },
     {
      "name": "pixels",
@@ -2064,7 +2097,17 @@
     },
     {
      "name": "as",
-     "help": "Layout to apply. Use `next` to step through all layouts in turn."
+     "help": "Layout to apply. Use `next` to step through all layouts in turn.",
+     "options": [
+      "next",
+      "columns",
+      "rows",
+      "main-left",
+      "main-right",
+      "main-top",
+      "main-bottom",
+      "grid"
+     ]
     }
    ]
   },
@@ -2417,7 +2460,12 @@
    "arguments": [
     {
      "name": "does",
-     "help": "What to do with the picked text. Holding Shift while typing the jump label swaps copying and opening."
+     "help": "What to do with the picked text. Holding Shift while typing the jump label swaps copying and opening.",
+     "options": [
+      "copy",
+      "open",
+      "insert"
+     ]
     }
    ]
   },
@@ -2510,7 +2558,15 @@
     },
     {
      "name": "rights",
-     "help": "Permissions to give the plugin."
+     "help": "Permissions to give the plugin.",
+     "options": [
+      "processes",
+      "network",
+      "files",
+      "clipboard",
+      "input",
+      "screens"
+     ]
     }
    ]
   },
@@ -2722,7 +2778,13 @@
    "arguments": [
     {
      "name": "by",
-     "help": "Unit to select. Use `block` to select a rectangle."
+     "help": "Unit to select. Use `block` to select a rectangle.",
+     "options": [
+      "cell",
+      "word",
+      "line",
+      "block"
+     ]
     }
    ]
   },
@@ -2733,7 +2795,36 @@
    "arguments": [
     {
      "name": "by",
-     "help": "Direction or target. Values with `long` treat everything up to a space as one word."
+     "help": "Direction or target. Values with `long` treat everything up to a space as one word.",
+     "options": [
+      "left",
+      "right",
+      "up",
+      "down",
+      "word_left",
+      "word_right",
+      "word_end",
+      "long_left",
+      "long_right",
+      "long_end",
+      "line_start",
+      "line_text",
+      "line_end",
+      "paragraph_up",
+      "paragraph_down",
+      "prompt_up",
+      "prompt_down",
+      "bracket",
+      "half_up",
+      "half_down",
+      "page_up",
+      "page_down",
+      "view_top",
+      "view_middle",
+      "view_bottom",
+      "top",
+      "bottom"
+     ]
     },
     {
      "name": "count",
@@ -2782,7 +2873,7 @@
    "arguments": [
     {
      "name": "id",
-     "help": "Name of a setting to go to. Without it, the settings file opens at the beginning."
+     "help": "Setting name to go to. If left out, the settings file opens at the beginning."
     }
    ]
   },
@@ -2803,7 +2894,7 @@
     },
     {
      "name": "profile",
-     "help": "Name of the profile to read from or write to. Defaults to the general settings."
+     "help": "Name of the profile whose settings are read. Without it, general settings are read."
     }
    ]
   },
@@ -2814,7 +2905,7 @@
    "arguments": [
     {
      "name": "profile",
-     "help": "Name of the profile to read from or write to. Defaults to the general settings."
+     "help": "Name of the profile whose settings are read. Without it, general settings are read."
     }
    ]
   },
@@ -3075,7 +3166,7 @@
     },
     {
      "name": "format",
-     "help": "Program the color scheme file comes from. Needed only if ori-term does not recognize the file. Accepted names: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+     "help": "Program the color scheme file comes from. Needed only when ori-term does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
     },
     {
      "name": "replace",
@@ -3133,7 +3224,13 @@
    "arguments": [
     {
      "name": "answer",
-     "help": "Decision for the request. If omitted, the question is shown to the user."
+     "help": "Decision for the request. If omitted, the question is shown to the user.",
+     "options": [
+      "once",
+      "replace",
+      "refuse",
+      "never"
+     ]
     },
     {
      "name": "pane",
@@ -3190,7 +3287,7 @@
    "arguments": [
     {
      "name": "id",
-     "help": "Name of the text or panel. Replaces any existing one with the same name."
+     "help": "Name under which `view.show` added the plugin item."
     }
    ]
   },
@@ -4429,15 +4526,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "text",
@@ -4455,15 +4552,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4473,15 +4570,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "exit",
@@ -4503,15 +4600,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4521,15 +4618,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4539,15 +4636,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "id",
@@ -4585,15 +4682,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4603,15 +4700,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "directory",
@@ -4625,23 +4722,23 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "title",
-     "help": "Title of the requested notification."
+     "help": "Title of the notification."
     },
     {
      "name": "body",
-     "help": "Text of the requested notification."
+     "help": "Text of the notification."
     }
    ]
   },
@@ -4651,15 +4748,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4669,15 +4766,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "lines",
@@ -4695,15 +4792,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "program",
@@ -4717,15 +4814,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4735,15 +4832,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     }
    ]
   },
@@ -4753,15 +4850,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "kind",
@@ -4779,15 +4876,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "title",
@@ -4801,15 +4898,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "name",
@@ -4877,11 +4974,11 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     }
    ]
   },
@@ -4891,11 +4988,11 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     }
    ]
   },
@@ -4905,11 +5002,11 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "name",
@@ -4927,15 +5024,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "session",
@@ -4949,15 +5046,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     },
     {
      "name": "tab",
-     "help": "Number of the tab, also accepted by actions."
+     "help": "Number of the tab; actions take the same."
     },
     {
      "name": "pane",
-     "help": "Number of the pane, also accepted by actions."
+     "help": "Number of the pane; actions take the same."
     },
     {
      "name": "session",
@@ -4971,7 +5068,7 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     }
    ]
   },
@@ -4981,7 +5078,7 @@
    "payload": [
     {
      "name": "window",
-     "help": "Number of the window, also accepted by actions."
+     "help": "Number of the window; actions take the same."
     }
    ]
   }

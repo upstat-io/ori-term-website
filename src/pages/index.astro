@@ -5,6 +5,7 @@ import TerminalHero from '../components/TerminalHero.svelte';
 import GlitchText from '../components/GlitchText.svelte';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import InstallBlock from '../components/InstallBlock.astro';
+import KeyTable from '../components/KeyTable.astro';
 import Projects from '../components/Projects.astro';
 import Shot from '../components/Shot.astro';
 import ShotViewer from '../components/ShotViewer.astro';
@@ -14,7 +15,7 @@ import { front, provisional } from '../lib/benchmarks';
 import { pictures } from '../lib/pictures';
 import { base } from '../lib/base';
 import { words as common } from '../lib/common';
-import { texts } from '../lib/texts';
+import { keysOf, texts } from '../lib/texts';
 import release from '../data/release.json';
 
 const shots = texts('screenshots');
@@ -37,7 +38,9 @@ const cells = [
   href: `${base}/features/${page}`,
 }));
 const statements = ['first', 'second', 'third'];
-const blocks = ['type', 'panes', 'protocols', 'quiet'];
+const blocks = ['panes', 'protocols', 'quiet'];
+/** Those that show the most of it. All of them are a click away. */
+const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images'];
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
@@ -77,7 +80,7 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
     <div class="container">
       <h2 id="gallery-label" class="section-label">// {shots['front.label']}</h2>
       <div class="gallery">
-        {pictures.filter((shot) => shot.small && shot.name !== 'dark').map((shot) => <Shot shot={shot} open={shots['open.label']} small />)}
+        {pictures.filter((shot) => shot.small && gallery.includes(shot.name)).map((shot) => <Shot shot={shot} open={shots['open.label']} small />)}
       </div>
       <p class="more"><a href={`${base}/screenshots`} class="onward">{shots['all.label']} <Arrow /></a></p>
     </div>
@@ -95,7 +98,7 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
       ))}
       <div class="mind">
         <p><Rich text={bench['front_mind.text']} /></p>
-        <p>{bench['front_tie.text']}</p>
+        <p><Rich text={bench['front_tie.text']} /></p>
       </div>
       <p class="more"><a href={`${base}/benchmarks`} class="onward">{common['benchmarks.label']} <Arrow /></a></p>
     </div>
@@ -119,6 +122,10 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
             <p><Rich text={words[`${key}_block.text`]} /></p>
           </div>
         ))}
+      </div>
+      <div class="keys prose">
+        <h3>{texts('reference')['on_mac.heading']}</h3>
+        <KeyTable rows={keysOf('front')} />
       </div>
     </div>
   </section>
@@ -267,8 +274,12 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
 
   .blocks {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px 64px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .keys {
+    margin-top: 56px;
   }
 
   .blocks h3 {

@@ -1,10 +1,11 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import Code from '../../components/Code.astro';
+import KeyTable from '../../components/KeyTable.astro';
 import KeyTables from '../../components/KeyTables.astro';
 import Rich from '../../components/Rich.astro';
 import { guides } from '../../lib/docs-nav';
-import { samples, texts } from '../../lib/texts';
+import { keysOf, samples, texts } from '../../lib/texts';
 
 export const getStaticPaths = () => guides.map(([page, name]) => ({ params: { page }, props: { name } }));
 
@@ -18,7 +19,12 @@ const parts = Object.keys(words)
     const [part, kind] = key.split('.');
     return { key, part, kind, code: kind === 'text' ? Object.keys(code).filter((one) => one.split('_')[0] === part) : [] };
   });
-const toc = parts.filter(({ kind }) => kind === 'heading').map(({ key, part }) => ({ id: part, text: words[key], level: 2 }));
+const keys = keysOf(`help_${name}`);
+const onMac = texts('reference')['on_mac.heading'];
+const toc = [
+  ...parts.filter(({ kind }) => kind === 'heading').map(({ key, part }) => ({ id: part, text: words[key] })),
+  ...(keys.length ? [{ id: 'mac-keys', text: onMac }] : []),
+];
 ---
 
 <Docs title={words['page.heading']} description={words['page.description']} toc={toc}>
@@ -32,4 +38,6 @@ const toc = parts.filter(({ kind }) => kind === 'heading').map(({ key, part }) =
     </Fragment>
   ))}
   {name === 'keys' && <KeyTables />}
+  {keys.length > 0 && <h2 id="mac-keys">{onMac}</h2>}
+  {keys.length > 0 && <KeyTable rows={keys} />}
 </Docs>

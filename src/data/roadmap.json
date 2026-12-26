@@ -5,15 +5,15 @@
   "released": true,
   "entries": [
    {
-    "text": "Reworked settings screen.",
+    "text": "The settings screen has been reworked.",
     "state": "done"
    },
    {
-    "text": "Color scheme editor that shows changes as you make them.",
+    "text": "Color scheme editor where changes appear as you make them.",
     "state": "done"
    },
    {
-    "text": "All text across the app reworded.",
+    "text": "All text in ori-term reworded.",
     "state": "done"
    },
    {
@@ -25,7 +25,7 @@
     "state": "done"
    },
    {
-    "text": "Dedicated app icon for ori-term.",
+    "text": "ori-term has its own app icon.",
     "state": "done"
    }
   ]
@@ -36,7 +36,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Revised main window, including its tab bar, status bar, and menus.",
+    "text": "Reworked main window, including the tab bar, status bar, and menus.",
     "state": "doing"
    },
    {
@@ -48,12 +48,31 @@
     "state": "doing"
    },
    {
-    "text": "Faster reading of program output and shorter launch time.",
+    "text": "Faster output reading and shorter launch time.",
     "state": "doing"
    },
    {
-    "text": "Exact terminal behavior tested against standard test suites, along with the remaining sequences of older DEC terminals.",
-    "state": "doing"
+    "text": "Remaining sequences from older DEC terminals: 8-bit controls, changes to text rectangles, double-width and double-height lines, and terminal state reports.",
+    "state": "done"
+   }
+  ]
+ },
+ {
+  "version": "0.11.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Running the public vttest and esctest terminal test suites, with fixes for what they find.",
+    "state": "planned"
+   },
+   {
+    "text": "The tab bar can hide in full screen, switch to a compact style, and show only chosen buttons.",
+    "state": "planned"
+   },
+   {
+    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop. Programs can also ask for files, which you pick in the system dialog.",
+    "state": "planned"
    }
   ]
  },
@@ -63,7 +82,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Packages built and tested for Linux, Windows, and macOS.",
+    "text": "Automated building and testing of the existing Linux, Windows, and macOS installers for every version.",
     "state": "planned"
    }
   ]
@@ -82,15 +101,15 @@
     "state": "planned"
    },
    {
-    "text": "Playback of recorded terminal sessions.",
+    "text": "Playback of recorded sessions.",
     "state": "planned"
    },
    {
-    "text": "Lines kept unwrapped; scrollback stored on disk without a limit.",
+    "text": "Unwrapped lines and unlimited scrollback stored on disk.",
     "state": "planned"
    },
    {
-    "text": "Menus and messages shown in your language.",
+    "text": "Menus and messages in your language.",
     "state": "planned"
    }
   ]
@@ -101,7 +120,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Emulation of older terminals and consoles, such as Wyse, HP, and the SCO Unix console.",
+    "text": "Emulation of older terminals and consoles, including Wyse, HP, and the SCO Unix console.",
     "state": "planned"
    }
   ]
@@ -112,7 +131,7 @@
   "released": false,
   "entries": [
    {
-    "text": "IBM 3270 and 5250 mainframe terminals, and others whose screen is filled in and sent as a whole.",
+    "text": "IBM mainframe terminals (3270 and 5250) and others whose screen is filled in and sent as a whole.",
     "state": "planned"
    }
   ]
@@ -123,7 +142,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Graphics for Tektronix terminals and ReGIS.",
+    "text": "Tektronix terminal graphics and ReGIS.",
     "state": "planned"
    }
   ]
@@ -134,7 +153,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Support for bulletin boards and videotex.",
+    "text": "Bulletin boards and videotex.",
     "state": "planned"
    }
   ]
