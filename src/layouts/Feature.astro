@@ -3,7 +3,8 @@ import Base from './Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Next from '../components/Next.astro';
 import { base } from '../lib/base';
-import { groups } from '../lib/features';
+import { words } from '../lib/common';
+import { groups, guideOf } from '../lib/features';
 import { texts } from '../lib/texts';
 
 interface Props {
@@ -16,15 +17,20 @@ interface Props {
 const { page, title, subtitle, description } = Astro.props;
 const list = texts('features');
 const all = groups.flatMap((group) => group.pages);
-const next = all[all.findIndex((one) => one.page === page) + 1];
+const after = all[all.findIndex((one) => one.page === page) + 1];
+// The last feature is about the systems it runs on, and what comes after that is getting it.
+const next = after ? { title: after.words['page.heading'], href: `${base}/features/${after.page}/` } : { title: texts('install')['page.heading'], href: `${base}/install/` };
+const guide = guideOf(page);
 ---
 
 <Base title={`${title} - ori-term`} description={description}>
-  <PageHead title={title} lead={subtitle} above={{ label: list['page.heading'], href: `${base}/features` }} />
+  <PageHead title={title} lead={subtitle} above={{ label: list['page.heading'], href: `${base}/features/` }}>
+    {guide && <p class="guide">{words['guide.label']}: <a href={guide.href}>{guide.title}</a></p>}
+  </PageHead>
 
   <div class="feature-body container prose">
     <slot />
-    {next && <Next title={next.words['page.heading']} href={`${base}/features/${next.page}`} />}
+    <Next title={next.title} href={next.href} />
   </div>
 </Base>
 

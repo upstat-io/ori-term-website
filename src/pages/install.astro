@@ -29,7 +29,7 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
 
   <section class="part">
     <div class="container">
-      <h2 class="section-label">// {fill(words[files.length ? 'ready.heading' : 'none.heading'], release)}</h2>
+      <h2 class="section-label"><span aria-hidden="true">// </span>{fill(words[files.length ? 'ready.heading' : 'none.heading'], release)}</h2>
       <p class="intro">{fill(words[files.length ? 'ready.text' : 'none.text'], release)}</p>
       <div class="cells systems">
         {systems.map((one) => (
@@ -57,6 +57,7 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
       </div>
       {files.length === 0 && <p><a href={`${base}/changes.xml`}>{feed}</a></p>}
       {files.length > 0 && <p class="after"><Rich text={words['check.text']} /></p>}
+      {files.length > 0 && <p class="after"><a href={`${base}/docs/installation/#remove`}>{words['remove.label']}</a></p>}
       {archives.length > 0 && (
         <div class="archives">
           <h3>{words['archives.heading']}</h3>
@@ -110,7 +111,7 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
         <div id="updates">
           <h2>{words['by_hand.heading']}</h2>
           <p><Rich text={words['by_hand.text']} /></p>
-          <p><a href={`${base}/docs/installation`}>{words['by_hand.label']}</a></p>
+          <p><a href={`${base}/docs/installation/`}>{words['by_hand.label']}</a></p>
           <p><a href={`${base}/changes.xml`}>{feed}</a></p>
         </div>
       )}
@@ -122,7 +123,7 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
       <div id="earlier">
         <h2>{words['earlier.heading']}</h2>
         <p><Rich text={words['earlier.text']} /></p>
-        <p><a href="https://github.com/upstat-io/ori-term/releases">{words['earlier.label']}</a></p>
+        <p><a href={release.earlier}>{words['earlier.label']}</a></p>
       </div>
     </div>
   </section>
@@ -216,6 +217,10 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
     max-width: none;
     margin-top: 28px;
     font-size: 0.875rem;
+  }
+
+  .after + .after {
+    margin-top: 12px;
   }
 
   .after :global(code) {

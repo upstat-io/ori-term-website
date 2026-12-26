@@ -130,7 +130,7 @@ a:hover {
 
 /* Within a text, color alone does not tell a link. */
 p a,
-li p a {
+.prose li a:not(:has(> code)) {
   border-bottom: 1px solid var(--accent-dim);
 }
 
@@ -187,6 +187,27 @@ li p a {
   min-width: 0;
   margin: 0 calc(-1 * var(--border-weight)) calc(-1 * var(--border-weight)) 0;
   border: var(--border-weight) solid var(--border);
+}
+
+/* The way back up, at the head of a page, with as much room as a finger needs. */
+.trail,
+.trail a {
+  color: var(--text-muted);
+}
+
+.trail a {
+  display: inline-block;
+  margin: -6px 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  border-bottom: none;
+}
+
+.trail a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* The way on, at the end of a part. */
@@ -273,8 +294,28 @@ li p a {
   color: var(--accent);
 }
 
+/* A name in code has a frame of its own, which is the line of its link. */
+a:has(> code) {
+  border-bottom: none;
+}
+
+.prose a:has(> code) code {
+  border-bottom-color: var(--accent-dim);
+}
+
+.prose a:hover code {
+  border-color: var(--accent);
+}
+
 .prose kbd {
   white-space: nowrap;
+}
+
+/* No single word stands alone on the last line. */
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 .prose pre {
@@ -285,14 +326,14 @@ li p a {
   line-height: 1.6;
 }
 
-/* Where a sample goes on beyond its box, that edge is lit. Two covers move with the text and hide
-   the light at the end that has been reached. */
+/* Where a sample goes on beyond its box, that edge lies in shadow. Two covers move with the text and hide
+   the shadow at the end that has been reached. */
 pre {
   background:
     linear-gradient(to right, var(--bg-raised) 40%, transparent) left / 48px 100% no-repeat local,
     linear-gradient(to left, var(--bg-raised) 40%, transparent) right / 48px 100% no-repeat local,
-    linear-gradient(to right, var(--border-strong), transparent) left / 24px 100% no-repeat scroll,
-    linear-gradient(to left, var(--border-strong), transparent) right / 24px 100% no-repeat scroll,
+    linear-gradient(to right, #000, transparent) left / 24px 100% no-repeat scroll,
+    linear-gradient(to left, #000, transparent) right / 24px 100% no-repeat scroll,
     var(--bg-raised);
 }
 

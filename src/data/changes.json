@@ -1,5 +1,140 @@
 [
  {
+  "version": "0.10.0",
+  "date": "2026-12-26",
+  "summary": "ori-term 0.10.0 adds save and undo for settings, tab colors and mirroring, pane restart, and per-character fonts. Its Windows installer brings a newer Microsoft console; ori-term uses less memory on macOS and less CPU to read output.",
+  "points": [
+   "0.9.1 does not update itself or report a newer version. Get 0.10.0 by hand from https://oriterm.com/install/ and run the installer over 0.9.1 on Linux and Windows; on macOS (no installer), replace the app in Applications. Settings stay.",
+   "macOS: quit ori-term first (Finder refuses while in use), drag the new app onto Applications, and choose Replace. If the close setting keeps programs running, active ones go on, idle shells close, and the window returns at next start.",
+   "macOS asks about every version installed by hand, as at first start; the Install page has the steps.",
+   "Changes on the settings screen apply together only when Save is pressed, unlike 0.9.1 where each applied at once. Cancel discards them. Any exit with unsaved changes asks first: closing the screen, its tab, the window, or the app.",
+   "Linux, macOS, and Windows: shells still open from 0.9.1 keep running in 0.10.0; new shells get everything new. Shell exit fixes apply only to new shells, not ones open during the update. Tested on Linux and in macOS and Windows VMs.",
+   "Going back to 0.9.1 does not show shells opened in 0.10.0. Those shells keep running and appear again in 0.10.0.",
+   "The last settings save can be undone and redone until ori-term quits, using Undo last save on the settings screen or the action Undo or redo last settings save.",
+   "The color scheme editor follows the same rule: its sample shows each color as it is picked, while open tabs and panes get the color scheme once saved.",
+   "The `Keep exited panes` setting controls which panes stay open after their program ends: failed ones (as before), all, or none. In a pane that stayed open, Enter runs the program again.",
+   "The action Restart pane runs a pane's program again in the same position and folder, keeping earlier output above. If a program is still running there, it asks first.",
+   "Dragging a tab along the tab bar shows an outline of where it will land when released.",
+   "The window can also be moved by dragging tab bar buttons such as the plus, so a full tab bar still has a place to grab it.",
+   "The action Mirror tab shows a tab's program a second time, in the same or another window. Both take input, and size follows the one typed in last. A smaller one shows the part with the cursor or search match.",
+   "Typed keys can be blocked from a pane with the Toggle read-only pane action.",
+   "Tabs can display a color stripe chosen from a list, from the tab menu, or by a per-profile setting so tabs of one profile stand out at a glance.",
+   "macOS: window buttons work in full screen, blurred and reduced-opacity backgrounds render in every window, and resizing no longer leaves a duplicate status bar at the edge.",
+   "ori-term windows on macOS can be tiled from the green button and a new Window menu.",
+   "ori-term uses less memory on macOS than in 0.9.1. Measured on a Mac with an M4 processor and macOS 27.0.1: 39 MB for an 800x500 pixel window, 64 MB for 2400x1400, and 69 MB with 31 tabs.",
+   "On macOS 27, ori-term no longer exits on its own when the system changes a list, such as the clipboard, while ori-term reads it.",
+   "The Windows installer adds a newer Microsoft console for Sixel and kitty-protocol images, `tmux -CC`, and multi-size text. The `Windows console` setting picks it or the system console, also used if the newer one cannot start.",
+   "With that newer console on Windows, 100 MB of plain text finishes in 1.2 seconds instead of 8.1 (measured in a virtual machine), and resizing the window while a program prints no longer drops lines.",
+   "Windows: dragging an ori-term window by its bar keeps it under the pointer.",
+   "If ori-term on macOS must ask before quitting while no window is visible, the window that asks comes to the front.",
+   "A hidden quick terminal is not closed without asking first.",
+   "Programs can query more terminal state, including cursor state, tab stops, and colors, restore them later, and receive a more exact report of what ori-term supports.",
+   "On Windows, Ctrl and Alt no longer stay stuck after switching to another window, and a key held during the switch types nothing in the new window.",
+   "Windows: a maximized ori-term window entering full screen also covers the taskbar, no old Windows edge shows through a reduced-opacity window, and the system title bar is dark when ori-term is dark.",
+   "OpenGL windows on Linux using Mesa drivers honor lowered opacity instead of staying solid. If a window stays solid after its opacity is lowered, the settings screen states why.",
+   "On Linux X11, the quick terminal gets keyboard focus on its shortcut, hides on the first press, honors `Hide when inactive`, and avoids desktop bars reported by the window manager. Tested on KWin, xfwm4, and IceWM, not GNOME.",
+   "Linux X11: ori-term no longer hangs at startup or while typing when an input method (ibus or fcitx) starts, exits, or does not respond.",
+   "The tab close cross is larger, with a 24-pixel click width instead of 16 pixels except in narrow tabs.",
+   "The plus button in the tab bar no longer stays lit after a click shifts it away from under the pointer.",
+   "Without a GPU, ori-term redraws only changed lines; drawing a typed letter takes less than half the processor work.",
+   "On Linux, the installer no longer deletes a running version when the home folder is reached through a symbolic link.",
+   "Chinese, Japanese, and Korean text renders italic or bold only where requested; showing a script in italics first no longer slants all later text of that script.",
+   "New text settings cover letter spacing, underline thickness, bright or chosen bold text colors, and centering text in its pane. Importing a color scheme brings its bold text color along.",
+   "Individual characters or character ranges can use a dedicated font, such as for icons, emoji, or Chinese.",
+   "Consecutive flags are told apart correctly, Latin letters beside Indic words stay in their columns, and zero-width marks no longer widen the letter before them.",
+   "Fonts installed while ori-term is running are detected on the next start.",
+   "Unfocused panes can be dimmed; off by default.",
+   "Backgrounds set by programs such as nvim or tmux can share the pane's opacity; off by default.",
+   "Per-pane image memory is now a setting, 160 MB by default.",
+   "On macOS, items offered by a program can be dragged out of a pane into other apps, matching Linux since 0.9.0; not yet available on Windows.",
+   "A link under the pointer is marked without holding a key, and the status bar shows how to open it: Ctrl+click, or Command+click on a Mac.",
+   "Shells in background sessions keep as many lines as the scrollback setting allows, up to 256 MB each, rather than stopping at the last 10,000.",
+   "Clearing a pane also clears its stored lines in the background session and on a remote host, so cleared lines do not return later.",
+   "Windows: clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest.",
+   "Reading output takes less processor work: about a third of 0.9.1 for plain text, and 18 to 28 percent less for non-Latin text (such as Chinese and Cyrillic) and box-drawing characters. Counted in output-reader instructions, not time."
+  ],
+  "groups": [
+   {
+    "label": "Additions and improvements",
+    "points": [
+     "Changes on the settings screen apply together only when Save is pressed, unlike 0.9.1 where each applied at once. Cancel discards them. Any exit with unsaved changes asks first: closing the screen, its tab, the window, or the app.",
+     "The last settings save can be undone and redone until ori-term quits, using Undo last save on the settings screen or the action Undo or redo last settings save.",
+     "The color scheme editor follows the same rule: its sample shows each color as it is picked, while open tabs and panes get the color scheme once saved.",
+     "The `Keep exited panes` setting controls which panes stay open after their program ends: failed ones (as before), all, or none. In a pane that stayed open, Enter runs the program again.",
+     "The action Restart pane runs a pane's program again in the same position and folder, keeping earlier output above. If a program is still running there, it asks first.",
+     "The action Mirror tab shows a tab's program a second time, in the same or another window. Both take input, and size follows the one typed in last. A smaller one shows the part with the cursor or search match.",
+     "Typed keys can be blocked from a pane with the Toggle read-only pane action.",
+     "Tabs can display a color stripe chosen from a list, from the tab menu, or by a per-profile setting so tabs of one profile stand out at a glance.",
+     "New text settings cover letter spacing, underline thickness, bright or chosen bold text colors, and centering text in its pane. Importing a color scheme brings its bold text color along.",
+     "Individual characters or character ranges can use a dedicated font, such as for icons, emoji, or Chinese.",
+     "Unfocused panes can be dimmed; off by default.",
+     "Backgrounds set by programs such as nvim or tmux can share the pane's opacity; off by default.",
+     "Per-pane image memory is now a setting, 160 MB by default.",
+     "A link under the pointer is marked without holding a key, and the status bar shows how to open it: Ctrl+click, or Command+click on a Mac.",
+     "Shells in background sessions keep as many lines as the scrollback setting allows, up to 256 MB each, rather than stopping at the last 10,000.",
+     "Programs can query more terminal state, including cursor state, tab stops, and colors, restore them later, and receive a more exact report of what ori-term supports.",
+     "Dragging a tab along the tab bar shows an outline of where it will land when released.",
+     "The window can also be moved by dragging tab bar buttons such as the plus, so a full tab bar still has a place to grab it.",
+     "The tab close cross is larger, with a 24-pixel click width instead of 16 pixels except in narrow tabs.",
+     "Without a GPU, ori-term redraws only changed lines; drawing a typed letter takes less than half the processor work.",
+     "Reading output takes less processor work: about a third of 0.9.1 for plain text, and 18 to 28 percent less for non-Latin text (such as Chinese and Cyrillic) and box-drawing characters. Counted in output-reader instructions, not time."
+    ]
+   },
+   {
+    "label": "Linux",
+    "points": [
+     "OpenGL windows on Linux using Mesa drivers honor lowered opacity instead of staying solid. If a window stays solid after its opacity is lowered, the settings screen states why.",
+     "On Linux X11, the quick terminal gets keyboard focus on its shortcut, hides on the first press, honors `Hide when inactive`, and avoids desktop bars reported by the window manager. Tested on KWin, xfwm4, and IceWM, not GNOME.",
+     "Linux X11: ori-term no longer hangs at startup or while typing when an input method (ibus or fcitx) starts, exits, or does not respond.",
+     "On Linux, the installer no longer deletes a running version when the home folder is reached through a symbolic link."
+    ]
+   },
+   {
+    "label": "Windows",
+    "points": [
+     "The Windows installer adds a newer Microsoft console for Sixel and kitty-protocol images, `tmux -CC`, and multi-size text. The `Windows console` setting picks it or the system console, also used if the newer one cannot start.",
+     "With that newer console on Windows, 100 MB of plain text finishes in 1.2 seconds instead of 8.1 (measured in a virtual machine), and resizing the window while a program prints no longer drops lines.",
+     "Windows: dragging an ori-term window by its bar keeps it under the pointer.",
+     "On Windows, Ctrl and Alt no longer stay stuck after switching to another window, and a key held during the switch types nothing in the new window.",
+     "Windows: a maximized ori-term window entering full screen also covers the taskbar, no old Windows edge shows through a reduced-opacity window, and the system title bar is dark when ori-term is dark.",
+     "Windows: clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest."
+    ]
+   },
+   {
+    "label": "macOS",
+    "points": [
+     "macOS: window buttons work in full screen, blurred and reduced-opacity backgrounds render in every window, and resizing no longer leaves a duplicate status bar at the edge.",
+     "ori-term windows on macOS can be tiled from the green button and a new Window menu.",
+     "ori-term uses less memory on macOS than in 0.9.1. Measured on a Mac with an M4 processor and macOS 27.0.1: 39 MB for an 800x500 pixel window, 64 MB for 2400x1400, and 69 MB with 31 tabs.",
+     "On macOS 27, ori-term no longer exits on its own when the system changes a list, such as the clipboard, while ori-term reads it.",
+     "If ori-term on macOS must ask before quitting while no window is visible, the window that asks comes to the front.",
+     "On macOS, items offered by a program can be dragged out of a pane into other apps, matching Linux since 0.9.0; not yet available on Windows."
+    ]
+   },
+   {
+    "label": "Fixes",
+    "points": [
+     "A hidden quick terminal is not closed without asking first.",
+     "The plus button in the tab bar no longer stays lit after a click shifts it away from under the pointer.",
+     "Chinese, Japanese, and Korean text renders italic or bold only where requested; showing a script in italics first no longer slants all later text of that script.",
+     "Consecutive flags are told apart correctly, Latin letters beside Indic words stay in their columns, and zero-width marks no longer widen the letter before them.",
+     "Fonts installed while ori-term is running are detected on the next start.",
+     "Clearing a pane also clears its stored lines in the background session and on a remote host, so cleared lines do not return later."
+    ]
+   },
+   {
+    "label": "Upgrading",
+    "points": [
+     "0.9.1 does not update itself or report a newer version. Get 0.10.0 by hand from https://oriterm.com/install/ and run the installer over 0.9.1 on Linux and Windows; on macOS (no installer), replace the app in Applications. Settings stay.",
+     "macOS: quit ori-term first (Finder refuses while in use), drag the new app onto Applications, and choose Replace. If the close setting keeps programs running, active ones go on, idle shells close, and the window returns at next start.",
+     "macOS asks about every version installed by hand, as at first start; the Install page has the steps.",
+     "Linux, macOS, and Windows: shells still open from 0.9.1 keep running in 0.10.0; new shells get everything new. Shell exit fixes apply only to new shells, not ones open during the update. Tested on Linux and in macOS and Windows VMs.",
+     "Going back to 0.9.1 does not show shells opened in 0.10.0. Those shells keep running and appear again in 0.10.0."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.9.1",
   "date": "2026-12-25",
   "summary": "This small release after 0.9.0 gives ori-term a new icon.",

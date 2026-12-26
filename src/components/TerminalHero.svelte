@@ -5,7 +5,7 @@
   interface Props {
     version: string;
     noise: string[];
-    words: { name: string; dead: string; again: string };
+    words: { dead: string; again: string };
   }
 
   let { version, noise, words }: Props = $props();
@@ -13,7 +13,7 @@
   const lines = [
     { prompt: '~/projects', cmd: 'ori-term --version', delay: 0 },
     { prompt: '', cmd: `ori-term ${version}`, delay: 800, isOutput: true },
-    { prompt: '~/projects', cmd: 'ori-term', delay: 1400 },
+    { prompt: '~/projects', cmd: '', delay: 1400 },
   ];
 
   // At first all of it stands there, so that nothing is missing without this script or without motion.
@@ -263,7 +263,7 @@
 
 <div class="hero">
   {#if !dead}
-    <div class="terminal-window {windowClass}" role="img" aria-label={words.name}>
+    <div class="terminal-window {windowClass}" aria-hidden="true">
       <TermFrame tabs={[{ title: tabLabel, active: true }]} window={{ close: triggerDestroy, minimize: triggerMinimize, maximize: triggerMaximize }}>
       <div class="terminal-body">
         {#if disrupted}
@@ -321,7 +321,7 @@
     </div>
   {:else}
     <button type="button" class="dead-zone" onclick={reboot}>
-      <span class="dead-text">// {words.dead}</span>
+      <span class="dead-text"><span aria-hidden="true">{'// '}</span>{words.dead}</span>
       <span class="dead-sub">[ {words.again} ]</span>
     </button>
   {/if}

@@ -38,20 +38,28 @@ const words = texts('screenshots');
     room.scrollTo(on ? Number(links[at].dataset.x) : 0, on ? Number(links[at].dataset.y) : 0);
   }
 
+  /** The next one in a direction that is there to be seen larger. */
+  function step(by: number) {
+    let to = at;
+    do to = (to + by + links.length) % links.length;
+    while (!links[to].hasAttribute('href') && to !== at);
+    show(to);
+  }
+
   function show(n: number) {
-    at = (n + links.length) % links.length;
-    const { src, srcset, alt } = links[at].dataset;
+    at = n;
+    const { src, srcset, alt, label: name } = links[at].dataset;
     picture.srcset = srcset!;
     picture.src = src!;
     picture.alt = alt!;
-    label.textContent = links[at].closest('figure')!.querySelector('.shot-label')!.textContent;
+    label.textContent = name!;
     full(false);
   }
 
   links.forEach((link, n) =>
     link.addEventListener('click', (e) => {
       // A click with a key held opens a tab or a window, as with any link.
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!link.hasAttribute('href') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       show(n);
       viewer.showModal();
@@ -61,16 +69,16 @@ const words = texts('screenshots');
   addEventListener('resize', () => viewer.open && align([picture]));
   viewer.addEventListener('click', (e) => {
     const on = e.target as HTMLElement;
-    const step = on.closest<HTMLElement>('[data-step]')?.dataset.step;
-    if (step) show(at + Number(step));
+    const by = on.closest<HTMLElement>('[data-step]')?.dataset.step;
+    if (by) step(Number(by));
     else if (on === size) full(!viewer.classList.contains('full'));
     else if (on === viewer || on.closest('[data-close]')) viewer.close();
   });
   viewer.addEventListener('keydown', (e) => {
     // Where the picture is wider than the screen, the arrows move it. A pixel is what laying it on whole pixels may take.
     if (room.scrollWidth > room.clientWidth + 2) return;
-    if (e.key === 'ArrowRight') show(at + 1);
-    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
   });
 </script>
 

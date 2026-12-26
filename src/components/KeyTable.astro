@@ -24,13 +24,17 @@ const systems = ['Linux, Windows', 'macOS'];
     {rows.map((row) => (
       <tr>
         <td>
-          <a href={`${base}/docs/all-commands#${row.id}`}>{row.title}</a>
+          <a href={`${base}/docs/all-commands/#${row.id}`}>{row.title}</a>
           {row.more && <code>{row.more}</code>}
         </td>
         {row.keys.map((keys, n) => (
           <td>
-            {keys.length > 0 && <span class="system" aria-hidden="true" data-is>{systems[n]}</span>}
-            {keys.map((one) => <span class="key"><kbd>{one.keys}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
+            <span class="system" aria-hidden="true" data-is>{systems[n]}</span>
+            {keys.length > 0 ? (
+              <ul class="held">{keys.map((one) => <li class="key"><kbd>{one.keys}</kbd>{one.selected && <span>{words['selected.label']}</span>}</li>)}</ul>
+            ) : (
+              <span class="none">{words['no_keys.label']}</span>
+            )}
           </td>
         ))}
       </tr>
@@ -49,9 +53,25 @@ const systems = ['Linux, Windows', 'macOS'];
     width: 100%;
   }
 
-  .key {
-    display: inline-block;
-    margin: 2px 12px 2px 0;
+  .key-table .held {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .key-table .key {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .none {
+    color: var(--text-muted);
   }
 
   /* In two pieces it would look like two keys. */
@@ -59,9 +79,15 @@ const systems = ['Linux, Windows', 'macOS'];
     white-space: nowrap;
   }
 
+  /* As much room as a finger needs, and the line stays at the letters. */
   .key-table a {
-    margin-right: 8px;
-    border-bottom: 1px solid var(--accent-dim);
+    display: inline-block;
+    margin: -4px 8px -4px 0;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-dim);
+    text-underline-offset: 4px;
+    border-bottom: none;
   }
 
   .on {
@@ -105,9 +131,8 @@ const systems = ['Linux, Windows', 'macOS'];
       min-width: 0;
     }
 
-    .key {
-      display: block;
-      width: fit-content;
+    .key-table .held {
+      flex-direction: column;
     }
 
     .system {

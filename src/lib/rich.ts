@@ -1,8 +1,8 @@
 import { base } from './base';
 
-/** What stands in a text beside plain words: a link to a page of ours, code in backticks, keys, and our own name. */
+/** What stands in a text beside plain words: a link to a page of ours or its full address, code in backticks, keys, and our own name. */
 const PARTS =
-  /(\[[^\]]+\]\(\/[^)]*\)|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your|how|names|what|which|one|each)\b)|\bori-term\b)/;
+  /(\[[^\]]+\]\(\/[^)]*\)|https:\/\/oriterm\.com\/[\w/-]*|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your|how|names|what|which|one|each)\b)|\bori-term\b)/;
 
 const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -12,16 +12,26 @@ const whole = (text: string) =>
     ? text.split(/(?<=[/\\ ])/).map((one) => (one.length > 30 ? safe(one) : `<span class="whole">${safe(one)}</span>`)).join('<wbr>')
     : `<span class="whole">${safe(text)}</span>`;
 
-/** A text as HTML. Within a link there can be no other, so there a page that is named is only its name. */
-export function rich(text: string, links = true): string {
+/** A text as HTML. Within a link there can be no other, so there a page that is named is only its name.
+ *  `entry` knows the address of what the docs list by a name in code. */
+export function rich(text: string, links = true, entry?: (name: string) => string | undefined): string {
   return text
     .split(PARTS)
-    .map((one, i) => {
+    .map((one, i, all) => {
       if (i % 2 === 0) return safe(one);
-      if (one.startsWith('`')) return `<code>${whole(one.slice(1, -1))}</code>`;
+      if (one.startsWith('`')) {
+        const name = one.slice(1, -1);
+        // A letter by itself is a key, as with vi. A slash is one only where it finds something, and else a sign.
+        if (/^[A-Za-z]$/.test(name) || (name === '/' && /^ (?:to )?(?:find|search)/.test(all[i + 1] ?? ''))) return `<kbd>${safe(name)}</kbd>`;
+        const to = links ? entry?.(name) : undefined;
+        return to ? `<a href="${safe(to)}"><code>${whole(name)}</code></a>` : `<code>${whole(name)}</code>`;
+      }
       if (one.startsWith('[')) {
         const [name, to] = one.slice(1, -1).split('](');
         return links ? `<a href="${base}${safe(to)}">${safe(name)}</a>` : safe(name);
+      }
+      if (one.startsWith('https:')) {
+        return links ? `<a href="${base}${safe(new URL(one).pathname)}">${whole(one)}</a>` : whole(one);
       }
       return one === 'ori-term' ? whole(one) : `<kbd>${safe(one)}</kbd>`;
     })

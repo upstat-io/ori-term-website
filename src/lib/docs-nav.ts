@@ -49,7 +49,7 @@ export const docSections: DocSection[] = [
     label: docs[`${key}.label`],
     pages: pages.map(([page, name]) => {
       const words = texts(`help_${name}`);
-      return { page, title: words['page.heading'], href: `${base}/docs/${page}`, desc: words['page.lead'] };
+      return { page, title: words['page.heading'], href: `${base}/docs/${page}/`, desc: words['page.lead'] };
     }),
   })),
   {
@@ -57,7 +57,7 @@ export const docSections: DocSection[] = [
     pages: LISTS.map((name) => ({
       page: `all-${name}`,
       title: reference[`${name}.heading`],
-      href: `${base}/docs/all-${name}`,
+      href: `${base}/docs/all-${name}/`,
       desc: reference[`${name}.lead`],
     })),
   },

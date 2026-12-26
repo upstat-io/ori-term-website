@@ -16,6 +16,8 @@ const SHOWN: Record<string, [number, number]> = {
   maker: [760, 0],
   dark: [0, 0],
   light: [0, 0],
+  window: [420, 50],
+  backdrop: [430, 40],
   images: [0, 0],
   demo: [500, 0],
   fonts: [0, 0],

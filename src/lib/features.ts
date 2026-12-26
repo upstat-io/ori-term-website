@@ -1,3 +1,4 @@
+import { docSections } from './docs-nav';
 import { texts } from './texts';
 
 /** The groups of the list of features, and the pages in each. Which picture goes with a page, if one does. */
@@ -14,9 +15,46 @@ const GROUPS: Record<string, [string, string?][]> = {
     ['shell-integration'],
     ['power-features', 'palette'],
   ],
-  looks: [['themes', 'themes'], ['window']],
+  looks: [['themes', 'themes'], ['window', 'window']],
   app: [['configuration', 'settings'], ['sessions'], ['daemon'], ['scripting'], ['platform']],
 };
+
+/** The page of the docs that tells how a feature is used. Nobody has to do anything for these two, so none tells of them. */
+const GUIDES: Record<string, string | null> = {
+  'gpu-rendering': null,
+  'terminal-emulation': null,
+  fonts: 'font-config',
+  images: 'images',
+  multiplexer: 'panes',
+  'floating-panes': 'panes',
+  tabs: 'tabs',
+  'multi-window': 'tabs',
+  remote: 'daemon',
+  keyboard: 'keybindings',
+  'mouse-selection': 'mouse',
+  'vi-mode': 'search',
+  hints: 'url-patterns',
+  search: 'search',
+  urls: 'url-patterns',
+  'shell-integration': 'shell-integration',
+  'power-features': 'quick-start',
+  themes: 'theming',
+  window: 'theming',
+  configuration: 'configuration',
+  sessions: 'daemon',
+  daemon: 'daemon',
+  scripting: 'command-line',
+  platform: 'installation',
+};
+
+const docs = docSections.flatMap((section) => section.pages);
+
+export function guideOf(page: string) {
+  if (GUIDES[page] === null) return null;
+  const found = docs.find((one) => one.page === GUIDES[page]);
+  if (!found) throw new Error(`the feature ${page} has no page in the docs`);
+  return found;
+}
 
 const list = texts('features');
 

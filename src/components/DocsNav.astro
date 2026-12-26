@@ -18,7 +18,7 @@ const { sections, currentPath, toc, name } = Astro.props;
 <nav class="docs-nav" aria-label={name}>
   {sections.map((section) => (
     <div class="nav-section">
-      <p class="nav-section-label">// {section.label}</p>
+      <p class="nav-section-label"><span aria-hidden="true">// </span>{section.label}</p>
       <ul class="nav-list">
         {section.pages.map((page) => (
           <li>
@@ -46,14 +46,15 @@ const { sections, currentPath, toc, name } = Astro.props;
     const inside = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
     if (inside < 0 || inside > nav.clientHeight - 60) nav.scrollTop += inside - nav.clientHeight / 3;
   }
-  // At first the heading of a group is at the top: of the first from which the page and its parts are all in
-  // sight, or of its own if they are too many.
+  // At first the heading of a group stands just below the faded end, so that it is seen that there is more above
+  // it: that of the first group from which the page and its parts are all in sight, or its own if they are too many.
+  const FADE = 72;
   const current = nav.querySelector<HTMLElement>('[aria-current]')!;
   const place = (one: Element) => one.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
   const entry = current.parentElement!;
   const end = place(entry) + entry.offsetHeight;
   const own = current.closest<HTMLElement>('.nav-section')!;
-  const begin = place([...nav.querySelectorAll('.nav-section')].find((one) => end - place(one) < nav.clientHeight - 60) ?? own);
+  const begin = place([...nav.querySelectorAll('.nav-section')].find((one) => end - place(one) < nav.clientHeight - 60 - FADE) ?? own) - FADE;
   if (begin > 4 && nav.scrollHeight > nav.clientHeight) {
     nav.style.setProperty('--rest', `${Math.max(0, begin + nav.clientHeight - nav.scrollHeight)}px`);
     nav.scrollTop = begin;
@@ -76,11 +77,10 @@ const { sections, currentPath, toc, name } = Astro.props;
 
   links.forEach((link) => link.addEventListener('click', () => (fold.open = false)));
 
-  // Many systems hide the bar beside a list until it moves, so each end fades while there is more of it. At the
-  // top it does not where a group begins, whose heading would fade.
+  // Many systems hide the bar beside a list until it moves, so each end fades while there is more of it.
   const more = () => {
     nav.classList.toggle('more', nav.scrollTop + nav.clientHeight < nav.scrollHeight - 4);
-    nav.classList.toggle('before', nav.scrollTop > 4 && ![...nav.querySelectorAll('.nav-section')].some((one) => Math.abs(place(one) - nav.scrollTop) < 4));
+    nav.classList.toggle('before', nav.scrollTop > 4);
   };
   nav.addEventListener('scroll', more, { passive: true });
   new ResizeObserver(more).observe(nav);

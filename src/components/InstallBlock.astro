@@ -12,15 +12,15 @@ const files = release.files.filter((f) => !f.archive);
 
 <section class="install" id="install" aria-labelledby="install-label">
   <div class="container">
-    <h2 id="install-label" class="section-label">// {common['install.label']} {release.version}</h2>
+    <h2 id="install-label" class="section-label"><span aria-hidden="true">// </span>{common['install.label']} {release.version}</h2>
     {files.length ? (
       <ul class="files">
         {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a></li>)}
       </ul>
     ) : (
-      <ul class="files"><li><a href={`${base}/install`}>{words['front_none.label']}</a></li></ul>
+      <ul class="files"><li><a href={`${base}/install/`}>{words['front_none.label']}</a></li></ul>
     )}
-    <p>{files.length ? <a href={`${base}/install`}>{fill(words['front_ready.text'], release)}</a> : fill(words['front_none.text'], release)}</p>
+    <p>{files.length ? <a href={`${base}/install/`}>{fill(words['front_ready.text'], release)}</a> : fill(words['front_none.text'], release)}</p>
   </div>
 </section>
 

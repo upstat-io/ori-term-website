@@ -12,7 +12,7 @@ const words = texts('screenshots');
 const GROUPS: Record<string, string[]> = {
   panes: ['multiplexer', 'tabs', 'many', 'torn', 'floating', 'dropdown'],
   find: ['palette', 'search', 'mark-mode'],
-  looks: ['themes', 'maker', 'dark', 'light', 'fonts', 'settings'],
+  looks: ['themes', 'maker', 'dark', 'light', 'window', 'backdrop', 'fonts', 'settings'],
   output: ['images', 'demo'],
 };
 const groups = Object.entries(GROUPS).map(([key, names]) => ({
@@ -29,7 +29,7 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
     {groups.map(({ key, shots }, n) => (
       <section class="gallery" aria-labelledby={key}>
         <div class="container">
-          <h2 id={key} class="section-label">// {words[`${key}.heading`]}</h2>
+          <h2 id={key} class="section-label"><span aria-hidden="true">// </span>{words[`${key}.heading`]}</h2>
           {shots.filter((shot) => shot.name !== 'light').map((shot, i) =>
             shot.name === 'dark' ? (
               <div class="pair">

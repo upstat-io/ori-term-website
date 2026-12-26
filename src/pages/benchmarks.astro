@@ -6,23 +6,27 @@ import Rich from '../components/Rich.astro';
 import { machine, parts, provisional } from '../lib/benchmarks';
 import { words as common } from '../lib/common';
 import { texts } from '../lib/texts';
-import { fill } from '../lib/texts-fill';
+import { day, fill } from '../lib/texts-fill';
 import release from '../data/release.json';
 
 const words = texts('benchmarks');
 /** How many terminals there are in all. A table may lack one. */
-const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results.map((r) => r.name)))).size;
+const versions = new Map(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results.map((r) => [r.name, r.version] as const))));
+for (const r of parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results)))
+  if (versions.get(r.name) !== r.version) throw new Error(`${r.name} was measured in two versions, and the page names one for all tables`);
+const compared = versions.size;
+// While an earlier version of ours is shown, the text at the top names it.
+if (release.measured !== release.version) versions.delete('ori-term');
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count: compared })}>
-    {release.measured !== release.version && <p><strong>{words['as_of.text']}</strong></p>}
+    {release.measured !== release.version && <p><strong><Rich text={words['as_of.text']} /></strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
-    <p><Rich text={words['tie.text']} /></p>
-    <ul class="rules">{words['tie.point'].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>
+
     <nav class="contents" aria-label={common['contents.label']}>
       <ul>
-        {[...parts.map(({ key }) => key), 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
+        {[...parts.map(({ key }) => key), 'tie', 'versions', 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
       </ul>
     </nav>
   </PageHead>
@@ -41,10 +45,32 @@ const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m
               {words[`${key}_missing.text`] && <p><Rich text={words[`${key}_missing.text`]} /></p>}
             </div>
           </div>
-          <p class="date"><time datetime={metrics[0].date}>{metrics[0].date}</time></p>
+          <p class="date">{fill(words['date.text'], { date: day(metrics[0].date) })}</p>
         </div>
       </section>
     ))}
+
+    <section class="part" aria-labelledby="tie">
+      <div class="container">
+        <h2 id="tie">{words['tie.heading']}</h2>
+        <p><Rich text={words['tie.text']} /></p>
+        <ul class="rules">{words['tie.point'].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="versions">
+      <div class="container">
+        <h2 id="versions">{words['versions.heading']}</h2>
+        <dl>
+          {[...versions].sort(([a], [b]) => Number(b === 'ori-term') - Number(a === 'ori-term') || a.localeCompare(b)).map(([name, version]) => (
+            <div>
+              <dt data-is>{name}</dt>
+              <dd data-is>{version}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
 
     <section class="part" aria-labelledby="machine">
       <div class="container">
@@ -57,7 +83,7 @@ const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m
             </div>
           ))}
         </dl>
-        <p><Rich text={words['build.text']} /></p>
+
       </div>
     </section>
 
@@ -70,7 +96,7 @@ const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m
     max-width: 90ch;
     margin-top: 12px;
     padding-left: 3ch;
-    font-size: var(--copy);
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-muted);
   }
@@ -116,7 +142,6 @@ const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m
     .tables.many {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 48px 64px;
-      align-items: end;
     }
 
     /* The last of an uneven number has the whole width, so that nothing is empty beside it. */

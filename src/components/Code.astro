@@ -6,22 +6,28 @@ interface Props {
 }
 ---
 
-<div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']}>
+<div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']} data-refused={words['copy_refused.label']}>
   <pre tabindex="0"><code>{Astro.props.text}</code></pre>
 </div>
 
 <script>
   // The button is made here, so that nobody sees one that cannot work.
   for (const box of document.querySelectorAll<HTMLElement>('.sample')) {
-    if (!navigator.clipboard) break;
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = box.dataset.copy!;
     button.setAttribute('aria-live', 'polite');
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(box.querySelector('code')!.textContent!);
-      button.textContent = box.dataset.copied!;
-      setTimeout(() => (button.textContent = box.dataset.copy!), 2000);
+      const code = box.querySelector('code')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        button.textContent = box.dataset.copied!;
+        setTimeout(() => (button.textContent = box.dataset.copy!), 2000);
+      } catch {
+        // A browser may refuse, and has no clipboard at all for a page without a certificate. What is marked can still be copied by hand.
+        getSelection()!.selectAllChildren(code);
+        button.textContent = box.dataset.refused!;
+      }
     });
     box.append(button);
   }
@@ -57,6 +63,9 @@ interface Props {
   @media (max-width: 640px) {
     .sample.sample.sample pre {
       padding-top: 40px;
+      /* A line that goes on in the next is read whole. What is copied stays as it was written. */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   }
 </style>

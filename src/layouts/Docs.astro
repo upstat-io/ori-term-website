@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import DocsNav from '../components/DocsNav.astro';
+import DocsSearch from '../components/DocsSearch.astro';
 import Next from '../components/Next.astro';
 import { base } from '../lib/base';
 import { docSections } from '../lib/docs-nav';
@@ -20,24 +21,26 @@ interface Props {
 const { title, description, toc } = Astro.props;
 const docs = texts('help');
 const front = texts('features')['home.label'];
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const all = docSections.flatMap((section) => section.pages);
-const next = all[all.findIndex((page) => page.href === currentPath) + 1];
+// The last list leads on to what each version changed in it.
+const next = all[all.findIndex((page) => page.href === currentPath) + 1] ?? { title: texts('changes')['page.heading'], href: `${base}/changelog/` };
 ---
 
 <!-- Some features have a page of the same name. -->
 <Base title={`${title} - ${docs['page.heading']} - ori-term`} description={description} inner>
   <div class="docs-layout">
     <div class="docs-side">
+      <DocsSearch />
       <DocsNav sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} />
     </div>
     <article id="content" tabindex="-1" class="docs-content prose">
-      <p class="breadcrumb">
-        <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={`${base}/docs`}>{docs['page.heading']}</a>
+      <p class="breadcrumb trail">
+        <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={`${base}/docs/`}>{docs['page.heading']}</a>
       </p>
       <h1>{title}</h1>
       <slot />
-      {next && <Next title={next.title} href={next.href} />}
+      <Next title={next.title} href={next.href} />
     </article>
   </div>
 </Base>
@@ -67,19 +70,6 @@ const next = all[all.findIndex((page) => page.href === currentPath) + 1];
     font-size: var(--note);
   }
 
-  .breadcrumb,
-  .breadcrumb a {
-    color: var(--text-muted);
-  }
-
-  .breadcrumb a {
-    border-bottom-color: var(--border-strong);
-  }
-
-  .breadcrumb a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
 
   .docs-content :global(.docs-lead) {
     margin: 24px 0 40px;

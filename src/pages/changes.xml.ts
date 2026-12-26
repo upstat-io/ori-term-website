@@ -8,7 +8,7 @@ export function GET() {
   const words = texts('changes');
   const items = changes.map(
     (one) =>
-      `<item><title>ori-term ${one.version}</title><link>https://oriterm.com/changelog/</link>` +
+      `<item><title>ori-term ${one.version}</title><link>https://oriterm.com/changelog/#${one.version}</link>` +
       `<guid isPermaLink="false">ori-term-${one.version}</guid><pubDate>${new Date(`${one.date}T12:00:00Z`).toUTCString()}</pubDate>` +
       `<description>${safe(`<p>${plain(one.summary)}</p><ul>${one.points.map((point) => `<li>${plain(point)}</li>`).join('')}</ul>`)}</description></item>`
   );

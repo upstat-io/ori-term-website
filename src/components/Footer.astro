@@ -7,13 +7,13 @@ const [before, after] = words['maker.text'].split('{maker}');
 const year = new Date().getFullYear();
 
 const links = [
-  { href: `${base}/features`, label: words['features.label'] },
-  { href: `${base}/screenshots`, label: words['screenshots.label'] },
-  { href: `${base}/benchmarks`, label: words['benchmarks.label'] },
-  { href: `${base}/docs`, label: words['help.label'] },
-  { href: `${base}/roadmap`, label: words['roadmap.label'] },
-  { href: `${base}/changelog`, label: words['changes.label'] },
-  { href: `${base}/install`, label: words['install.label'] },
+  { href: `${base}/features/`, label: words['features.label'] },
+  { href: `${base}/screenshots/`, label: words['screenshots.label'] },
+  { href: `${base}/benchmarks/`, label: words['benchmarks.label'] },
+  { href: `${base}/docs/`, label: words['help.label'] },
+  { href: `${base}/roadmap/`, label: words['roadmap.label'] },
+  { href: `${base}/changelog/`, label: words['changes.label'] },
+  { href: `${base}/install/`, label: words['install.label'] },
   { href: 'https://github.com/upstat-io/ori-term', label: 'GitHub', external: true },
   { href: 'https://github.com/sponsors/upstat-io', label: words['sponsor.label'], external: true },
 ];
@@ -76,13 +76,19 @@ const links = [
   }
 
   .footer-bottom a {
+    display: inline-block;
+    margin: -6px 0;
+    padding: 6px 0;
     color: var(--text);
-    border-bottom: 1px solid var(--border-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    border-bottom: none;
   }
 
   .footer-bottom a:hover {
     color: var(--accent);
-    border-bottom-color: var(--accent);
+    text-decoration-color: var(--accent);
   }
 
   .praet-trigger {

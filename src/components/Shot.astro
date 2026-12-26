@@ -7,9 +7,11 @@ interface Props {
   open: string;
   small?: boolean;
   eager?: boolean;
+  /** Without words under it, where the text beside it tells the same. */
+  bare?: boolean;
 }
 
-const { shot, open, small = false, eager = false } = Astro.props;
+const { shot, open, small = false, eager = false, bare = false } = Astro.props;
 const picture = small ? shot.small! : shot.large;
 /** On a phone the whole of a picture is seen, so there it is one that was taken for a small window. */
 const narrow = shot.small ?? shot.large;
@@ -25,6 +27,7 @@ const narrow = shot.small ?? shot.large;
     data-x={shot.x}
     data-y={shot.y}
     data-alt={shot.alt}
+    data-label={shot.label}
     aria-label={`${open}: ${shot.alt}`}
   >
     <picture>
@@ -42,19 +45,43 @@ const narrow = shot.small ?? shot.large;
       />
     </picture>
   </a>
-  <figcaption>
-    <span class="shot-label">{shot.label}</span>
-    <span class="shot-desc"><Rich text={shot.caption} /></span>
-  </figcaption>
+  {!bare && (
+    <figcaption>
+      <span class="shot-label">{shot.label}</span>
+      <span class="shot-desc"><Rich text={shot.caption} /></span>
+    </figcaption>
+  )}
 </figure>
 
 <script>
   import { align } from '../lib/align';
 
   const shots = document.querySelectorAll<HTMLImageElement>('.shot-frame img');
+  const frames = [...document.querySelectorAll<HTMLAnchorElement>('.shot:not(.small) .shot-frame')].map((frame) => ({
+    frame,
+    image: frame.querySelector('img')!,
+    href: frame.getAttribute('href')!,
+    label: frame.getAttribute('aria-label')!,
+  }));
+  function settle() {
+    align(shots);
+    // Where a picture already stands there in full size, a link would promise a larger one that there is not.
+    for (const { frame, image, href, label } of frames) {
+      const whole = matchMedia('(min-width: 769px)').matches && frame.clientWidth >= Number(image.getAttribute('width'));
+      if (whole === !frame.hasAttribute('href')) continue;
+      if (whole) {
+        frame.removeAttribute('href');
+        frame.removeAttribute('aria-label');
+      } else {
+        frame.setAttribute('href', href);
+        frame.setAttribute('aria-label', label);
+      }
+      image.alt = whole ? frame.dataset.alt! : '';
+    }
+  }
   // The page moves them when it is laid out anew: another width or zoom, a font that came late.
-  new ResizeObserver(() => align(shots)).observe(document.body);
-  addEventListener('resize', () => align(shots));
+  new ResizeObserver(settle).observe(document.body);
+  addEventListener('resize', settle);
 </script>
 
 <style>
@@ -72,7 +99,7 @@ const narrow = shot.small ?? shot.large;
     overflow: hidden;
   }
 
-  .shot-frame:hover,
+  .shot-frame[href]:hover,
   .shot-frame:focus-visible {
     border-color: var(--accent);
   }

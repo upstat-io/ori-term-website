@@ -35,7 +35,7 @@ const cells = [
   label: words[`${key}.label`],
   value: words[`${key}_word.label`],
   detail: words[`${key}.point`],
-  href: `${base}/features/${page}`,
+  href: `${base}/features/${page}/`,
 }));
 const statements = ['first', 'second', 'third'];
 const blocks = ['panes', 'protocols', 'quiet'];
@@ -50,7 +50,7 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
       <p class="hero-top">{words['top.label']}</p>
       <p class="hero-lead"><Rich text={words['top.lead']} /></p>
       <div class="hero-buttons">
-        <a class="hero-button main" href={`${base}/install`}>{common['install.label']}</a>
+        <a class="hero-button main" href={`${base}/install/`}>{common['install.label']}</a>
         <a class="hero-button" href="https://github.com/upstat-io/ori-term">GitHub</a>
       </div>
     </div>
@@ -58,9 +58,9 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
       client:load
       version={release.version}
       noise={words['noise.message'].split('\n')}
-      words={{ name: words['terminal.label'], dead: words['dead.message'], again: words['again.message'] }}
+      words={{ dead: words['dead.message'], again: words['again.message'] }}
     />
-    <a class="onward" href={`${base}/screenshots`}>{words['pictures.label']} <Arrow /></a>
+    <a class="onward" href={`${base}/screenshots/`}>{words['pictures.label']} <Arrow /></a>
   </section>
 
   <section class="facts" aria-label={words['what.label']}>
@@ -78,11 +78,11 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
 
   <section class="part" aria-labelledby="gallery-label">
     <div class="container">
-      <h2 id="gallery-label" class="section-label">// {shots['front.label']}</h2>
+      <h2 id="gallery-label" class="section-label"><span aria-hidden="true">// </span>{shots['front.label']}</h2>
       <div class="gallery">
         {pictures.filter((shot) => shot.small && gallery.includes(shot.name)).map((shot) => <Shot shot={shot} open={shots['open.label']} small />)}
       </div>
-      <p class="more"><a href={`${base}/screenshots`} class="onward">{shots['all.label']} <Arrow /></a></p>
+      <p class="more"><a href={`${base}/screenshots/`} class="onward">{shots['all.label']} <Arrow /></a></p>
     </div>
   </section>
 
@@ -90,7 +90,8 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     <div class="container">
       {front.map(({ key, metrics }) => (
         <Fragment>
-          <h2 class="section-label">// {bench[`${key}.heading`]}{release.measured !== release.version && ` - ${bench['as_of.label']}`}{provisional && ` - ${bench['provisional.label']}`}</h2>
+          <h2 class="section-label"><span aria-hidden="true">// </span>{bench[`${key}.heading`]}{provisional && ` - ${bench['provisional.label']}`}</h2>
+          {release.measured !== release.version && <p class="as-of"><Rich text={bench['as_of.text']} /></p>}
           <div class="tables">
             {metrics.map((m) => <Bars metric={m} />)}
           </div>
@@ -100,21 +101,21 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
         <p><Rich text={bench['front_mind.text']} /></p>
         <p><Rich text={bench['front_tie.text']} /></p>
       </div>
-      <p class="more"><a href={`${base}/benchmarks`} class="onward">{common['benchmarks.label']} <Arrow /></a></p>
+      <p class="more"><a href={`${base}/benchmarks/`} class="onward">{common['benchmarks.label']} <Arrow /></a></p>
     </div>
   </section>
 
   <section id="features" class="part" aria-labelledby="grid-label">
     <div class="container">
-      <h2 id="grid-label" class="section-label">// {words['grid.label']}</h2>
+      <h2 id="grid-label" class="section-label"><span aria-hidden="true">// </span>{words['grid.label']}</h2>
       <FeatureGrid features={cells} />
-      <p class="more"><a href={`${base}/features`} class="onward">{words['grid_all.label']} <Arrow /></a></p>
+      <p class="more"><a href={`${base}/features/`} class="onward">{words['grid_all.label']} <Arrow /></a></p>
     </div>
   </section>
 
   <section class="part" aria-labelledby="blocks-label">
     <div class="container">
-      <h2 id="blocks-label" class="section-label">// {words['blocks.label']}</h2>
+      <h2 id="blocks-label" class="section-label"><span aria-hidden="true">// </span>{words['blocks.label']}</h2>
       <div class="blocks">
         {blocks.map((key) => (
           <div>
@@ -265,6 +266,12 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     gap: 48px;
   }
 
+  .as-of {
+    max-width: 90ch;
+    margin-bottom: 32px;
+    font-size: var(--copy);
+  }
+
   .mind {
     display: grid;
     gap: 4px;
@@ -296,7 +303,6 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     /* The tables begin on one line, however long the words over them are. */
     .tables {
       grid-template-columns: 1fr 1fr;
-      align-items: end;
     }
   }
 

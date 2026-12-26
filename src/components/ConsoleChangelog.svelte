@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount, tick } from 'svelte';
   import TermFrame from './TermFrame.svelte';
   import { rich } from '../lib/rich';
   import { day, fill } from '../lib/texts-fill';
@@ -8,6 +9,8 @@
     date: string;
     summary: string;
     points: string[];
+    /** The same points by what they are about, where there are many. */
+    groups?: { label: string; points: string[] }[];
   }
 
   interface Commit {
@@ -47,6 +50,22 @@
     { label: words['page.heading'], accent: false },
   ];
 
+  // Whoever follows a link to a version wants to read it, so it is opened, and then stands where the browser looked for it.
+  async function follow() {
+    const version = location.hash.slice(1);
+    if (!releases.some((one) => one.version === version)) return;
+    view = 'releases';
+    expanded = new Set([...expanded, version]);
+    await tick();
+    document.getElementById(version)?.scrollIntoView();
+  }
+
+  onMount(() => {
+    follow();
+    addEventListener('hashchange', follow);
+    return () => removeEventListener('hashchange', follow);
+  });
+
   function toggle(version: string) {
     const now = new Set(expanded);
     now.has(version) ? now.delete(version) : now.add(version);
@@ -75,10 +94,15 @@
             </button>
           </h2>
           <!-- Always in the page, so that it can be found and read without scripts. -->
-          <div class="release-body" class:folded={!expanded.has(release.version)}>
+          <div class="release-body" class:grouped={!!release.groups} class:folded={!expanded.has(release.version)}>
             <div class="md-text">{@html rich(release.summary)}</div>
-            {#each release.points as point}
-              <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span><span>{@html rich(point)}</span></div>
+            {#each release.groups ?? [{ label: '', points: release.points }] as group}
+              {#if group.label}<h3>{group.label}</h3>{/if}
+              <div class="points">
+                {#each group.points as point}
+                  <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span><span>{@html rich(point)}</span></div>
+                {/each}
+              </div>
             {/each}
           </div>
           {#if i < releases.length - 1}
@@ -168,9 +192,27 @@
 
   .release-body.folded { display: none; }
 
+  /* Many short entries stand in two columns, whose lines are easier to read than those of one across the page. */
+  .release-body.grouped { max-width: none; }
+  .grouped .md-text { max-width: 86ch; }
+  .grouped .points { columns: 2 44ch; column-gap: 48px; }
+  .grouped .md-li { break-inside: avoid; }
+
+  h3 {
+    margin: 26px 0 10px;
+    padding-bottom: 6px;
+    font-size: var(--note);
+    letter-spacing: 0.1em;
+    color: var(--text-bright);
+    border-bottom: 1px solid var(--border);
+  }
+
   .md-text { margin-bottom: 10px; color: var(--text-bright); }
   .md-li { display: grid; grid-template-columns: 1ch minmax(0, 1fr); gap: 1ch; margin-bottom: 6px; }
+  .md-text, .md-li { text-wrap: pretty; }
   .md-bullet { color: var(--accent-dim); }
+
+  .release-body :global(a) { border-bottom: 1px solid var(--accent-dim); }
 
   .release-body :global(code) {
     padding: 0 5px;

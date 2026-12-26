@@ -5,7 +5,7 @@ import { texts } from '../lib/texts';
 /** Old instructions pipe this into a shell. It runs the installer of the release, or says that there is none, and changes nothing by itself. */
 export function GET() {
   const words = texts('script');
-  const places = { address: 'https://oriterm.com/install/', earlier: 'https://github.com/upstat-io/ori-term/releases' };
+  const places = { address: 'https://oriterm.com/install/', earlier: release.earlier };
   const say = (one: string) => `echo '${fill(words[`${one}.message`], places).replace(/'/g, `'\\''`)}' >&2`;
   const files = release.files as { system: string; archive: boolean; url: string; sha256: string }[];
   const file = files.find((f) => f.system === 'linux' && !f.archive);

@@ -18,7 +18,7 @@ const front = texts('features')['home.label'];
 <header class="page-head">
   <div class="container">
     {above && (
-      <p class="breadcrumb">
+      <p class="breadcrumb trail">
         <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={above.href}>{above.label}</a>
       </p>
     )}
@@ -58,15 +58,6 @@ const front = texts('features')['home.label'];
     font-size: var(--note);
   }
 
-  .breadcrumb a {
-    color: var(--text-muted);
-    border-bottom-color: var(--border-strong);
-  }
-
-  .breadcrumb a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
 
   @media (max-width: 768px) {
     .page-head {

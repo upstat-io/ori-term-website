@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DocsSearch from '../../components/DocsSearch.astro';
 import PageHead from '../../components/PageHead.astro';
 import Rich from '../../components/Rich.astro';
 import RowList from '../../components/RowList.astro';
@@ -13,6 +14,14 @@ const lists = docSections.map((section) => ({ label: section.label, rows: sectio
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']}>
     <p><Rich text={words['page.text']} /></p>
+    <div class="search"><DocsSearch /></div>
   </PageHead>
   <RowList groups={lists} />
 </Base>
+
+<style>
+  .search {
+    max-width: 480px;
+    margin-top: 28px;
+  }
+</style>

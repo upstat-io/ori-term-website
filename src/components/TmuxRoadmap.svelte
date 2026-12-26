@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { tick } from 'svelte';
   import TermFrame from './TermFrame.svelte';
   import type { Section, Status, Tier } from '../lib/roadmap-data';
   import { rich } from '../lib/rich';
   import { day, fill } from '../lib/texts-fill';
 
   interface Props {
-    /** Oldest first. */
+    /** Those still to come first, and then those that are out. */
     tiers: Tier[];
     words: Record<string, string>;
   }
@@ -22,6 +21,8 @@
     date?: string;
     done?: number;
     entries: Entry[];
+    /** What stands over the first of its kind. */
+    over?: string;
   }
 
   const MARKS: Record<Status, string> = { complete: '*', 'in-progress': '~', 'not-started': '-' };
@@ -34,7 +35,14 @@
   const part = (some: number, whole: number) => Math.round((100 * some) / whole);
 
   const views: Group[][] = [
-    tiers.map((tier) => ({ id: tier.id, label: tier.id, date: tier.date, done: done(tier), entries: tier.sections.map((section) => ({ section, tier })) })),
+    tiers.map((tier, i) => ({
+      id: tier.id,
+      label: tier.id,
+      date: tier.date,
+      done: done(tier),
+      entries: tier.sections.map((section) => ({ section, tier })),
+      over: tiers[i - 1]?.released === tier.released ? undefined : words[tier.released ? 'out.label' : 'coming.label'],
+    })),
     order.filter((status) => of(status).length).map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
   ];
   const tabs = [words['all.label'], words['state.label']];
@@ -43,19 +51,11 @@
 
   let view = $state(0);
   let closed = $state(folded());
-  let detail = $state<Entry | null>(null);
   let body: HTMLDivElement;
-  let from: string | null = null;
 
   const left = [{ label: fill(words['count.label'], { count: all.length }) }, { label: fill(words['part.label'], { percent: part(of('complete').length, all.length) }) }];
   const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
 
-  const key = (one: Entry) => `${one.tier.id}/${one.section.num}`;
-
-  function turn(to: number) {
-    view = to;
-    detail = null;
-  }
 
   function toggle(id: string) {
     const now = new Set(closed);
@@ -63,36 +63,10 @@
     closed = now;
   }
 
-  async function open(one: Entry) {
-    from ??= key(one);
-    detail = one;
-    await tick();
-    body.querySelector<HTMLElement>('.back')?.focus();
-  }
-
-  async function back() {
-    const to = from;
-    detail = from = null;
-    await tick();
-    body.querySelector<HTMLElement>(`[data-key="${to}"]`)?.focus();
-  }
-
-  async function go(id: string) {
-    turn(0);
-    if (closed.has(id)) toggle(id);
-    await tick();
-    const head = body.querySelector<HTMLElement>(`[data-key="${id}"]`);
-    head?.focus();
-    head?.scrollIntoView({ block: 'center' });
-  }
-
-  // Arrows and the keys of vi step through the rows; everything can be reached with Tab too.
+  // Arrows and the keys of vi step through what can be folded; Tab does too.
   function step(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Escape' && detail) {
-      e.preventDefault();
-      return void back();
-    }
+
     const by = ({ ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 } as Record<string, number>)[e.key];
     if (!by) return;
     const rows = [...body.querySelectorAll<HTMLElement>('[data-row]')];
@@ -108,43 +82,32 @@
 {/snippet}
 
 {#snippet row(one: Entry, tail: string, numbered = true)}
-  <button type="button" class="row {one.section.status}" data-row data-key={key(one)} onclick={() => open(one)}>
+  <li class="row {one.section.status}">
     <span class="mark" aria-hidden="true">{MARKS[one.section.status]}</span>
     {#if numbered}<span class="number" aria-hidden="true">{one.section.num}</span>{/if}
-    <span class="name">{@html rich(one.section.text, false)}</span>
+    <span class="name">{@html rich(one.section.text)}</span>
     <span class="tail">{tail}</span>
-  </button>
+  </li>
 {/snippet}
 
-<TermFrame tabs={tabs.map((title, i) => ({ title, active: view === i }))} statusLeft={left} statusRight={right} ontabclick={turn}>
+<TermFrame tabs={tabs.map((title, i) => ({ title, active: view === i }))} statusLeft={left} statusRight={right} ontabclick={(to: number) => { view = to; }}>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="body" bind:this={body} onkeydown={step}>
-    {#if detail}
-      <div class="detail">
-        <button type="button" class="back" onclick={back}><kbd>Esc</kbd> {words['back.label']}</button>
-        <p class="what">{@html rich(detail.section.text)}</p>
-        <dl>
-          <dt>{words['states.label']}</dt>
-          <dd class={detail.section.status}><span class="mark" aria-hidden="true">{MARKS[detail.section.status]}</span> {names[detail.section.status]}</dd>
-          <dt>{words['version.label']}</dt>
-          <dd>{detail.tier.id}</dd>
-          <dt>{words['progress.label']}</dt>
-          <dd class="progress">{@render bar(done(detail.tier), detail.tier.sections.length)} {done(detail.tier)}/{detail.tier.sections.length}</dd>
-        </dl>
-        {#if detail.tier.sections.length > 1}
-          <h2>{fill(words['others.label'], { number: detail.tier.id })}</h2>
-          {#each detail.tier.sections.filter((s) => s !== detail!.section) as section}
-            {@render row({ section, tier: detail.tier }, names[section.status])}
-          {/each}
-        {/if}
-      </div>
-    {:else}
       <div class="main">
+        <dl class="states" aria-label={words['states.label']}>
+          {#each order as status}
+            <div class={status}>
+              <dt><span class="mark" aria-hidden="true">{MARKS[status]}</span> {names[status]}</dt>
+              <dd>{of(status).length}</dd>
+            </div>
+          {/each}
+        </dl>
         {#each views[view] as group (group.id)}
+          {#if group.over}<p class="over"><span aria-hidden="true">{'// '}</span>{group.over}</p>{/if}
           <h2>
-            <button type="button" class="head {group.status ?? ''}" data-row data-key={group.id} aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
+            <button type="button" class="head {group.status ?? ''}" data-row aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
               <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
-              <span class="name">{group.label} {#if group.date}<time datetime={group.date}>{day(group.date)}</time>{/if}</span>
+              <span class="name"><span class:version={view === 0}>{group.label}</span> {#if group.date}<time datetime={group.date}>{day(group.date)}</time>{/if}</span>
               {#if group.done !== undefined}
                 {@render bar(group.done, group.entries.length)}
                 <span class="count">{group.done}/{group.entries.length}</span>
@@ -154,36 +117,15 @@
             </button>
           </h2>
           {#if !closed.has(group.id)}
-            <div class="rows">
+            <ul class="rows">
               {#each group.entries as one}
                 <!-- The numbers count within a version, so by status they would say nothing. -->
                 {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
               {/each}
-            </div>
+            </ul>
           {/if}
         {/each}
       </div>
-
-      <div class="side">
-        <h2>{words['states.label']}</h2>
-        {#each order as status}
-          <div class="line {status}">
-            <span class="mark" aria-hidden="true">{MARKS[status]}</span>
-            <span class="name">{names[status]}</span>
-            {@render bar(of(status).length, all.length)}
-            <span class="count">{of(status).length}</span>
-          </div>
-        {/each}
-        <h2>{words['versions.label']}</h2>
-        {#each tiers as tier}
-          <button type="button" class="line" onclick={() => go(tier.id)}>
-            <span class="name">{tier.id}</span>
-            {@render bar(done(tier), tier.sections.length)}
-            <span class="count">{done(tier)}/{tier.sections.length}</span>
-          </button>
-        {/each}
-      </div>
-    {/if}
   </div>
 </TermFrame>
 
@@ -199,16 +141,38 @@
     padding: 16px;
   }
 
-  .side {
-    flex: 0 0 320px;
-    padding: 20px;
-    border-left: 1px solid var(--border);
+  .states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 32px;
+    margin: 4px 8px 12px;
   }
 
-  button {
+  .states div {
+    display: flex;
+    gap: 12px;
+  }
+
+  .states dd {
+    color: var(--text-bright);
+  }
+
+  .over {
+    max-width: none;
+    margin: 24px 8px 4px;
+    font-size: var(--note);
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  button,
+  .row {
     display: flex;
     align-items: baseline;
     gap: 12px;
+  }
+
+  button {
     width: 100%;
     font: inherit;
     text-align: left;
@@ -250,6 +214,12 @@
     color: var(--text-muted);
   }
 
+  /* As wide as the longest number, so that the dates stand in one line. */
+  .version {
+    display: inline-block;
+    min-width: 6ch;
+  }
+
   .fold {
     width: 1ch;
     color: var(--accent);
@@ -257,6 +227,7 @@
 
   .rows {
     padding: 6px 0 14px;
+    list-style: none;
   }
 
   .row {
@@ -305,80 +276,8 @@
     background: var(--accent);
   }
 
-  .side h2 {
-    margin-bottom: 8px;
-    padding-bottom: 8px;
-    font-size: var(--note);
-    font-weight: 500;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .side .line + h2 {
-    margin-top: 28px;
-  }
-
-  .line {
-    display: flex;
-    gap: 12px;
-    padding: 5px 0;
-  }
-
-  .in-progress .bar i { background: var(--text-bright); }
-  .not-started .bar i { background: var(--text-muted); }
-
-
-  .detail {
-    flex: 1;
-    min-width: 0;
-    padding: 16px 24px 32px;
-  }
-
-  .back {
-    width: auto;
-    margin-left: -8px;
-    padding: 6px 8px;
-    color: var(--accent);
-  }
-
-  .what {
-    margin: 20px 0;
-    font-size: 1.125rem;
-    color: var(--text-bright);
-  }
-
-  dl {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 10px 32px;
-    margin-bottom: 36px;
-  }
-
   dt {
     color: var(--text-muted);
-  }
-
-  .progress {
-    display: flex;
-    gap: 12px;
-  }
-
-  .detail h2 {
-    margin-bottom: 8px;
-    padding-bottom: 10px;
-    font-size: 0.875rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .detail .row {
-    padding-left: 0;
-  }
-
-  @media (max-width: 900px) {
-    /* The list has the same bars, so the side is left out where there is no room beside it. */
-    .side {
-      display: none;
-    }
   }
 
   @media (max-width: 580px) {
@@ -406,11 +305,13 @@
     }
 
     .head .bar {
-      flex-basis: 48px;
+      flex-basis: 40px;
     }
 
-    .detail {
-      padding: 12px 16px 24px;
+    /* A date stays in one piece beside the longest number of a version. */
+    time {
+      margin-left: 0.5ch;
+      white-space: nowrap;
     }
   }
 </style>

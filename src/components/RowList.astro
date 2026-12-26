@@ -13,7 +13,7 @@ const { groups } = Astro.props;
 {groups.map((group) => (
   <section class="group">
     <div class="container">
-      <h2 class="section-label">// {group.label}</h2>
+      <h2 class="section-label"><span aria-hidden="true">// </span>{group.label}</h2>
       <ul>
         {group.rows.map((row) => (
           <li>
@@ -81,6 +81,8 @@ const { groups } = Astro.props;
   .row-desc {
     font-size: 0.875rem;
     line-height: 1.6;
+    /* No single word stands alone on a second line. */
+    text-wrap: balance;
     color: var(--text-muted);
   }
 

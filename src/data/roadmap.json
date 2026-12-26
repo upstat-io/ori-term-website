@@ -5,19 +5,19 @@
   "released": true,
   "entries": [
    {
-    "text": "Reworked settings screen.",
+    "text": "Settings screen reworked.",
     "state": "done"
    },
    {
-    "text": "Editor to create a color scheme and see changes right away.",
+    "text": "Make a color scheme in the app and see it at once.",
     "state": "done"
    },
    {
-    "text": "All text in the app reworded.",
+    "text": "All text across the app reworded.",
     "state": "done"
    },
    {
-    "text": "Settings for the cursor, mouse, and bell.",
+    "text": "Cursor, mouse, and bell settings.",
     "state": "done"
    },
    {
@@ -25,7 +25,7 @@
     "state": "done"
    },
    {
-    "text": "An app icon for ori-term.",
+    "text": "Dedicated app icon for ori-term.",
     "state": "done"
    }
   ]
@@ -36,19 +36,15 @@
   "released": false,
   "entries": [
    {
-    "text": "Main window rework covering the tab bar, status bar, and menus.",
-    "state": "doing"
+    "text": "Reworked main window covering the tab bar, status bar, and menus.",
+    "state": "done"
    },
    {
-    "text": "Reduced memory use and processor time.",
-    "state": "doing"
+    "text": "Lower memory use and CPU time.",
+    "state": "done"
    },
    {
-    "text": "Quicker launch and faster reading of output.",
-    "state": "doing"
-   },
-   {
-    "text": "Broader terminal state queries so programs can read and restore cursor, tab stops, and colors. More exact reports on what ori-term supports.",
+    "text": "Programs can query and restore cursor state, tab stops, and colors, and get more exact reports of what the terminal can do.",
     "state": "done"
    }
   ]
@@ -59,15 +55,23 @@
   "released": false,
   "entries": [
    {
-    "text": "Run the public vttest and esctest terminal test suites and fix what they find.",
+    "text": "Target: faster output reading, key response, and launch than every terminal ori-term is compared with.",
+    "state": "doing"
+   },
+   {
+    "text": "Code separated into parts with fewer dependencies, each measured before and after for less CPU time, memory, and disk space.",
+    "state": "doing"
+   },
+   {
+    "text": "Running the public vttest and esctest terminal test suites and fixing what they find.",
     "state": "planned"
    },
    {
-    "text": "Hide the tab bar in full screen, switch to a compact style, and show only the buttons you want.",
+    "text": "Tab bar that can hide in full screen, be compact, and show only the buttons you pick.",
     "state": "planned"
    },
    {
-    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop. System dialog for picking files when a program asks for them.",
+    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop; programs can also ask for files you pick in the system dialog.",
     "state": "planned"
    }
   ]
@@ -78,7 +82,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Linux, Windows, and macOS installers built and tested automatically for every version, instead of by hand.",
+    "text": "Existing Linux, Windows, and macOS installers built and tested automatically for every version.",
     "state": "planned"
    },
    {
@@ -97,15 +101,15 @@
     "state": "planned"
    },
    {
-    "text": "Connect over serial ports and Telnet.",
+    "text": "Serial port and Telnet connections.",
     "state": "planned"
    },
    {
-    "text": "Playback of terminal recordings.",
+    "text": "Playback of recorded sessions.",
     "state": "planned"
    },
    {
-    "text": "Lines that do not wrap, and unlimited scrollback stored on disk.",
+    "text": "Unwrapped lines and unlimited scrollback stored on disk.",
     "state": "planned"
    },
    {
@@ -131,7 +135,7 @@
   "released": false,
   "entries": [
    {
-    "text": "IBM 3270 and 5250 mainframe terminals and others whose screen is filled in and sent as a whole.",
+    "text": "IBM mainframe terminals (3270 and 5250) and other terminals where the screen is filled in and sent as a whole.",
     "state": "planned"
    }
   ]
@@ -142,7 +146,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Tektronix terminal graphics and ReGIS.",
+    "text": "Tektronix and ReGIS terminal graphics.",
     "state": "planned"
    }
   ]
@@ -153,7 +157,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Support for bulletin boards and videotex.",
+    "text": "Bulletin boards and videotex.",
     "state": "planned"
    }
   ]

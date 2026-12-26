@@ -1,0 +1,177 @@
+---
+import { base } from '../lib/base';
+import { words } from '../lib/common';
+---
+
+<!-- Searches all pages of the docs. What it searches through is fetched when somebody goes into the field. -->
+<form class="docs-search" role="search" hidden data-from={`${base}/docs/search.json`} data-found={words['found.label']} data-nothing={words['nothing.label']}>
+  <label for="docs-search">{words['search_docs.label']}</label>
+  <input id="docs-search" type="search" autocomplete="off" spellcheck="false" />
+  <p role="status"></p>
+  <ul></ul>
+</form>
+
+<script>
+  import { finder, parts } from '../lib/find';
+
+  interface Entry {
+    title: string;
+    page: string;
+    href: string;
+    /** What it is found by, the most telling first. */
+    texts: string[];
+  }
+
+
+  const box = document.querySelector<HTMLFormElement>('.docs-search')!;
+  const input = box.querySelector('input')!;
+  const told = box.querySelector('[role=status]')!;
+  const list = box.querySelector('ul')!;
+  let all: { entry: Entry; texts: string[] }[] | undefined;
+  let coming: Promise<void> | undefined;
+
+  const load = () =>
+    (coming ??= fetch(box.dataset.from!)
+      .then((answer) => (answer.ok ? answer.json() : Promise.reject()))
+      .then((entries: Entry[]) => {
+        all = entries.map((entry) => ({ entry, texts: parts(entry.texts) }));
+      })
+      // The next time somebody types it is tried again.
+      .catch(() => {
+        coming = undefined;
+      }));
+
+  function show() {
+    const place = finder(input.value);
+    list.replaceChildren();
+    told.textContent = '';
+    if (!place || !all) return;
+    const found = all.flatMap(({ entry, texts }) => {
+      const at = place(texts);
+      return at === null ? [] : [{ entry, at }];
+    });
+    found.sort((a, b) => a.at - b.at);
+    told.textContent = found.length ? box.dataset.found!.replace('{count}', String(found.length)) : box.dataset.nothing!;
+    for (const { entry } of found) {
+      const link = document.createElement('a');
+      link.href = entry.href;
+      const title = document.createElement('span');
+      title.textContent = entry.title;
+      const page = document.createElement('small');
+      page.textContent = entry.page;
+      link.append(title, page);
+      const row = document.createElement('li');
+      row.append(link);
+      list.append(row);
+    }
+  }
+
+  const close = () => {
+    input.value = '';
+    show();
+  };
+
+  input.addEventListener('focus', load);
+  input.addEventListener('input', () => {
+    show();
+    if (!all) load().then(show);
+  });
+  box.addEventListener('submit', (e) => {
+    e.preventDefault();
+    list.querySelector('a')?.click();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      close();
+      input.focus();
+      return;
+    }
+    const by = ({ ArrowDown: 1, ArrowUp: -1 } as Record<string, number>)[e.key];
+    if (!by) return;
+    const stops = [input, ...list.querySelectorAll('a')];
+    const to = stops[stops.indexOf(document.activeElement as HTMLInputElement) + by];
+    if (!to) return;
+    e.preventDefault();
+    to.focus();
+  });
+  // A link to a place on the same page leaves the page as it is.
+  list.addEventListener('click', close);
+  box.hidden = false;
+</script>
+
+<style>
+  .docs-search {
+    position: relative;
+    margin-bottom: 24px;
+    font-size: var(--note);
+  }
+
+  .docs-search[hidden] {
+    display: none;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+  }
+
+  input {
+    width: 100%;
+    padding: 9px 12px;
+    font: inherit;
+    color: var(--text-bright);
+    background: var(--bg-raised);
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  [role='status'] {
+    margin: 0;
+    padding: 8px 0 4px;
+    color: var(--text-muted);
+  }
+
+  [role='status']:empty,
+  ul:empty {
+    display: none;
+  }
+
+  ul {
+    max-width: none;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 0;
+    list-style: none;
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  ul :global(li) {
+    margin: 0;
+  }
+
+  ul :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+
+  ul :global(a) {
+    display: block;
+    padding: 9px 12px;
+    line-height: 1.45;
+    color: var(--text-bright);
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+
+  ul :global(a:hover),
+  ul :global(a:focus-visible) {
+    color: var(--accent);
+    background: var(--bg-surface);
+    outline-offset: -2px;
+  }
+
+  ul :global(small) {
+    display: block;
+    font-size: var(--small);
+    color: var(--text-muted);
+  }
+</style>

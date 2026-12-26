@@ -22,9 +22,9 @@ const STATES: Record<string, Status> = { done: 'complete', doing: 'in-progress',
 const numbered = (texts: { text: string; status: Status }[]): Section[] =>
   texts.map((one, i) => ({ num: String(i + 1).padStart(2, '0'), ...one }));
 
-/** Every version, oldest first: what the released ones brought, and what the others are to bring. */
+/** Every version: those still to come, the next one first, and after them what the released ones brought, the newest first. */
 export function loadRoadmapTiers(): Tier[] {
-  const released = [...changes].reverse().map((v) => ({
+  const released = changes.map((v) => ({
     id: v.version,
     released: true,
     date: v.date,
@@ -37,5 +37,5 @@ export function loadRoadmapTiers(): Tier[] {
       released: false,
       sections: numbered(v.entries.map((e) => ({ text: e.text, status: STATES[e.state] }))),
     }));
-  return [...released, ...planned];
+  return [...planned, ...released];
 }

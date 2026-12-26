@@ -4,8 +4,9 @@
    "id": "colors.scheme",
    "group": "colors/scheme",
    "title": "Main",
-   "help": "Color scheme for dark, given by name. Used for light too, unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action previews each on what is open. Add more as files in the `themes` folder beside the settings file.",
+   "help": "Name of the color scheme for dark, also used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action shows each one on what is open. Add more as files in the `themes` folder beside the settings file.",
    "default": "\"Brutal\"",
+   "words": "theme color palette dark colors scheme",
    "heading": "Color scheme"
   },
   {
@@ -28,6 +29,7 @@
     }
    ],
    "default": "\"system\"",
+   "words": "theme color day night appearance follow desktop colors scheme System Dark Light",
    "heading": "Color scheme"
   },
   {
@@ -36,6 +38,7 @@
    "title": "Light",
    "help": "Used in light mode. When empty, uses the light version of the main color scheme if available, or keeps the main one.",
    "default": null,
+   "words": "theme color day colors scheme",
    "heading": "Color scheme"
   },
   {
@@ -44,6 +47,35 @@
    "title": "Minimum contrast",
    "help": "Strengthens faint text against its background. 1 changes nothing, 4.5 is readable for most people, and 21 allows only black and white.",
    "default": "1",
+   "words": "color readable accessibility wcag minimum least colors reading",
+   "heading": "Contrast and word coloring"
+  },
+  {
+   "id": "colors.bold",
+   "group": "colors/reading",
+   "title": "Bold text brightness",
+   "help": "Older programs expect bold text to look brighter. When set to Bright, bold text in one of the eight basic colors uses its bright version from the color scheme and stays bold. All other colors and text without a color stay as they are.",
+   "options": [
+    {
+     "name": "same",
+     "help": "Normal"
+    },
+    {
+     "name": "bright",
+     "help": "Bright"
+    }
+   ],
+   "default": "\"same\"",
+   "words": "color intense brighten bright ansi palette colors reading Normal Bright",
+   "heading": "Contrast and word coloring"
+  },
+  {
+   "id": "colors.bold_text",
+   "group": "colors/reading",
+   "title": "Bold text color",
+   "help": "Sets the color for bold text with no color of its own. Bold text colored by a program is not changed. Applies to every color scheme, including light ones. A bold color set by a program for its pane takes priority. Empty by default, so bold text uses the regular text color.",
+   "default": null,
+   "words": "color intense bright foreground colors reading",
    "heading": "Contrast and word coloring"
   },
   {
@@ -52,6 +84,7 @@
    "title": "Word coloring",
    "help": "Use a name, regular expression and `text`, `back` or both: `{ pattern = 'error', text = \"red\" }`. Does not apply in full-screen programs.",
    "default": null,
+   "words": "color highlight triggers regex output rules colors reading",
    "heading": "Contrast and word coloring"
   },
   {
@@ -60,6 +93,7 @@
    "title": "Family",
    "help": "Uses the first installed font in the list. The rest are fallbacks. Empty by default, using the system fixed-width font.",
    "default": null,
+   "words": "typeface face fallback nerd desktop text font",
    "heading": "Font and line spacing"
   },
   {
@@ -68,6 +102,8 @@
    "title": "Size",
    "help": "In pixels at 100% display scaling; scales with the screen.",
    "default": "15",
+   "unit": "px",
+   "words": "zoom bigger larger text font",
    "heading": "Font and line spacing"
   },
   {
@@ -76,6 +112,25 @@
    "title": "Line spacing",
    "help": "1 is the font's natural spacing; 1.2 adds 20%.",
    "default": "1",
+   "words": "spacing leading text font",
+   "heading": "Font and line spacing"
+  },
+  {
+   "id": "text.letter_spacing",
+   "group": "text/font",
+   "title": "Letter spacing",
+   "help": "Scales the space per character from 0.5 to 2. At 1, it matches the font; 0.9 is 10% tighter and 1.2 is 20% wider. Letters keep their size and stay centered. Line and box characters still join. Higher values fit fewer columns in the same window. Above 1, ligatures are off even if Ligatures is on, so they don't split. Applies to panes only.",
+   "default": "1",
+   "words": "spacing tracking width narrow wide tight cell column text font",
+   "heading": "Font and line spacing"
+  },
+  {
+   "id": "text.underline_thickness",
+   "group": "text/font",
+   "title": "Underline thickness",
+   "help": "Scales how thick underlines are: 1 matches the font; 2 is twice as thick. Affects links and single, double, wavy, dotted, and dashed underlines. Lines grow downward, not up into letters, and stop at the bottom of the row. Tails of letters like g and y still cross them. Small font sizes may leave only 2 or 3 pixels, less for double lines. Higher line spacing adds room. Box lines and crossed-out text do not change.",
+   "default": "1",
+   "words": "thick thin line width links undercurl curly wavy text font",
    "heading": "Font and line spacing"
   },
   {
@@ -84,6 +139,7 @@
    "title": "Weight",
    "help": "400 is normal, 300 light, 500 medium. Applies only if the font comes in that thickness.",
    "default": "400",
+   "words": "thin thick light text letters",
    "heading": "Font styles and features"
   },
   {
@@ -92,6 +148,7 @@
    "title": "Bold weight",
    "help": "700 is usual bold, 600 slightly thinner. Applies only if the font comes in that thickness.",
    "default": "700",
+   "words": "thick text letters",
    "heading": "Font styles and features"
   },
   {
@@ -100,6 +157,7 @@
    "title": "Bold fonts",
    "help": "Panes use the first installed font in this list for bold text. If the list is empty or has no installed fonts, the main font's bold style is used. The bold weight setting still applies, even if that makes bold text no thicker than regular text.",
    "default": null,
+   "words": "typeface face text letters",
    "heading": "Font styles and features"
   },
   {
@@ -108,6 +166,7 @@
    "title": "Allow italics",
    "help": "On by default. When off, text that programs print in italics appears upright with its colors unchanged, and the Italic fonts list is not used.",
    "default": "true",
+   "words": "slanted oblique cursive text letters",
    "heading": "Font styles and features"
   },
   {
@@ -116,6 +175,16 @@
    "title": "Italic fonts",
    "help": "Panes use the first installed font in this list for italic and bold italic text. If the list is empty or has no installed fonts, the main font's italic style is used. In that case, if a bold font is set, bold italic text uses that font, slanted.",
    "default": null,
+   "words": "typeface face slanted oblique cursive text letters",
+   "heading": "Font styles and features"
+  },
+  {
+   "id": "text.ranges",
+   "group": "text/letters",
+   "title": "Per-character fonts",
+   "help": "Put hexadecimal code points, ranges with a hyphen, or single characters on the left. Separate parts with commas, like `U+E0A0-U+E0D4, U+2665`. Those characters use the font on the right even if the main font has them. When entries overlap, the narrower one wins. Character width in columns does not change. Any character the font lacks is drawn as usual. The table allows up to 256 parts. This applies to panes only.",
+   "default": null,
+   "words": "typeface face unicode code points symbols icons nerd powerline emoji chinese japanese korean cjk text letters",
    "heading": "Font styles and features"
   },
   {
@@ -124,6 +193,7 @@
    "title": "Ligatures",
    "help": "Joins characters such as `->` and `!=` into one shape if the font includes them.",
    "default": "true",
+   "words": "text letters",
    "heading": "Font styles and features"
   },
   {
@@ -132,6 +202,7 @@
    "title": "OpenType features",
    "help": "Use a four-character code and number, such as `ss01 = 1` (on) or `ss01 = 0` (off). The font's maker lists the codes.",
    "default": null,
+   "words": "opentype stylistic zero text letters",
    "heading": "Font styles and features"
   },
   {
@@ -150,6 +221,7 @@
     }
    ],
    "default": "\"one\"",
+   "words": "ambiguous width unicode cjk east asian double text letters 1 column 2 columns",
    "heading": "Font styles and features"
   },
   {
@@ -172,6 +244,7 @@
     }
    ],
    "default": "\"block\"",
+   "words": "caret style beam text cursor Block Bar Underline",
    "heading": "Cursor"
   },
   {
@@ -194,6 +267,7 @@
     }
    ],
    "default": "\"program\"",
+   "words": "caret flash blinking text cursor Follow program On Off",
    "heading": "Cursor"
   },
   {
@@ -202,6 +276,8 @@
    "title": "Blink interval",
    "help": "Milliseconds it stays visible, then the same time hidden. 1000 is one second.",
    "default": "530",
+   "unit": "ms",
+   "words": "caret speed rate text cursor",
    "heading": "Cursor"
   },
   {
@@ -210,6 +286,8 @@
    "title": "Line thickness",
    "help": "Applies to vertical bar and underline, in pixels at 100% display scaling. At 0, it adjusts to the font size.",
    "default": "0",
+   "unit": "px",
+   "words": "caret width text cursor",
    "heading": "Cursor"
   },
   {
@@ -218,14 +296,26 @@
    "title": "Outline when inactive",
    "help": "Makes it clear which pane you are typing in.",
    "default": "true",
+   "words": "caret unfocused hollow without keyboard text cursor",
    "heading": "Cursor"
   },
   {
    "id": "window.opacity",
    "group": "background/opacity",
    "title": "Level",
-   "help": "Below 100, the desktop shows through; text, tabs, and bars stay solid. On X11, windows opened at 100 stay solid until reopened.",
+   "help": "Sets empty pane background opacity from 0 to 100%; lower values show more of the desktop. Text, tabs, and the app's bars stay solid, and a program's background changes only when Program backgrounds is on. On X11, windows opened at 100% must be reopened for lower values to apply.",
    "default": "100",
+   "unit": "%",
+   "words": "transparency transparent translucent alpha acrylic background opacity",
+   "heading": "Opacity and blur"
+  },
+  {
+   "id": "window.opacity_colors",
+   "group": "background/opacity",
+   "title": "Program backgrounds",
+   "help": "When on, backgrounds set by programs such as nvim's color scheme or tmux bars use the pane's opacity, while text, selection, search matches, and the cursor stay solid. It is off by default and has no effect at 100% opacity.",
+   "default": "false",
+   "words": "transparency transparent translucent alpha nvim vim tmux theme colors background opacity",
    "heading": "Opacity and blur"
   },
   {
@@ -234,14 +324,16 @@
    "title": "Blur",
    "help": "Makes text easier to read. Works only below 100% opacity, on macOS, Windows 11, KDE and some other Wayland desktops.",
    "default": "false",
+   "words": "transparency acrylic mica frosted background opacity",
    "heading": "Opacity and blur"
   },
   {
    "id": "window.picture",
    "group": "background/picture",
    "title": "File",
-   "help": "One background picture behind all panes. Accepts PNG, JPEG, BMP, and the first image of a GIF. Uses about 4 bytes of memory per window pixel.",
+   "help": "One background image behind the text of all panes. Accepts PNG, JPEG, BMP, and the first image of a GIF. Uses about 4 bytes of memory per window pixel.",
    "default": null,
+   "words": "background image wallpaper behind text background picture",
    "heading": "Background image"
   },
   {
@@ -272,6 +364,7 @@
     }
    ],
    "default": "\"cover\"",
+   "words": "background image stretch mode shape background picture Fill Fit Stretch Center Tile",
    "heading": "Background image"
   },
   {
@@ -280,6 +373,8 @@
    "title": "Fade",
    "help": "Higher values blend the image into the background color, making text easier to read. 0% is full strength; 100% hides it.",
    "default": "75",
+   "unit": "%",
+   "words": "background image opacity background picture",
    "heading": "Background image"
   },
   {
@@ -288,6 +383,7 @@
    "title": "Files",
    "help": "Uses GLSL files in Shadertoy or Ghostty format, applied in order, each on top of the last. Needs a GPU.",
    "default": null,
+   "words": "shader glsl crt custom background effects",
    "heading": "Shaders"
   },
   {
@@ -310,6 +406,7 @@
     }
    ],
    "default": "\"changes\"",
+   "words": "shader animation battery moving pane background effects On change Active window Always",
    "heading": "Shaders"
   },
   {
@@ -318,6 +415,7 @@
    "title": "Interface font",
    "help": "Uses the first installed font for tabs, menus, bars and the settings window, not panes. The rest are fallbacks. Empty means the system font.",
    "default": null,
+   "words": "ui typeface family tabs menus desktop window frame",
    "heading": "Title and status bars"
   },
   {
@@ -326,6 +424,8 @@
    "title": "Scale",
    "help": "Scales tabs, menus, bars and the settings window from 80% to 200%. Pane text has its own font size setting.",
    "default": "100",
+   "unit": "%",
+   "words": "ui scale zoom interface font bigger window frame",
    "heading": "Title and status bars"
   },
   {
@@ -348,6 +448,7 @@
     }
    ],
    "default": "\"ours\"",
+   "words": "decorations titlebar title bar border desktop window frame With tabs System None",
    "systems": [
     "Linux",
     "Windows"
@@ -370,6 +471,7 @@
     }
    ],
    "default": "\"system\"",
+   "words": "close minimize maximize decorations style desktop window frame System Plain",
    "systems": [
     "Linux",
     "Windows"
@@ -382,6 +484,7 @@
    "title": "Status bar",
    "help": "Shows the folder, pane size, and messages. When off, it still appears for errors, an active key mode, or a link under the pointer.",
    "default": "true",
+   "words": "statusline hide window frame",
    "heading": "Title and status bars"
   },
   {
@@ -404,6 +507,7 @@
     }
    ],
    "default": "\"same\"",
+   "words": "fullscreen zen hide autohide tab bar status bar hover window frame Show Hide Auto-hide",
    "heading": "Title and status bars"
   },
   {
@@ -412,6 +516,7 @@
    "title": "Width",
    "help": "In characters, 20 to 1000. Open windows keep their size.",
    "default": "100",
+   "words": "launch size width initial window opening",
    "heading": "Window size and position"
   },
   {
@@ -420,6 +525,7 @@
    "title": "Height",
    "help": "In lines, 5 to 1000. Open windows keep their size.",
    "default": "34",
+   "words": "launch size height lines initial window opening",
    "heading": "Window size and position"
   },
   {
@@ -442,6 +548,7 @@
     }
    ],
    "default": "\"normal\"",
+   "words": "launch maximize fullscreen initial size opening window opening Normal Maximized Full screen",
    "heading": "Window size and position"
   },
   {
@@ -449,7 +556,8 @@
    "group": "window/opening",
    "title": "First window position",
    "help": "Use `center` or pixels from the left and top (`100,50`). Empty leaves it to the desktop. Only the first window uses this. The desktop places others. On Wayland it does nothing, as the desktop places windows. Positions outside all monitors are moved into view.",
-   "default": "\"\"",
+   "default": null,
+   "words": "launch place location center monitor initial opening window opening",
    "heading": "Window size and position"
   },
   {
@@ -458,6 +566,7 @@
    "title": "Remember last window",
    "help": "When on, new windows open with the size, state (maximized or full screen), and position of the last closed window. The other opening settings are not used. On Wayland, only size and state can be restored, not position.",
    "default": "false",
+   "words": "launch restore last place maximized initial opening window opening",
    "heading": "Window size and position"
   },
   {
@@ -466,6 +575,7 @@
    "title": "Shortcut",
    "help": "Works in any program while the app is running, such as `ctrl+alt+t` (not F12 on Windows). Start `ori-term --dropdown --hidden` at login.",
    "default": null,
+   "words": "quake global hotkey summon dropdown show window dropdown",
    "heading": "Quick terminal"
   },
   {
@@ -496,6 +606,7 @@
     }
    ],
    "default": "\"top\"",
+   "words": "quake position dropdown side middle hang window dropdown Top Bottom Left Right Center",
    "heading": "Quick terminal"
   },
   {
@@ -504,6 +615,8 @@
    "title": "Width",
    "help": "Share of the monitor's width. Dragging to resize is remembered per monitor; changing this clears the saved size.",
    "default": "100",
+   "unit": "%",
+   "words": "quake size dropdown window dropdown",
    "heading": "Quick terminal"
   },
   {
@@ -512,6 +625,8 @@
    "title": "Height",
    "help": "50 covers half the monitor's height. Dragging to resize overrides this, as with width.",
    "default": "50",
+   "unit": "%",
+   "words": "quake size dropdown window dropdown",
    "heading": "Quick terminal"
   },
   {
@@ -520,6 +635,7 @@
    "title": "Monitor",
    "help": "Use `pointer` for the monitor with the mouse, `first` for the main one, or a monitor name such as `HDMI-A-1`.",
    "default": "\"pointer\"",
+   "words": "quake monitor display dropdown window dropdown",
    "heading": "Quick terminal"
   },
   {
@@ -528,6 +644,7 @@
    "title": "Hide when inactive",
    "help": "When off, only the quick terminal shortcut hides it.",
    "default": "false",
+   "words": "quake autohide focus dropdown clicking another used window dropdown",
    "heading": "Quick terminal"
   },
   {
@@ -554,6 +671,7 @@
     }
    ],
    "default": "\"top\"",
+   "words": "vertical sidebar position tabs bar Top Bottom Left Right",
    "heading": "Tab bar"
   },
   {
@@ -576,6 +694,7 @@
     }
    ],
    "default": "\"always\"",
+   "words": "hide visibility hidden several tabs bar Always Multiple tabs Never",
    "heading": "Tab bar"
   },
   {
@@ -584,6 +703,8 @@
    "title": "Width when vertical",
    "help": "80 to 600 pixels at 100% display scaling. Applies only when the tab bar is on the left or right.",
    "default": "200",
+   "unit": "px",
+   "words": "vertical sidebar list tabs bar",
    "heading": "Tab bar"
   },
   {
@@ -592,6 +713,46 @@
    "title": "Hover preview",
    "help": "Resting the pointer on another tab shows a small live preview of its panes.",
    "default": "true",
+   "words": "hover preview thumbnail picture tabs bar",
+   "heading": "Tab bar"
+  },
+  {
+   "id": "tabs.color",
+   "group": "tabs/bar",
+   "title": "Default tab color",
+   "help": "Adds a colored stripe to each tab. Set this in a profile so its tabs are easy to find. Colors come from the color scheme and change with it. A color set by a program overrides this, and the Set tab color action overrides both. Changes apply to open tabs right away.",
+   "options": [
+    {
+     "name": "none",
+     "help": ""
+    },
+    {
+     "name": "red",
+     "help": ""
+    },
+    {
+     "name": "yellow",
+     "help": ""
+    },
+    {
+     "name": "green",
+     "help": ""
+    },
+    {
+     "name": "cyan",
+     "help": ""
+    },
+    {
+     "name": "blue",
+     "help": ""
+    },
+    {
+     "name": "magenta",
+     "help": ""
+    }
+   ],
+   "default": "\"none\"",
+   "words": "colour stripe profile tell apart tabs bar None Red Yellow Green Cyan Blue Magenta",
    "heading": "Tab bar"
   },
   {
@@ -600,6 +761,7 @@
    "title": "Progress",
    "help": "Shown only for programs that report it.",
    "default": "true",
+   "words": "percent osc 9 tabs bar",
    "heading": "Tab bar"
   },
   {
@@ -608,6 +770,7 @@
    "title": "Drag to detach",
    "help": "When off, dragging only reorders tabs.",
    "default": "true",
+   "words": "detach drag window tabs bar",
    "heading": "Tab bar"
   },
   {
@@ -616,6 +779,17 @@
    "title": "Padding",
    "help": "Space around the text, in pixels at 100% display scaling. The scrollbar sits in this space on the right.",
    "default": "8",
+   "unit": "px",
+   "words": "margin space border tabs panes",
+   "heading": "Panes"
+  },
+  {
+   "id": "text.centered",
+   "group": "tabs/panes",
+   "title": "Center pane text",
+   "help": "Panes rarely fit an exact number of characters and lines. Leftover space sits at the right and bottom. When on, it is shared evenly left and right, and top and bottom. Character and line counts stay the same. Lines of text are not centered.",
+   "default": "false",
+   "words": "centre middle balance margin gap leftover tabs panes",
    "heading": "Panes"
   },
   {
@@ -658,14 +832,49 @@
     }
    ],
    "default": "\"free\"",
+   "words": "layout split tiling free large stacked tabs panes Manual Columns Rows Main left Main right Main top Main bottom Grid",
+   "heading": "Panes"
+  },
+  {
+   "id": "panes.ended",
+   "group": "tabs/panes",
+   "title": "Keep exited panes",
+   "help": "When a pane is kept after its program exits, it shows the last output, the exit code, and two keys: Enter to run the program again and Ctrl+D to close. A failure is an exit code other than 0. A shell you typed in and then exited does not count as a failure, whatever its exit code.",
+   "options": [
+    {
+     "name": "failed",
+     "help": "The pane stays open if the program fails, and closes otherwise."
+    },
+    {
+     "name": "always",
+     "help": "The pane stays open every time the program exits."
+    },
+    {
+     "name": "never",
+     "help": "The pane closes every time the program exits."
+    }
+   ],
+   "default": "\"failed\"",
+   "words": "hold open exit code finished close process status restart rerun tabs panes On failure Always Never",
+   "heading": "Panes"
+  },
+  {
+   "id": "panes.fade",
+   "group": "tabs/panes",
+   "title": "Inactive pane dimming",
+   "help": "Fades text and images in inactive panes toward the background color by this amount. 0 turns it off. Fading stops at 3:1 contrast for regular text, or Minimum contrast in Colors if higher. Colored text and programs with their own background can go lower. Higher values may do no more, soonest on low-contrast color schemes. The pane last typed in and panes in input broadcast never fade, even if another app is in front.",
+   "default": "0",
+   "unit": "%",
+   "words": "dim fade pale unfocused split opacity brightness focus tabs panes",
    "heading": "Panes"
   },
   {
    "id": "panes.grips",
    "group": "tabs/panes",
    "title": "Drag grip",
-   "help": "Dots at the top of each pane when others share the tab, used to drag it beside another pane, onto a tab bar, or out as a window. Without them, hold Ctrl+Alt on Linux and Windows, or Command+Option on macOS, to drag a pane.",
+   "help": "Shows dots at the top of each pane sharing a tab, for dragging it beside another pane, onto a tab bar, or out as a window. Without the dots, drag a pane while holding Ctrl+Alt on Linux and Windows, or Command+Option on a Mac.",
    "default": "true",
+   "words": "drag handle dots move marks pull tabs panes",
    "heading": "Panes"
   },
   {
@@ -674,6 +883,7 @@
    "title": "Program bottom line",
    "help": "By default, a program can draw one line of its own at the bottom of the pane, such as its state, that does not scroll with the rest of the text. This is not the app's status bar, which is set elsewhere. Turning it off hides that line.",
    "default": "true",
+   "words": "decssdt decsasd status display host writable bottom tabs panes",
    "heading": "Panes"
   },
   {
@@ -682,6 +892,8 @@
    "title": "Width",
    "help": "Percent of the tab for new floating panes. They open centered; drag the top edge to move one, or the other edges to resize it.",
    "default": "80",
+   "unit": "%",
+   "words": "popup floating size tabs floating",
    "heading": "Floating pane size"
   },
   {
@@ -690,14 +902,17 @@
    "title": "Height",
    "help": "Percent of the tab for new floating panes. At 100, they are as high as the whole tab.",
    "default": "80",
+   "unit": "%",
+   "words": "popup floating size tabs floating",
    "heading": "Floating pane size"
   },
   {
    "id": "shell.command",
    "group": "shell/program",
    "title": "Program",
-   "help": "Program started in new tabs and panes, as a list: the program first, then one entry per argument. An empty list starts the system shell. A profile can set its own.",
+   "help": "Program started by new tabs and panes, as a list with the program first and one entry per argument. An empty list starts the system shell. Profiles can set their own.",
    "default": null,
+   "words": "command line program bash zsh fish powershell cmd wsl shell program",
    "heading": "Shell"
   },
   {
@@ -706,22 +921,47 @@
    "title": "Starting folder",
    "help": "Leave empty to use your home folder.",
    "default": null,
+   "words": "folder cwd working home shell program",
    "heading": "Shell"
   },
   {
    "id": "shell.environment",
    "group": "shell/program",
    "title": "Environment variables",
-   "help": "Environment variables for programs in panes, as a table of names and values, such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
+   "help": "Variables for programs in panes, as a table of names and values, such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
    "default": null,
+   "words": "env variables path shell program",
    "heading": "Shell"
   },
   {
    "id": "shell.marks",
    "group": "shell/program",
    "title": "Integration",
-   "help": "Move between prompts, get a notification when a command finishes, and copy its output to the clipboard or collapse it. It works in bash, fish, zsh, cmd, and PowerShell. In sh, dash, ash, ksh, and mksh, only prompts are tracked, not when commands start, so running commands are not restored on restart. Your files are not changed.",
+   "help": "Tracks where each prompt and the output of each command begin, without changing your files. Lets you jump between prompts, be told when a long command ends, and copy or collapse command output. Works in bash, zsh, fish, PowerShell, and cmd. The `/bin/bash` included with macOS is version 3.2 and too old; a newer bash works. In sh, dash, ash, ksh, and mksh, only prompts are tracked, not when a command starts.",
    "default": "true",
+   "words": "shell integration osc 133 shell program",
+   "heading": "Shell"
+  },
+  {
+   "id": "shell.console",
+   "group": "shell/program",
+   "title": "Windows console",
+   "help": "The included console has faster output, images, and tmux control mode. If it cannot start, the Windows console is used. Affects new shells.",
+   "options": [
+    {
+     "name": "newer",
+     "help": "Images, tmux, faster output, and no lines lost on resize."
+    },
+    {
+     "name": "system",
+     "help": "No images, lines may be lost on resize; fallback if needed."
+    }
+   ],
+   "default": "\"newer\"",
+   "words": "conpty openconsole conhost terminal sixel shell program Bundled (default) System",
+   "systems": [
+    "Windows"
+   ],
    "heading": "Shell"
   },
   {
@@ -730,6 +970,7 @@
    "title": "Isolate panes",
    "help": "When memory runs out, Linux stops only the program using too much, not the whole app. Applies to new panes on a desktop started by systemd.",
    "default": "true",
+   "words": "oom out of memory systemd scope cgroup crash shell program",
    "systems": [
     "Linux"
    ],
@@ -751,6 +992,7 @@
     }
    ],
    "default": "\"here\"",
+   "words": "cwd directory folder shell places Current folder Starting folder",
    "heading": "Starting folder"
   },
   {
@@ -769,6 +1011,7 @@
     }
    ],
    "default": "\"here\"",
+   "words": "cwd directory folder pane shell places Current folder Starting folder",
    "heading": "Starting folder"
   },
   {
@@ -787,6 +1030,7 @@
     }
    ],
    "default": "\"here\"",
+   "words": "cwd directory folder shell places Current folder Starting folder",
    "heading": "Starting folder"
   },
   {
@@ -794,15 +1038,17 @@
    "group": "shell/profiles",
    "title": "Default",
    "help": "Used for new tabs and windows unless you pick another. Leave empty to use the general settings without a profile.",
-   "default": "\"\"",
+   "default": null,
+   "words": "default shell profiles",
    "heading": "Profiles"
   },
   {
    "id": "shell.hidden",
    "group": "shell/profiles",
    "title": "Hidden",
-   "help": "Shells and profiles left out of the new-tab menu opened by right-clicking the plus button. List their names as shown in that menu, such as `PowerShell`. Case does not matter.",
+   "help": "Shells and profiles left out of the new-tab menu opened by right-clicking the plus button. List each name as shown in that menu, such as `PowerShell`; letter case does not matter.",
    "default": null,
+   "words": "hide profiles dropdown menu leave out shell profiles",
    "heading": "Profiles"
   },
   {
@@ -811,6 +1057,7 @@
    "title": "Default remote host",
    "help": "Enter the name you pass to `ssh`. New panes run there; leave empty for this computer. Useful in a profile. The app must be installed there.",
    "default": null,
+   "words": "remote ssh server host machine default shell machines",
    "heading": "Remote host and ssh"
   },
   {
@@ -819,6 +1066,7 @@
    "title": "SSH program",
    "help": "Program, then arguments that go first. Uses your ssh keys and settings. Reaches macOS and Linux remote hosts. On Windows, Git's ssh works.",
    "default": "[\"ssh\"]",
+   "words": "remote server machines shell machines",
    "heading": "Remote host and ssh"
   },
   {
@@ -841,6 +1089,7 @@
     }
    ],
    "default": "\"layout\"",
+   "words": "session restore resume startup launch tabs text fresh sessions closing start start Windows With output Nothing",
    "heading": "Startup and crash recovery"
   },
   {
@@ -849,6 +1098,7 @@
    "title": "Shells survive crashes",
    "help": "A helper process holds shells and programs until you reopen the app. Closing a pane still stops them. Takes effect after a restart.",
    "default": "true",
+   "words": "daemon background persistent session keep running startup sessions restore closing start start",
    "heading": "Startup and crash recovery"
   },
   {
@@ -871,13 +1121,14 @@
     }
    ],
    "default": "\"running\"",
+   "words": "confirm quit exit warning window tab pane running program startup sessions restore closing start close When busy Always Never",
    "heading": "Closing"
   },
   {
    "id": "app.on_close",
    "group": "start/close",
    "title": "Running programs",
-   "help": "What happens to running programs when a whole window closes or ori-term quits. Does not apply to closing a single tab or pane: its programs run as long as `tabs.keep_closed` allows, then end.",
+   "help": "Whole windows only. Closing a tab or pane never starts a background session. Programs stop seconds later; you can reopen a tab until then.",
    "options": [
     {
      "name": "end",
@@ -889,6 +1140,7 @@
     }
    ],
    "default": "\"end\"",
+   "words": "detach background quit exit closed end startup sessions restore closing start close Stop Keep running",
    "heading": "Closing"
   },
   {
@@ -897,14 +1149,28 @@
    "title": "Tab reopen time",
    "help": "Keeps programs running in closed tabs, panes and windows. Reopen in time to resume; later, they start fresh. At 0, they stop at once.",
    "default": "10",
+   "unit": "s",
+   "words": "undo reopen seconds startup sessions restore closing start close",
    "heading": "Closing"
   },
   {
    "id": "scrollback.lines",
    "group": "scrolling/history",
    "title": "Lines",
-   "help": "0 to 10 million per pane. Memory is used only as lines are added.",
+   "help": "Each pane can keep from 0 to 10 million lines of scrollback. Memory is used only as lines arrive. A background session keeps at most 256 MB of its newest lines when opened again. Higher numbers do not raise this limit. A million colorful lines take about half that space.",
    "default": "10000",
+   "unit": "lines",
+   "words": "scrollback history buffer scrolling search scrolling history",
+   "heading": "Scrollback"
+  },
+  {
+   "id": "panes.picture_memory",
+   "group": "scrolling/history",
+   "title": "Image memory limit",
+   "help": "Each pane can use 0 to 4096 MB (default 160), taking memory only when it has images. Older images are removed to make room, off-screen first, and an image over the limit is not shown. A lower limit applies to open panes at once; GPU memory and window backgrounds are unaffected.",
+   "default": "160",
+   "unit": "MB",
+   "words": "pictures sixel kitty graphics storage ram scrolling history",
    "heading": "Scrollback"
   },
   {
@@ -913,6 +1179,8 @@
    "title": "Wheel lines",
    "help": "Applies per click and allows fractions such as 0.5. Does not affect touchpads.",
    "default": "3",
+   "unit": "lines",
+   "words": "wheel speed scroll multiplier notch scrolling search scrolling wheel",
    "heading": "Scrolling"
   },
   {
@@ -921,13 +1189,14 @@
    "title": "Smooth touchpad scroll",
    "help": "Touchpads and wheels without clicks scroll by pixels. Ordinary wheels always move line by line.",
    "default": "true",
+   "words": "smooth pixel scroll touchpad trackpad fingers scrolling search scrolling wheel",
    "heading": "Scrolling"
   },
   {
    "id": "mouse.motion",
    "group": "scrolling/wheel",
    "title": "Scroll animation",
-   "help": "How text moves when scrolling. Redraws more often only while text is moving.",
+   "help": "How text moves when you scroll. ori-term draws more often only while text moves.",
    "options": [
     {
      "name": "nothing",
@@ -939,10 +1208,11 @@
     },
     {
      "name": "everything",
-     "help": "Same as `wheel`, and on Linux text keeps moving briefly after fingers leave the touchpad. macOS does this on its own."
+     "help": "Same as `wheel`, and on Linux text also keeps moving briefly after your fingers leave the touchpad. macOS does that on its own."
     }
    ],
    "default": "\"nothing\"",
+   "words": "smooth inertia momentum kinetic animation touchpad wheel scrolling wheel Off Wheel only With momentum",
    "heading": "Scrolling"
   },
   {
@@ -965,6 +1235,7 @@
     }
    ],
    "default": "\"scrolling\"",
+   "words": "hide visibility hidden visible scrolling search scrolling scrollbar When needed Always Never",
    "heading": "Scrollbar"
   },
   {
@@ -973,6 +1244,8 @@
    "title": "Width",
    "help": "4 to 40 pixels at 100% display scaling. If wider than the space around the text, panes fit fewer columns.",
    "default": "6",
+   "unit": "px",
+   "words": "scrolling search scrolling scrollbar",
    "heading": "Scrollbar"
   },
   {
@@ -995,13 +1268,14 @@
     }
    ],
    "default": "\"smart\"",
+   "words": "find case sensitive matching uppercase scrolling search scrolling search Smart Always Never",
    "heading": "Search"
   },
   {
    "id": "bell.sound",
    "group": "bell/bell",
    "title": "Sound",
-   "help": "Whether a program's bell makes a sound, and which one. The tab is marked in any case. Short melodies from programs are also heard unless set to `none`.",
+   "help": "Whether a program's bell plays a sound. The tab is marked regardless. Short melodies played by a program are also heard unless set to `none`.",
    "options": [
     {
      "name": "none",
@@ -1017,6 +1291,7 @@
     }
    ],
    "default": "\"none\"",
+   "words": "bell audio beep mute silent notifications attention alerts bell bell None System Custom",
    "heading": "Bell"
   },
   {
@@ -1025,6 +1300,7 @@
    "title": "Sound file",
    "help": "Sound file used only when `bell.sound` is `file`. WAV works on all systems and is the only format on Windows. Without a file, the system sound plays.",
    "default": null,
+   "words": "bell audio wav notifications attention alerts bell bell",
    "heading": "Bell"
   },
   {
@@ -1033,6 +1309,7 @@
    "title": "Flash pane",
    "help": "Shows one soft flash, at most twice a second.",
    "default": "false",
+   "words": "bell visual flash light rings notifications attention alerts bell bell",
    "heading": "Bell"
   },
   {
@@ -1055,6 +1332,7 @@
     }
    ],
    "default": "\"unseen\"",
+   "words": "desktop alert toast osc 9 777 out of sight bell notifications attention alerts bell notifications Inactive tabs Always Never",
    "heading": "Notifications"
   },
   {
@@ -1063,6 +1341,7 @@
    "title": "Long-running commands",
    "help": "Marks the tab, in red on failure, and sends a notification unless it is the current tab of the active window. Needs shell integration.",
    "default": "true",
+   "words": "notify finished done alert ended bell notifications attention alerts bell notifications",
    "heading": "Notifications"
   },
   {
@@ -1071,6 +1350,8 @@
    "title": "Minimum command time",
    "help": "Shorter commands do not mark the tab or notify.",
    "default": "10",
+   "unit": "s",
+   "words": "notify seconds command duration bell notifications attention alerts bell notifications",
    "heading": "Notifications"
   },
   {
@@ -1079,14 +1360,16 @@
    "title": "Enabled",
    "help": "Turn off to use only custom shortcuts.",
    "default": "true",
+   "words": "shortcuts hotkeys keybindings built-in keys defaults",
    "heading": "Default shortcuts"
   },
   {
    "id": "input.unbound",
    "group": "keys/defaults",
    "title": "Disabled",
-   "help": "List of action names whose default shortcuts are disabled, such as `tab.new`. Those keys pass through to the program in the pane.",
+   "help": "Actions whose default shortcuts are turned off, listed by name such as `tab.new`. Their keys go to the program in the pane.",
    "default": null,
+   "words": "shortcuts unbind disable keybindings built-in commands without keys defaults",
    "heading": "Default shortcuts"
   },
   {
@@ -1095,6 +1378,7 @@
    "title": "Key modes",
    "help": "Best edited in the settings file. Switch one on with `keys.enter`; Escape leaves. `once` ends after one key, and `timeout` is in seconds.",
    "default": null,
+   "words": "shortcuts prefix leader table vim custom keys more",
    "heading": "Keyboard and key modes"
   },
   {
@@ -1125,6 +1409,7 @@
     }
    ],
    "default": "\"layout\"",
+   "words": "alt meta mac macos esc keys more Automatic Neither Left Right Both",
    "systems": [
     "macOS"
    ],
@@ -1136,6 +1421,7 @@
    "title": "Ctrl+Alt as AltGr",
    "help": "Type AltGr characters, such as @ with Q on a German keyboard, instead of sending Ctrl+Alt to programs. The AltGr key always types them.",
    "default": "false",
+   "words": "windows alt graph keys more",
    "systems": [
     "Windows"
    ],
@@ -1161,6 +1447,7 @@
     }
    ],
    "default": "\"passwords\"",
+   "words": "password secret private input mac macos keys more For passwords Never Always",
    "systems": [
     "macOS"
    ],
@@ -1182,6 +1469,7 @@
     }
    ],
    "default": "\"characters\"",
+   "words": "numpad numeric number pad digits keys more As printed Special codes",
    "heading": "Keyboard and key modes"
   },
   {
@@ -1190,6 +1478,7 @@
    "title": "Custom keys",
    "help": "Override built-in ones. Settings file: `\"ctrl+shift+d\" = \"tab.close\"`. `ctrl+a c` is a key sequence; `false` sends a key to the program.",
    "default": null,
+   "words": "shortcuts hotkeys keybindings bindings actions keymap keys own",
    "heading": "Custom shortcuts"
   },
   {
@@ -1198,6 +1487,7 @@
    "title": "Click moves cursor",
    "help": "Jump within the command you are typing without arrow keys. Requires shell integration.",
    "default": "true",
+   "words": "prompt position mouse pointer",
    "heading": "Mouse and pointer"
   },
   {
@@ -1206,6 +1496,7 @@
    "title": "Focus on hover",
    "help": "Type without clicking. Only happens when the mouse moves.",
    "default": "false",
+   "words": "focus follows mouse hover keyboard pane mouse pointer",
    "heading": "Mouse and pointer"
   },
   {
@@ -1214,14 +1505,16 @@
    "title": "Hide while typing",
    "help": "Moving the mouse shows it again.",
    "default": "false",
+   "words": "cursor mouse pointer",
    "heading": "Mouse and pointer"
   },
   {
    "id": "mouse.menu",
    "group": "mouse/right-button",
    "title": "Menu items",
-   "help": "Right-click menu, as a list of action names such as `edit.copy` or `pane.split right` with a direction. In programs that use the mouse, hold Shift and right-click to open it.",
+   "help": "Right-click menu entries, listed as action names such as `edit.copy`, or with a direction like `pane.split right`. In programs that use the mouse, hold Shift and right-click to open the menu.",
    "default": "[\"edit.copy\", \"edit.paste\", \"select.all\", \"find.open\", \"pane.split right\", \"pane.split down\", \"pane.zoom\", \"pane.close\", \"palette.open\"]",
+   "words": "context menu click button mouse right-button",
    "heading": "Right-click menu"
   },
   {
@@ -1230,14 +1523,16 @@
    "title": "Copy automatically",
    "help": "Sends text to the clipboard when you release the mouse button. On Linux, middle-click pastes selected text even when off.",
    "default": "false",
+   "words": "clipboard select copy on copying copy",
    "heading": "Selection"
   },
   {
    "id": "mouse.word_signs",
    "group": "copying/copy",
    "title": "Word characters",
-   "help": "Characters included in a word, besides letters and digits, on double-click. The default selects a whole path or link. Removing a character ends a word there, so without `/` only part of a path is selected.",
+   "help": "Double-clicking counts these characters with letters and digits as part of a word, selecting a whole path or link by default. Removing one ends a word there, so without `/` only part of a path is selected.",
    "default": "\"_-./~:@%+#?&=\"",
+   "words": "word delimiters separators double click characters copying copy",
    "heading": "Selection"
   },
   {
@@ -1246,6 +1541,7 @@
    "title": "Confirm multiple lines",
    "help": "Warns only where pasted lines would run right away. Most shells wait for Enter, so nothing is asked.",
    "default": "true",
+   "words": "clipboard multiline warning copying paste",
    "heading": "Paste confirmation"
   },
   {
@@ -1264,14 +1560,16 @@
     }
    ],
    "default": "\"key\"",
+   "words": "url hyperlink ctrl links links Ctrl/Cmd+click Click",
    "heading": "Links"
   },
   {
    "id": "links.kinds",
    "group": "links/links",
    "title": "Allowed protocols",
-   "help": "Kinds of links allowed to open, named by their starting word, such as `https` or `mailto`. Other kinds stay blocked because some start programs. Links to local files open without an entry; `links.files` controls whether plain file names are links too.",
+   "help": "Link kinds allowed to open, listed by the word they begin with, such as `https` or `mailto`. Other kinds do not open because some start programs. Links to files on this computer open without an entry; `links.files` controls whether plain file names are links too.",
    "default": "[\"http\", \"https\", \"mailto\"]",
+   "words": "url hyperlink scheme types address links links",
    "heading": "Links"
   },
   {
@@ -1280,6 +1578,7 @@
    "title": "Clickable files",
    "help": "Click existing file names to open them. When a line number follows, as compilers print it, the file opens at that line.",
    "default": "true",
+   "words": "path hyperlink output links links",
    "heading": "Links"
   },
   {
@@ -1288,14 +1587,16 @@
    "title": "Browser",
    "help": "Program and arguments; the link is added at the end. Leave empty to use the system default.",
    "default": null,
+   "words": "url open web links openers",
    "heading": "Browser and editor"
   },
   {
    "id": "links.editor",
    "group": "links/openers",
    "title": "Editor",
-   "help": "Program that opens file names, as a list: the program first, then one entry per argument. `{file}`, `{line}`, and `{column}` are replaced in the entries. An empty list opens the editor from `$VISUAL` or `$EDITOR` in a new tab.",
+   "help": "Program that opens file links, given as a list: the program first, then one entry per argument. In those entries, `{file}`, `{line}`, and `{column}` are replaced. When empty, the editor from `$VISUAL` or `$EDITOR` opens in a new tab.",
    "default": null,
+   "words": "open file vscode vim text links openers",
    "heading": "Browser and editor"
   },
   {
@@ -1304,14 +1605,16 @@
    "title": "Letters",
    "help": "These appear over text so you can pick it without the mouse. Put the quickest ones to type first.",
    "default": "\"asdfqwerzxcvjklmiuopghtybn\"",
+   "words": "hints alphabet quick select links picking",
    "heading": "Jump labels"
   },
   {
    "id": "pick.patterns",
    "group": "links/picking",
    "title": "Extra patterns",
-   "help": "Extra patterns for jump labels in output, as a table of names and regular expressions, such as `ticket = '#[0-9]+'` in the settings file; quotes are needed in the file, not in the settings screen. Links, file names, and words always match. Parentheses capture only what is inside them.",
+   "help": "Name and regular expression. Use single quotes in the settings file: `ticket = '#[0-9]+'`. With parentheses, only the group inside is used.",
    "default": null,
+   "words": "hints regex quick select letters links picking",
    "heading": "Jump labels"
   },
   {
@@ -1334,6 +1637,7 @@
     }
    ],
    "default": "\"ask\"",
+   "words": "osc 52 paste security reading always never permissions clipboard Ask Allow Deny",
    "heading": "Clipboard access"
   },
   {
@@ -1356,13 +1660,14 @@
     }
    ],
    "default": "\"always\"",
+   "words": "osc 52 copy security writing always never replace permissions clipboard Ask Allow Deny",
    "heading": "Clipboard access"
   },
   {
    "id": "transfer.receive",
    "group": "permissions/files",
    "title": "Incoming",
-   "help": "Allows programs, including over ssh, to save files on this computer, as with `kitten transfer`. Saved files go only into the folder for received files. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages; files sent by iTerm2's protocol arrive.",
+   "help": "Lets tools like `kitten transfer` save files, including from a remote host, only in the chosen folder. On Windows, kitty protocol files arrive with the app's newer default console. If it cannot start or `shell.console` is `system`, the system console loses them. The iTerm2 protocol works with both.",
    "options": [
     {
      "name": "ask",
@@ -1378,13 +1683,14 @@
     }
    ],
    "default": "\"ask\"",
+   "words": "download security programs send computer always never permissions files Ask Allow Deny",
    "heading": "File transfer"
   },
   {
    "id": "transfer.send",
    "group": "permissions/files",
    "title": "Outgoing",
-   "help": "Controls whether programs, including over ssh, may fetch files from this computer, as with `kitten transfer`. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages.",
+   "help": "Lets tools like `kitten transfer` copy files from this computer to a remote host. On Windows, sending over the kitty protocol works with the app's newer default console. If it cannot start or `shell.console` is `system`, the system console is used and sending does not work.",
    "options": [
     {
      "name": "ask",
@@ -1400,6 +1706,7 @@
     }
    ],
    "default": "\"ask\"",
+   "words": "upload security computer always never permissions files Ask Allow Deny",
    "heading": "File transfer"
   },
   {
@@ -1408,6 +1715,7 @@
    "title": "Save folder",
    "help": "Leave empty to use the Downloads folder. Programs cannot save files outside this folder.",
    "default": null,
+   "words": "download directory received permissions files",
    "heading": "File transfer"
   },
   {
@@ -1426,13 +1734,14 @@
     }
    ],
    "default": "\"number\"",
+   "words": "download overwrite received replace taken already permissions files Keep both Overwrite",
    "heading": "File transfer"
   },
   {
    "id": "control.outside",
    "group": "permissions/outside",
    "title": "Access",
-   "help": "What external programs, such as scripts, test tools, and language models, may do with ori-term. Nothing is allowed by default. Can only be changed by hand in the settings screen under Permissions, External control, not in the settings file. Resets to nothing when ori-term quits. The window shows while it is in use.",
+   "help": "What external programs (scripts, test tools, language models) may do with ori-term. Allows nothing at first and resets to nothing when ori-term quits. Set by hand in the settings screen under Permissions, External control, not in the settings file. Starting with `ori-term --control` allows everything for that start without this setting. While an external program uses it, a line in each window's status bar says that window is read or controlled by a script or AI.",
    "options": [
     {
      "name": "nothing",
@@ -1452,6 +1761,7 @@
     }
    ],
    "default": "\"nothing\"",
+   "words": "api automation remote control mcp ai agent security outside everything permissions outside None Read only Rearrange Full",
    "heading": "External control"
   },
   {
@@ -1462,18 +1772,19 @@
    "options": [
     {
      "name": "nothing",
-     "help": "None"
+     "help": "No program can change the window."
     },
     {
      "name": "size",
-     "help": "Size only"
+     "help": "Allows programs to resize the window."
     },
     {
      "name": "everything",
-     "help": "Full"
+     "help": "Programs can resize and move the window, minimize or maximize it, and make it full screen."
     }
    ],
    "default": "\"size\"",
+   "words": "resize move minimize maximize position geometry xtwinops permissions outside None Size only Full",
    "heading": "External control"
   },
   {
@@ -1482,6 +1793,7 @@
    "title": "Function key overrides",
    "help": "When on, programs can assign text to function keys so pressing one types that text into the terminal. It is off by default because a program could make a key type a command you did not choose. Only some older programs need it.",
    "default": "false",
+   "words": "decudk udk function keys programmable fkeys permissions outside",
    "heading": "External control"
   },
   {
@@ -1490,14 +1802,16 @@
    "title": "Screen checksums",
    "help": "When on, programs can request a checksum of what is on the screen, which terminal test tools need. It is off by default because a checksum can reveal what other programs printed there. Turn it on only while testing.",
    "default": "false",
+   "words": "checksum decrqcra vttest esctest screen testing permissions outside",
    "heading": "External control"
   },
   {
    "id": "plugins.enabled",
    "group": "plugins/plugins",
    "title": "Enabled",
-   "help": "User-added plugins to enable, each with its allowed permissions, such as `clock = [\"processes\"]`. Plugins are stored in the `plugins` folder beside the settings file. Any plugin asking for more permissions than listed stays off.",
+   "help": "Which added plugins are on, each with its allowed permissions, such as `clock = [\"processes\"]`. Plugins sit in the `plugins` folder beside the settings file. Any plugin asking for more permissions than allowed stays off.",
    "default": null,
+   "words": "extensions addons run plugins plugins",
    "heading": "Plugins"
   },
   {
@@ -1506,6 +1820,7 @@
    "title": "Built-in",
    "help": "Turn on extra features that come with the app. If you install a plugin with the same name, yours is used instead.",
    "default": "[\"hints\", \"projects\"]",
+   "words": "extensions hints projects segments git clock lua plugins plugins",
    "heading": "Plugins"
   }
  ],
@@ -1513,19 +1828,19 @@
   {
    "id": "app.commands",
    "group": "Scripting",
-   "title": "Returns all actions and their arguments",
+   "help": "Returns all actions and their arguments.",
    "arguments": []
   },
   {
    "id": "app.events",
    "group": "Scripting",
-   "title": "Returns all events and the values each includes",
+   "help": "Returns all events and the values each includes.",
    "arguments": []
   },
   {
    "id": "app.notify",
    "group": "Scripting",
-   "title": "Shows a desktop notification",
+   "help": "Shows a desktop notification.",
    "arguments": [
     {
      "name": "title",
@@ -1554,13 +1869,13 @@
   {
    "id": "app.state",
    "group": "Scripting",
-   "title": "Returns windows, tabs, panes, and everything else on screen as structured data",
+   "help": "Returns windows, tabs, panes, and everything else on screen as structured data.",
    "arguments": []
   },
   {
    "id": "app.wait",
    "group": "Scripting",
-   "title": "Waits for a new event of a given kind and returns its values, ignoring earlier ones",
+   "help": "Waits for a new event of a given kind and returns its values, ignoring earlier ones.",
    "arguments": [
     {
      "name": "event",
@@ -1640,7 +1955,7 @@
   {
    "id": "files.append",
    "group": "Scripting",
-   "title": "Adds text to the end of a file",
+   "help": "Adds text to the end of a file.",
    "arguments": [
     {
      "name": "path",
@@ -1655,7 +1970,7 @@
   {
    "id": "files.list",
    "group": "Scripting",
-   "title": "Returns the contents of a folder",
+   "help": "Returns the contents of a folder.",
    "arguments": [
     {
      "name": "directory",
@@ -1666,7 +1981,7 @@
   {
    "id": "files.read",
    "group": "Scripting",
-   "title": "Returns bytes from a file, starting at a given position",
+   "help": "Returns bytes from a file, starting at a given position.",
    "arguments": [
     {
      "name": "path",
@@ -1697,13 +2012,13 @@
   {
    "id": "find.newer",
    "group": "Edit",
-   "title": "Go to next search match",
+   "title": "Go to next search match (down)",
    "arguments": []
   },
   {
    "id": "find.older",
    "group": "Edit",
-   "title": "Go to previous search match",
+   "title": "Go to previous search match (up)",
    "arguments": []
   },
   {
@@ -1845,13 +2160,13 @@
   {
    "id": "font.list",
    "group": "Scripting",
-   "title": "Returns the names of installed monospaced fonts",
+   "help": "Returns the names of installed monospaced fonts.",
    "arguments": []
   },
   {
    "id": "graphics.stop",
    "group": "Scripting",
-   "title": "Shuts down the GPU driver to test how the app handles failure",
+   "help": "Shuts down the GPU driver to test how the app handles failure.",
    "arguments": [
     {
      "name": "restart",
@@ -1862,7 +2177,7 @@
   {
    "id": "input.drop",
    "group": "Scripting",
-   "title": "Simulates dragging and dropping files onto a pane",
+   "help": "Simulates dragging and dropping files onto a pane.",
    "arguments": [
     {
      "name": "x",
@@ -1885,7 +2200,7 @@
   {
    "id": "input.focus",
    "group": "Scripting",
-   "title": "Makes the app treat a window as focused or unfocused",
+   "help": "Makes the app treat a window as focused or unfocused.",
    "arguments": [
     {
      "name": "focused",
@@ -1896,7 +2211,7 @@
   {
    "id": "input.hold",
    "group": "Scripting",
-   "title": "Simulates holding a modifier key temporarily for key modes that end when it is released",
+   "help": "Simulates holding a modifier key temporarily for key modes that end when it is released.",
    "arguments": [
     {
      "name": "held",
@@ -1907,7 +2222,7 @@
   {
    "id": "input.key",
    "group": "Scripting",
-   "title": "Presses a key, with or without modifier keys, as if on the keyboard",
+   "help": "Presses a key, with or without modifier keys, as if on the keyboard.",
    "arguments": [
     {
      "name": "keys",
@@ -1922,7 +2237,7 @@
   {
    "id": "input.mouse",
    "group": "Scripting",
-   "title": "Moves the pointer or clicks as if using a mouse",
+   "help": "Moves the pointer or clicks as if using a mouse.",
    "arguments": [
     {
      "name": "x",
@@ -1970,7 +2285,7 @@
   {
    "id": "input.text",
    "group": "Scripting",
-   "title": "Types text as if from the keyboard",
+   "help": "Types text as if from the keyboard.",
    "arguments": [
     {
      "name": "text",
@@ -1981,7 +2296,7 @@
   {
    "id": "input.wheel",
    "group": "Scripting",
-   "title": "Scrolls as if using a mouse or trackpad",
+   "help": "Scrolls as if using a mouse or trackpad.",
    "arguments": [
     {
      "name": "notches",
@@ -2010,7 +2325,7 @@
   {
    "id": "keys.enter",
    "group": "Scripting",
-   "title": "Turns on a key mode from the settings or one given in the call",
+   "help": "Turns on a key mode from the settings or one given in the call.",
    "arguments": [
     {
      "name": "name",
@@ -2055,7 +2370,7 @@
   {
    "id": "keys.list",
    "group": "Scripting",
-   "title": "Returns all shortcuts and what each runs",
+   "help": "Returns all shortcuts and what each runs.",
    "arguments": [
     {
      "name": "mode",
@@ -2066,7 +2381,7 @@
   {
    "id": "link.open",
    "group": "Scripting",
-   "title": "Opens a link or file as if it were clicked",
+   "help": "Opens a link or file as if it were clicked.",
    "arguments": [
     {
      "name": "to",
@@ -2147,7 +2462,7 @@
   {
    "id": "pane.flag",
    "group": "Scripting",
-   "title": "Sets or removes a status label on a pane's tab",
+   "help": "Sets or removes a status label on a pane's tab.",
    "arguments": [
     {
      "name": "name",
@@ -2234,7 +2549,7 @@
   {
    "id": "pane.highlight",
    "group": "Scripting",
-   "title": "Colors matching text in one pane, or stops coloring it",
+   "help": "Colors matching text in one pane, or stops coloring it.",
    "arguments": [
     {
      "name": "name",
@@ -2297,6 +2612,17 @@
    ]
   },
   {
+   "id": "pane.restart",
+   "group": "Panes",
+   "title": "Restart pane",
+   "arguments": [
+    {
+     "name": "pane",
+     "help": "ID of the pane to act on. Defaults to the current pane."
+    }
+   ]
+  },
+  {
    "id": "pane.show",
    "group": "Panes",
    "title": "Switch to pane",
@@ -2352,7 +2678,7 @@
   {
    "id": "pane.text",
    "group": "Scripting",
-   "title": "Returns the visible text in a pane as a list of rows",
+   "help": "Returns the visible text in a pane as a list of rows.",
    "arguments": [
     {
      "name": "pane",
@@ -2407,7 +2733,7 @@
   {
    "id": "pane.variable",
    "group": "Scripting",
-   "title": "Stores a named value on a pane for plugins and shortcuts to read",
+   "help": "Stores a named value on a pane for plugins and shortcuts to read.",
    "arguments": [
     {
      "name": "name",
@@ -2426,7 +2752,7 @@
   {
    "id": "pane.wait",
    "group": "Scripting",
-   "title": "Waits until the given text appears in a pane",
+   "help": "Waits until the given text appears in a pane.",
    "arguments": [
     {
      "name": "pane",
@@ -2439,6 +2765,21 @@
     {
      "name": "timeout",
      "help": "Maximum time to wait, in milliseconds."
+    }
+   ]
+  },
+  {
+   "id": "pane.watch",
+   "group": "Panes",
+   "title": "Toggle read-only pane",
+   "arguments": [
+    {
+     "name": "pane",
+     "help": "ID of the pane to act on. Defaults to the current pane."
+    },
+    {
+     "name": "on",
+     "help": "Make the pane read-only so typed keys do nothing. Omit this argument to toggle the current state."
     }
    ]
   },
@@ -2472,7 +2813,7 @@
   {
    "id": "picker.items",
    "group": "View",
-   "title": "Replaces the rows in an open searchable list",
+   "help": "Replaces the rows in an open searchable list.",
    "arguments": [
     {
      "name": "id",
@@ -2487,7 +2828,7 @@
   {
    "id": "picker.open",
    "group": "View",
-   "title": "Shows a searchable list and returns the chosen item, or null if canceled",
+   "help": "Shows a searchable list and returns the chosen item, or null if canceled.",
    "arguments": [
     {
      "name": "items",
@@ -2518,7 +2859,7 @@
   {
    "id": "picker.preview",
    "group": "View",
-   "title": "Shows a preview next to an open searchable list",
+   "help": "Shows a preview next to an open searchable list.",
    "arguments": [
     {
      "name": "id",
@@ -2533,7 +2874,7 @@
   {
    "id": "plugin.install",
    "group": "Plugins",
-   "title": "Downloads a plugin from a Git repository without turning it on",
+   "help": "Downloads a plugin from a Git repository without turning it on.",
    "arguments": [
     {
      "name": "from",
@@ -2544,13 +2885,13 @@
   {
    "id": "plugin.list",
    "group": "Plugins",
-   "title": "Lists all plugins, which ones are running, and any errors",
+   "help": "Lists all plugins, which ones are running, and any errors.",
    "arguments": []
   },
   {
    "id": "plugin.load",
    "group": "Plugins",
-   "title": "Starts a plugin from any folder for testing during development",
+   "help": "Starts a plugin from any folder for testing during development.",
    "arguments": [
     {
      "name": "directory",
@@ -2573,7 +2914,7 @@
   {
    "id": "plugin.log",
    "group": "Plugins",
-   "title": "Returns messages logged by a plugin",
+   "help": "Returns messages logged by a plugin.",
    "arguments": [
     {
      "name": "name",
@@ -2584,7 +2925,7 @@
   {
    "id": "plugin.reload",
    "group": "Plugins",
-   "title": "Restarts a plugin to load changes to its code",
+   "help": "Restarts a plugin to load changes to its code.",
    "arguments": [
     {
      "name": "name",
@@ -2595,7 +2936,7 @@
   {
    "id": "plugin.remove",
    "group": "Plugins",
-   "title": "Deletes a downloaded plugin from disk, which cannot be undone",
+   "help": "Deletes a downloaded plugin from disk, which cannot be undone.",
    "arguments": [
     {
      "name": "name",
@@ -2606,13 +2947,13 @@
   {
    "id": "plugin.stubs",
    "group": "Plugins",
-   "title": "Returns Lua type definitions so a code editor can autocomplete and check plugin code",
+   "help": "Returns Lua type definitions so a code editor can autocomplete and check plugin code.",
    "arguments": []
   },
   {
    "id": "plugin.unload",
    "group": "Plugins",
-   "title": "Stops a running plugin without deleting it",
+   "help": "Stops a running plugin without deleting it.",
    "arguments": [
     {
      "name": "name",
@@ -2623,7 +2964,7 @@
   {
    "id": "plugin.update",
    "group": "Plugins",
-   "title": "Updates a plugin to the latest version",
+   "help": "Updates a plugin to the latest version.",
    "arguments": [
     {
      "name": "name",
@@ -2634,7 +2975,7 @@
   {
    "id": "plugin.updates",
    "group": "Plugins",
-   "title": "Lists plugins that have updates available",
+   "help": "Lists plugins that have updates available.",
    "arguments": []
   },
   {
@@ -2685,7 +3026,7 @@
   {
    "id": "prompt.list",
    "group": "Scripting",
-   "title": "Returns the latest commands in a pane with their exit codes",
+   "help": "Returns the latest commands in a pane with their exit codes.",
    "arguments": [
     {
      "name": "count",
@@ -2700,7 +3041,7 @@
   {
    "id": "prompt.select",
    "group": "Edit",
-   "title": "Select from previous command",
+   "title": "Select last command output",
    "arguments": [
     {
      "name": "what",
@@ -2747,13 +3088,13 @@
   {
    "id": "select.clear",
    "group": "Scripting",
-   "title": "Clears the selection",
+   "help": "Clears the selection.",
    "arguments": []
   },
   {
    "id": "select.copy",
    "group": "Scripting",
-   "title": "Copies the selection during keyboard selection",
+   "help": "Copies the selection during keyboard selection.",
    "arguments": [
     {
      "name": "line",
@@ -2768,13 +3109,13 @@
   {
    "id": "select.follow",
    "group": "Scripting",
-   "title": "Opens the link under the cursor while selecting text with the keyboard",
+   "help": "Opens the link under the cursor while selecting text with the keyboard.",
    "arguments": []
   },
   {
    "id": "select.hold",
    "group": "Scripting",
-   "title": "Starts a selection at the cursor, or clears it, during keyboard selection",
+   "help": "Starts a selection at the cursor, or clears it, during keyboard selection.",
    "arguments": [
     {
      "name": "by",
@@ -2791,7 +3132,7 @@
   {
    "id": "select.move",
    "group": "Scripting",
-   "title": "Moves the cursor during keyboard selection",
+   "help": "Moves the cursor during keyboard selection.",
    "arguments": [
     {
      "name": "by",
@@ -2851,7 +3192,7 @@
   {
    "id": "select.swap",
    "group": "Scripting",
-   "title": "Jumps to the opposite end of the selection during keyboard selection",
+   "help": "Jumps to the opposite end of the selection during keyboard selection.",
    "arguments": []
   },
   {
@@ -2863,7 +3204,7 @@
   {
    "id": "settings.defaults",
    "group": "Settings",
-   "title": "Returns a full example settings file with all defaults and explanations",
+   "help": "Returns a full example settings file with all defaults and explanations.",
    "arguments": []
   },
   {
@@ -2873,20 +3214,20 @@
    "arguments": [
     {
      "name": "id",
-     "help": "Name of a setting to go to in the settings file. Omit to open at the start."
+     "help": "Name of a setting to jump to in the settings file. When omitted, the file opens at the start."
     }
    ]
   },
   {
    "id": "settings.file",
    "group": "Settings",
-   "title": "Returns the path of the settings file, its profiles, and any errors",
+   "help": "Returns the path of the settings file, its profiles, and any errors.",
    "arguments": []
   },
   {
    "id": "settings.get",
    "group": "Settings",
-   "title": "Returns the current value of one setting",
+   "help": "Returns the current value of one setting.",
    "arguments": [
     {
      "name": "id",
@@ -2894,18 +3235,18 @@
     },
     {
      "name": "profile",
-     "help": "Name of the profile whose settings to read. Omit to read the general settings."
+     "help": "Name of the profile to read from. If left out, values come from the general settings."
     }
    ]
   },
   {
    "id": "settings.list",
    "group": "Settings",
-   "title": "Returns all settings with their current value, default, and allowed values",
+   "help": "Returns all settings with their current value, default, and allowed values.",
    "arguments": [
     {
      "name": "profile",
-     "help": "Name of the profile whose settings to read. Omit to read the general settings."
+     "help": "Name of the profile to read from. If left out, values come from the general settings."
     }
    ]
   },
@@ -2924,7 +3265,7 @@
   {
    "id": "settings.reset",
    "group": "Settings",
-   "title": "Removes one setting from the settings file and restores its default",
+   "help": "Removes one setting from the settings file and restores its default.",
    "arguments": [
     {
      "name": "id",
@@ -2932,9 +3273,15 @@
     },
     {
      "name": "profile",
-     "help": "Name of the profile to read from or write to. Defaults to the general settings."
+     "help": "Name of the profile to change. If left out, changes apply to the general settings."
     }
    ]
+  },
+  {
+   "id": "settings.revert",
+   "group": "Settings",
+   "title": "Undo or redo last settings save",
+   "arguments": []
   },
   {
    "id": "settings.save",
@@ -2945,7 +3292,7 @@
   {
    "id": "settings.set",
    "group": "Settings",
-   "title": "Changes one setting and saves it to the settings file",
+   "help": "Changes one setting and saves it to the settings file.",
    "arguments": [
     {
      "name": "id",
@@ -2953,7 +3300,7 @@
     },
     {
      "name": "profile",
-     "help": "Name of the profile to read from or write to. Defaults to the general settings."
+     "help": "Name of the profile to change. If left out, changes apply to the general settings."
     },
     {
      "name": "value",
@@ -2975,7 +3322,7 @@
   {
    "id": "shell.list",
    "group": "Scripting",
-   "title": "Returns installed shells and all profiles",
+   "help": "Returns installed shells and all profiles.",
    "arguments": []
   },
   {
@@ -2986,6 +3333,21 @@
     {
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
+    }
+   ]
+  },
+  {
+   "id": "tab.color",
+   "group": "Tabs",
+   "title": "Set tab color",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "color",
+     "help": "Color from the color scheme (red, yellow, green, cyan, blue, magenta) or a hex code like `#33aa55`. An empty string removes the color. Omit to pick from a list."
     }
    ]
   },
@@ -3005,6 +3367,17 @@
    "group": "Tabs",
    "title": "List all tabs",
    "arguments": []
+  },
+  {
+   "id": "tab.menu",
+   "group": "Tabs",
+   "title": "Open tab menu",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    }
+   ]
   },
   {
    "id": "tab.move",
@@ -3088,6 +3461,17 @@
    ]
   },
   {
+   "id": "tab.show_again",
+   "group": "Tabs",
+   "title": "Mirror tab",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    }
+   ]
+  },
+  {
    "id": "tab.to_window",
    "group": "Tabs",
    "title": "Move tab to new window",
@@ -3147,7 +3531,7 @@
   {
    "id": "theme.export",
    "group": "Scripting",
-   "title": "Returns a color scheme as text in the app's file format for editing or sharing",
+   "help": "Returns a color scheme as text in the app's file format for editing or sharing.",
    "arguments": [
     {
      "name": "name",
@@ -3158,7 +3542,7 @@
   {
    "id": "theme.import",
    "group": "Scripting",
-   "title": "Imports color schemes made for another terminal from a file or an entire folder",
+   "help": "Imports color schemes made for another terminal from a file or an entire folder.",
    "arguments": [
     {
      "name": "from",
@@ -3166,7 +3550,7 @@
     },
     {
      "name": "format",
-     "help": "Program the color scheme file comes from, needed only if ori-term does not recognize the file. Values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+     "help": "Program the color scheme file comes from, needed only if ori-term does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
     },
     {
      "name": "replace",
@@ -3177,7 +3561,7 @@
   {
    "id": "theme.list",
    "group": "Scripting",
-   "title": "Returns all color schemes, whether each is light or dark, and its file",
+   "help": "Returns all color schemes, whether each is light or dark, and its file.",
    "arguments": []
   },
   {
@@ -3283,18 +3667,18 @@
   {
    "id": "view.hide",
    "group": "View",
-   "title": "Removes plugin text or a panel from the window",
+   "help": "Removes plugin text or a panel from the window.",
    "arguments": [
     {
      "name": "id",
-     "help": "Name under which `view.show` placed it."
+     "help": "Name of the text or panel to remove. Use the same name it was shown under."
     }
    ]
   },
   {
    "id": "view.list",
    "group": "View",
-   "title": "Lists the plugin text and panels in the window",
+   "help": "Lists the plugin text and panels in the window.",
    "arguments": []
   },
   {
@@ -3334,7 +3718,7 @@
   {
    "id": "view.show",
    "group": "View",
-   "title": "Adds plugin text or a panel to the window: in the status bar, tab bar, or beside or over panes",
+   "help": "Adds plugin text or a panel to the window: in the status bar, tab bar, or beside or over panes.",
    "arguments": [
     {
      "name": "id",
@@ -3365,7 +3749,7 @@
   {
    "id": "window.capture",
    "group": "Scripting",
-   "title": "Saves a screenshot of a window to a PNG file",
+   "help": "Saves a screenshot of a window to a PNG file.",
    "arguments": [
     {
      "name": "path",
@@ -3399,7 +3783,7 @@
   {
    "id": "window.left",
    "group": "Windows",
-   "title": "Lists running background sessions",
+   "help": "Lists running background sessions.",
    "arguments": []
   },
   {
@@ -3440,7 +3824,7 @@
   {
    "id": "window.picture",
    "group": "Scripting",
-   "title": "Returns a screenshot of a window as base64 PNG data",
+   "help": "Returns a screenshot of a window as base64 PNG data.",
    "arguments": []
   },
   {
@@ -3499,7 +3883,7 @@
   {
    "id": "workspace.list",
    "group": "Windows",
-   "title": "Lists saved workspaces",
+   "help": "Lists saved workspaces.",
    "arguments": []
   },
   {
@@ -3672,7 +4056,7 @@
    "selected": false
   },
   {
-   "keys": "MouseRight",
+   "keys": "Right-click",
    "id": "menu.open",
    "title": "Open right-click menu at pointer",
    "arguments": {},
@@ -4115,7 +4499,7 @@
    "selected": false
   },
   {
-   "keys": "MouseRight",
+   "keys": "Right-click",
    "id": "menu.open",
    "title": "Open right-click menu at pointer",
    "arguments": {},
@@ -4334,14 +4718,14 @@
   {
    "keys": "Command+G",
    "id": "find.older",
-   "title": "Go to older search match (up)",
+   "title": "Go to previous search match (up)",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Command+Shift+G",
    "id": "find.newer",
-   "title": "Go to newer search match (down)",
+   "title": "Go to next search match (down)",
    "arguments": {},
    "selected": false
   },
@@ -4668,7 +5052,7 @@
     },
     {
      "name": "title",
-     "help": "Short name for what the program is doing. Omitted if the program gave none."
+     "help": "Short name of what the program is doing. Omitted if the program gave none."
     },
     {
      "name": "message",
@@ -4910,7 +5294,7 @@
     },
     {
      "name": "name",
-     "help": "Name of the variable that changed."
+     "help": "Name of the value that changed."
     },
     {
      "name": "value",
