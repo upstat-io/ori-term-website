@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Bars from '../components/Bars.astro';
+import Contents from '../components/Contents.astro';
 import Rich from '../components/Rich.astro';
+import ToContents from '../components/ToContents.astro';
 import { machine, parts, provisional } from '../lib/benchmarks';
-import { words as common } from '../lib/common';
 import { texts } from '../lib/texts';
 import { day, fill } from '../lib/texts-fill';
 import release from '../data/release.json';
@@ -15,8 +16,6 @@ const versions = new Map(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m
 for (const r of parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results)))
   if (versions.get(r.name) !== r.version) throw new Error(`${r.name} was measured in two versions, and the page names one for all tables`);
 const compared = versions.size;
-// While an earlier version of ours is shown, the text at the top names it.
-if (release.measured !== release.version) versions.delete('ori-term');
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
@@ -24,11 +23,7 @@ if (release.measured !== release.version) versions.delete('ori-term');
     {release.measured !== release.version && <p><strong><Rich text={words['as_of.text']} /></strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
 
-    <nav class="contents" aria-label={common['contents.label']}>
-      <ul>
-        {[...parts.map(({ key }) => key), 'tie', 'versions', 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
-      </ul>
-    </nav>
+    <Contents parts={[...parts.map(({ key }) => key), 'tie', 'versions', 'machine'].map((key) => ({ id: key, text: words[`${key}.heading`] }))} />
   </PageHead>
 
     {parts.map(({ key, metrics }) => (
@@ -46,6 +41,7 @@ if (release.measured !== release.version) versions.delete('ori-term');
             </div>
           </div>
           <p class="date">{fill(words['date.text'], { date: day(metrics[0].date) })}</p>
+          <ToContents />
         </div>
       </section>
     ))}
@@ -103,19 +99,6 @@ if (release.measured !== release.version) versions.delete('ori-term');
 
   .rules li::marker {
     color: var(--accent-dim);
-  }
-
-  .contents ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-    margin-top: 28px;
-    list-style: none;
-    font-size: var(--copy);
-  }
-
-  .contents a {
-    border-bottom: 1px solid var(--accent-dim);
   }
 
   .part {

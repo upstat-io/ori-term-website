@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Contents from '../components/Contents.astro';
 import PageHead from '../components/PageHead.astro';
 import Shot from '../components/Shot.astro';
 import ShotViewer from '../components/ShotViewer.astro';
@@ -24,7 +25,9 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
-  <PageHead title={words['page.heading']} lead={words['page.lead']} />
+  <PageHead title={words['page.heading']} lead={words['page.lead']}>
+    <Contents parts={groups.map(({ key }) => ({ id: key, text: words[`${key}.heading`] }))} />
+  </PageHead>
 
     {groups.map(({ key, shots }, n) => (
       <section class="gallery" aria-labelledby={key}>

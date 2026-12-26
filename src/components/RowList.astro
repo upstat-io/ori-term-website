@@ -81,8 +81,8 @@ const { groups } = Astro.props;
   .row-desc {
     font-size: 0.875rem;
     line-height: 1.6;
-    /* No single word stands alone on a second line. */
-    text-wrap: balance;
+    /* All rows use the same width, and no single word stands alone on a second line. */
+    text-wrap: pretty;
     color: var(--text-muted);
   }
 

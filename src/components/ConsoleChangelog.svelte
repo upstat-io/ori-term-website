@@ -31,11 +31,8 @@
 
   let view = $state<'releases' | 'commits'>('releases');
 
-  // Without a public log there is nothing to show, and no tab for it.
-  let tabs = $derived([
-    { title: words['list.label'], active: view === 'releases' },
-    ...(commits.log.length ? [{ title: words['commits.label'], active: view === 'commits' }] : []),
-  ]);
+  // Without a public log there is only one thing to show, and a single tab would switch nothing.
+  let tabs = $derived(commits.log.length ? [{ title: words['list.label'], active: view === 'releases' }, { title: words['commits.label'], active: view === 'commits' }] : []);
   let statusLeft = $derived([
     { label: view === 'releases' ? fill(words['count.label'], { count: releases.length }) : fill(words['commits_count.label'], { count: commits.log.length }), accent: false },
   ]);

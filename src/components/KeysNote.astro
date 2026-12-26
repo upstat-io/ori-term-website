@@ -1,0 +1,18 @@
+---
+import { words } from '../lib/common';
+---
+
+<!-- Whose keys the text names, before the first of them. The link leads to the table with those of all systems. -->
+<p class="keys-note"><a href="#mac-keys" data-mac={words['keys_mac.label']}>{words['keys_here.label']}</a></p>
+
+<style>
+  .keys-note {
+    margin-bottom: 32px;
+    font-size: var(--note);
+  }
+</style>
+
+<script>
+  // Readers on a Mac see their own keys. Without this the text says whose they are, and the table has the others.
+  if (/Macintosh/.test(navigator.userAgent)) for (const one of document.querySelectorAll<HTMLElement>('[data-mac]')) one.textContent = one.dataset.mac!;
+</script>

@@ -279,14 +279,8 @@
                 {#if !line.isOutput && line.prompt}
                   <span class="prompt">{line.prompt}</span>
                   <span class="separator">&#x276f;</span>
-                {/if}
-                <span class="cmd">
-                  {#if i === visibleLines}
-                    {getCurrentCmd()}
-                  {:else}
-                    {line.cmd}
-                  {/if}
-                </span>
+                <!-- Blanks count here, so none may stand before what the command answers. -->
+                {/if}<span class="cmd">{i === visibleLines ? getCurrentCmd() : line.cmd}</span>
                 {#if i === cursorLine && (currentlyTyping || i === lines.length - 1)}
                   <span class="cursor"></span>
                 {/if}
@@ -618,7 +612,7 @@
 
   .separator {
     color: var(--accent);
-    margin: 0 0.5em;
+    margin: 0 calc(0.5em + 1ch) 0 0.5em;
   }
 
   .cmd {

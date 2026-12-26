@@ -1,8 +1,8 @@
 {
  "provisional": false,
  "machine": {
-  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
-  "graphics": "Intel Corporation CometLake-H GT2 [UHD Graphics] (rev 05)",
+  "cpu": "Intel Core i5-10300H, 2.50 GHz",
+  "graphics": "Intel UHD Graphics",
   "memory": "8 GB",
   "system": "Fedora release 44 (Forty Four), Linux 7.3.6-200.fc44.x86_64",
   "desktop": "kwin 6.8.3, Wayland, 1920x1080 at 144 Hz"

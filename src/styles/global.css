@@ -320,7 +320,7 @@ dd {
 
 .prose pre {
   margin-bottom: 24px;
-  padding: 20px 24px;
+  padding: 20px;
   overflow-x: auto;
   font-size: var(--note);
   line-height: 1.6;

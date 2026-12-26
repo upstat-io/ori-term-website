@@ -25,7 +25,7 @@ const guide = guideOf(page);
 
 <Base title={`${title} - ori-term`} description={description}>
   <PageHead title={title} lead={subtitle} above={{ label: list['page.heading'], href: `${base}/features/` }}>
-    {guide && <p class="guide">{words['guide.label']}: <a href={guide.href}>{guide.title}</a></p>}
+    <p class="guide">{words['guide.label']}: <a href={guide.href}>{guide.title}</a></p>
   </PageHead>
 
   <div class="feature-body container prose">

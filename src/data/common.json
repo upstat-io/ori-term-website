@@ -23,6 +23,8 @@
  "nothing.label": "No matches",
  "contents.label": "On this page",
  "next.label": "Next",
+ "keys_here.label": "Shortcuts in the text are for Linux and Windows; see the table for macOS",
+ "keys_mac.label": "Shortcuts in the text are for macOS; see the table for Linux and Windows",
  "lost.name": "Page not found | ori-term",
  "lost.heading": "Page not found",
  "moved.name": "Redirecting | ori-term",

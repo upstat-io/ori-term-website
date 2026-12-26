@@ -16,6 +16,8 @@ const digits = places(metric);
 const once = metric.rounds === 1;
 const range = full && !once;
 const rss = full && metric.results.some((r) => r.rss !== undefined);
+// On a phone the range has a column of its own only where nothing else needs the room, and a long unit does.
+const slim = !rss && metric.unit.length <= 4;
 const long = bars(metric);
 const name = `about-${metric.id.replaceAll('_', '-')}`;
 ---
@@ -34,7 +36,7 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
     {long.some((one) => one.cut) && <span class="note">{words['cut.text']}</span>}
   </div>
   <div>
-    <table class:list={['bars', { full }]} aria-labelledby={name}>
+    <table class:list={['bars', { full, slim }]} aria-labelledby={name}>
       <thead>
         <tr>
           <th scope="col">{words['terminal.label']}</th>
@@ -225,6 +227,21 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
 
     th[scope='col'] {
       letter-spacing: 0;
+    }
+  }
+
+  /* With one column of numbers there is room for the range beside them, and each row is a line shorter. */
+  @media (min-width: 361px) and (max-width: 600px) {
+    .slim .range {
+      display: table-cell;
+    }
+
+    .slim .below {
+      display: none;
+    }
+
+    .slim tbody .number:has(.below) {
+      padding-bottom: 10px;
     }
   }
 

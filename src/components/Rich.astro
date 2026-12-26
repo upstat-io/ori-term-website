@@ -1,6 +1,7 @@
 ---
 import { entryOf } from '../lib/entries';
 import { rich } from '../lib/rich';
+import { macKey } from '../lib/texts';
 
 interface Props {
   text: string;
@@ -11,4 +12,4 @@ interface Props {
 const { text, links = true } = Astro.props;
 ---
 
-<Fragment set:html={rich(text, links, entryOf)} />
+<Fragment set:html={rich(text, links, entryOf, macKey)} />

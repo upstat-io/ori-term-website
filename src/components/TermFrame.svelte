@@ -37,6 +37,7 @@
 </script>
 
 <div class="frame">
+  {#if tabs.length > 0 || buttons}
   <div class="tab-bar">
     {#if buttons && platform === 'macos'}
       <!-- A toy for the pointer, not a way to anything. -->
@@ -71,6 +72,7 @@
       </div>
     {/if}
   </div>
+  {/if}
 
   <div class="frame-body">
     {@render children()}

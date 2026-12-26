@@ -58,11 +58,11 @@
    "options": [
     {
      "name": "same",
-     "help": "Normal"
+     "help": "Bold text keeps the color of text that is not bold."
     },
     {
      "name": "bright",
-     "help": "Bright"
+     "help": "Uses the bright version of the color from the color scheme."
     }
    ],
    "default": "\"same\"",
@@ -213,11 +213,11 @@
    "options": [
     {
      "name": "one",
-     "help": "1 column"
+     "help": "Each character takes one column."
     },
     {
      "name": "two",
-     "help": "2 columns"
+     "help": "Each character takes two columns."
     }
    ],
    "default": "\"one\"",
@@ -491,15 +491,15 @@
    "id": "window.full_screen_bars",
    "group": "window/frame",
    "title": "Full-screen bars",
-   "help": "Shortcuts still switch tabs. The status bar still appears when there is an error, a key mode is active, or the pointer is over a link.",
+   "help": "Whether the tab bar and status bar stay visible while the window is full screen. Even when they are not shown, the status bar still appears for an error, while a key mode is on, and while the pointer is on a link.",
    "options": [
     {
      "name": "same",
-     "help": "Show"
+     "help": "The tab bar and status bar stay visible, as in any window."
     },
     {
      "name": "hidden",
-     "help": "Hide"
+     "help": "Neither bar is shown, and panes use the space. Shortcuts still switch tabs."
     },
     {
      "name": "edge",
@@ -1105,19 +1105,19 @@
    "id": "app.ask_before_closing",
    "group": "start/close",
    "title": "Confirm",
-   "help": "",
+   "help": "Whether ori-term asks before closing a pane, tab, or window, or before quitting. Unsaved changes in the settings screen are asked about regardless.",
    "options": [
     {
      "name": "running",
-     "help": "An idle shell at its prompt closes without asking."
+     "help": "Asks only if a program is running in what you close. A shell waiting at its prompt closes at once."
     },
     {
      "name": "always",
-     "help": ""
+     "help": "Asks every time before closing a pane, tab, or window, or before quitting."
     },
     {
      "name": "never",
-     "help": ""
+     "help": "Does not ask before closing or quitting. Any programs running in what is closed are stopped."
     }
    ],
    "default": "\"running\"",
@@ -1128,11 +1128,11 @@
    "id": "app.on_close",
    "group": "start/close",
    "title": "Running programs",
-   "help": "Whole windows only. Closing a tab or pane never starts a background session. Programs stop seconds later; you can reopen a tab until then.",
+   "help": "What happens to running programs when a whole window is closed or ori-term quits. Closing a single tab or pane never leaves its programs running without a window.",
    "options": [
     {
      "name": "end",
-     "help": "Programs stop when the window closes."
+     "help": "Stops running programs. If another window is open, ori-term waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When ori-term quits, they are stopped at once."
     },
     {
      "name": "leave",
@@ -1548,7 +1548,7 @@
    "id": "links.click",
    "group": "links/links",
    "title": "Open on",
-   "help": "Ctrl is Command on macOS. Hold it and right-click to copy a link. In programs that use the mouse, file links also need Shift.",
+   "help": "Whether a link opens with a plain click or only with a key held: Ctrl on Linux and Windows, or Command on macOS. Right-clicking a link with that key held copies its address. In programs that use the mouse, links to files need Shift as well.",
    "options": [
     {
      "name": "key",
@@ -1629,11 +1629,11 @@
     },
     {
      "name": "always",
-     "help": "Any program can see copied passwords"
+     "help": "Any program can read the clipboard without asking, so it can see a copied password."
     },
     {
      "name": "never",
-     "help": "Deny"
+     "help": "No program can read the clipboard. ori-term does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -1652,11 +1652,11 @@
     },
     {
      "name": "always",
-     "help": "Any program can replace what you copied"
+     "help": "Any program can change the clipboard without asking, replacing what you copied."
     },
     {
      "name": "never",
-     "help": "Deny"
+     "help": "No program can change the clipboard. ori-term does not ask."
     }
    ],
    "default": "\"always\"",
@@ -1679,7 +1679,7 @@
     },
     {
      "name": "never",
-     "help": "Deny"
+     "help": "No program can save files on this computer. ori-term does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -1702,7 +1702,7 @@
     },
     {
      "name": "never",
-     "help": "Deny"
+     "help": "No program can take files from this computer. ori-term does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -2013,13 +2013,15 @@
    "id": "find.newer",
    "group": "Edit",
    "title": "Go to next search match (down)",
-   "arguments": []
+   "arguments": [],
+   "help": "Moves to the next match, newer and further down. In the search bar, Shift+Enter runs this action on all systems."
   },
   {
    "id": "find.older",
    "group": "Edit",
    "title": "Go to previous search match (up)",
-   "arguments": []
+   "arguments": [],
+   "help": "Moves to the previous match, older and further up. In the search bar, Enter runs this action on all systems."
   },
   {
    "id": "find.open",
@@ -2629,7 +2631,7 @@
    "arguments": [
     {
      "name": "pane",
-     "help": "ID of the pane to act on. Defaults to the current pane."
+     "help": "ID number of the pane to switch to, which can be in any window. When omitted, nothing changes."
     }
    ]
   },
@@ -2993,7 +2995,8 @@
    "id": "prompt.dismiss",
    "group": "Edit",
    "title": "Discard restored command",
-   "arguments": []
+   "arguments": [],
+   "help": "Discards a waiting restored command. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits."
   },
   {
    "id": "prompt.fold",
@@ -3021,7 +3024,8 @@
    "id": "prompt.insert",
    "group": "Edit",
    "title": "Put restored command at the prompt",
-   "arguments": []
+   "arguments": [],
+   "help": "Puts a waiting restored command at the prompt without running it. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits and the status bar names it."
   },
   {
    "id": "prompt.list",
@@ -3456,7 +3460,7 @@
    "arguments": [
     {
      "name": "tab",
-     "help": "ID of the tab to act on. Defaults to the current tab."
+     "help": "ID number of the tab to switch to, which can be in any window. When omitted, nothing changes."
     }
    ]
   },
@@ -3469,7 +3473,8 @@
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
     }
-   ]
+   ],
+   "help": "Opens a second window with the same tab. Both windows show the same programs and accept typing. The size matches the window you typed in last. Does not work on Windows yet, nor for panes on a remote host or in a tmux session."
   },
   {
    "id": "tab.to_window",
@@ -3501,7 +3506,6 @@
   {
    "id": "theme.color",
    "group": "Scripting",
-   "title": "Set one color in the color scheme editor",
    "arguments": [
     {
      "name": "color",
@@ -3511,7 +3515,8 @@
      "name": "value",
      "help": "New color, such as `#ff8800`. If left out, the color is calculated from the other colors again, where possible."
     }
-   ]
+   ],
+   "help": "Sets one color in the color scheme editor; programs run this action."
   },
   {
    "id": "theme.delete",
@@ -4900,7 +4905,7 @@
    "payload": [
     {
      "name": "mode",
-     "help": "Name of the key mode. Null for normal keys."
+     "help": "Name of the key mode. `nil` for normal keys."
     }
    ]
   },
@@ -4922,11 +4927,11 @@
     },
     {
      "name": "text",
-     "help": "Text of the question. Null if the plugin lacks the `screens` permission."
+     "help": "Text of the question. `nil` if the plugin lacks the `screens` permission."
     },
     {
      "name": "hidden",
-     "help": "Whether typed characters are hidden, as with passwords. Null if unknown, for example on Windows or over ssh."
+     "help": "Whether typed characters are hidden, as with passwords. `nil` if unknown, for example on Windows or over ssh."
     }
    ]
   },
@@ -4970,7 +4975,7 @@
     },
     {
      "name": "seconds",
-     "help": "Duration of the command, in seconds. Null if Enter was pressed with nothing typed."
+     "help": "Duration of the command, in seconds. `nil` if Enter was pressed with nothing typed."
     },
     {
      "name": "command",
@@ -5036,7 +5041,7 @@
     },
     {
      "name": "state",
-     "help": "Program state: `working`, `blocked`, `done`, `error`, or `idle`. Null when the program clears it."
+     "help": "Program state: `working`, `blocked`, `done`, `error`, or `idle`. `nil` when the program clears it."
     },
     {
      "name": "kind",
@@ -5188,7 +5193,7 @@
     },
     {
      "name": "program",
-     "help": "Name of the running program. Null while the shell is idle."
+     "help": "Name of the running program. `nil` while the shell is idle."
     }
    ]
   },
@@ -5298,7 +5303,7 @@
     },
     {
      "name": "value",
-     "help": "New content. Null when removed. Any program can set it, so do not trust it."
+     "help": "New content. `nil` when removed. Any program can set it, so do not trust it."
     }
    ]
   },
@@ -5316,7 +5321,7 @@
     },
     {
      "name": "value",
-     "help": "Value of the current row. Null if no row matches."
+     "help": "Value of the current row. `nil` if no row matches."
     }
    ]
   },
@@ -5334,11 +5339,11 @@
     },
     {
      "name": "value",
-     "help": "Value of the chosen row. Null if canceled."
+     "help": "Value of the chosen row. `nil` if canceled."
     },
     {
      "name": "action",
-     "help": "Name of the extra key that closed the list. Null for Enter."
+     "help": "Name of the extra key that closed the list. `nil` for Enter."
     }
    ]
   },
@@ -5394,7 +5399,7 @@
     },
     {
      "name": "name",
-     "help": "Custom name. Null when the title comes from programs again."
+     "help": "Custom name. `nil` when the title comes from programs again."
     },
     {
      "name": "auto",

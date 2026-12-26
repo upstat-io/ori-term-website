@@ -1,5 +1,6 @@
 ---
 import Feature from '../../layouts/Feature.astro';
+import KeysNote from '../../components/KeysNote.astro';
 import KeyTable from '../../components/KeyTable.astro';
 import Rich from '../../components/Rich.astro';
 import Shot from '../../components/Shot.astro';
@@ -24,6 +25,7 @@ const parts = Object.keys(words)
 ---
 
 <Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
+  {keys.length > 0 && <KeysNote />}
   {shot && <Shot shot={shot} open={open} eager bare />}
   {parts.map((key) => (
     <section class="part" aria-labelledby={key}>

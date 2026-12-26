@@ -53,6 +53,13 @@
    "Windows: clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest.",
    "Reading output takes less processor work: about a third of 0.9.1 for plain text, and 18 to 28 percent less for non-Latin text (such as Chinese and Cyrillic) and box-drawing characters. Counted in output-reader instructions, not time."
   ],
+  "notes": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
   "groups": [
    {
     "label": "Additions and improvements",
@@ -84,9 +91,9 @@
     "label": "Linux",
     "points": [
      "OpenGL windows on Linux using Mesa drivers honor lowered opacity instead of staying solid. If a window stays solid after its opacity is lowered, the settings screen states why.",
-     "On Linux X11, the quick terminal gets keyboard focus on its shortcut, hides on the first press, honors `Hide when inactive`, and avoids desktop bars reported by the window manager. Tested on KWin, xfwm4, and IceWM, not GNOME.",
-     "Linux X11: ori-term no longer hangs at startup or while typing when an input method (ibus or fcitx) starts, exits, or does not respond.",
-     "On Linux, the installer no longer deletes a running version when the home folder is reached through a symbolic link."
+     "On X11, the quick terminal gets keyboard focus on its shortcut, hides on the first press, honors `Hide when inactive`, and avoids desktop bars reported by the window manager. Tested on KWin, xfwm4, and IceWM, not GNOME.",
+     "X11: ori-term no longer hangs at startup or while typing when an input method (ibus or fcitx) starts, exits, or does not respond.",
+     "The installer no longer deletes a running version when the home folder is reached through a symbolic link."
     ]
    },
    {
@@ -94,21 +101,21 @@
     "points": [
      "The Windows installer adds a newer Microsoft console for Sixel and kitty-protocol images, `tmux -CC`, and multi-size text. The `Windows console` setting picks it or the system console, also used if the newer one cannot start.",
      "With that newer console on Windows, 100 MB of plain text finishes in 1.2 seconds instead of 8.1 (measured in a virtual machine), and resizing the window while a program prints no longer drops lines.",
-     "Windows: dragging an ori-term window by its bar keeps it under the pointer.",
-     "On Windows, Ctrl and Alt no longer stay stuck after switching to another window, and a key held during the switch types nothing in the new window.",
-     "Windows: a maximized ori-term window entering full screen also covers the taskbar, no old Windows edge shows through a reduced-opacity window, and the system title bar is dark when ori-term is dark.",
-     "Windows: clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest."
+     "Dragging an ori-term window by its bar keeps it under the pointer.",
+     "Ctrl and Alt no longer stay stuck after switching to another window, and a key held during the switch types nothing in the new window.",
+     "A maximized ori-term window entering full screen also covers the taskbar, no old Windows edge shows through a reduced-opacity window, and the system title bar is dark when ori-term is dark.",
+     "Clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest."
     ]
    },
    {
     "label": "macOS",
     "points": [
-     "macOS: window buttons work in full screen, blurred and reduced-opacity backgrounds render in every window, and resizing no longer leaves a duplicate status bar at the edge.",
+     "Window buttons work in full screen, blurred and reduced-opacity backgrounds render in every window, and resizing no longer leaves a duplicate status bar at the edge.",
      "ori-term windows on macOS can be tiled from the green button and a new Window menu.",
      "ori-term uses less memory on macOS than in 0.9.1. Measured on a Mac with an M4 processor and macOS 27.0.1: 39 MB for an 800x500 pixel window, 64 MB for 2400x1400, and 69 MB with 31 tabs.",
      "On macOS 27, ori-term no longer exits on its own when the system changes a list, such as the clipboard, while ori-term reads it.",
      "If ori-term on macOS must ask before quitting while no window is visible, the window that asks comes to the front.",
-     "On macOS, items offered by a program can be dragged out of a pane into other apps, matching Linux since 0.9.0; not yet available on Windows."
+     "Items offered by a program can be dragged out of a pane into other apps, matching Linux since 0.9.0; not yet available on Windows."
     ]
    },
    {

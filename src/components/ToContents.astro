@@ -1,0 +1,24 @@
+---
+import { words } from '../lib/common';
+---
+
+<!-- On a phone a part is several screens long, so each ends with the way back to the list of all. -->
+<p class="up"><a href="#contents"><span aria-hidden="true">↑ </span>{words['contents.label']}</a></p>
+
+<style>
+  .up {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .up {
+      display: block;
+      margin-top: 24px;
+    }
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+</style>

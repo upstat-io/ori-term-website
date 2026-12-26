@@ -5,6 +5,7 @@ import TerminalHero from '../components/TerminalHero.svelte';
 import GlitchText from '../components/GlitchText.svelte';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import InstallBlock from '../components/InstallBlock.astro';
+import KeysNote from '../components/KeysNote.astro';
 import KeyTable from '../components/KeyTable.astro';
 import Projects from '../components/Projects.astro';
 import Shot from '../components/Shot.astro';
@@ -91,13 +92,13 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
       {front.map(({ key, metrics }) => (
         <Fragment>
           <h2 class="section-label"><span aria-hidden="true">// </span>{bench[`${key}.heading`]}{provisional && ` - ${bench['provisional.label']}`}</h2>
-          {release.measured !== release.version && <p class="as-of"><Rich text={bench['as_of.text']} /></p>}
           <div class="tables">
             {metrics.map((m) => <Bars metric={m} />)}
           </div>
         </Fragment>
       ))}
       <div class="mind">
+        {release.measured !== release.version && <p><Rich text={bench['as_of.text']} /></p>}
         <p><Rich text={bench['front_mind.text']} /></p>
         <p><Rich text={bench['front_tie.text']} /></p>
       </div>
@@ -116,6 +117,7 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
   <section class="part" aria-labelledby="blocks-label">
     <div class="container">
       <h2 id="blocks-label" class="section-label"><span aria-hidden="true">// </span>{words['blocks.label']}</h2>
+      <KeysNote />
       <div class="blocks">
         {blocks.map((key) => (
           <div>
@@ -125,7 +127,7 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
         ))}
       </div>
       <div class="keys prose">
-        <h3>{texts('reference')['on_mac.heading']}</h3>
+        <h3 id="mac-keys">{texts('reference')['on_mac.heading']}</h3>
         <KeyTable rows={keysOf('front')} />
       </div>
     </div>
@@ -264,12 +266,6 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
   .tables {
     display: grid;
     gap: 48px;
-  }
-
-  .as-of {
-    max-width: 90ch;
-    margin-bottom: 32px;
-    font-size: var(--copy);
   }
 
   .mind {

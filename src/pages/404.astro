@@ -15,7 +15,7 @@ const rows = [
 ];
 ---
 
-<Base title={words['lost.name']} description={words['lost.text']}>
+<Base title={words['lost.name'].replace(' | ', ' - ')} description={words['lost.text']}>
   <PageHead title={words['lost.heading']} lead={words['lost.text']} />
   <RowList groups={[{ label: words['menu.label'], rows }]} />
 </Base>

@@ -4,17 +4,13 @@ import PageHead from '../components/PageHead.astro';
 import TmuxRoadmap from '../components/TmuxRoadmap.svelte';
 import { loadRoadmapTiers } from '../lib/roadmap-data';
 import { texts } from '../lib/texts';
-import { fill } from '../lib/texts-fill';
 
 const tiers = loadRoadmapTiers();
 const words = texts('roadmap');
-// A row may stand for two versions, from one to the next.
-const versions = tiers.reduce((n, t) => n + (t.id.includes('\u2013') ? 2 : 1), 0);
-const count = tiers.reduce((n, t) => n + t.sections.length, 0);
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
-  <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count, versions })} />
+  <PageHead title={words['page.heading']} lead={words['page.lead']} />
   <div class="container console">
     <TmuxRoadmap tiers={tiers} words={words} client:load />
   </div>

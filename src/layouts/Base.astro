@@ -56,6 +56,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${Astro.site}og-image.png`} />
 
+    <!-- A click on a part of the page whose script is still on its way counts once that is there. -->
+    <script is:inline>
+      addEventListener('click', (event) => {
+        const island = event.target.closest('astro-island[ssr]');
+        const button = event.target.closest('button');
+        if (island && button) island.addEventListener('astro:hydrate', () => button.click(), { once: true });
+      }, true);
+    </script>
+
     <!-- Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
