@@ -3,6 +3,7 @@ import { base } from '../lib/base';
 import { words as common } from '../lib/common';
 import { texts } from '../lib/texts';
 import { fill } from '../lib/texts-fill';
+import { refused } from '../lib/unsigned';
 import release from '../data/release.json';
 
 const words = texts('install');
@@ -15,7 +16,7 @@ const files = release.files.filter((f) => !f.archive);
     <h2 id="install-label" class="section-label"><span aria-hidden="true">// </span>{common['install.label']} {release.version}</h2>
     {files.length ? (
       <ul class="files">
-        {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a></li>)}
+        {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a>{refused(f.system) && <p class="refused"><a href={`${base}/install/#${f.system}`}>{refused(f.system)}</a></p>}</li>)}
       </ul>
     ) : (
       <ul class="files"><li><a href={`${base}/install/`}>{words['front_none.label']}</a></li></ul>
@@ -44,7 +45,7 @@ const files = release.files.filter((f) => !f.archive);
     list-style: none;
   }
 
-  .files a {
+  .files li > a {
     display: flex;
     gap: 14px;
     padding: 20px 24px;
@@ -54,21 +55,27 @@ const files = release.files.filter((f) => !f.archive);
     border: var(--border-weight) solid var(--border-strong);
   }
 
-  .files a:hover {
+  .files li > a:hover {
     color: var(--accent);
     border-color: var(--accent);
   }
 
-  .files .yours {
+  .files li > .yours {
     color: var(--bg);
     background: var(--accent);
     border-color: var(--accent);
   }
 
-  .files .yours:hover {
+  .files li > .yours:hover {
     color: var(--bg);
     background: var(--text-bright);
     border-color: var(--text-bright);
+  }
+
+  .files .refused {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   p {

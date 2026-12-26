@@ -3,12 +3,14 @@ import { base } from '../../lib/base';
 import { docSections, guides, LISTS } from '../../lib/docs-nav';
 import { plain } from '../../lib/rich';
 import { samples, texts } from '../../lib/texts';
+import { unsigned } from '../../lib/unsigned';
 
 interface Row {
   id: string;
   group?: string;
   heading?: string;
   title?: string;
+  names?: { name: string }[];
   help?: string;
   words?: string;
   options?: { name: string; help: string }[];
@@ -40,6 +42,16 @@ const written = guides.flatMap(([page, name]) => {
   return out;
 });
 
+/** How one gets past what a system asks of an app that is not signed. It stands on the page with the downloads, and those
+ *  who meet it look for it in the docs. */
+const install = texts('install');
+const opening = [['windows', 'win_first'], ['macos', 'mac_first']].filter(([system]) => unsigned(system)).map(([system, name]) => ({
+  title: install[`${name}.heading`],
+  page: install['page.heading'],
+  href: `${base}/install/#${system}`,
+  texts: [install[`${name}.heading`], install[`${name}.seek`], plain(install[`${name}.text`])],
+}));
+
 /** The name of a setting, with that of its group, without which many say too little: Size, Main, Level. */
 function named(row: Row, rows: Row[]) {
   const group = rows.find((one) => one.group === row.group)?.heading ?? row.group;
@@ -52,12 +64,13 @@ const listed = LISTS.flatMap((list) =>
     title: row.title ? (list === 'settings' ? named(row, reference[list] as Row[]) : row.title) : row.id,
     page: `${row.title ? `${row.id} - ` : ''}${titles[`all-${list}`]}`,
     href: `${base}/docs/all-${list}/#${row.id}`,
+    // An id is no title: among those, actions for scripts alone would stand before the page that explains the thing.
     texts: [
-      row.title ?? row.id,
+      [row.title, ...(row.names ?? []).map((one) => one.name)].join(' '),
       `${row.id} ${row.words ?? ''}`,
       plain([row.help, ...[...(row.options ?? []), ...(row.arguments ?? []), ...(row.payload ?? [])].map((one) => `${one.name} ${one.help}`)].filter(Boolean).join(' ')),
     ],
   }))
 );
 
-export const GET = () => new Response(JSON.stringify([...written, ...listed]));
+export const GET = () => new Response(JSON.stringify([...written, ...opening, ...listed]));

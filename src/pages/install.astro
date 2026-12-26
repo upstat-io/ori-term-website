@@ -7,6 +7,7 @@ import release from '../data/release.json';
 import { base } from '../lib/base';
 import { texts } from '../lib/texts';
 import { fill } from '../lib/texts-fill';
+import { refused, unsigned } from '../lib/unsigned';
 
 const words = texts('install');
 const feed = texts('changes')['feed.label'];
@@ -20,8 +21,6 @@ const systems = [
 const archives = files.filter((f) => f.archive);
 /** The macOS that the steps are for. The first are those that have been tried. */
 const macs = ['mac_14', 'mac_15'];
-/** What a system asks before it opens an app that is not signed. Each falls away by itself once ours is. */
-const unsigned = (system: string) => release.unsigned.includes(system) && files.some((f) => f.system === system);
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
@@ -43,6 +42,7 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
                     <span class="what">{fill(words['front_ready.label'], { system: one.label })}</span>
                     <span class="size">{size(f.size)}</span>
                   </a>
+                  {refused(one.system) && <p class="refused"><a href={`#${one.system}`}>{refused(one.system)}</a></p>}
                   <p class="name"><code>{f.name}</code></p>
                   <p class="name"><span data-is>SHA-256</span> <code>{f.sha256}</code></p>
                 </div>
@@ -199,6 +199,12 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
     font-size: var(--note);
     font-weight: 400;
     white-space: nowrap;
+  }
+
+  .refused {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .name {

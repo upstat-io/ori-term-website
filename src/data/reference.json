@@ -2012,14 +2012,14 @@
   {
    "id": "find.newer",
    "group": "Edit",
-   "title": "Go to next search match (down)",
+   "title": "Go to next search match",
    "arguments": [],
    "help": "Moves to the next match, newer and further down. In the search bar, Shift+Enter runs this action on all systems."
   },
   {
    "id": "find.older",
    "group": "Edit",
-   "title": "Go to previous search match (up)",
+   "title": "Go to previous search match",
    "arguments": [],
    "help": "Moves to the previous match, older and further up. In the search bar, Enter runs this action on all systems."
   },
@@ -2407,6 +2407,40 @@
    "id": "pane.arrange",
    "group": "Panes",
    "title": "Set pane layout",
+   "names": [
+    {
+     "name": "Use next pane layout",
+     "value": "next"
+    },
+    {
+     "name": "Use side-by-side pane layout",
+     "value": "columns"
+    },
+    {
+     "name": "Use stacked pane layout",
+     "value": "rows"
+    },
+    {
+     "name": "Use layout with large pane on the left",
+     "value": "main-left"
+    },
+    {
+     "name": "Use layout with large pane on the right",
+     "value": "main-right"
+    },
+    {
+     "name": "Use layout with large pane at the top",
+     "value": "main-top"
+    },
+    {
+     "name": "Use layout with large pane at the bottom",
+     "value": "main-bottom"
+    },
+    {
+     "name": "Use grid pane layout",
+     "value": "grid"
+    }
+   ],
    "arguments": [
     {
      "name": "tab",
@@ -2432,6 +2466,24 @@
    "id": "pane.broadcast",
    "group": "Panes",
    "title": "Toggle input broadcast",
+   "names": [
+    {
+     "name": "Toggle input broadcast for tab",
+     "value": "tab"
+    },
+    {
+     "name": "Toggle input broadcast for entire window",
+     "value": "window"
+    },
+    {
+     "name": "Add or remove pane from input broadcast",
+     "value": "pane"
+    },
+    {
+     "name": "Stop input broadcast",
+     "value": "off"
+    }
+   ],
    "arguments": [
     {
      "name": "to",
@@ -2541,6 +2593,24 @@
    "id": "pane.go",
    "group": "Panes",
    "title": "Focus neighboring pane",
+   "names": [
+    {
+     "name": "Focus pane to the left",
+     "value": "left"
+    },
+    {
+     "name": "Focus pane to the right",
+     "value": "right"
+    },
+    {
+     "name": "Focus pane above",
+     "value": "up"
+    },
+    {
+     "name": "Focus pane below",
+     "value": "down"
+    }
+   ],
    "arguments": [
     {
      "name": "side",
@@ -2598,6 +2668,24 @@
    "id": "pane.resize",
    "group": "Panes",
    "title": "Resize pane",
+   "names": [
+    {
+     "name": "Resize pane left",
+     "value": "left"
+    },
+    {
+     "name": "Resize pane right",
+     "value": "right"
+    },
+    {
+     "name": "Resize pane up",
+     "value": "up"
+    },
+    {
+     "name": "Resize pane down",
+     "value": "down"
+    }
+   ],
    "arguments": [
     {
      "name": "side",
@@ -2639,6 +2727,24 @@
    "id": "pane.split",
    "group": "Panes",
    "title": "Split pane",
+   "names": [
+    {
+     "name": "Split pane left",
+     "value": "left"
+    },
+    {
+     "name": "Split pane right",
+     "value": "right"
+    },
+    {
+     "name": "Split pane above",
+     "value": "up"
+    },
+    {
+     "name": "Split pane below",
+     "value": "down"
+    }
+   ],
    "arguments": [
     {
      "name": "side",
@@ -2670,6 +2776,24 @@
    "id": "pane.swap",
    "group": "Panes",
    "title": "Swap with neighboring pane",
+   "names": [
+    {
+     "name": "Swap with pane to the left",
+     "value": "left"
+    },
+    {
+     "name": "Swap with pane to the right",
+     "value": "right"
+    },
+    {
+     "name": "Swap with pane above",
+     "value": "up"
+    },
+    {
+     "name": "Swap with pane below",
+     "value": "down"
+    }
+   ],
    "arguments": [
     {
      "name": "side",
@@ -2800,6 +2924,20 @@
    "id": "pick.start",
    "group": "Edit",
    "title": "Show jump labels",
+   "names": [
+    {
+     "name": "Copy with jump labels",
+     "value": "copy"
+    },
+    {
+     "name": "Open with jump labels",
+     "value": "open"
+    },
+    {
+     "name": "Insert at prompt with jump labels",
+     "value": "insert"
+    }
+   ],
    "arguments": [
     {
      "name": "does",
@@ -2984,6 +3122,20 @@
    "id": "prompt.copy",
    "group": "Edit",
    "title": "Copy from last command",
+   "names": [
+    {
+     "name": "Copy last command output",
+     "value": "output"
+    },
+    {
+     "name": "Copy last typed command",
+     "value": "command"
+    },
+    {
+     "name": "Copy last command and output",
+     "value": "both"
+    }
+   ],
    "arguments": [
     {
      "name": "what",
@@ -3045,7 +3197,21 @@
   {
    "id": "prompt.select",
    "group": "Edit",
-   "title": "Select last command output",
+   "title": "Select from previous command",
+   "names": [
+    {
+     "name": "Select command output",
+     "value": "output"
+    },
+    {
+     "name": "Select typed command",
+     "value": "command"
+    },
+    {
+     "name": "Select command and output",
+     "value": "both"
+    }
+   ],
    "arguments": [
     {
      "name": "what",
@@ -3057,6 +3223,12 @@
    "id": "scrollback.clear",
    "group": "Edit",
    "title": "Clear pane and scrollback",
+   "names": [
+    {
+     "name": "Clear scrollback",
+     "value": "history"
+    }
+   ],
    "arguments": [
     {
      "name": "pane",
@@ -3072,6 +3244,16 @@
    "id": "scrollback.edit",
    "group": "Edit",
    "title": "Open pane in text editor",
+   "names": [
+    {
+     "name": "Open scrollback in text editor",
+     "value": "all"
+    },
+    {
+     "name": "Open last command output in text editor",
+     "value": "output"
+    }
+   ],
    "arguments": [
     {
      "name": "pane",
@@ -3316,6 +3498,20 @@
    "id": "shell.choose",
    "group": "Tabs",
    "title": "Open shell or profile",
+   "names": [
+    {
+     "name": "Open shell or profile in new tab",
+     "value": "tab"
+    },
+    {
+     "name": "Open shell or profile in split pane",
+     "value": "split"
+    },
+    {
+     "name": "Open shell or profile in new window",
+     "value": "window"
+    }
+   ],
    "arguments": [
     {
      "name": "place",
@@ -3895,6 +4091,16 @@
    "id": "workspace.open",
    "group": "Windows",
    "title": "Open workspace",
+   "names": [
+    {
+     "name": "Open workspace in new windows",
+     "value": "apart"
+    },
+    {
+     "name": "Add workspace tabs to current window",
+     "value": "here"
+    }
+   ],
    "arguments": [
     {
      "name": "name",
@@ -4014,14 +4220,14 @@
   {
    "keys": "Ctrl+Shift+S",
    "id": "prompt.select",
-   "title": "Select last command output",
+   "title": "Select command output",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+X",
    "id": "prompt.fold",
-   "title": "Collapse or open last command output",
+   "title": "Collapse or open latest command output",
    "arguments": {},
    "selected": false
   },
@@ -4091,7 +4297,7 @@
   {
    "keys": "Ctrl+Shift+L",
    "id": "pick.start",
-   "title": "Show jump labels",
+   "title": "Copy with jump labels",
    "arguments": {},
    "selected": false
   },
@@ -4147,7 +4353,7 @@
   {
    "keys": "Ctrl+Shift+B",
    "id": "pane.broadcast",
-   "title": "Toggle input broadcast",
+   "title": "Toggle input broadcast for tab",
    "arguments": {},
    "selected": false
   },
@@ -4457,14 +4663,14 @@
   {
    "keys": "Command+S",
    "id": "prompt.select",
-   "title": "Select last command output",
+   "title": "Select command output",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Command+X",
    "id": "prompt.fold",
-   "title": "Collapse or open last command output",
+   "title": "Collapse or open latest command output",
    "arguments": {},
    "selected": false
   },
@@ -4534,7 +4740,7 @@
   {
    "keys": "Command+L",
    "id": "pick.start",
-   "title": "Show jump labels",
+   "title": "Copy with jump labels",
    "arguments": {},
    "selected": false
   },
@@ -4590,7 +4796,7 @@
   {
    "keys": "Command+B",
    "id": "pane.broadcast",
-   "title": "Toggle input broadcast",
+   "title": "Toggle input broadcast for tab",
    "arguments": {},
    "selected": false
   },
@@ -4723,14 +4929,14 @@
   {
    "keys": "Command+G",
    "id": "find.older",
-   "title": "Go to previous search match (up)",
+   "title": "Go to previous search match",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Command+Shift+G",
    "id": "find.newer",
-   "title": "Go to next search match (down)",
+   "title": "Go to next search match",
    "arguments": {},
    "selected": false
   },

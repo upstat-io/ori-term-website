@@ -53,7 +53,7 @@
   let closed = $state(folded());
   let body: HTMLDivElement;
 
-  const left = [{ label: fill(words['count.label'], { count: all.length }) }, { label: fill(words['part.label'], { percent: part(of('complete').length, all.length) }) }];
+  const left = [{ label: fill(words['count.label'], { count: all.length }) }];
   const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
 
 
@@ -218,6 +218,15 @@
   .version {
     display: inline-block;
     min-width: 6ch;
+  }
+
+  /* Names of settings and actions, as the list of changes has them. */
+  .name :global(code) {
+    padding: 0 5px;
+    font-family: inherit;
+    font-size: 0.93em;
+    color: var(--text-bright);
+    background: var(--bg-surface);
   }
 
   .fold {

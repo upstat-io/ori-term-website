@@ -43,7 +43,7 @@
    "page.description": "GPU terminal emulator in Rust for Linux, Windows, and macOS. Tabs, splits, and floating panes included. Programs keep running if a window crashes.",
    "top.label": "GPU terminal emulator",
    "top.lead": "A terminal emulator written in Rust for Linux, Windows, and macOS. Programs keep running when a window crashes or is killed. Open ori-term again and they are back.",
-   "pictures.label": "Animation: see real screenshots",
+   "pictures.label": "See screenshots of ori-term",
    "noise.message": [
     "KERNEL PANIC",
     "SEGMENTATION FAULT",
@@ -96,11 +96,12 @@
    "protocols_block.heading": "Links, prompts, and actions",
    "protocols_block.text": "Links in the output, marked by programs or in plain text, open with Ctrl and a click. On a Mac, use Command and a click. The shell marks its prompts, so you can go from prompt to prompt and copy the output of one command. All {commands} actions can be run with a shortcut, from the command palette, by a Lua plugin, or from the shell.",
    "quiet_block.heading": "Privacy and memory",
-   "quiet_block.text": "No account and no telemetry. With one window open, ori-term takes about {memory_open} MB of memory for itself. See {figures} for how it was measured."
+   "quiet_block.text": "No account and no telemetry. With one window open, ori-term uses about {memory_open} MB of memory for itself, measured in version {memory_version}. See {figures} for how it was measured."
   },
   "data": {
    "commands": "161",
    "memory_open": "41",
+   "memory_version": "0.9.1",
    "figures": "[Benchmarks](/benchmarks/)",
    "split_right": "Ctrl+Shift+O",
    "split_down": "Ctrl+Shift+E",
@@ -560,7 +561,7 @@
   "on_mac": [
    {
     "id": "pick.start",
-    "title": "Show jump labels",
+    "title": "Copy with jump labels",
     "keys": [
      {
       "keys": "Ctrl+Shift+L",
@@ -645,7 +646,7 @@
     "Click anywhere with Shift held to extend the selection there."
    ],
    "clipboard.heading": "Copy and paste",
-   "clipboard.text": "Press {copy} to copy the selection and {paste} to paste from the clipboard. On Linux and Windows, {copy_short} also copies while text is selected and otherwise interrupts the program. On macOS, {copy_short} only interrupts.",
+   "clipboard.text": "Press {copy} to copy the selection and {paste} to paste from the clipboard. {copy_short} also copies while text is selected. Without a selection, it interrupts the program as usual.",
    "clipboard.point": [
     "The `mouse.select_copies` setting copies text on selection. Off by default.",
     "On Linux, the middle mouse button pastes the selection.",
@@ -993,7 +994,7 @@
    },
    {
     "id": "pane.broadcast",
-    "title": "Toggle input broadcast",
+    "title": "Toggle input broadcast for tab",
     "keys": [
      {
       "keys": "Ctrl+Shift+B",
@@ -1248,7 +1249,7 @@
    },
    {
     "id": "find.older",
-    "title": "Go to previous search match (up)",
+    "title": "Go to previous search match",
     "keys": [
      {
       "keys": "Enter",
@@ -1268,7 +1269,7 @@
    },
    {
     "id": "find.newer",
-    "title": "Go to next search match (down)",
+    "title": "Go to next search match",
     "keys": [
      {
       "keys": "Shift+Enter",
@@ -1408,7 +1409,7 @@
    },
    {
     "id": "prompt.select",
-    "title": "Select last command output",
+    "title": "Select command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+S",
@@ -1424,7 +1425,7 @@
    },
    {
     "id": "prompt.fold",
-    "title": "Collapse or open last command output",
+    "title": "Collapse or open latest command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+X",
@@ -1678,7 +1679,7 @@
   "on_mac": [
    {
     "id": "pick.start",
-    "title": "Show jump labels",
+    "title": "Copy with jump labels",
     "keys": [
      {
       "keys": "Ctrl+Shift+L",
@@ -1749,7 +1750,7 @@
    },
    {
     "id": "pick.start",
-    "title": "Show jump labels",
+    "title": "Copy with jump labels",
     "keys": [
      {
       "keys": "Ctrl+Shift+L",
@@ -1845,9 +1846,11 @@
    "front_ready.label": "Download for {system}",
    "front_ready.text": "All downloads, SHA-256 checksums, and system requirements on the install page.",
    "none.heading": "No downloads yet",
-   "none.text": "Version {version} has no files to download yet. Installers for Linux, Windows, and macOS are planned. Subscribe to the feed on the list of changes to hear of a release.",
+   "none.text": "Version {version} has no files to download yet. A Linux installer, a Windows installer, and a macOS disk image are planned.",
    "ready.heading": "Downloads for version {version}",
    "ready.text": "Choose the download for your system.",
+   "win_refused.label": "Edge or Windows stops the installer at first: steps to open it",
+   "mac_refused.label": "macOS refuses the first opening: steps to open the app",
    "check.text": "To verify a downloaded file, print its SHA-256 checksum and confirm it matches the sum under the button. Pass the file name to `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash` in PowerShell on Windows.",
    "remove.label": "Removing ori-term",
    "by_hand.heading": "Updates",
@@ -1875,10 +1878,12 @@
    "mac_first.text": "ori-term is not signed with an Apple developer certificate yet, so macOS refuses the first attempt to open each version you install. In Applications and system messages, the app appears as Ori Term.",
    "mac_14.text": "On macOS 14, these steps were tried on 14.8.9:",
    "mac_14.point": [
-    "You must double-click Ori Term in Applications before right-clicking; when macOS refuses to open it, click OK.",
-    "Right-click Ori Term and choose Open.",
-    "In the message that appears, click Open; no password is required."
+    "Double-click Ori Term in Applications and click OK when macOS refuses the attempt. This refusal is expected, and the next step works only after it.",
+    "Right-click Ori Term in Applications and choose Open.",
+    "Click Open in the message that appears; macOS does not ask for a password."
    ],
+   "win_first.seek": "unsigned smartscreen defender warning blocked refused unrecognized publisher commonly signature security",
+   "mac_first.seek": "unsigned notarized gatekeeper quarantine malicious malware unidentified verify blocked warning signature",
    "mac_15.text": "On macOS 15 and later, these steps follow Apple's guide. Opening a downloaded copy for the first time was not tried on macOS 15 or later, including macOS 27.0.1:",
    "mac_15.point": [
     "Open Ori Term from Applications; macOS refuses the attempt.",
@@ -1922,7 +1927,7 @@
    "shells.heading": "Shells in new tabs",
    "shells.text": "A window opens with your usual shell. To choose another shell for a new tab, right-click the plus button after the tabs to list every installed shell.",
    "copy.heading": "Copy and paste",
-   "copy.text": "Copy with {copy} and paste with {paste}. On Linux and Windows, {copy_short} also copies while text is selected, and otherwise interrupts the program. On macOS, {copy_short} only interrupts. Right-clicking in a pane opens a menu. Hold Shift and right-click to open it when a program uses the mouse.",
+   "copy.text": "Copy with {copy} and paste with {paste}. {copy_short} also copies while text is selected. With no selection, it interrupts the program as usual. Right-click in a pane to open a menu, or hold Shift and right-click when a program uses the mouse.",
    "size.heading": "Font size",
    "size.text": "{larger} increases the font size, {smaller} decreases it, and {reset} returns it to its starting size.",
    "settings.heading": "Settings",
@@ -2564,7 +2569,7 @@
    },
    {
     "id": "pane.broadcast",
-    "title": "Toggle input broadcast",
+    "title": "Toggle input broadcast for tab",
     "keys": [
      {
       "keys": "Ctrl+Shift+B",
@@ -2765,8 +2770,10 @@
    "page.lead": "Change color schemes, contrast, opacity, blur, a background image, shaders, bars, and interface size.",
    "choose.heading": "Color schemes",
    "choose.text": "ori-term comes with two color schemes: Brutal, which is dark, and Brutal Light. Any other color scheme must be imported or added before a setting can name it. In the command palette, {choose} shows each color scheme on what is open. Light and dark follow the desktop unless `colors.mode` is set to `dark` or `light`. `colors.light_scheme` names the light color scheme.",
+   "choose.seek": "color theme themes color palette palettes dark mode light mode system auto default switch preview",
    "import.heading": "Color scheme import",
    "import.text": "{bring} imports color schemes from where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and other terminals keep them, with no file or folder to name. Existing color schemes with the same name stay unchanged. For a file or folder, run `ori-term do` from a shell with the `theme.import` action and its `from` argument. The shell needs the External control permission; see {scripts}.",
+   "import.seek": "theme file themes install get more add load convert migrate copy format formats palette color pack",
    "make.heading": "Color scheme editor",
    "make.text": "The color scheme editor is a panel at the right edge of the window for creating or editing color schemes. Open it with {make} in the command palette. Nothing is written until the color scheme is saved; Cancel discards the changes.",
    "make.point": [
@@ -2776,12 +2783,14 @@
     "Edits to a color scheme that came with ori-term are saved under a new name.",
     "Created or added color schemes can be renamed with {rename} and deleted with {delete}; color schemes that came with ori-term cannot."
    ],
+   "make.seek": "custom theme themes customize make create edit modify change own tweak builder design palette remove",
    "own.heading": "Color scheme files",
    "own.text": "Color scheme files sit in the `themes` folder beside the settings file, in the format of any terminal listed above. File changes show at once. `theme.export` prints a color scheme in the ori-term format, where `chrome` holds the colors of tabs, borders, and menus. Export Brutal to a file in `themes` to edit it.",
    "contrast.heading": "Text contrast",
    "contrast.text": "Some programs print text in a color that is hard to read on the background. `colors.contrast` sets the minimum contrast for text, showing anything below it in a stronger color. The default is 1, which changes nothing; 4.5 is readable for most people.",
    "window.heading": "Window opacity and blur",
    "window.text": "`window.opacity` and `window.blur` show the desktop through the background of panes. In the command palette, {solid} makes the window solid while it is on, for sharing a screen.",
+   "window.seek": "transparency semi transparent translucent translucency alpha see through opaque blurred toggle share",
    "picture.heading": "Background image",
    "picture.text": "Place a background image behind the text with `window.picture`, using a PNG, JPEG, or BMP file, or the first image of a GIF. `window.picture_fit` sets how the image fits the window: `cover`, `contain`, `stretch`, `centre`, or `tile`. Set how much the image is covered, in percent, with `window.picture_dim`.",
    "effects.heading": "Shaders",
@@ -2872,7 +2881,7 @@
    },
    {
     "id": "find.older",
-    "title": "Go to previous search match (up)",
+    "title": "Go to previous search match",
     "keys": [
      {
       "keys": "Enter",
@@ -2892,7 +2901,7 @@
    },
    {
     "id": "find.newer",
-    "title": "Go to next search match (down)",
+    "title": "Go to next search match",
     "keys": [
      {
       "keys": "Shift+Enter",
@@ -3016,7 +3025,7 @@
    },
    {
     "id": "prompt.select",
-    "title": "Select last command output",
+    "title": "Select command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+S",
@@ -3032,7 +3041,7 @@
    },
    {
     "id": "prompt.fold",
-    "title": "Collapse or open last command output",
+    "title": "Collapse or open latest command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+X",
@@ -3110,7 +3119,7 @@
   "on_mac": [
    {
     "id": "pick.start",
-    "title": "Show jump labels",
+    "title": "Copy with jump labels",
     "keys": [
      {
       "keys": "Ctrl+Shift+L",
@@ -3631,11 +3640,6 @@
    "lines_back.label": "Scroll up one line",
    "lines_on.label": "Scroll down one line",
    "prompt_on.label": "Scroll to next command",
-   "output_copy.label": "Copy last command output",
-   "output_select.label": "Select last command output",
-   "output_fold.label": "Collapse or open last command output",
-   "match_older.label": "Go to previous search match (up)",
-   "match_newer.label": "Go to next search match (down)",
    "mouse_right.label": "Right-click",
    "font_larger.label": "Increase font size",
    "font_smaller.label": "Decrease font size",
@@ -3851,7 +3855,6 @@
    "out.label": "Released",
    "state.label": "By status",
    "count.label": "{count} entries",
-   "part.label": "{percent}% done",
    "states.label": "Status",
    "done.label": "Done",
    "doing.label": "In progress",
@@ -3868,10 +3871,10 @@
    "suites.point": "Running the public vttest and esctest terminal test suites and fixing what they find.",
    "bar.point": "Tab bar that can hide in full screen, be compact, and show only the buttons you pick.",
    "remote_files.point": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop; programs can also ask for files you pick in the system dialog.",
-   "installers.point": "Installers for Linux, Windows, and macOS.",
+   "installers.point": "Installers for Linux and Windows, and a disk image for macOS.",
    "icon.point": "Dedicated app icon for ori-term.",
    "updates.point": "Signed self-updates with rollback to the previous version.",
-   "packages.point": "Existing Linux, Windows, and macOS installers built and tested automatically for every version.",
+   "packages.point": "Automated builds and tests of the existing Linux and Windows installers and macOS disk image, for every version.",
    "files.point": "File transfer over ZMODEM and trzsz.",
    "lines.point": "Serial port and Telnet connections.",
    "replay.point": "Playback of recorded sessions.",
@@ -3892,7 +3895,7 @@
   "texts": {
    "about.text": "ori-term is a terminal emulator written in Rust for Linux, Windows, and macOS. Current version: {version}.",
    "none.text": "No files are available to download yet.",
-   "ready.text": "Installers for Linux, Windows, and macOS are on the Install page.",
+   "ready.text": "The Install page has installers for Linux and Windows, and a disk image for macOS.",
    "earlier.text": "An earlier terminal emulator had the name ori-term and used `config.toml` as its settings file. The ori-term on this site is a different program. Instructions for the earlier one do not apply here.",
    "pages.label": "Pages"
   },

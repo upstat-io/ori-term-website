@@ -21,7 +21,7 @@
     "state": "done"
    },
    {
-    "text": "Installers for Linux, Windows, and macOS.",
+    "text": "Installers for Linux and Windows, and a disk image for macOS.",
     "state": "done"
    },
    {
@@ -82,7 +82,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Existing Linux, Windows, and macOS installers built and tested automatically for every version.",
+    "text": "Automated builds and tests of the existing Linux and Windows installers and macOS disk image, for every version.",
     "state": "planned"
    },
    {

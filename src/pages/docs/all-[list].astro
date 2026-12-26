@@ -13,6 +13,8 @@ interface Row {
   /** What stands over the group, where its own name is one of the app's settings file. */
   heading?: string;
   title?: string;
+  /** What the command palette calls it, with the value that makes it so. */
+  names?: { name: string; value: string }[];
   help?: string;
   default?: string | null;
   /** What the number counts. */
@@ -33,11 +35,14 @@ const { list } = Astro.props;
 const words = texts('reference');
 const rows: Row[] = reference[list];
 const groups = [...new Set(rows.map((row) => row.group ?? ''))];
-/** What the keys of an action do, by the names that the tables of shortcuts have for it, so that whoever comes from there
- *  finds the same words. First come those of the action's own name, which stands above them already. */
-const shortcuts = (id: string, own?: string) => {
-  const both = [reference.keys, reference.mac_keys].map((keys) => keys.filter((one) => one.id === id));
-  return [...new Set(both.flat().map((one) => one.title))].sort((a, b) => Number(b === own) - Number(a === own)).map((title) => ({ title, keys: both.map((keys) => keys.filter((one) => one.title === title)) }));
+/** The names that the command palette and the tables of shortcuts have for an action, each with its keys, so that whoever
+ *  comes from there finds the same words. First comes the action's own name, which stands above them already. */
+const ways = (row: Row) => {
+  const both = [reference.keys, reference.mac_keys].map((keys) => keys.filter((one) => one.id === row.id));
+  const named = new Map((row.names ?? []).map((one) => [one.name, one.value]));
+  return [...new Set([...named.keys(), ...both.flat().map((one) => one.title)])]
+    .sort((a, b) => Number(b === row.title) - Number(a === row.title))
+    .map((title) => ({ title, value: named.get(title), keys: both.map((keys) => keys.filter((one) => one.title === title)) }));
 };
 const systems = ['Linux, Windows', 'macOS'];
 const place = (group: string) => `group-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`;
@@ -63,7 +68,6 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
           const more = all.filter((one) => one.help || values(one).length);
           // Their names say it all, so they share a line.
           const bare = all.filter((one) => !more.includes(one));
-          const ways = list === 'commands' ? shortcuts(row.id, row.title) : [];
           return (
             <li id={row.id} data-also={row.words}>
               <div class="what">
@@ -82,12 +86,12 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
                     {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} />{values(one).map((value) => <Fragment> <code>{value}</code></Fragment>)}</dd></Fragment>)}
                   </dl>
                 )}
-                {ways.map((one) => (
+                {list === 'commands' && ways(row).map((one) => (
                   <p class="shortcut">
                     {/* Where keys do different things, one without a name would be read as another key of the one above it. */}
-                    {one.title !== row.title && <span class="whose">{one.title}:</span>}
+                    {one.title !== row.title && <span class="whose">{one.title}{one.value && <Fragment> <code>{one.value}</code></Fragment>}</span>}
                     {/* A system without a key is named too, or its readers would think that they had overlooked it. */}
-                    {one.keys.map((keys, n) => <span class="on">{keys.length > 0 ? keys.map((key) => <Fragment><kbd>{key.keys}</kbd> </Fragment>) : words['no_keys.label']}{' '}<small data-is>{systems[n]}</small></span>)}
+                    {one.keys.some((keys) => keys.length > 0) && one.keys.map((keys, n) => <span class="on">{keys.length > 0 ? keys.map((key) => <Fragment><kbd>{key.keys}</kbd> </Fragment>) : words['no_keys.label']}{' '}<small data-is>{systems[n]}</small></span>)}
                   </p>
                 ))}
               </div>
@@ -196,8 +200,14 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
     margin-top: 14px;
   }
 
+  /* So that keys stand nearer to their own name than to the next. */
+  .shortcut:has(kbd) + .shortcut {
+    margin-top: 12px;
+  }
+
   .shortcut .whose {
     flex-basis: 100%;
+    color: var(--text-bright);
   }
 
   .shortcut small {
