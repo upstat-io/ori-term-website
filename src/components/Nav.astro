@@ -268,4 +268,11 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
       outline-offset: -4px;
     }
   }
+
+  /* On the narrowest screens the name would touch the button beside it. */
+  @media (max-width: 350px) {
+    .logo-bracket {
+      display: none;
+    }
+  }
 </style>

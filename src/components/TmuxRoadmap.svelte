@@ -8,9 +8,12 @@
     /** Those still to come first, and then those that are out. */
     tiers: Tier[];
     words: Record<string, string>;
+    /** The page with the list of changes, and its name. */
+    log: string;
+    logName: string;
   }
 
-  let { tiers, words }: Props = $props();
+  let { tiers, words, log, logName }: Props = $props();
 
   type Entry = { section: Section; tier: Tier };
   interface Group {
@@ -116,14 +119,17 @@
               {/if}
             </button>
           </h2>
-          {#if !closed.has(group.id)}
+          <!-- Always in the page, so that it can be read without scripts. -->
+          <div class:folded={closed.has(group.id)}>
             <ul class="rows">
               {#each group.entries as one}
                 <!-- The numbers count within a version, so by status they would say nothing. -->
                 {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
               {/each}
             </ul>
-          {/if}
+            <!-- What it brought, with how one gets it, is told in full there. -->
+            {#if group.date}<p class="log"><a href="{log}#{group.id}">{logName} {group.id}</a></p>{/if}
+          </div>
         {/each}
       </div>
   </div>
@@ -239,6 +245,31 @@
     list-style: none;
   }
 
+  .folded {
+    display: none;
+  }
+
+  /* Nothing can be opened then, so all is open and nothing looks like a button. */
+  @media (scripting: none) {
+    .folded {
+      display: block;
+    }
+
+    .head {
+      pointer-events: none;
+    }
+
+    .fold {
+      visibility: hidden;
+    }
+  }
+
+  /* Under the texts of the rows, past their mark and number. */
+  .log {
+    margin: -6px 0 16px;
+    padding-left: calc(28px + 3ch + 24px);
+  }
+
   .row {
     padding: 5px 8px 5px 28px;
   }
@@ -311,6 +342,10 @@
 
     .row .tail {
       padding-left: calc(1ch + 8px);
+    }
+
+    .log {
+      padding-left: calc(1ch + 16px);
     }
 
     .head .bar {

@@ -29,7 +29,10 @@ const links = [
     <div class="footer-bottom">
       <span>// ori-term {year}</span>
       <span>{before}<a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a>{after}</span>
-      <button class="praet-trigger" type="button" aria-label={texts('praetorian')['sign.label']}>π</button>
+      <button class="praet-trigger" type="button" aria-label={texts('praetorian')['sign.label']}>
+        <!-- The font of the page has no such letter, and one from another font looks like a mistake. So it is drawn with strokes like its own. -->
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3h10M3.7 3v7.5M8.1 3v5.6q0 1.6 1.6 1.6h.9" /></svg>
+      </button>
     </div>
   </div>
 </footer>
@@ -92,16 +95,24 @@ const links = [
   }
 
   .praet-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     min-width: 32px;
     min-height: 32px;
     padding: 0;
-    text-align: right;
-    font-family: 'Times New Roman', Georgia, serif;
-    font-size: 1.3rem;
     color: var(--text-muted);
     background: none;
     border: none;
     cursor: pointer;
+  }
+
+  .praet-trigger svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
   }
 
   .praet-trigger:hover {

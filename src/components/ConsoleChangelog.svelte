@@ -189,6 +189,13 @@
 
   .release-body.folded { display: none; }
 
+  /* Nothing can be opened then, so all is open and nothing looks like a button. */
+  @media (scripting: none) {
+    .release-body.folded { display: block; }
+    .release-row { pointer-events: none; }
+    .r-arrow { visibility: hidden; }
+  }
+
   /* Many short entries stand in two columns, whose lines are easier to read than those of one across the page. */
   .release-body.grouped { max-width: none; }
   .grouped .md-text { max-width: 86ch; }

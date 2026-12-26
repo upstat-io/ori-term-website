@@ -67,7 +67,7 @@
     "state": "planned"
    },
    {
-    "text": "Tab bar that can hide in full screen, be compact, and show only the buttons you pick.",
+    "text": "Tab bar: a compact form, plus choosing which buttons appear.",
     "state": "planned"
    },
    {
@@ -90,7 +90,7 @@
     "state": "planned"
    },
    {
-    "text": "Restoring every tab with its folder, name, group, colors, and title format after closing, a crash, a computer restart, or an update.",
+    "text": "Adding tab groups, text and background colors, and title format to existing tab restoration, plus keeping a name or color set right before a crash.",
     "state": "planned"
    },
    {
@@ -110,7 +110,7 @@
     "state": "planned"
    },
    {
-    "text": "ori-term plugins included with the app, starting with a list of ssh remote hosts, each off by default until turned on in settings.",
+    "text": "More plugins included with ori-term alongside the existing three, starting with a list of remote hosts for ssh.",
     "state": "planned"
    }
   ]
@@ -207,7 +207,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Bulletin boards and videotex.",
+    "text": "Connections to bulletin boards and videotex services such as Minitel and Prestel, showing pages with their own characters, colors, and block graphics, including ANSI art.",
     "state": "planned"
    }
   ]

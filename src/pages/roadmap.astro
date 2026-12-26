@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import TmuxRoadmap from '../components/TmuxRoadmap.svelte';
+import { base } from '../lib/base';
+import { words as common } from '../lib/common';
 import { loadRoadmapTiers } from '../lib/roadmap-data';
 import { texts } from '../lib/texts';
 
@@ -12,7 +14,7 @@ const words = texts('roadmap');
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']} />
   <div class="container console">
-    <TmuxRoadmap tiers={tiers} words={words} client:load />
+    <TmuxRoadmap tiers={tiers} words={words} log={`${base}/changelog/`} logName={common['changes.label']} client:load />
   </div>
 </Base>
 

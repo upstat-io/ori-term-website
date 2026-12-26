@@ -110,7 +110,8 @@ code {
 
 kbd {
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  /* In a table, whose text is small already, a key is as large as the words beside it. */
+  font-size: max(0.85em, var(--note));
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   padding: 2px 8px;
@@ -281,7 +282,7 @@ p a,
 
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.875em;
+  font-size: max(0.875em, var(--small));
   padding: 1px 6px;
   color: var(--text-bright);
   background: var(--bg-surface);

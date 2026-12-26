@@ -1058,10 +1058,10 @@
    ],
    "macos.heading": "macOS",
    "macos.point": [
-    "Uses the system window with tabs in the title bar, including in full screen.",
-    "Shortcuts use Command.",
-    "Metal for GPU drawing.",
-    "Tried on an Apple M4 Mac running macOS 27.0.1, and on macOS 14 on an Intel processor in virtual machines."
+    "System window with tabs in the title bar, in full screen as well.",
+    "Shortcuts use the Command key.",
+    "GPU drawing with Metal.",
+    "Finished packages were tried on macOS 14 in virtual machines on an Intel processor. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1."
    ],
    "same.heading": "Settings and shared features",
    "same.text": "The settings file and most features are the same on all three systems, with CPU drawing when no GPU is usable. On Windows, kitty-protocol and Sixel images, text in several sizes, and `tmux -CC` need the newer Microsoft console that the installer includes. ori-term uses that console unless `shell.console` says otherwise."
@@ -1863,7 +1863,7 @@
    "archives.text": "These archives are for packaging ori-term for others or fetching it with a program.",
    "linux.text": "ori-term needs an x86-64 processor, glibc 2.28 or newer, and Wayland or X11. Drawing uses a Vulkan or OpenGL GPU if present, or the CPU. The installer puts ori-term under `~/.local` for your account alone, without administrator rights. Run the command below in the folder containing the installer.",
    "windows.text": "ori-term needs Windows 10 version 1809 or newer on a 64-bit x86-64 processor (Intel or AMD). Open the downloaded program to install ori-term for your account alone, without administrator rights. ori-term has run on Windows 11 in virtual machines only, without a real GPU, and has not been tried on Windows 10.",
-   "mac.text": "ori-term is built for macOS 11 and later, with one download for Apple and Intel processors. Open the disk image, drag Ori Term onto Applications, and eject the image. ori-term was used on a Mac with Apple's M4 processor and macOS 27.0.1, and on macOS 14 on an Intel processor in virtual machines without a GPU.",
+   "mac.text": "ori-term needs macOS 11 or later, with one download for Apple and Intel processors. Open the disk image, drag the app onto Applications, and eject the image. Finished packages were tried on macOS 14 with an Intel processor, in virtual machines without a GPU. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1; no finished package ran there.",
    "mac_first.heading": "First opening on macOS",
    "win_first.heading": "Opening the Windows installer",
    "win_first.text": "Because ori-term is not signed yet, Microsoft Edge or Windows warns before the installer opens; which one does depends on how the file was downloaded.",
@@ -1884,7 +1884,7 @@
    ],
    "win_first.seek": "unsigned smartscreen defender warning blocked refused unrecognized publisher commonly signature security",
    "mac_first.seek": "unsigned notarized gatekeeper quarantine malicious malware unidentified verify blocked warning signature",
-   "mac_15.text": "On macOS 15 and later, these steps follow Apple's guide. Opening a downloaded copy for the first time was not tried on macOS 15 or later, including macOS 27.0.1:",
+   "mac_15.text": "On macOS 15 and later, opening a downloaded copy for the first time has not been tried; it was tried on macOS 14. The steps below follow Apple's guide:",
    "mac_15.point": [
     "Open Ori Term from Applications; macOS refuses the attempt.",
     "Within about an hour, open System Settings, go to Privacy & Security, and click Open Anyway.",
@@ -2254,9 +2254,9 @@
    "get.text": "See {install} for downloads and how to install ori-term.",
    "systems.heading": "Systems and hardware",
    "systems.point": [
-    "Linux: ori-term runs on Wayland and X11. It uses a GPU with Vulkan or OpenGL if one is present; without a GPU, the CPU draws.",
-    "Windows: ori-term is for x86-64 processors, from Windows 10 version 1809 on. It has run on Windows 11 in virtual machines only, without a real GPU, and has not been tried on Windows 10.",
-    "macOS: ori-term is built for Apple and Intel processors on macOS 11 and later. It was tried on a Mac with Apple's M4 processor and macOS 27.0.1, and on macOS 14 on an Intel processor in virtual machines without a GPU."
+    "Linux: ori-term runs on Wayland and X11. It uses a GPU with Vulkan or OpenGL if there is one; otherwise the CPU draws.",
+    "Windows: ori-term is for Windows 10 version 1809 and later on x86-64 processors. It has run only in Windows 11 virtual machines without a real GPU, and it has not been tried on Windows 10.",
+    "macOS: ori-term is built for macOS 11 and later on Apple and Intel processors. The finished packages were tried in virtual machines running macOS 14 on an Intel processor, without a GPU. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1."
    ],
    "systems.seek": "requirements minimum prerequisites compatibility compatible supported operating os platforms specs graphics vm",
    "files.heading": "Settings and data folders",
@@ -2265,7 +2265,7 @@
    "first.heading": "First start",
    "first.text": "Open ori-term like any other app, under the name Ori Term: from the desktop menu on Linux, the Start menu on Windows, or Applications on macOS. A window opens with your usual shell; no settings file is needed. If macOS warns on first start or Windows warns on the installer, read {get}. For what comes next, see {start}. In a shell, the command below prints the installed version.",
    "update.heading": "Updates",
-   "update.text": "ori-term has no built-in update; install the new version over the old one by hand. Settings stay, running shells continue in the new version, and new shells use it.",
+   "update.text": "ori-term has no built-in updater; install the new version over the old one. Settings stay, and on Linux and Windows, shells running during the update continue in the new version.",
    "update.point": [
     "Linux: the new installer asks before replacing the old version. Run it with `--quiet` to skip the question.",
     "Windows: you can run the new installer while ori-term is open. Open windows and their shells keep running; the new version is used from the next start.",
@@ -2840,6 +2840,7 @@
     "Alt+R, or Option+R on a Mac, treats the search text as a regular expression.",
     "Escape ends the search."
    ],
+   "find.seek": "scrollback history buffer backlog transcript log stdout find regex regexp sensitive insensitive ignore",
    "mouse.heading": "Mouse selection",
    "mouse.text": "Drag with the mouse to select text. Two clicks select a word, and three a line. To select a block, hold Alt while dragging, or Option on a Mac. Shift and a click extend the selection to the clicked position. Copying on select is off by default; the `mouse.select_copies` setting controls it.",
    "keys.heading": "Keyboard selection",
@@ -3445,7 +3446,7 @@
    "do.text": "With permission, `ori-term do` runs an action by name from any shell of the same user, in an ori-term pane or outside. Pass text as `name=text` and other values as `name:=json`. `app.commands` lists all actions with their arguments.",
    "start.text": "This first command opens a new ori-term window where all external actions are allowed until ori-term quits. If you already gave permission on the settings screen, skip this step.",
    "run.text": "Once that window is open, run these four commands in any other shell. They type a command that runs tests, press Enter, wait with `pane.wait` until its output shows, and save a picture of the window with `window.capture`.",
-   "change.text": "Three more commands update ori-term itself. `settings.set` edits one line of the settings file, and `pane.flag` puts a status label on a pane's tab. `view.show` keeps text in the status bar or beside the panes until replaced under the same name.",
+   "change.text": "These three commands change ori-term while it runs. `settings.set` edits one line of the settings file, and `pane.flag` puts a status label on a pane's tab. `view.show` places text in the status bar, where it stays until replaced under the same name.",
    "sample_flag.label": "Built",
    "sample_done.label": "Build finished",
    "mcp.heading": "Language models",
@@ -3869,16 +3870,16 @@
    "ways.point": "Cursor, mouse, and bell settings.",
    "reports.point": "Programs can query and restore cursor state, tab stops, and colors, and get more exact reports of what the terminal can do.",
    "suites.point": "Running the public vttest and esctest terminal test suites and fixing what they find.",
-   "bar.point": "Tab bar that can hide in full screen, be compact, and show only the buttons you pick.",
+   "bar.point": "Tab bar: a compact form, plus choosing which buttons appear.",
    "remote_files.point": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop; programs can also ask for files you pick in the system dialog.",
    "tab_groups.point": "Tab groups with a name and a color: collapsing a group, moving it as a whole, and dragging tabs in and out.",
    "tab_look.point": "Per-tab text and background colors kept readable; titles from chosen parts such as program, folder, and user, with another format for remote shells.",
-   "tab_return.point": "Restoring every tab with its folder, name, group, colors, and title format after closing, a crash, a computer restart, or an update.",
+   "tab_return.point": "Adding tab groups, text and background colors, and title format to existing tab restoration, plus keeping a name or color set right before a crash.",
    "ssh_split.point": "New split or tab in the same folder on the same remote host over ssh, without ori-term installed on that host; per-pane colors, also by rules for each machine.",
    "paste_picture.point": "Pasting an image into a text-only program, with ori-term saving it as a private file and typing the file path.",
    "prompt.point": "Timestamp and duration of each command at its prompt, plus an optional cursor trail (off by default).",
    "keys_links.point": "Multiple actions in order on one shortcut; links from custom patterns, such as ticket numbers, with addresses built from the matched text.",
-   "plugins.point": "ori-term plugins included with the app, starting with a list of ssh remote hosts, each off by default until turned on in settings.",
+   "plugins.point": "More plugins included with ori-term alongside the existing three, starting with a list of remote hosts for ssh.",
    "unwrapped.point": "Unwrapped long lines with sideways scrolling in the pane.",
    "installers.point": "Installers for Linux and Windows, and a disk image for macOS.",
    "icon.point": "Dedicated app icon for ori-term.",
@@ -3892,7 +3893,7 @@
    "old.point": "Emulation of older terminals and consoles, such as Wyse, HP, and the SCO Unix console.",
    "hosts.point": "IBM mainframe terminals (3270 and 5250) and other terminals where the screen is filled in and sent as a whole.",
    "graphics.point": "Tektronix and ReGIS terminal graphics.",
-   "boards.point": "Bulletin boards and videotex."
+   "boards.point": "Connections to bulletin boards and videotex services such as Minitel and Prestel, showing pages with their own characters, colors, and block graphics, including ANSI art."
   },
   "data": {
    "version": "0.10.1"

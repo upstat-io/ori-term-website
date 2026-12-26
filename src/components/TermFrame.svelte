@@ -165,6 +165,13 @@
     outline-offset: -4px;
   }
 
+  /* A tab that cannot be opened is no use. */
+  @media (scripting: none) {
+    button.tab:not(.active) {
+      display: none;
+    }
+  }
+
   .controls {
     display: flex;
   }
