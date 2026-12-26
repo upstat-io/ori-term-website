@@ -9,15 +9,15 @@
     "state": "done"
    },
    {
-    "text": "Color scheme editor that shows each change at once.",
+    "text": "Color scheme editor that shows changes as you make them.",
     "state": "done"
    },
    {
-    "text": "All text in ori-term reworded.",
+    "text": "All text across the app reworded.",
     "state": "done"
    },
    {
-    "text": "Settings for cursor, mouse, and bell.",
+    "text": "Settings for the cursor, mouse, and bell.",
     "state": "done"
    },
    {
@@ -25,7 +25,7 @@
     "state": "done"
    },
    {
-    "text": "Dedicated icon for ori-term.",
+    "text": "Dedicated app icon for ori-term.",
     "state": "done"
    }
   ]
@@ -36,11 +36,11 @@
   "released": false,
   "entries": [
    {
-    "text": "Main window reworked: tab bar, status bar, and menus.",
+    "text": "Revised main window, including its tab bar, status bar, and menus.",
     "state": "doing"
    },
    {
-    "text": "Lower memory and processor use.",
+    "text": "Lower memory and CPU use.",
     "state": "doing"
    },
    {
@@ -48,11 +48,11 @@
     "state": "doing"
    },
    {
-    "text": "Quicker launch and faster reading of output.",
+    "text": "Faster reading of program output and shorter launch time.",
     "state": "doing"
    },
    {
-    "text": "Terminal behavior tested against standard test suites, plus the remaining sequences of older DEC terminals.",
+    "text": "Exact terminal behavior tested against standard test suites, along with the remaining sequences of older DEC terminals.",
     "state": "doing"
    }
   ]
@@ -82,26 +82,37 @@
     "state": "planned"
    },
    {
-    "text": "Playback of recorded sessions.",
+    "text": "Playback of recorded terminal sessions.",
     "state": "planned"
    },
    {
-    "text": "Lines without wrapping, and unlimited scrollback stored on disk.",
+    "text": "Lines kept unwrapped; scrollback stored on disk without a limit.",
     "state": "planned"
    },
    {
-    "text": "Menus and messages in your language.",
+    "text": "Menus and messages shown in your language.",
     "state": "planned"
    }
   ]
  },
  {
   "version": "1.2.0",
-  "until": "1.3.0",
+  "until": null,
   "released": false,
   "entries": [
    {
-    "text": "Emulation of older terminals and consoles, such as Wyse, HP, and IBM mainframes.",
+    "text": "Emulation of older terminals and consoles, such as Wyse, HP, and the SCO Unix console.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "1.3.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "IBM 3270 and 5250 mainframe terminals, and others whose screen is filled in and sent as a whole.",
     "state": "planned"
    }
   ]
@@ -112,7 +123,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Tektronix terminal graphics and ReGIS.",
+    "text": "Graphics for Tektronix terminals and ReGIS.",
     "state": "planned"
    }
   ]

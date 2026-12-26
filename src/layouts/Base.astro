@@ -3,17 +3,19 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { words } from '../lib/common';
+import { plain } from '../lib/rich';
 import { texts } from '../lib/texts';
 
 interface Props {
   title: string;
   description: string;
   ogType?: string;
+  /** The page has a menu before its text, and marks itself where the text begins. */
+  inner?: boolean;
 }
 
-const { title, description: told, ogType = 'website' } = Astro.props;
+const { title, description: told, ogType = 'website', inner = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const plain = (text: string) => text.replaceAll('`', '');
 const description = plain(told);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -79,7 +81,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip" href="#content">{words['skip.label']}</a>
     <Nav />
-    <main id="content" tabindex="-1">
+    <main id={inner ? undefined : 'content'} tabindex={inner ? undefined : '-1'}>
       <slot />
     </main>
     <Footer />

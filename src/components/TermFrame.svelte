@@ -83,7 +83,7 @@
       {/each}
       <span class="between"></span>
       {#each statusRight as item}
-        <span class:accent={item.accent}>{item.label}</span>
+        <span class="right" class:accent={item.accent}>{item.label}</span>
       {/each}
     </div>
   {/if}
@@ -202,6 +202,13 @@
 
   .accent {
     color: var(--accent);
+  }
+
+  @media (max-width: 580px) {
+    /* It says once more where the reader is, and would take a second line. */
+    .right {
+      display: none;
+    }
   }
 
   @media (max-width: 480px) {

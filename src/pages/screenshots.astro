@@ -75,4 +75,10 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
     gap: 24px;
   }
+
+  @media (max-width: 768px) {
+    .pair {
+      gap: 56px;
+    }
+  }
 </style>

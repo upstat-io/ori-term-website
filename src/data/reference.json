@@ -4,7 +4,7 @@
    "id": "colors.scheme",
    "group": "colors/scheme",
    "title": "Main",
-   "help": "Click to pick from a list with a preview. Add more by putting color scheme files in the `themes` folder next to the settings file.",
+   "help": "Name of the color scheme for dark. Also used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action shows each color scheme on what is open. Add more as files in the `themes` folder beside the settings file.",
    "default": "\"Brutal\"",
    "heading": "Color scheme"
   },
@@ -44,7 +44,7 @@
    "title": "Minimum contrast",
    "help": "Strengthens faint text against its background. 1 changes nothing, 4.5 is readable for most people, and 21 allows only black and white.",
    "default": "1",
-   "heading": "Contrast and word colors"
+   "heading": "Contrast and word coloring"
   },
   {
    "id": "text.highlights",
@@ -52,7 +52,7 @@
    "title": "Word coloring",
    "help": "Use a name, regular expression and `text`, `back` or both: `{ pattern = 'error', text = \"red\" }`. Does not apply in full-screen programs.",
    "default": null,
-   "heading": "Contrast and word colors"
+   "heading": "Contrast and word coloring"
   },
   {
    "id": "text.family",
@@ -60,7 +60,7 @@
    "title": "Family",
    "help": "Uses the first installed font in the list. The rest are fallbacks. Empty by default, using the system fixed-width font.",
    "default": null,
-   "heading": "Font, size and spacing"
+   "heading": "Font and line spacing"
   },
   {
    "id": "text.size",
@@ -68,7 +68,7 @@
    "title": "Size",
    "help": "In pixels at 100% display scaling; scales with the screen.",
    "default": "15",
-   "heading": "Font, size and spacing"
+   "heading": "Font and line spacing"
   },
   {
    "id": "text.line_height",
@@ -76,7 +76,7 @@
    "title": "Line spacing",
    "help": "1 is the font's natural spacing; 1.2 adds 20%.",
    "default": "1",
-   "heading": "Font, size and spacing"
+   "heading": "Font and line spacing"
   },
   {
    "id": "text.weight",
@@ -160,15 +160,15 @@
    "options": [
     {
      "name": "block",
-     "help": "Block"
+     "help": ""
     },
     {
      "name": "bar",
-     "help": "Bar"
+     "help": ""
     },
     {
      "name": "underline",
-     "help": "Underline"
+     "help": ""
     }
    ],
    "default": "\"block\"",
@@ -240,7 +240,7 @@
    "id": "window.picture",
    "group": "background/picture",
    "title": "File",
-   "help": "A single background picture behind all panes. Accepts PNG, JPEG, BMP, and the first picture of a GIF. Memory use is about 4 bytes per pixel of the window.",
+   "help": "One background image behind the text across all panes. Takes PNG, JPEG, BMP, and the first image of a GIF. Uses about 4 bytes of memory per pixel of the window.",
    "default": null,
    "heading": "Background image"
   },
@@ -318,7 +318,7 @@
    "title": "Interface font",
    "help": "Uses the first installed font for tabs, menus, bars and the settings window, not panes. The rest are fallbacks. Empty means the system font.",
    "default": null,
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.interface_size",
@@ -326,7 +326,7 @@
    "title": "Scale",
    "help": "Scales tabs, menus, bars and the settings window from 80% to 200%. Pane text has its own font size setting.",
    "default": "100",
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.frame",
@@ -352,7 +352,7 @@
     "Linux",
     "Windows"
    ],
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.buttons",
@@ -374,7 +374,7 @@
     "Linux",
     "Windows"
    ],
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.status_bar",
@@ -382,7 +382,7 @@
    "title": "Status bar",
    "help": "Shows the folder, pane size, and messages. When off, it still appears for errors, an active key mode, or a link under the pointer.",
    "default": "true",
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.full_screen_bars",
@@ -404,7 +404,7 @@
     }
    ],
    "default": "\"same\"",
-   "heading": "Title and status bar"
+   "heading": "Title and status bars"
   },
   {
    "id": "window.columns",
@@ -430,15 +430,15 @@
    "options": [
     {
      "name": "normal",
-     "help": "Normal"
+     "help": ""
     },
     {
      "name": "maximized",
-     "help": "Maximized"
+     "help": ""
     },
     {
      "name": "full_screen",
-     "help": "Full screen"
+     "help": ""
     }
    ],
    "default": "\"normal\"",
@@ -464,7 +464,7 @@
    "id": "dropdown.key",
    "group": "window/dropdown",
    "title": "Shortcut",
-   "help": "Works in any program while the app is running, such as `ctrl+alt+t` (not F12 on Windows). Start `{app} --dropdown --hidden` at login.",
+   "help": "Works in any program while the app is running, such as `ctrl+alt+t` (not F12 on Windows). Start `ori-term --dropdown --hidden` at login.",
    "default": null,
    "heading": "Quick terminal"
   },
@@ -476,19 +476,19 @@
    "options": [
     {
      "name": "top",
-     "help": "Top"
+     "help": ""
     },
     {
      "name": "bottom",
-     "help": "Bottom"
+     "help": ""
     },
     {
      "name": "left",
-     "help": "Left"
+     "help": ""
     },
     {
      "name": "right",
-     "help": "Right"
+     "help": ""
     },
     {
      "name": "middle",
@@ -538,19 +538,19 @@
    "options": [
     {
      "name": "top",
-     "help": "Top"
+     "help": ""
     },
     {
      "name": "bottom",
-     "help": "Bottom"
+     "help": ""
     },
     {
      "name": "left",
-     "help": "Left"
+     "help": ""
     },
     {
      "name": "right",
-     "help": "Right"
+     "help": ""
     }
    ],
    "default": "\"top\"",
@@ -564,7 +564,7 @@
    "options": [
     {
      "name": "always",
-     "help": "Always"
+     "help": ""
     },
     {
      "name": "several",
@@ -572,7 +572,7 @@
     },
     {
      "name": "never",
-     "help": "Never"
+     "help": ""
     }
    ],
    "default": "\"always\"",
@@ -616,7 +616,7 @@
    "title": "Padding",
    "help": "Space around the text, in pixels at 100% display scaling. The scrollbar sits in this space on the right.",
    "default": "8",
-   "heading": "Panes and layout"
+   "heading": "Panes"
   },
   {
    "id": "panes.arrangement",
@@ -658,7 +658,7 @@
     }
    ],
    "default": "\"free\"",
-   "heading": "Panes and layout"
+   "heading": "Panes"
   },
   {
    "id": "panes.grips",
@@ -666,7 +666,7 @@
    "title": "Drag grip",
    "help": "Shows dots at the top of split panes to drag one beside another, onto the tab bar, or out as a window. When off, drag with Ctrl+Alt.",
    "default": "true",
-   "heading": "Panes and layout"
+   "heading": "Panes"
   },
   {
    "id": "panes.status_line",
@@ -674,7 +674,7 @@
    "title": "Program bottom line",
    "help": "By default, a program can draw one line of its own at the bottom of the pane, such as its state, that does not scroll with the rest of the text. This is not the app's status bar, which is set elsewhere. Turning it off hides that line.",
    "default": "true",
-   "heading": "Panes and layout"
+   "heading": "Panes"
   },
   {
    "id": "panes.float_width",
@@ -696,7 +696,7 @@
    "id": "shell.command",
    "group": "shell/program",
    "title": "Program",
-   "help": "Put the program and each argument on its own line. Leave empty for the system shell. Runs in new tabs and panes. Profiles can set their own.",
+   "help": "Program started in new tabs and panes, given as a list: the program first, then one entry per argument. An empty list uses the system shell. A profile can set its own.",
    "default": null,
    "heading": "Shell"
   },
@@ -712,7 +712,7 @@
    "id": "shell.environment",
    "group": "shell/program",
    "title": "Environment variables",
-   "help": "Add entries such as `EDITOR = vim`. They apply to panes opened afterwards.",
+   "help": "Variables set for programs in panes, as a table of names and values, such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
    "default": null,
    "heading": "Shell"
   },
@@ -751,7 +751,7 @@
     }
    ],
    "default": "\"here\"",
-   "heading": "Starting folders"
+   "heading": "Starting folder"
   },
   {
    "id": "shell.new_split",
@@ -769,7 +769,7 @@
     }
    ],
    "default": "\"here\"",
-   "heading": "Starting folders"
+   "heading": "Starting folder"
   },
   {
    "id": "shell.new_window",
@@ -787,7 +787,7 @@
     }
    ],
    "default": "\"here\"",
-   "heading": "Starting folders"
+   "heading": "Starting folder"
   },
   {
    "id": "app.profile",
@@ -811,7 +811,7 @@
    "title": "Default remote host",
    "help": "Enter the name you pass to `ssh`. New panes run there; leave empty for this computer. Useful in a profile. The app must be installed there.",
    "default": null,
-   "heading": "Remote hosts and ssh"
+   "heading": "Remote host and ssh"
   },
   {
    "id": "app.ssh",
@@ -819,7 +819,7 @@
    "title": "SSH program",
    "help": "Program, then arguments that go first. Uses your ssh keys and settings. Reaches macOS and Linux remote hosts. On Windows, Git's ssh works.",
    "default": "[\"ssh\"]",
-   "heading": "Remote hosts and ssh"
+   "heading": "Remote host and ssh"
   },
   {
    "id": "app.restore",
@@ -863,15 +863,15 @@
     },
     {
      "name": "always",
-     "help": "Always"
+     "help": ""
     },
     {
      "name": "never",
-     "help": "Never"
+     "help": ""
     }
    ],
    "default": "\"running\"",
-   "heading": "Closing tabs and windows"
+   "heading": "Closing"
   },
   {
    "id": "app.on_close",
@@ -889,7 +889,7 @@
     }
    ],
    "default": "\"end\"",
-   "heading": "Closing tabs and windows"
+   "heading": "Closing"
   },
   {
    "id": "tabs.keep_closed",
@@ -897,7 +897,7 @@
    "title": "Tab reopen time",
    "help": "Keeps programs running in closed tabs, panes and windows. Reopen in time to resume; later, they start fresh. At 0, they stop at once.",
    "default": "10",
-   "heading": "Closing tabs and windows"
+   "heading": "Closing"
   },
   {
    "id": "scrollback.lines",
@@ -957,11 +957,11 @@
     },
     {
      "name": "always",
-     "help": "Always"
+     "help": ""
     },
     {
      "name": "never",
-     "help": "Never"
+     "help": ""
     }
    ],
    "default": "\"scrolling\"",
@@ -1001,7 +1001,7 @@
    "id": "bell.sound",
    "group": "bell/bell",
    "title": "Sound",
-   "help": "The tab is always marked. Short melodies from programs also play unless set to silent.",
+   "help": "Sets whether a program's bell makes a sound. The tab is marked in any case. Short melodies played by a program are heard too, unless set to `none`.",
    "options": [
     {
      "name": "none",
@@ -1023,7 +1023,7 @@
    "id": "bell.file",
    "group": "bell/bell",
    "title": "Sound file",
-   "help": "Used only when custom sound is chosen. WAV works everywhere and is the only format on Windows. Uses the system sound if empty.",
+   "help": "Sound file used only when `bell.sound` is `file`. WAV works on all systems and is the only format on Windows. Without a file, the system sound plays.",
    "default": null,
    "heading": "Bell"
   },
@@ -1047,11 +1047,11 @@
     },
     {
      "name": "always",
-     "help": "Always"
+     "help": ""
     },
     {
      "name": "never",
-     "help": "Never"
+     "help": ""
     }
    ],
    "default": "\"unseen\"",
@@ -1085,7 +1085,7 @@
    "id": "input.unbound",
    "group": "keys/defaults",
    "title": "Disabled",
-   "help": "List action IDs like `tab.new`. Their keys go to the program in the pane.",
+   "help": "Actions whose default shortcuts are off, as a list of names such as `tab.new`. Those keys go to the program in the pane.",
    "default": null,
    "heading": "Default shortcuts"
   },
@@ -1220,7 +1220,7 @@
    "id": "mouse.menu",
    "group": "mouse/right-button",
    "title": "Menu items",
-   "help": "One action ID per line (`edit.copy`, or `pane.split right` with a direction). Use Shift+right-click in programs that use the mouse.",
+   "help": "Entries in the right-click menu, as a list of action names such as `edit.copy`, or `pane.split right` with a direction. In programs that use the mouse, Shift and a right click open the menu.",
    "default": "[\"edit.copy\", \"edit.paste\", \"select.all\", \"find.open\", \"pane.split right\", \"pane.split down\", \"pane.zoom\", \"pane.close\", \"palette.open\"]",
    "heading": "Right-click menu"
   },
@@ -1294,7 +1294,7 @@
    "id": "links.editor",
    "group": "links/openers",
    "title": "Editor",
-   "help": "Program and arguments, one per line. {file}, {line}, and {column} are filled in. Leave empty to run `$VISUAL` or `$EDITOR` in a new tab.",
+   "help": "Program for opening file names, written as a list: the program first, then one entry per argument. In those entries, `{file}`, `{line}`, and `{column}` are replaced. When empty, the editor from `$VISUAL` or `$EDITOR` opens in a new tab.",
    "default": null,
    "heading": "Browser and editor"
   },
@@ -1304,7 +1304,7 @@
    "title": "Letters",
    "help": "These appear over text so you can pick it without the mouse. Put the quickest ones to type first.",
    "default": "\"asdfqwerzxcvjklmiuopghtybn\"",
-   "heading": "Jump labels and patterns"
+   "heading": "Jump labels"
   },
   {
    "id": "pick.patterns",
@@ -1312,7 +1312,7 @@
    "title": "Extra patterns",
    "help": "Links, files, and words always match. Use a name and regular expression, like `ticket = #[0-9]+`. Parentheses pick only what is inside.",
    "default": null,
-   "heading": "Jump labels and patterns"
+   "heading": "Jump labels"
   },
   {
    "id": "clipboard.read",
@@ -1334,7 +1334,7 @@
     }
    ],
    "default": "\"ask\"",
-   "heading": "Clipboard permissions"
+   "heading": "Clipboard access"
   },
   {
    "id": "clipboard.write",
@@ -1356,13 +1356,13 @@
     }
    ],
    "default": "\"always\"",
-   "heading": "Clipboard permissions"
+   "heading": "Clipboard access"
   },
   {
    "id": "transfer.receive",
    "group": "permissions/files",
    "title": "Incoming",
-   "help": "Whether programs, including over ssh, may save files on this computer, such as with `kitten transfer`. Saved files go only to the folder for received files. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages; files sent by iTerm2's protocol arrive.",
+   "help": "Whether programs may save files on this computer, including over ssh, such as with `kitten transfer`. Files are saved only in the folder for received files. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages. Files sent by iTerm2's protocol arrive.",
    "options": [
     {
      "name": "ask",
@@ -1384,7 +1384,7 @@
    "id": "transfer.send",
    "group": "permissions/files",
    "title": "Outgoing",
-   "help": "Controls whether programs, including over ssh, may fetch files from this computer, as with `kitten transfer`. On Windows, `kitten transfer` does not work yet; the Windows console drops its messages.",
+   "help": "Controls whether programs, including over ssh, may fetch files from this computer, such as with `kitten transfer`. On Windows, `kitten transfer` does not work yet because the Windows console drops its messages.",
    "options": [
     {
      "name": "ask",
@@ -1432,7 +1432,7 @@
    "id": "control.outside",
    "group": "permissions/outside",
    "title": "Access",
-   "help": "Lets scripts, test tools, and AI assistants use the app. The window shows when it is in use. Resets on quit and must be set here by hand.",
+   "help": "What outside programs, such as scripts, test tools, and language models, may do with ori-term. Nothing is allowed at first. Changed only by hand on the settings screen under Permissions, External control. It cannot be set in the settings file. Resets to nothing when ori-term quits. The window shows while outside control is in use.",
    "options": [
     {
      "name": "nothing",
@@ -1452,7 +1452,7 @@
     }
    ],
    "default": "\"nothing\"",
-   "heading": "App and window permissions"
+   "heading": "External control"
   },
   {
    "id": "window.control",
@@ -1474,7 +1474,7 @@
     }
    ],
    "default": "\"size\"",
-   "heading": "App and window permissions"
+   "heading": "External control"
   },
   {
    "id": "input.key_overrides",
@@ -1482,7 +1482,7 @@
    "title": "Function key overrides",
    "help": "When on, programs can assign text to function keys so pressing one types that text into the terminal. It is off by default because a program could make a key type a command you did not choose. Only some older programs need it.",
    "default": "false",
-   "heading": "App and window permissions"
+   "heading": "External control"
   },
   {
    "id": "panes.checksums",
@@ -1490,13 +1490,13 @@
    "title": "Screen checksums",
    "help": "When on, programs can request a checksum of what is on the screen, which terminal test tools need. It is off by default because a checksum can reveal what other programs printed there. Turn it on only while testing.",
    "default": "false",
-   "heading": "App and window permissions"
+   "heading": "External control"
   },
   {
    "id": "plugins.enabled",
    "group": "plugins/plugins",
    "title": "Enabled",
-   "help": "Put plugins in the `plugins` folder next to the settings file. Set permissions like `weather = [\"network\"]`. Plugins needing more stay off.",
+   "help": "User-added plugins that are on, each with the permissions given to it, such as `clock = [\"processes\"]`. Plugins go in the `plugins` folder beside the settings file. A plugin that asks for more permissions than it is given stays off.",
    "default": null,
    "heading": "Plugins"
   },
@@ -2782,7 +2782,7 @@
    "arguments": [
     {
      "name": "id",
-     "help": "Name of a setting to go to in the settings file. When omitted, the file opens at the beginning."
+     "help": "Name of a setting to go to. Without it, the settings file opens at the beginning."
     }
    ]
   },
@@ -3075,7 +3075,7 @@
     },
     {
      "name": "format",
-     "help": "Program the color scheme file comes from. Needed only if ori-term does not recognize the file. Values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+     "help": "Program the color scheme file comes from. Needed only if ori-term does not recognize the file. Accepted names: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
     },
     {
      "name": "replace",
@@ -3750,70 +3750,70 @@
    "selected": false
   },
   {
-   "keys": "Ctrl+Shift+↑",
+   "keys": "Ctrl+Shift+Up",
    "id": "view.scroll_lines",
    "title": "Scroll up one line",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Shift+↓",
+   "keys": "Ctrl+Shift+Down",
    "id": "view.scroll_lines",
    "title": "Scroll down one line",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+←",
+   "keys": "Ctrl+Alt+Left",
    "id": "pane.go",
    "title": "Focus pane to the left",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+Shift+←",
+   "keys": "Ctrl+Alt+Shift+Left",
    "id": "pane.resize",
    "title": "Resize pane left",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+→",
+   "keys": "Ctrl+Alt+Right",
    "id": "pane.go",
    "title": "Focus pane to the right",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+Shift+→",
+   "keys": "Ctrl+Alt+Shift+Right",
    "id": "pane.resize",
    "title": "Resize pane right",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+↑",
+   "keys": "Ctrl+Alt+Up",
    "id": "pane.go",
    "title": "Focus pane above",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+Shift+↑",
+   "keys": "Ctrl+Alt+Shift+Up",
    "id": "pane.resize",
    "title": "Resize pane up",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+↓",
+   "keys": "Ctrl+Alt+Down",
    "id": "pane.go",
    "title": "Focus pane below",
    "arguments": {},
    "selected": false
   },
   {
-   "keys": "Ctrl+Alt+Shift+↓",
+   "keys": "Ctrl+Alt+Shift+Down",
    "id": "pane.resize",
    "title": "Resize pane down",
    "arguments": {},
@@ -3822,77 +3822,546 @@
   {
    "keys": "Ctrl+Shift+1",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 1
-   },
+   "title": "Switch to tab 1",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+2",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 2
-   },
+   "title": "Switch to tab 2",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+3",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 3
-   },
+   "title": "Switch to tab 3",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+4",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 4
-   },
+   "title": "Switch to tab 4",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+5",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 5
-   },
+   "title": "Switch to tab 5",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+6",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 6
-   },
+   "title": "Switch to tab 6",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+7",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 7
-   },
+   "title": "Switch to tab 7",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+8",
    "id": "tab.select",
-   "title": "Switch to tab by number",
-   "arguments": {
-    "number": 8
-   },
+   "title": "Switch to tab 8",
+   "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+9",
+   "id": "tab.select",
+   "title": "Switch to last tab",
+   "arguments": {},
+   "selected": false
+  }
+ ],
+ "mac_keys": [
+  {
+   "keys": "Command+C",
+   "id": "edit.copy",
+   "title": "Copy",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+C",
+   "id": "edit.copy",
+   "title": "Copy",
+   "arguments": {},
+   "selected": true
+  },
+  {
+   "keys": "Command+V",
+   "id": "edit.paste",
+   "title": "Paste",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Insert",
+   "id": "edit.copy",
+   "title": "Copy",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Shift+Insert",
+   "id": "edit.paste",
+   "title": "Paste",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Shift+PageUp",
+   "id": "view.scroll_pages",
+   "title": "Scroll up one page",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Shift+PageDown",
+   "id": "view.scroll_pages",
+   "title": "Scroll down one page",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Shift+Home",
+   "id": "view.scroll_top",
+   "title": "Scroll to top",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Shift+End",
+   "id": "view.scroll_bottom",
+   "title": "Scroll to bottom",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Up",
+   "id": "prompt.go",
+   "title": "Scroll to previous command",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Down",
+   "id": "prompt.go",
+   "title": "Scroll to next command",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+C",
+   "id": "prompt.copy",
+   "title": "Copy from last command",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+S",
+   "id": "prompt.select",
+   "title": "Select from previous command",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+X",
+   "id": "prompt.fold",
+   "title": "Collapse or open latest command output",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+I",
+   "id": "prompt.insert",
+   "title": "Put restored command at the prompt",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+=",
+   "id": "view.font_size",
+   "title": "Increase font size",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+=",
+   "id": "view.font_size",
+   "title": "Increase font size",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+-",
+   "id": "view.font_size",
+   "title": "Decrease font size",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+0",
+   "id": "view.font_size_reset",
+   "title": "Reset font size",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "MouseRight",
+   "id": "menu.open",
+   "title": "Open right-click menu at pointer",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "F11",
+   "id": "window.fullscreen",
+   "title": "Toggle fullscreen",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Shift+Space",
+   "id": "select.start",
+   "title": "Start keyboard selection",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+A",
+   "id": "select.all",
+   "title": "Select all",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+L",
+   "id": "pick.start",
+   "title": "Show jump labels",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+F",
+   "id": "find.open",
+   "title": "Find",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+P",
+   "id": "palette.open",
+   "title": "Open command palette",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+,",
+   "id": "settings.open",
+   "title": "Open settings",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+N",
+   "id": "window.new",
+   "title": "Open new window",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Q",
+   "id": "app.quit",
+   "title": "Quit app",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+T",
+   "id": "tab.new",
+   "title": "Open new tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+W",
+   "id": "pane.close",
+   "title": "Close pane",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+B",
+   "id": "pane.broadcast",
+   "title": "Toggle input broadcast",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Z",
+   "id": "tab.reopen",
+   "title": "Reopen closed tab, pane, or window",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Tab",
+   "id": "tab.go",
+   "title": "Switch to next tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Shift+Tab",
+   "id": "tab.go",
+   "title": "Switch to previous tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+PageDown",
+   "id": "tab.go",
+   "title": "Switch to next tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+PageUp",
+   "id": "tab.go",
+   "title": "Switch to previous tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Shift+PageDown",
+   "id": "tab.move",
+   "title": "Move tab right",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Shift+PageUp",
+   "id": "tab.move",
+   "title": "Move tab left",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+O",
+   "id": "pane.split",
+   "title": "Split pane right",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+E",
+   "id": "pane.split",
+   "title": "Split pane below",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Enter",
+   "id": "pane.zoom",
+   "title": "Expand or restore pane",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Backspace",
+   "id": "pane.even",
+   "title": "Equalize pane sizes",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Y",
+   "id": "float.toggle",
+   "title": "Show or hide floating pane",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+D",
+   "id": "pane.split",
+   "title": "Split pane right",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+D",
+   "id": "pane.split",
+   "title": "Split pane below",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+]",
+   "id": "tab.go",
+   "title": "Switch to next tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+[",
+   "id": "tab.go",
+   "title": "Switch to previous tab",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Ctrl+Command+F",
+   "id": "window.fullscreen",
+   "title": "Toggle fullscreen",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+K",
+   "id": "scrollback.clear",
+   "title": "Clear pane and scrollback",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+G",
+   "id": "find.older",
+   "title": "Go to previous search match",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Shift+G",
+   "id": "find.newer",
+   "title": "Go to next search match",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Left",
+   "id": "pane.go",
+   "title": "Focus pane to the left",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Shift+Left",
+   "id": "pane.resize",
+   "title": "Resize pane left",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Right",
+   "id": "pane.go",
+   "title": "Focus pane to the right",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Shift+Right",
+   "id": "pane.resize",
+   "title": "Resize pane right",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Up",
+   "id": "pane.go",
+   "title": "Focus pane above",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Shift+Up",
+   "id": "pane.resize",
+   "title": "Resize pane up",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Down",
+   "id": "pane.go",
+   "title": "Focus pane below",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+Option+Shift+Down",
+   "id": "pane.resize",
+   "title": "Resize pane down",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+1",
+   "id": "tab.select",
+   "title": "Switch to tab 1",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+2",
+   "id": "tab.select",
+   "title": "Switch to tab 2",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+3",
+   "id": "tab.select",
+   "title": "Switch to tab 3",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+4",
+   "id": "tab.select",
+   "title": "Switch to tab 4",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+5",
+   "id": "tab.select",
+   "title": "Switch to tab 5",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+6",
+   "id": "tab.select",
+   "title": "Switch to tab 6",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+7",
+   "id": "tab.select",
+   "title": "Switch to tab 7",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+8",
+   "id": "tab.select",
+   "title": "Switch to tab 8",
+   "arguments": {},
+   "selected": false
+  },
+  {
+   "keys": "Command+9",
    "id": "tab.select",
    "title": "Switch to last tab",
    "arguments": {},
@@ -3960,15 +4429,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "text",
@@ -3986,15 +4455,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4004,15 +4473,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "exit",
@@ -4034,15 +4503,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4052,15 +4521,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4070,15 +4539,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "id",
@@ -4102,11 +4571,11 @@
     },
     {
      "name": "title",
-     "help": ""
+     "help": "Short name for what the program is doing. Missing if the program gave none."
     },
     {
      "name": "message",
-     "help": ""
+     "help": "Line with more detail on what the program is doing. Missing if the program gave none."
     }
    ]
   },
@@ -4116,15 +4585,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4134,15 +4603,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "directory",
@@ -4156,23 +4625,23 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "title",
-     "help": ""
+     "help": "Title of the requested notification."
     },
     {
      "name": "body",
-     "help": ""
+     "help": "Text of the requested notification."
     }
    ]
   },
@@ -4182,15 +4651,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4200,15 +4669,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "lines",
@@ -4226,15 +4695,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "program",
@@ -4248,15 +4717,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4266,15 +4735,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     }
    ]
   },
@@ -4284,15 +4753,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "kind",
@@ -4310,19 +4779,19 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "title",
-     "help": ""
+     "help": "New title of the pane."
     }
    ]
   },
@@ -4332,19 +4801,19 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "name",
-     "help": ""
+     "help": "Name of the value that changed."
     },
     {
      "name": "value",
@@ -4408,11 +4877,11 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     }
    ]
   },
@@ -4422,11 +4891,11 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     }
    ]
   },
@@ -4436,11 +4905,11 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "name",
@@ -4458,15 +4927,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "session",
@@ -4480,15 +4949,15 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     },
     {
      "name": "tab",
-     "help": ""
+     "help": "Number of the tab, also accepted by actions."
     },
     {
      "name": "pane",
-     "help": ""
+     "help": "Number of the pane, also accepted by actions."
     },
     {
      "name": "session",
@@ -4502,7 +4971,7 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     }
    ]
   },
@@ -4512,7 +4981,7 @@
    "payload": [
     {
      "name": "window",
-     "help": ""
+     "help": "Number of the window, also accepted by actions."
     }
    ]
   }

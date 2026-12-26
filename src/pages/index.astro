@@ -45,7 +45,7 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
     <div class="container">
       <GlitchText client:load text="ORI-TERM" tag="h1" speed={30} />
       <p class="hero-top">{words['top.label']}</p>
-      <p class="hero-lead">{words['top.lead']}</p>
+      <p class="hero-lead"><Rich text={words['top.lead']} /></p>
       <div class="hero-buttons">
         <a class="hero-button main" href={`${base}/install`}>{common['install.label']}</a>
         <a class="hero-button" href="https://github.com/upstat-io/ori-term">GitHub</a>
@@ -93,6 +93,10 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
           </div>
         </Fragment>
       ))}
+      <div class="mind">
+        <p><Rich text={bench['front_mind.text']} /></p>
+        <p>{bench['front_tie.text']}</p>
+      </div>
       <p class="more"><a href={`${base}/benchmarks`} class="onward">{common['benchmarks.label']} <Arrow /></a></p>
     </div>
   </section>
@@ -251,6 +255,14 @@ const blocks = ['type', 'panes', 'protocols', 'quiet'];
   .tables {
     display: grid;
     gap: 48px;
+  }
+
+  .mind {
+    display: grid;
+    gap: 4px;
+    margin-top: 24px;
+    font-size: var(--note);
+    color: var(--text-muted);
   }
 
   .blocks {

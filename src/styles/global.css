@@ -99,6 +99,15 @@ p {
   max-width: 65ch;
 }
 
+code {
+  font-family: var(--font-mono);
+}
+
+/* A name with a hyphen stays in one piece. */
+.whole {
+  white-space: nowrap;
+}
+
 kbd {
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -275,7 +284,20 @@ li p a {
   overflow-x: auto;
   font-size: var(--note);
   line-height: 1.6;
-  background: var(--bg-raised);
+}
+
+/* Where a sample goes on beyond its box, that edge is lit. Two covers move with the text and hide
+   the light at the end that has been reached. */
+pre {
+  background:
+    linear-gradient(to right, var(--bg-raised) 40%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--bg-raised) 40%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, var(--border-strong), transparent) left / 24px 100% no-repeat scroll,
+    linear-gradient(to left, var(--border-strong), transparent) right / 24px 100% no-repeat scroll,
+    var(--bg-raised);
+}
+
+.prose pre {
   border: var(--border-weight) solid var(--border);
 }
 

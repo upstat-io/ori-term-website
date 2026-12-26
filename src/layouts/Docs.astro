@@ -26,12 +26,12 @@ const next = all[all.findIndex((page) => page.href === currentPath) + 1];
 ---
 
 <!-- Some features have a page of the same name. -->
-<Base title={`${title} - ${docs['page.heading']} - ori-term`} description={description}>
+<Base title={`${title} - ${docs['page.heading']} - ori-term`} description={description} inner>
   <div class="docs-layout">
     <div class="docs-side">
       <DocsNav sections={docSections} currentPath={currentPath} toc={toc} name={docs['side.label']} />
     </div>
-    <article class="docs-content prose">
+    <article id="content" tabindex="-1" class="docs-content prose">
       <p class="breadcrumb">
         <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={`${base}/docs`}>{docs['page.heading']}</a>
       </p>
@@ -50,6 +50,10 @@ const next = all[all.findIndex((page) => page.href === currentPath) + 1];
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr);
     gap: 48px;
+  }
+
+  article:focus {
+    outline: none;
   }
 
   h1 {

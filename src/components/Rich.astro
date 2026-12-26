@@ -1,10 +1,13 @@
 ---
+import { rich } from '../lib/rich';
+
 interface Props {
   text: string;
+  /** Not within a link. */
+  links?: boolean;
 }
 
-// Names of commands and files are in backticks; keys are told by how they are written.
-const parts = Astro.props.text.split(/(`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command)\+)+(?:[A-Za-z][a-z]+|[^\s.;:)])|\bF\d+\b)/);
+const { text, links = true } = Astro.props;
 ---
 
-{parts.map((one, i) => (i % 2 === 0 ? one : one.startsWith('`') ? <code>{one.slice(1, -1)}</code> : <kbd>{one}</kbd>))}
+<Fragment set:html={rich(text, links)} />

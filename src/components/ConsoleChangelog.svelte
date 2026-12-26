@@ -1,6 +1,7 @@
 <script lang="ts">
   import TermFrame from './TermFrame.svelte';
-  import { fill } from '../lib/texts-fill';
+  import { rich } from '../lib/rich';
+  import { day, fill } from '../lib/texts-fill';
 
   interface Release {
     version: string;
@@ -23,7 +24,7 @@
 
   let { releases, commits, words }: Props = $props();
 
-  let expanded = $state<string | null>(releases[0]?.version ?? null);
+  let expanded = $state(new Set(releases.slice(0, 1).map((one) => one.version)));
 
   let view = $state<'releases' | 'commits'>('releases');
 
@@ -47,15 +48,9 @@
   ];
 
   function toggle(version: string) {
-    expanded = expanded === version ? null : version;
-  }
-
-  function formatDate(d: string): string {
-    return new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-  }
-
-  function code(s: string): string {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const now = new Set(expanded);
+    now.has(version) ? now.delete(version) : now.add(version);
+    expanded = now;
   }
 </script>
 
@@ -72,16 +67,18 @@
       {#if view === 'releases'}
       <div class="output">
         {#each releases as release, i}
-          <button class="release-row" id={release.version} aria-expanded={expanded === release.version} onclick={() => toggle(release.version)}>
-            <span class="r-arrow" aria-hidden="true">{expanded === release.version ? 'v' : '>'}</span>
-            <span class="r-tag">{release.version}</span>
-            <span class="r-date">{formatDate(release.date)}</span>
-          </button>
+          <h2 id={release.version}>
+            <button type="button" class="release-row" aria-expanded={expanded.has(release.version)} onclick={() => toggle(release.version)}>
+              <span class="r-arrow" aria-hidden="true">{expanded.has(release.version) ? 'v' : '>'}</span>
+              <span class="r-tag">{release.version}</span>
+              <span class="r-date">{day(release.date)}</span>
+            </button>
+          </h2>
           <!-- Always in the page, so that it can be found and read without scripts. -->
-          <div class="release-body" class:folded={expanded !== release.version}>
-            <div class="md-text">{@html code(release.summary)}</div>
+          <div class="release-body" class:folded={!expanded.has(release.version)}>
+            <div class="md-text">{@html rich(release.summary)}</div>
             {#each release.points as point}
-              <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span><span>{@html code(point)}</span></div>
+              <div class="md-li"><span class="md-bullet" aria-hidden="true">-</span><span>{@html rich(point)}</span></div>
             {/each}
           </div>
           {#if i < releases.length - 1}
@@ -93,7 +90,7 @@
       <div class="output">
         {#each grouped as [date, items]}
           <div class="log-group">
-            <div class="log-date">{formatDate(date)} ({items.length})</div>
+            <div class="log-date">{day(date)} ({items.length})</div>
             {#each items as entry}
               <div class="log-entry">
                 <code class="l-hash"><a href="{commits.repository}/commit/{entry.hash}">{entry.hash}</a></code>
@@ -135,6 +132,12 @@
   .output-rule {
     height: 1px;
     background: var(--border);
+  }
+
+  h2 {
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .release-row {

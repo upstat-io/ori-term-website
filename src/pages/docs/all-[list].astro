@@ -36,6 +36,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
 <Docs title={words[`${list}.heading`]} description={words[`${list}.description`]} toc={toc}>
   <p class="docs-lead"><Rich text={words[`${list}.lead`]} /></p>
+  {words[`${list}.text`] && <p class="docs-more"><Rich text={words[`${list}.text`]} /></p>}
   <div class="find" hidden>
     <label for="find">{common['search.label']}</label>
     <input id="find" type="search" autocomplete="off" spellcheck="false" data-found={common['found.label']} data-nothing={common['nothing.label']} />
@@ -62,7 +63,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
               <div>
                 {row.title && <p class="title">{row.title}</p>}
                 {row.help && <p><Rich text={row.help} /></p>}
-                {bare.length > 0 && <ul class="bare" aria-label={words['arguments.label']}>{bare.map((one) => <li><code>{one.name}</code></li>)}</ul>}
+                {bare.length > 0 && <ul class="bare" aria-label={row.options ? undefined : words['arguments.label']}>{bare.map((one) => <li><code>{one.name}</code></li>)}</ul>}
                 {more.length > 0 && (
                   <dl aria-label={row.options ? undefined : words['arguments.label']}>
                     {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} /></dd></Fragment>)}
@@ -78,6 +79,10 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 </Docs>
 
 <style>
+  .docs-more {
+    margin: -20px 0 32px;
+  }
+
   .find {
     display: flex;
     flex-wrap: wrap;
@@ -189,12 +194,14 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   const told = box.querySelector('[role=status]')!;
   const groups = [...document.querySelectorAll<HTMLElement>('.group')].map((group) => ({
     group,
+    // The menu lists the groups, and a group that is hidden can't be gone to.
+    entry: document.querySelector<HTMLElement>(`.toc-link[href="#${group.querySelector('h2')?.id}"]`)?.parentElement,
     rows: [...group.querySelectorAll<HTMLElement>('.rows > li')].map((row) => ({ row, text: row.textContent!.toLowerCase() })),
   }));
   input.addEventListener('input', () => {
     const wanted = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
-    for (const { group, rows } of groups) {
+    for (const { group, entry, rows } of groups) {
       let some = false;
       for (const { row, text } of rows) {
         const fits = wanted.every((word) => text.includes(word));
@@ -203,6 +210,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
         count += Number(fits);
       }
       group.hidden = !some;
+      if (entry) entry.hidden = !some;
     }
     told.textContent = !wanted.length ? '' : count ? input.dataset.found!.replace('{count}', String(count)) : input.dataset.nothing!;
   });

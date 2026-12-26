@@ -51,7 +51,7 @@ const { sections, currentPath, toc, name } = Astro.props;
   let marked: HTMLElement | undefined;
   function mark() {
     // The part being read is the last one whose heading has gone past the upper third.
-    const at = parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight / 3);
+    const at = parts.findLastIndex((part) => part.checkVisibility() && part.getBoundingClientRect().top < innerHeight / 3);
     const link = links[at];
     if (link === marked) return;
     marked?.classList.remove('active');

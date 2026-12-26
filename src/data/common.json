@@ -1,9 +1,9 @@
 {
  "maker.text": "ori-term is a project by {maker}.",
- "skip.label": "Skip to content",
+ "skip.label": "Skip to main content",
  "open_menu.label": "Menu",
- "menu.label": "Main navigation",
- "foot.label": "Footer navigation",
+ "menu.label": "Main links",
+ "foot.label": "Footer links",
  "features.label": "Features",
  "help.label": "Docs",
  "install.label": "Install",
@@ -12,7 +12,7 @@
  "benchmarks.label": "Benchmarks",
  "screenshots.label": "Screenshots",
  "sponsor.label": "Sponsor",
- "others.label": "Other projects",
+ "others.label": "More from the same maker",
  "copy.label": "Copy",
  "copied.label": "Copied",
  "search.label": "Filter list",
@@ -20,9 +20,9 @@
  "nothing.label": "No matches",
  "contents.label": "On this page",
  "next.label": "Next",
- "lost.name": "Page not found - ori-term",
+ "lost.name": "Page not found | ori-term",
  "lost.heading": "Page not found",
- "moved.name": "Redirecting - ori-term",
+ "moved.name": "Redirecting | ori-term",
  "moved.label": "Go to the new page",
- "lost.text": "This address is wrong or outdated. The main pages are linked below."
+ "lost.text": "This address is wrong or out of date. Use the links below to reach the main pages."
 }

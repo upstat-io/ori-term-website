@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Code from '../components/Code.astro';
 import Rich from '../components/Rich.astro';
 import release from '../data/release.json';
 import { base } from '../lib/base';
@@ -46,7 +47,10 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
                 </div>
               ))}
             </div>
-            <p class="about"><Rich text={one.text} /></p>
+            <div class="words">
+              <p class="about"><Rich text={one.text} /></p>
+              {one.system === 'linux' && one.files.filter((f) => !f.archive).map((f) => <Code text={`sh ${f.name}`} />)}
+            </div>
           </div>
         ))}
       </div>
@@ -142,7 +146,8 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
     min-width: 0;
   }
 
-  .files > div {
+  .files > div,
+  .words {
     min-width: 0;
   }
 
@@ -214,6 +219,14 @@ const unsigned = (system: string) => release.unsigned.includes(system) && files.
   .about :global(code) {
     color: var(--text-bright);
     overflow-wrap: anywhere;
+  }
+
+  .systems :global(pre) {
+    margin-top: 16px;
+    padding: 44px 16px 14px;
+    overflow-x: auto;
+    font-size: var(--note);
+    border: var(--border-weight) solid var(--border);
   }
 
   .two,

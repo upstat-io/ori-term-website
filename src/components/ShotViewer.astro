@@ -9,6 +9,7 @@ const words = texts('screenshots');
 <dialog id="viewer" aria-labelledby="viewer-label">
   <div class="viewer-bar">
     <span id="viewer-label" class="viewer-label"></span>
+    <button type="button" data-size data-zoom={words['zoom.label']} data-fit={words['fit.label']}>{words['zoom.label']}</button>
     <button type="button" data-step="-1">{words['previous.label']}</button>
     <button type="button" data-step="1">{words['next.label']}</button>
     <button type="button" data-close>{words['close.label']} <kbd>Esc</kbd></button>
@@ -24,8 +25,18 @@ const words = texts('screenshots');
   const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
   const picture = viewer.querySelector('img')!;
   const label = viewer.querySelector('#viewer-label')!;
+  const room = viewer.querySelector<HTMLElement>('.viewer-room')!;
+  const size = viewer.querySelector<HTMLElement>('[data-size]')!;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-shot]')];
   let at = 0;
+
+  /** On a narrow screen a picture is first seen whole, and in full size from the part it is about. */
+  function full(on: boolean) {
+    viewer.classList.toggle('full', on);
+    size.textContent = (on ? size.dataset.fit : size.dataset.zoom)!;
+    align([picture]);
+    room.scrollTo(on ? Number(links[at].dataset.x) : 0, on ? Number(links[at].dataset.y) : 0);
+  }
 
   function show(n: number) {
     at = (n + links.length) % links.length;
@@ -34,6 +45,7 @@ const words = texts('screenshots');
     picture.src = src!;
     picture.alt = alt!;
     label.textContent = links[at].closest('figure')!.querySelector('.shot-label')!.textContent;
+    full(false);
   }
 
   links.forEach((link, n) =>
@@ -51,10 +63,10 @@ const words = texts('screenshots');
     const on = e.target as HTMLElement;
     const step = on.closest<HTMLElement>('[data-step]')?.dataset.step;
     if (step) show(at + Number(step));
+    else if (on === size) full(!viewer.classList.contains('full'));
     else if (on === viewer || on.closest('[data-close]')) viewer.close();
   });
   viewer.addEventListener('keydown', (e) => {
-    const room = viewer.querySelector('.viewer-room')!;
     // Where the picture is wider than the screen, the arrows move it. A pixel is what laying it on whole pixels may take.
     if (room.scrollWidth > room.clientWidth + 2) return;
     if (e.key === 'ArrowRight') show(at + 1);
@@ -121,6 +133,10 @@ const words = texts('screenshots');
     .viewer-room {
       overflow-x: hidden;
     }
+
+    [data-size] {
+      display: none;
+    }
   }
 
   button:focus-visible,
@@ -138,7 +154,31 @@ const words = texts('screenshots');
     max-width: none;
   }
 
+  @media (max-width: 1179px) {
+    dialog:not(.full) img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
   @media (max-width: 600px) {
+    .viewer-bar {
+      flex-wrap: wrap;
+    }
+
+    .viewer-label {
+      flex-basis: 100%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    button {
+      flex: 1;
+    }
+
+    button:nth-of-type(1) {
+      border-left: 0;
+    }
+
     button {
       padding: 12px 10px;
     }

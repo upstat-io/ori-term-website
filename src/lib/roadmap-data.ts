@@ -12,6 +12,8 @@ export interface Section {
 export interface Tier {
   id: string;
   released: boolean;
+  /** When it came out. */
+  date?: string;
   sections: Section[];
 }
 
@@ -25,11 +27,12 @@ export function loadRoadmapTiers(): Tier[] {
   const released = [...changes].reverse().map((v) => ({
     id: v.version,
     released: true,
+    date: v.date,
     sections: numbered((v.points.length ? v.points : [v.summary]).map((text) => ({ text, status: 'complete' }))),
   }));
   const planned = plan
     .filter((v) => !released.some((r) => r.id === v.version))
-    .map((v) => ({
+    .map((v): Tier => ({
       id: v.until ? `${v.version}\u2013${v.until}` : v.version,
       released: false,
       sections: numbered(v.entries.map((e) => ({ text: e.text, status: STATES[e.state] }))),

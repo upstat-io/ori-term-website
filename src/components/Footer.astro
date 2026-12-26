@@ -1,6 +1,7 @@
 ---
 import { base } from '../lib/base';
 import { words } from '../lib/common';
+import { texts } from '../lib/texts';
 
 const [before, after] = words['maker.text'].split('{maker}');
 const year = new Date().getFullYear();
@@ -28,7 +29,7 @@ const links = [
     <div class="footer-bottom">
       <span>// ori-term {year}</span>
       <span>{before}<a href="https://elucidsoft.com" target="_blank" rel="noopener noreferrer">Elucidsoft</a>{after}</span>
-      <button class="praet-trigger" type="button" aria-label="Praetorian">π</button>
+      <button class="praet-trigger" type="button" aria-label={texts('praetorian')['sign.label']}>π</button>
     </div>
   </div>
 </footer>

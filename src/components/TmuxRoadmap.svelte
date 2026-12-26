@@ -2,7 +2,8 @@
   import { tick } from 'svelte';
   import TermFrame from './TermFrame.svelte';
   import type { Section, Status, Tier } from '../lib/roadmap-data';
-  import { fill } from '../lib/texts-fill';
+  import { rich } from '../lib/rich';
+  import { day, fill } from '../lib/texts-fill';
 
   interface Props {
     /** Oldest first. */
@@ -36,8 +37,8 @@
     shown.map((tier) => ({ id: tier.id, label: tier.id, done: done(tier), entries: tier.sections.map((section) => ({ section, tier })) })),
     order.filter((status) => of(status).length).map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
   ];
-  // What each version stands on is the one before it.
-  const flow = tiers.map((t) => t.id).join('\n  |\n');
+  const stateOf = (tier: Tier): Status =>
+    done(tier) === tier.sections.length ? 'complete' : tier.sections.some((s) => s.status !== 'not-started') ? 'in-progress' : 'not-started';
   const tabs = [words['all.label'], words['state.label'], words['order.label']];
   // What is released is folded at first, so that the page opens on the work under way.
   const folded = () => new Set<string>([...tiers.filter((t) => t.released).map((t) => t.id), 'complete']);
@@ -51,8 +52,6 @@
   const left = [{ label: fill(words['count.label'], { count: all.length }) }, { label: fill(words['part.label'], { percent: part(of('complete').length, all.length) }) }];
   const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
 
-  const plain = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const code = (s: string) => plain(s).replace(/`([^`]+)`/g, '<code>$1</code>');
   const key = (one: Entry) => `${one.tier.id}/${one.section.num}`;
 
   function turn(to: number) {
@@ -114,7 +113,7 @@
   <button type="button" class="row {one.section.status}" data-row data-key={key(one)} onclick={() => open(one)}>
     <span class="mark" aria-hidden="true">{MARKS[one.section.status]}</span>
     <span class="number" aria-hidden="true">{one.section.num}</span>
-    <span class="name">{@html code(one.section.text)}</span>
+    <span class="name">{@html rich(one.section.text, false)}</span>
     <span class="tail">{tail}</span>
   </button>
 {/snippet}
@@ -125,7 +124,7 @@
     {#if detail}
       <div class="detail">
         <button type="button" class="back" onclick={back}><kbd>Esc</kbd> {words['back.label']}</button>
-        <p class="what">{@html code(detail.section.text)}</p>
+        <p class="what">{@html rich(detail.section.text)}</p>
         <dl>
           <dt>{words['states.label']}</dt>
           <dd class={detail.section.status}><span class="mark" aria-hidden="true">{MARKS[detail.section.status]}</span> {names[detail.section.status]}</dd>
@@ -144,7 +143,14 @@
     {:else}
       <div class="main">
         {#if view === 2}
-          <pre>{flow}</pre>
+          {#each tiers as tier}
+            <button type="button" class="row {stateOf(tier)}" data-row onclick={() => go(tier.id)}>
+              <span class="mark" aria-hidden="true">{MARKS[stateOf(tier)]}</span>
+              <span class="name">{tier.id}</span>
+              <span class="tail">{names[stateOf(tier)]}</span>
+              <span class="count when">{tier.date ? day(tier.date) : `${done(tier)}/${tier.sections.length}`}</span>
+            </button>
+          {/each}
         {:else}
           {#each views[view] as group (group.id)}
             <h2>
@@ -327,11 +333,8 @@
   .in-progress .bar i { background: var(--text-bright); }
   .not-started .bar i { background: var(--text-muted); }
 
-  pre {
-    padding: 8px;
-    font: inherit;
-    line-height: 1.4;
-    color: var(--text-muted);
+  .when {
+    min-width: 13ch;
   }
 
   .detail {
@@ -393,13 +396,26 @@
     }
 
     .row {
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 0 8px;
       padding-left: 8px;
     }
 
-    .row .number,
-    .row .tail {
+    .row .number {
       display: none;
+    }
+
+    /* There is no room beside the text, so how far it is stands under it. */
+    .row .name {
+      flex-basis: calc(100% - 1ch - 8px);
+    }
+
+    .row .tail {
+      padding-left: calc(1ch + 8px);
+    }
+
+    .row .when {
+      flex: 1;
     }
 
     .detail {

@@ -3,7 +3,7 @@ import { texts } from './texts';
 /** The groups of the list of features, and the pages in each. Which picture goes with a page, if one does. */
 const GROUPS: Record<string, [string, string?][]> = {
   core: [['gpu-rendering'], ['terminal-emulation'], ['fonts', 'fonts'], ['images', 'images']],
-  panes: [['multiplexer', 'multiplexer'], ['floating-panes', 'floating'], ['tabs', 'tabs'], ['multi-window'], ['remote']],
+  panes: [['multiplexer', 'multiplexer'], ['floating-panes', 'floating'], ['tabs', 'tabs'], ['multi-window', 'torn'], ['remote']],
   input: [
     ['keyboard'],
     ['mouse-selection'],
@@ -14,7 +14,7 @@ const GROUPS: Record<string, [string, string?][]> = {
     ['shell-integration'],
     ['power-features', 'palette'],
   ],
-  looks: [['themes', 'themes'], ['window', 'light']],
+  looks: [['themes', 'themes'], ['window']],
   app: [['configuration', 'settings'], ['sessions'], ['daemon'], ['scripting'], ['platform']],
 };
 

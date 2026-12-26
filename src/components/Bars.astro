@@ -32,7 +32,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
   <thead>
     <tr>
       <th scope="col">{words['terminal.label']}</th>
-      <th scope="col" class="number">{!once && words[metric.statistic === 'mean' ? 'mean.label' : 'median.label']} <span data-is>({metric.unit})</span></th>
+      <th scope="col" class="number">{!once && words[metric.statistic === 'mean' ? 'mean.label' : 'median.label']} <span data-is>({metric.unit})</span>{range && <small class="below">{words['range.label']}</small>}</th>
       {range && <th scope="col" class="number range">{words['range.label']} <span data-is>({metric.unit})</span></th>}
       {rss && <th scope="col" class="number aside">{words['rss.label']} <span data-is>({metric.unit})</span></th>}
       <td class="level" aria-hidden="true"></td>
@@ -43,7 +43,7 @@ const most = Math.max(...metric.results.map((r) => r.value));
     {metric.results.map((r) => (
       <tr class:list={{ ours: r.name === 'ori-term' }}>
         <th scope="row" data-is>{r.name}{full && <small>{r.version}</small>}</th>
-        <td class="number">{shown(r.value, digits)}</td>
+        <td class="number">{shown(r.value, digits)}{range && <small class="below">{shown(r.low, digits)}–{shown(r.high, digits)}</small>}</td>
         {range && <td class="number range">{shown(r.low, digits)}–{shown(r.high, digits)}</td>}
         {rss && <td class="number aside">{r.rss === undefined ? '' : shown(r.rss, digits)}</td>}
         <td class="level">{level.includes(r.name) && words['tie.label']}</td>
@@ -130,6 +130,11 @@ const most = Math.max(...metric.results.map((r) => r.value));
     font-size: var(--small);
   }
 
+  /* Where there is no room for a column of its own, the range stands under the number. */
+  .below {
+    display: none;
+  }
+
   .bar {
     width: 100%;
     padding-right: 0;
@@ -160,6 +165,12 @@ const most = Math.max(...metric.results.map((r) => r.value));
   @media (max-width: 600px) {
     .range {
       display: none;
+    }
+
+    .below {
+      display: block;
+      font-weight: 400;
+      white-space: nowrap;
     }
 
     th,

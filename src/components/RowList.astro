@@ -19,7 +19,7 @@ const { groups } = Astro.props;
           <li>
             <a href={row.href} class="row">
               <span class="row-title">{row.title}</span>
-              <span class="row-desc"><Rich text={row.desc} /></span>
+              <span class="row-desc"><Rich text={row.desc} links={false} /></span>
               <Arrow />
             </a>
           </li>

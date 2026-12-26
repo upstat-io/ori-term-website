@@ -11,29 +11,36 @@ interface Props {
 
 const { shot, open, small = false, eager = false } = Astro.props;
 const picture = small ? shot.small! : shot.large;
+/** On a phone the whole of a picture is seen, so there it is one that was taken for a small window. */
+const narrow = shot.small ?? shot.large;
 ---
 
-<figure class:list={['shot', { small }]} style={`--w: ${picture.width}px; --h: ${picture.height}px; --x: -${shot.x}px; --y: -${shot.y}px`}>
+<figure class:list={['shot', { small }]} style={`--w: ${picture.width}px; --h: ${picture.height}px; --most: ${narrow.width}px; --shape: ${narrow.width} / ${narrow.height}`}>
   <a
     class="shot-frame"
     href={shot.file}
     data-shot={shot.name}
     data-src={shot.large.src}
     data-srcset={shot.large.srcset}
+    data-x={shot.x}
+    data-y={shot.y}
     data-alt={shot.alt}
     aria-label={`${open}: ${shot.alt}`}
   >
-    <!-- Never scaled: a frame that is smaller shows a part, so one pixel of the picture is one of the screen. -->
-    <img
-      src={picture.src}
-      srcset={picture.srcset}
-      sizes={`${picture.width}px`}
-      width={picture.width}
-      height={picture.height}
-      alt=""
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+    <picture>
+      <source media="(max-width: 768px)" srcset={narrow.srcset} sizes={`min(${narrow.width}px, 100vw - 52px)`} />
+      <!-- Not scaled where there is room, so that one pixel of the picture is one of the screen. -->
+      <img
+        src={picture.src}
+        srcset={picture.srcset}
+        sizes={`${picture.width}px`}
+        width={picture.width}
+        height={picture.height}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
   </a>
   <figcaption>
     <span class="shot-label">{shot.label}</span>
@@ -99,13 +106,17 @@ const picture = small ? shot.small! : shot.large;
   }
 
   @media (max-width: 768px) {
-    .shot:not(.small) .shot-frame {
-      height: 480px;
+    .shot-frame {
+      height: auto;
+      max-width: calc(var(--most) + 2 * var(--border-weight));
     }
 
-    .shot:not(.small) img {
-      left: calc(var(--x) + var(--dx, 0px));
-      top: calc(var(--y) + var(--dy, 0px));
+    .shot-frame img {
+      position: static;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--shape);
     }
   }
 </style>
