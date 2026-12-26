@@ -7,7 +7,7 @@ interface Props {
 ---
 
 <div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']} data-refused={words['copy_refused.label']}>
-  <pre tabindex="0"><code>{Astro.props.text}</code></pre>
+  <pre tabindex="0"><code>{Astro.props.text.split(/(?<=\n)/).map((line) => <span class="line">{line}</span>)}</code></pre>
 </div>
 
 <script>
@@ -66,6 +66,13 @@ interface Props {
       /* A line that goes on in the next is read whole. What is copied stays as it was written. */
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    /* What goes on in the next line stands further in than any line begins, so it is not taken for one of its own. */
+    .line {
+      display: block;
+      padding-left: 4ch;
+      text-indent: -4ch;
     }
   }
 </style>

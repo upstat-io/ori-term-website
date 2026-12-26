@@ -84,10 +84,10 @@ const systems = ['Linux, Windows', 'macOS'];
     white-space: nowrap;
   }
 
-  /* As much room as a finger needs, and the line stays at the letters. */
+  /* As much room as a finger needs. Not a block of its own: the keys would then stand beside the last line of a name
+     that takes two, and not beside the first. */
   .key-table a {
-    display: inline-block;
-    margin: -4px 8px -4px 0;
+    margin-right: 8px;
     padding: 4px 0;
     text-decoration: underline;
     text-decoration-color: var(--accent-dim);

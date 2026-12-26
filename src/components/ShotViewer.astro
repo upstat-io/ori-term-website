@@ -8,7 +8,8 @@ const words = texts('screenshots');
 <!-- Shows a picture large over the page. Without scripts the links lead to the picture itself. -->
 <dialog id="viewer" aria-labelledby="viewer-label">
   <div class="viewer-bar">
-    <span id="viewer-label" class="viewer-label"></span>
+    {/* Another picture is told of by its name, as the focus stays on the button. */}
+    <span id="viewer-label" class="viewer-label" aria-live="polite" aria-atomic="true"></span>
     <button type="button" data-size data-zoom={words['zoom.label']} data-fit={words['fit.label']}>{words['zoom.label']}</button>
     <button type="button" data-step="-1">{words['previous.label']}</button>
     <button type="button" data-step="1">{words['next.label']}</button>

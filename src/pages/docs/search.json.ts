@@ -39,6 +39,8 @@ const written = guides.flatMap(([page, name]) => {
       last[2] = [last[2], plain(text), ...own].join(' ');
     }
   }
+  // Words that stand in different parts of a page lead to the page. A part that has them all comes before it.
+  out[0].texts.push(out.flatMap((one) => one.texts).join(' '));
   return out;
 });
 
