@@ -2874,28 +2874,28 @@
  "help_plugins": {
   "texts": {
    "page.name": "Plugins | ori-term",
-   "page.description": "Enable, install, update, and write Lua plugins in ori-term, set their permissions, and use the three included plugins.",
+   "page.description": "Turn on, install, update, and write Lua plugins in ori-term. Covers the six permissions, the three included plugins, and reloading on change.",
    "page.heading": "Plugins",
-   "page.lead": "Install Lua plugins, set their permissions, use the three that come with ori-term, or write your own.",
-   "on.heading": "Enabling and permissions",
-   "on.text": "Plugins you add do not run until you turn them on with their permissions, on the settings screen or in the settings file, by their folder name. A plugin asking for permissions you did not allow does not run, so updates gain none on their own. Optional permissions cover parts you can skip; the plugin runs without them. The `clock` plugin below does not come with ori-term; you write it at the end of this page.",
+   "page.lead": "Use the three plugins included with ori-term, install others from git, or write your own in Lua.",
+   "on.heading": "Settings and permissions",
+   "on.text": "Plugins you add do not run until turned on with their permissions on the settings screen or in the settings file. Settings use the plugin's folder name. A plugin that asks for more than you allowed will not run, so updates gain no permissions. Optional permissions can be left out; the plugin runs without those parts. The `clock` plugin below does not come with ori-term; you write it at the end of this page.",
    "rights.point": [
-    "`processes` runs programs. Through them, a plugin can do whatever those programs can.",
-    "`files` reads and lists files.",
-    "`clipboard` uses the clipboard.",
-    "`input` types for you, so it could answer a password prompt.",
-    "`screens` reads what panes show.",
-    "`network` exists in name only. Nothing a plugin can call uses the network so far, so allowing it gives the plugin nothing."
+    "`processes`: Runs programs. Through them, a plugin can do whatever those programs can.",
+    "`files`: Reads and lists files; writes by appending text to any file you can write to, creating missing files and folders. Together with `screens`, it can also overwrite any such file with a screenshot of the window.",
+    "`clipboard`: Reads and changes the clipboard.",
+    "`input`: Types and clicks for you, so a plugin could answer a password prompt.",
+    "`screens`: Reads what panes show and takes screenshots of the window.",
+    "`network`: Exists by name only. Nothing a plugin can call uses the network so far, so allowing it gives the plugin nothing."
    ],
-   "install.heading": "Installing and updating",
-   "install.text": "`plugin.install` requires git and fetches a plugin from GitHub or any address git accepts, at its newest version tag. A plugin stays at that version until you update it: `plugin.updates` lists newer versions, and `plugin.update` installs one. `plugin.remove` deletes a fetched plugin. Files you changed are never overwritten. From a shell, `ori-term do` runs actions and needs External control; see {scripts}.",
+   "install.heading": "Installation and updates",
+   "install.text": "With git installed, `plugin.install` fetches a plugin from GitHub or any git address at its newest version tag. Fetched plugins stay at that version until updated: `plugin.updates` lists newer versions, and `plugin.update` installs one. `plugin.remove` deletes a fetched plugin. Files you changed are never overwritten. Running an action from a shell with `ori-term do` requires External control; see {scripts}.",
    "own.heading": "Included plugins",
-   "own.text": "Three plugins come with ori-term; the `plugins.features` setting lists those that are on. Two are on by default and load on first use. `hints` shows what can follow the first key of a key sequence. `projects` lists open tabs and project folders; `projects.open` lists subfolders of `projects.folders` as projects, along with folders zoxide knows. The third, `segments`, is off until you turn it on. It puts the git branch and the time in the status bar.",
+   "own.text": "Three plugins come with ori-term. Two are on by default and load on first use: `hints` shows which keys can come next in a key sequence, and `projects` lists open tabs and project folders. `projects.open` lists the subfolders of each folder in `projects.folders` as projects, plus any that zoxide knows. The third, `segments`, is off until you turn it on; it puts the git branch and the time in the status bar. `plugins.features` is the setting that lists which of the three are on.",
    "write.heading": "Writing a plugin",
-   "write.text": "A plugin is a folder inside `plugins`, beside the settings file, with a `plugin.toml` manifest and an `init.lua` file. In `plugin.toml`, `rights` lists the permissions the plugin needs. The two files below define `clock`, which runs `date` to tell the time.",
+   "write.text": "A plugin is a folder with `plugin.toml` and `init.lua` inside the `plugins` folder beside the settings file. In the `plugin.toml` manifest, `rights` lists the permissions the plugin needs. Below are the manifest and Lua file for `clock`, which tells the time by running `date`.",
    "sample_clock.label": "Clock",
    "sample_tell.label": "Show current time",
-   "reload.text": "When a plugin's code changes, ori-term reloads it. If the new code is broken, the old version keeps running and the status bar says why. `plugin.log` shows what a plugin wrote. `plugin.stubs` prints type information for an editor. Everything else on writing a plugin is in {writing}."
+   "reload.text": "When a plugin's code changes, ori-term loads it again. If the new code is broken, the old version keeps running and the status bar shows why. `plugin.log` shows what a plugin wrote; `plugin.stubs` prints type information for an editor. For everything on writing a plugin, see {writing}."
   },
   "data": {
    "scripts": "[Scripts and language models](/docs/command-line)",
