@@ -3917,60 +3917,35 @@
  },
  "praetorian": {
   "texts": {
-   "sign.label": "Start joke animation on the whole screen; press Escape to close",
-   "boot.message": [
-    "Boot ROM 2.41, self-test OK",
-    "Memory: 640 KB base, 3072 KB extended",
-    "Port 2: internal modem ready"
-   ],
-   "dial.message": [
-    "Phone line open, dial tone steady",
-    "Dialing 555-0195",
-    "Waiting for answer",
-    "Answer tone 2100 Hz",
-    "Probing carrier frequencies",
-    "Line equalizer trained",
-    "Negotiating bit rate",
-    "Error control agreed",
-    "Carrier locked, compression active"
-   ],
-   "joined.message": "Connected at 28800 bps",
-   "tunnel.message": [
-    "Hop 1: relay north-4, line bridged",
-    "Hop 2: trunk west-11, origin masked",
-    "Hop 3: Praetorian perimeter reached"
-   ],
-   "refused.message": "Praetorian: access denied",
-   "breach.message": [
-    "Inverting parity lattice on gate 3",
-    "Bus 9: phase checksum desynced",
-    "Slipping null vectors past clock latch",
-    "Sentinel matrix unsealed on channel 0"
-   ],
-   "granted.message": "Access granted",
-   "files.message": [
-    "praetorian.key",
-    "dossier.enc",
-    "ledger.dat",
-    "roster.db",
-    "manifest.bin",
-    "vault.idx"
-   ],
-   "copy.message": "Downloading file",
-   "traced.message": "Intrusion detected",
-   "hunted.message": [
-    "Praetorian reverse trace crossing trunk west-11",
-    "Relay north-4 exposed, one hop left to your line"
-   ],
-   "wipe.message": [
-    "Aborting transfer, wiping relay routes",
-    "Audit trail zeroed",
-    "Dropping phone line now"
-   ],
-   "closed.message": "No carrier",
-   "last.message": "Praetorian did not hang up",
-   "ending.message": "Screen closes in {seconds}s",
-   "exit.label": "Close (Esc)"
+   "sign.label": "Pi sign: a joke animation with sound, played full screen; Escape ends it",
+   "swallow.caption": "The page drops straight into the small pi sign.",
+   "call.caption": "An old modem makes a call. Bright bars show its noise.",
+   "street.caption": "That noise was a city all along, its towers rushing past.",
+   "guard.caption": "Praetorian, a giant guard, wakes up and looks at you.",
+   "lock.caption": "Strike the lock in his chest three times, in your own rhythm.",
+   "strike.label": "Strike 3 times (Space)",
+   "strike_touch.label": "Strike 3 times",
+   "again.label": "Strike again (Space)",
+   "again_touch.label": "Strike again",
+   "struck_one.caption": "One of three rings has stopped. Two strikes left.",
+   "struck_two.caption": "Two of three rings have stopped. One strike left.",
+   "told.caption": "This browser cannot draw the animation, so here it is in words.",
+   "call_told.caption": "Inside the sign, an old modem makes a call.",
+   "lock_told.caption": "In his chest, a lock with three rings is struck three times.",
+   "answer_alone.caption": "A dark hall. Someone knocks back in the lock's rhythm.",
+   "legion_alone.caption": "An army of guards turns around, marching to that beat.",
+   "duty_alone.caption": "A tiny guard climbs out of the pi sign and stands watch beside it.",
+   "door.caption": "Three pieces form a pi, and the lock opens.",
+   "answer.caption": "A dark hall. Someone knocks back in your exact rhythm.",
+   "legion.caption": "An army of guards turns around, marching to your beat.",
+   "expel.caption": "Out you go, thrown backward over the city.",
+   "home.caption": "All of that city sat inside the small pi sign.",
+   "duty.caption": "A tiny guard climbs out, stamps your beat, and stands watch by the sign.",
+   "sound.label": "Sound",
+   "skip.label": "Skip to end",
+   "exit.label": "Close (Esc)",
+   "exit_touch.label": "Close",
+   "ending.message": "You found an Easter egg, made for the fun of it."
   },
   "data": {},
   "keys": [],

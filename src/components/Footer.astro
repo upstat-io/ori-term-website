@@ -39,7 +39,8 @@ const links = [
 
 <script>
   // Nobody loads what is behind the sign before they click on it.
-  document.querySelector('.praet-trigger')!.addEventListener('click', async () => (await import('../lib/praetorian')).open());
+  const sign = document.querySelector<HTMLElement>('.praet-trigger')!;
+  sign.addEventListener('click', async () => (await import('../lib/praetorian')).open(sign));
 </script>
 
 <style>
@@ -68,6 +69,7 @@ const links = [
   }
 
   .footer-bottom {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;

@@ -1,0 +1,251 @@
+.praet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  overflow: hidden;
+  touch-action: none;
+  /* The whole screen is what one taps, and a phone would color all of it. */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.praet::backdrop {
+  background: none;
+}
+
+.praet-picture,
+.praet-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.praet[data-act='lock'] {
+  cursor: pointer;
+}
+
+/* Below the bar of the page, which is seen before and after the show. */
+.praet-bar {
+  position: absolute;
+  top: calc(var(--nav-height) + 16px);
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+:is(.praet, .praet-duty) button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: var(--small);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  border: var(--border-weight) solid var(--border-strong);
+  cursor: pointer;
+}
+
+:is(.praet, .praet-duty) button:hover {
+  color: var(--accent);
+  background: var(--bg-surface);
+}
+
+.praet-mute::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+}
+
+.praet-mute[aria-pressed='true']::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* One line below the picture says what happens, for the ear as well as for the eye. */
+.praet-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  max-width: min(60ch, 100% - 48px);
+  padding: 4px 10px;
+  font-size: var(--note);
+  color: var(--text-muted);
+  background: var(--bg);
+  /* The letters of the picture fade out around it, instead of being cut off at an edge. */
+  box-shadow: 0 0 24px 20px var(--bg);
+}
+
+.praet-caption:empty {
+  opacity: 0;
+}
+
+.praet[data-told] {
+  background: var(--bg);
+}
+
+.praet[data-told] .praet-caption {
+  top: calc(var(--nav-height) + 64px);
+  bottom: auto;
+}
+
+.praet-line {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.praet-line:last-child {
+  color: var(--accent);
+}
+
+/* The name comes letter by letter while his head rises over the city. */
+.praet-name {
+  position: absolute;
+  /* Above the caption, also where that needs two lines. */
+  bottom: max(9%, 100px);
+  left: 0;
+  right: 0;
+  max-width: none;
+  font-size: clamp(1.75rem, 4.6vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-indent: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+  visibility: hidden;
+}
+
+.praet[data-act='guard'] .praet-name {
+  visibility: visible;
+  animation: praet-name 5s steps(1) both;
+}
+
+@keyframes praet-name {
+  0% { clip-path: inset(0 100% 0 0); }
+  14% { clip-path: inset(0 90% 0 0); }
+  17% { clip-path: inset(0 80% 0 0); }
+  20% { clip-path: inset(0 70% 0 0); }
+  23% { clip-path: inset(0 60% 0 0); }
+  26% { clip-path: inset(0 50% 0 0); }
+  29% { clip-path: inset(0 40% 0 0); }
+  32% { clip-path: inset(0 30% 0 0); }
+  35% { clip-path: inset(0 20% 0 0); }
+  38% { clip-path: inset(0 10% 0 0); }
+  41%, 98% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+
+.praet .praet-strike {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 48px);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Stands in the foot of the page, over its links and below the bar at its top. */
+.praet-duty {
+  position: absolute;
+  z-index: 1;
+  font-size: 9px;
+}
+
+/* Until the note is there, the way out and the switch for the sound stay where they were. */
+.praet-duty .praet-bar {
+  position: fixed;
+}
+
+/* What the guard does is seen, and only has to be heard. */
+.praet-duty .praet-caption {
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  box-shadow: none;
+}
+
+/* A picture of letters, not something to read. */
+.praet-guard {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 1px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  white-space: pre;
+  overflow: visible;
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.praet-note {
+  position: absolute;
+  bottom: 60px;
+  right: calc(-1 * var(--right) + 16px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: min(52ch, 100vw - 32px);
+  padding: 8px 8px 8px 12px;
+  font-size: var(--small);
+  line-height: 1.6;
+  color: var(--text-bright);
+  background: var(--bg-raised);
+  border: var(--border-weight) solid var(--border-strong);
+}
+
+.praet-note:has(> :empty) {
+  visibility: hidden;
+}
+
+.praet-note button {
+  flex: none;
+}
+
+.praet button[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .praet-bar {
+    top: calc(var(--nav-height) + 8px);
+    right: 8px;
+  }
+
+  .praet-caption {
+    bottom: 12px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+
+  /* Narrow enough to stand near the guard, beside the last of the links. */
+  .praet-note {
+    gap: 10px;
+    max-width: 284px;
+  }
+
+  /* While the sign is on the screen, its place at the foot stays free. */
+  .praet:is([data-act='swallow'], [data-act='shrink'], [data-act='home']) .praet-caption {
+    top: calc(var(--nav-height) + 64px);
+    bottom: auto;
+  }
+}

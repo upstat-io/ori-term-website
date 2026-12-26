@@ -101,6 +101,8 @@ gray on black in a typewriter font is not legible there.
 
 Whatever moves stands in its final state in the page itself, so that nothing is missing without scripts, with less motion, or in a picture of the page.
 
+One thing is outside these rules: the show behind the pi sign in the foot. It is a film, so its camera moves smoothly. It is fetched only on the click, uses the colors and the typeface of the site, and leaves the page as it was.
+
 ### Forbidden
 - Content that comes in when it is scrolled to or loaded.
 - Smooth easing (`ease`, `ease-in-out`, `cubic-bezier`).
