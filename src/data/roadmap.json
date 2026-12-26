@@ -33,7 +33,7 @@
  {
   "version": "0.10.0",
   "until": null,
-  "released": false,
+  "released": true,
   "entries": [
    {
     "text": "Reworked main window covering the tab bar, status bar, and menus.",
@@ -77,6 +77,56 @@
   ]
  },
  {
+  "version": "0.12.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Tab groups with a name and a color: collapsing a group, moving it as a whole, and dragging tabs in and out.",
+    "state": "planned"
+   },
+   {
+    "text": "Per-tab text and background colors kept readable; titles from chosen parts such as program, folder, and user, with another format for remote shells.",
+    "state": "planned"
+   },
+   {
+    "text": "Restoring every tab with its folder, name, group, colors, and title format after closing, a crash, a computer restart, or an update.",
+    "state": "planned"
+   },
+   {
+    "text": "New split or tab in the same folder on the same remote host over ssh, without ori-term installed on that host; per-pane colors, also by rules for each machine.",
+    "state": "planned"
+   },
+   {
+    "text": "Pasting an image into a text-only program, with ori-term saving it as a private file and typing the file path.",
+    "state": "planned"
+   },
+   {
+    "text": "Timestamp and duration of each command at its prompt, plus an optional cursor trail (off by default).",
+    "state": "planned"
+   },
+   {
+    "text": "Multiple actions in order on one shortcut; links from custom patterns, such as ticket numbers, with addresses built from the matched text.",
+    "state": "planned"
+   },
+   {
+    "text": "ori-term plugins included with the app, starting with a list of ssh remote hosts, each off by default until turned on in settings.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": "0.13.0",
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Unwrapped long lines with sideways scrolling in the pane.",
+    "state": "planned"
+   }
+  ]
+ },
+ {
   "version": "1.0.0",
   "until": null,
   "released": false,
@@ -109,7 +159,7 @@
     "state": "planned"
    },
    {
-    "text": "Unwrapped lines and unlimited scrollback stored on disk.",
+    "text": "Unlimited scrollback kept on disk.",
     "state": "planned"
    },
    {

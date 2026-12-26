@@ -1896,7 +1896,7 @@
    "earlier.label": "0.2.0-alpha builds on GitHub"
   },
   "data": {
-   "version": "0.10.0"
+   "version": "0.10.1"
   },
   "keys": [],
   "code": {}
@@ -3357,7 +3357,7 @@
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
   "data": {
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.0/extensions)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.1/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)",
    "writing": "[Writing plugins](/docs/writing-plugins/)"
   },
@@ -3409,8 +3409,8 @@
   "data": {
    "commands": "[Actions](/docs/all-commands/)",
    "events": "[Events](/docs/all-events/)",
-   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.10.0/assets/plugins)",
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.0/extensions)",
+   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.10.1/assets/plugins)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.10.1/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3475,7 +3475,7 @@
    "side.label": "Documentation pages"
   },
   "data": {
-   "version": "0.10.0"
+   "version": "0.10.1"
   },
   "keys": [],
   "code": {}
@@ -3509,7 +3509,7 @@
    "no_keys.label": "No default"
   },
   "data": {
-   "version": "0.10.0",
+   "version": "0.10.1",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3871,6 +3871,15 @@
    "suites.point": "Running the public vttest and esctest terminal test suites and fixing what they find.",
    "bar.point": "Tab bar that can hide in full screen, be compact, and show only the buttons you pick.",
    "remote_files.point": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop; programs can also ask for files you pick in the system dialog.",
+   "tab_groups.point": "Tab groups with a name and a color: collapsing a group, moving it as a whole, and dragging tabs in and out.",
+   "tab_look.point": "Per-tab text and background colors kept readable; titles from chosen parts such as program, folder, and user, with another format for remote shells.",
+   "tab_return.point": "Restoring every tab with its folder, name, group, colors, and title format after closing, a crash, a computer restart, or an update.",
+   "ssh_split.point": "New split or tab in the same folder on the same remote host over ssh, without ori-term installed on that host; per-pane colors, also by rules for each machine.",
+   "paste_picture.point": "Pasting an image into a text-only program, with ori-term saving it as a private file and typing the file path.",
+   "prompt.point": "Timestamp and duration of each command at its prompt, plus an optional cursor trail (off by default).",
+   "keys_links.point": "Multiple actions in order on one shortcut; links from custom patterns, such as ticket numbers, with addresses built from the matched text.",
+   "plugins.point": "ori-term plugins included with the app, starting with a list of ssh remote hosts, each off by default until turned on in settings.",
+   "unwrapped.point": "Unwrapped long lines with sideways scrolling in the pane.",
    "installers.point": "Installers for Linux and Windows, and a disk image for macOS.",
    "icon.point": "Dedicated app icon for ori-term.",
    "updates.point": "Signed self-updates with rollback to the previous version.",
@@ -3878,7 +3887,7 @@
    "files.point": "File transfer over ZMODEM and trzsz.",
    "lines.point": "Serial port and Telnet connections.",
    "replay.point": "Playback of recorded sessions.",
-   "history.point": "Unwrapped lines and unlimited scrollback stored on disk.",
+   "history.point": "Unlimited scrollback kept on disk.",
    "languages.point": "Menus and messages in your language.",
    "old.point": "Emulation of older terminals and consoles, such as Wyse, HP, and the SCO Unix console.",
    "hosts.point": "IBM mainframe terminals (3270 and 5250) and other terminals where the screen is filled in and sent as a whole.",
@@ -3886,7 +3895,7 @@
    "boards.point": "Bulletin boards and videotex."
   },
   "data": {
-   "version": "0.10.0"
+   "version": "0.10.1"
   },
   "keys": [],
   "code": {}
@@ -3900,7 +3909,7 @@
    "pages.label": "Pages"
   },
   "data": {
-   "version": "0.10.0"
+   "version": "0.10.1"
   },
   "keys": [],
   "code": {}
