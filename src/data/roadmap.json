@@ -5,15 +5,15 @@
   "released": true,
   "entries": [
    {
-    "text": "The settings screen has been reworked.",
+    "text": "Reworked settings screen.",
     "state": "done"
    },
    {
-    "text": "Color scheme editor where changes appear as you make them.",
+    "text": "Editor to create a color scheme and see changes right away.",
     "state": "done"
    },
    {
-    "text": "All text in ori-term reworded.",
+    "text": "All text in the app reworded.",
     "state": "done"
    },
    {
@@ -25,7 +25,7 @@
     "state": "done"
    },
    {
-    "text": "ori-term has its own app icon.",
+    "text": "An app icon for ori-term.",
     "state": "done"
    }
   ]
@@ -36,23 +36,19 @@
   "released": false,
   "entries": [
    {
-    "text": "Reworked main window, including the tab bar, status bar, and menus.",
+    "text": "Main window rework covering the tab bar, status bar, and menus.",
     "state": "doing"
    },
    {
-    "text": "Lower memory and CPU use.",
+    "text": "Reduced memory use and processor time.",
     "state": "doing"
    },
    {
-    "text": "Signed updates that can be rolled back.",
+    "text": "Quicker launch and faster reading of output.",
     "state": "doing"
    },
    {
-    "text": "Faster output reading and shorter launch time.",
-    "state": "doing"
-   },
-   {
-    "text": "Remaining sequences from older DEC terminals: 8-bit controls, changes to text rectangles, double-width and double-height lines, and terminal state reports.",
+    "text": "Broader terminal state queries so programs can read and restore cursor, tab stops, and colors. More exact reports on what ori-term supports.",
     "state": "done"
    }
   ]
@@ -63,15 +59,15 @@
   "released": false,
   "entries": [
    {
-    "text": "Running the public vttest and esctest terminal test suites, with fixes for what they find.",
+    "text": "Run the public vttest and esctest terminal test suites and fix what they find.",
     "state": "planned"
    },
    {
-    "text": "The tab bar can hide in full screen, switch to a compact style, and show only chosen buttons.",
+    "text": "Hide the tab bar in full screen, switch to a compact style, and show only the buttons you want.",
     "state": "planned"
    },
    {
-    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop. Programs can also ask for files, which you pick in the system dialog.",
+    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop. System dialog for picking files when a program asks for them.",
     "state": "planned"
    }
   ]
@@ -82,8 +78,12 @@
   "released": false,
   "entries": [
    {
-    "text": "Automated building and testing of the existing Linux, Windows, and macOS installers for every version.",
+    "text": "Linux, Windows, and macOS installers built and tested automatically for every version, instead of by hand.",
     "state": "planned"
+   },
+   {
+    "text": "Signed self-updates with rollback to the previous version.",
+    "state": "doing"
    }
   ]
  },
@@ -97,15 +97,15 @@
     "state": "planned"
    },
    {
-    "text": "Serial port and Telnet connections.",
+    "text": "Connect over serial ports and Telnet.",
     "state": "planned"
    },
    {
-    "text": "Playback of recorded sessions.",
+    "text": "Playback of terminal recordings.",
     "state": "planned"
    },
    {
-    "text": "Unwrapped lines and unlimited scrollback stored on disk.",
+    "text": "Lines that do not wrap, and unlimited scrollback stored on disk.",
     "state": "planned"
    },
    {
@@ -120,7 +120,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Emulation of older terminals and consoles, including Wyse, HP, and the SCO Unix console.",
+    "text": "Emulation of older terminals and consoles, such as Wyse, HP, and the SCO Unix console.",
     "state": "planned"
    }
   ]
@@ -131,7 +131,7 @@
   "released": false,
   "entries": [
    {
-    "text": "IBM mainframe terminals (3270 and 5250) and others whose screen is filled in and sent as a whole.",
+    "text": "IBM 3270 and 5250 mainframe terminals and others whose screen is filled in and sent as a whole.",
     "state": "planned"
    }
   ]
@@ -153,7 +153,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Bulletin boards and videotex.",
+    "text": "Support for bulletin boards and videotex.",
     "state": "planned"
    }
   ]

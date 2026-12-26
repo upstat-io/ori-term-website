@@ -6,16 +6,20 @@ import Rich from '../components/Rich.astro';
 import { machine, parts, provisional } from '../lib/benchmarks';
 import { words as common } from '../lib/common';
 import { texts } from '../lib/texts';
+import { fill } from '../lib/texts-fill';
 import release from '../data/release.json';
 
 const words = texts('benchmarks');
+/** How many terminals there are in all. A table may lack one. */
+const compared = new Set(parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results.map((r) => r.name)))).size;
 ---
 
 <Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
-  <PageHead title={words['page.heading']} lead={words['page.lead']}>
+  <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count: compared })}>
     {release.measured !== release.version && <p><strong>{words['as_of.text']}</strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
     <p><Rich text={words['tie.text']} /></p>
+    <ul class="rules">{words['tie.point'].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>
     <nav class="contents" aria-label={common['contents.label']}>
       <ul>
         {[...parts.map(({ key }) => key), 'machine'].map((key) => <li><a href={`#${key}`}>{words[`${key}.heading`]}</a></li>)}
@@ -60,6 +64,21 @@ const words = texts('benchmarks');
 </Base>
 
 <style>
+  .rules {
+    display: grid;
+    gap: 8px;
+    max-width: 90ch;
+    margin-top: 12px;
+    padding-left: 3ch;
+    font-size: var(--copy);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .rules li::marker {
+    color: var(--accent-dim);
+  }
+
   .contents ul {
     display: flex;
     flex-wrap: wrap;
@@ -106,16 +125,11 @@ const words = texts('benchmarks');
     }
   }
 
-  /* On a phone the heads of all tables of a part are the same, so only the first shows its own; it is still read aloud. */
   @media (max-width: 600px) {
     .many {
       gap: 32px;
     }
 
-    .many > :global(:not(:first-child) thead) {
-      position: absolute;
-      clip-path: inset(50%);
-    }
 
     .many :global(.bars :is(th, td)) {
       padding-block: 4px;

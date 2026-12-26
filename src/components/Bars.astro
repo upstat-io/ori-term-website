@@ -189,8 +189,18 @@ const long = bars(metric);
     }
 
     th[scope='col'] {
-      white-space: normal;
       letter-spacing: 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    th[scope='col'] {
+      white-space: normal;
+    }
+
+    th,
+    td {
+      padding-right: 8px;
     }
   }
 </style>

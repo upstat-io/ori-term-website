@@ -6,7 +6,13 @@ interface Page {
   data: Record<string, string>;
   code: Record<string, string>;
   /** What the keys do that the texts name, with those of a Mac. */
-  on_mac?: { id: string; title: string; keys: string[]; mac: string[] }[];
+  on_mac?: { id: string; title: string; keys: Key[]; mac: Key[] }[];
+}
+
+interface Key {
+  keys: string;
+  /** It counts only while text is selected. */
+  selected: boolean;
 }
 
 /** The texts of a page, with what is known when the site is built filled in. */
@@ -20,7 +26,7 @@ export function texts(name: string): Record<string, string> {
 
 /** The keys that the texts of a page name, as rows of a table that has those of a Mac too. */
 export const keysOf = (name: string) =>
-  ((pages as unknown as Record<string, Page>)[name].on_mac ?? []).map(({ id, title, keys, mac }) => ({ id, title, keys: [keys, mac].map((all) => all.map((one) => ({ keys: one }))) }));
+  ((pages as unknown as Record<string, Page>)[name].on_mac ?? []).map(({ id, title, keys, mac }) => ({ id, title, keys: [keys, mac] }));
 
 /** The samples of settings, code and commands that belong to a page, by name. */
 export function samples(name: string): Record<string, string> {

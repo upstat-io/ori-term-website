@@ -18,6 +18,8 @@
     id: string;
     label: string;
     status?: Status;
+    /** When a version came out. */
+    date?: string;
     done?: number;
     entries: Entry[];
   }
@@ -26,20 +28,16 @@
   const names: Record<Status, string> = { complete: words['done.label'], 'in-progress': words['doing.label'], 'not-started': words['planned.label'] };
   const order: Status[] = ['in-progress', 'not-started', 'complete'];
 
-  // What comes next stands first, then what is out, newest first.
-  const shown = [...tiers.filter((t) => !t.released), ...tiers.filter((t) => t.released).reverse()];
-  const all: Entry[] = shown.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
+  const all: Entry[] = tiers.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
   const of = (status: Status) => all.filter((one) => one.section.status === status);
   const done = (tier: Tier) => tier.sections.filter((s) => s.status === 'complete').length;
   const part = (some: number, whole: number) => Math.round((100 * some) / whole);
 
   const views: Group[][] = [
-    shown.map((tier) => ({ id: tier.id, label: tier.id, done: done(tier), entries: tier.sections.map((section) => ({ section, tier })) })),
+    tiers.map((tier) => ({ id: tier.id, label: tier.id, date: tier.date, done: done(tier), entries: tier.sections.map((section) => ({ section, tier })) })),
     order.filter((status) => of(status).length).map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
   ];
-  const stateOf = (tier: Tier): Status =>
-    done(tier) === tier.sections.length ? 'complete' : tier.sections.some((s) => s.status !== 'not-started') ? 'in-progress' : 'not-started';
-  const tabs = [words['all.label'], words['state.label'], words['order.label']];
+  const tabs = [words['all.label'], words['state.label']];
   // What is released is folded at first, so that the page opens on the work under way.
   const folded = () => new Set<string>([...tiers.filter((t) => t.released).map((t) => t.id), 'complete']);
 
@@ -142,39 +140,28 @@
       </div>
     {:else}
       <div class="main">
-        {#if view === 2}
-          {#each tiers as tier}
-            <button type="button" class="row {stateOf(tier)}" data-row onclick={() => go(tier.id)}>
-              <span class="mark" aria-hidden="true">{MARKS[stateOf(tier)]}</span>
-              <span class="name">{tier.id}</span>
-              <span class="tail">{names[stateOf(tier)]}</span>
-              <span class="count when">{tier.date ? day(tier.date) : `${done(tier)}/${tier.sections.length}`}</span>
+        {#each views[view] as group (group.id)}
+          <h2>
+            <button type="button" class="head {group.status ?? ''}" data-row data-key={group.id} aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
+              <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
+              <span class="name">{group.label} {#if group.date}<time datetime={group.date}>{day(group.date)}</time>{/if}</span>
+              {#if group.done !== undefined}
+                {@render bar(group.done, group.entries.length)}
+                <span class="count">{group.done}/{group.entries.length}</span>
+              {:else}
+                <span class="count">{group.entries.length}</span>
+              {/if}
             </button>
-          {/each}
-        {:else}
-          {#each views[view] as group (group.id)}
-            <h2>
-              <button type="button" class="head {group.status ?? ''}" data-row data-key={group.id} aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
-                <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
-                <span class="name">{group.label}</span>
-                {#if group.done !== undefined}
-                  {@render bar(group.done, group.entries.length)}
-                  <span class="count">{group.done}/{group.entries.length}</span>
-                {:else}
-                  <span class="count">{group.entries.length}</span>
-                {/if}
-              </button>
-            </h2>
-            {#if !closed.has(group.id)}
-              <div class="rows">
-                {#each group.entries as one}
-                  <!-- The numbers count within a version, so by status they would say nothing. -->
-                  {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
-                {/each}
-              </div>
-            {/if}
-          {/each}
-        {/if}
+          </h2>
+          {#if !closed.has(group.id)}
+            <div class="rows">
+              {#each group.entries as one}
+                <!-- The numbers count within a version, so by status they would say nothing. -->
+                {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
+              {/each}
+            </div>
+          {/if}
+        {/each}
       </div>
 
       <div class="side">
@@ -257,6 +244,12 @@
     border-bottom: 1px solid var(--border);
   }
 
+  time {
+    margin-left: 2ch;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
   .fold {
     width: 1ch;
     color: var(--accent);
@@ -334,9 +327,6 @@
   .in-progress .bar i { background: var(--text-bright); }
   .not-started .bar i { background: var(--text-muted); }
 
-  .when {
-    min-width: 13ch;
-  }
 
   .detail {
     flex: 1;
@@ -415,8 +405,8 @@
       padding-left: calc(1ch + 8px);
     }
 
-    .row .when {
-      flex: 1;
+    .head .bar {
+      flex-basis: 48px;
     }
 
     .detail {

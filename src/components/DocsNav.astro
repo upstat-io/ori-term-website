@@ -46,7 +46,19 @@ const { sections, currentPath, toc, name } = Astro.props;
     const inside = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
     if (inside < 0 || inside > nav.clientHeight - 60) nav.scrollTop += inside - nav.clientHeight / 3;
   }
-  show(nav.querySelector<HTMLElement>('[aria-current]')!);
+  // At first the heading of a group is at the top: of the first from which the page and its parts are all in
+  // sight, or of its own if they are too many.
+  const current = nav.querySelector<HTMLElement>('[aria-current]')!;
+  const place = (one: Element) => one.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
+  const entry = current.parentElement!;
+  const end = place(entry) + entry.offsetHeight;
+  const own = current.closest<HTMLElement>('.nav-section')!;
+  const begin = place([...nav.querySelectorAll('.nav-section')].find((one) => end - place(one) < nav.clientHeight - 60) ?? own);
+  if (begin > 4 && nav.scrollHeight > nav.clientHeight) {
+    nav.style.setProperty('--rest', `${Math.max(0, begin + nav.clientHeight - nav.scrollHeight)}px`);
+    nav.scrollTop = begin;
+  }
+  show(current);
 
   let marked: HTMLElement | undefined;
   function mark() {
@@ -64,8 +76,12 @@ const { sections, currentPath, toc, name } = Astro.props;
 
   links.forEach((link) => link.addEventListener('click', () => (fold.open = false)));
 
-  // Many systems hide the bar beside a list until it moves, so its foot fades while there is more of it.
-  const more = () => nav.classList.toggle('more', nav.scrollTop + nav.clientHeight < nav.scrollHeight - 4);
+  // Many systems hide the bar beside a list until it moves, so each end fades while there is more of it. At the
+  // top it does not where a group begins, whose heading would fade.
+  const more = () => {
+    nav.classList.toggle('more', nav.scrollTop + nav.clientHeight < nav.scrollHeight - 4);
+    nav.classList.toggle('before', nav.scrollTop > 4 && ![...nav.querySelectorAll('.nav-section')].some((one) => Math.abs(place(one) - nav.scrollTop) < 4));
+  };
   nav.addEventListener('scroll', more, { passive: true });
   new ResizeObserver(more).observe(nav);
   more();
@@ -86,16 +102,27 @@ const { sections, currentPath, toc, name } = Astro.props;
     scrollbar-color: var(--border-strong) transparent;
   }
 
+  .docs-nav {
+    --head: 0px;
+    --foot: 0px;
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--head), #000 calc(100% - var(--foot)), transparent);
+  }
+
+  .docs-nav.before {
+    --head: 72px;
+  }
+
   .docs-nav.more {
-    mask-image: linear-gradient(to top, transparent 4px, #000 72px);
+    --foot: 72px;
   }
 
   .nav-section {
     margin-bottom: 28px;
   }
 
+  /* As much room as the last group needs for the first one shown to stand at the top. */
   .nav-section:last-child {
-    margin-bottom: 0;
+    margin-bottom: var(--rest, 0px);
   }
 
   .nav-section-label {

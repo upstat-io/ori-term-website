@@ -12,6 +12,7 @@ const words = texts('reference');
 const systems = ['Linux, Windows', 'macOS'];
 ---
 
+<div class="keys">
 <table class="key-table">
   <thead>
     <tr>
@@ -29,15 +30,20 @@ const systems = ['Linux, Windows', 'macOS'];
         {row.keys.map((keys, n) => (
           <td>
             {keys.length > 0 && <span class="system" aria-hidden="true" data-is>{systems[n]}</span>}
-            {keys.map((one) => <span class="key"><kbd>{one.keys.split(/(?<=\+)(?=.)/).map((part) => <>{part}<wbr /></>)}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
+            {keys.map((one) => <span class="key"><kbd>{one.keys}</kbd>{one.selected && ` ${words['selected.label']}`}</span>)}
           </td>
         ))}
       </tr>
     ))}
   </tbody>
 </table>
+</div>
 
 <style>
+  .keys {
+    container-type: inline-size;
+  }
+
   .key-table {
     table-layout: fixed;
     width: 100%;
@@ -48,10 +54,9 @@ const systems = ['Linux, Windows', 'macOS'];
     margin: 2px 12px 2px 0;
   }
 
-  /* Keys that are longer than their column go on in a second line. */
+  /* In two pieces it would look like two keys. */
   .key kbd {
-    white-space: normal;
-    box-decoration-break: clone;
+    white-space: nowrap;
   }
 
   .key-table a {
@@ -68,7 +73,7 @@ const systems = ['Linux, Windows', 'macOS'];
     display: none;
   }
 
-  @media (max-width: 640px) {
+  @container (max-width: 700px) {
     /* Three columns are too narrow there, so the keys stand under what they do, each kind with its name. */
     thead {
       position: absolute;
@@ -76,8 +81,8 @@ const systems = ['Linux, Windows', 'macOS'];
     }
 
     tr {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px 12px;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
@@ -88,8 +93,21 @@ const systems = ['Linux, Windows', 'macOS'];
       border: none;
     }
 
+    /* Both kinds stand side by side where their keys are short enough. */
+    td {
+      flex: 1 1 calc(50% - 6px);
+      min-width: max-content;
+      max-width: 100%;
+    }
+
     td:first-child {
-      grid-column: 1 / -1;
+      flex-basis: 100%;
+      min-width: 0;
+    }
+
+    .key {
+      display: block;
+      width: fit-content;
     }
 
     .system {

@@ -265,9 +265,8 @@ li p a {
   color: var(--text-bright);
   background: var(--bg-surface);
   border: 1px solid var(--border);
+  /* A long path that goes on in the next line stays one box, open where it is broken. */
   overflow-wrap: anywhere;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .prose a code {
