@@ -7,6 +7,7 @@ import Rich from '../../components/Rich.astro';
 import Shot from '../../components/Shot.astro';
 import ShotViewer from '../../components/ShotViewer.astro';
 import { groups } from '../../lib/features';
+import { filmsOf } from '../../lib/films';
 import { pictures } from '../../lib/pictures';
 import { keysOf, texts } from '../../lib/texts';
 
@@ -15,15 +16,12 @@ export const getStaticPaths = () => groups.flatMap((g) => g.pages.map(({ page, p
 /** Pictures that belong to one part of a page, by the name of the part. */
 const WITHIN: Record<string, string> = { many: 'many', picture: 'backdrop' };
 
-/** The film at the top of a page. It stands in the place of the picture, which would show the same once more. */
-const FILMS: Record<string, string> = { daemon: 'killed', multiplexer: 'day', 'multi-window': 'tear', search: 'search', configuration: 'settings', images: 'images', themes: 'themes', 'floating-panes': 'floating', hints: 'labels' };
-
-/** Films that belong to one part, by the name of the page and the part. */
-const PLAYED_WITHIN: Record<string, string> = { 'multiplexer/tmux': 'tmux', 'tabs/copy': 'duplicate' };
-
 const { page, picture, words } = Astro.props;
 const find = (name?: string) => pictures.find((one) => one.name === name);
-const shot = FILMS[page] ? undefined : find(picture);
+const films = filmsOf(page);
+const top = films.find(({ part }) => !part)?.name;
+const played = (key: string) => films.find(({ part }) => part === key)?.name;
+const shot = top ? undefined : find(picture);
 const open = texts('screenshots')['open.label'];
 const keys = keysOf(`feature_${page.replaceAll('-', '_')}`);
 const parts = Object.keys(words)
@@ -33,7 +31,7 @@ const parts = Object.keys(words)
 
 <Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
   {keys.length > 0 && <KeysNote />}
-  {FILMS[page] && <Film name={FILMS[page]} eager />}
+  {top && <Film name={top} eager />}
   {shot && <Shot shot={shot} open={open} eager bare />}
   {parts.map((key) => (
     <section class="part" aria-labelledby={key}>
@@ -42,7 +40,7 @@ const parts = Object.keys(words)
         {words[`${key}.text`] && <p><Rich text={words[`${key}.text`]} /></p>}
         {words[`${key}.point`] && <ul>{words[`${key}.point`].split('\n').map((one) => <li><Rich text={one} /></li>)}</ul>}
       </div>
-      {PLAYED_WITHIN[`${page}/${key}`] && <Film name={PLAYED_WITHIN[`${page}/${key}`]} />}
+      {played(key) && <Film name={played(key)!} />}
       {find(WITHIN[key]) &&<Shot shot={find(WITHIN[key])!} open={open} bare />}
     </section>
   ))}

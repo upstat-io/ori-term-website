@@ -4,12 +4,13 @@ import PageHead from '../../components/PageHead.astro';
 import RowList from '../../components/RowList.astro';
 import { base } from '../../lib/base';
 import { groups } from '../../lib/features';
+import { filmsOf } from '../../lib/films';
 import { texts } from '../../lib/texts';
 
 const words = texts('features');
 const lists = groups.map((group) => ({
   label: group.label,
-  rows: group.pages.map(({ page, words: one }) => ({ title: one['page.heading'], desc: one['page.lead'], href: `${base}/features/${page}/` })),
+  rows: group.pages.map(({ page, words: one }) => ({ title: one['page.heading'], desc: one['page.lead'], href: `${base}/features/${page}/`, mark: filmsOf(page).length ? texts('films')['mark.label'] : undefined })),
 }));
 ---
 

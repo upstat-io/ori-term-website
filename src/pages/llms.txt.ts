@@ -7,6 +7,7 @@ const site = 'https://oriterm.com';
 const places = [
   ['features', '/features/'],
   ['help', '/docs/'],
+  ['films', '/videos/'],
   ['screenshots', '/screenshots/'],
   ['benchmarks', '/benchmarks/'],
   ['roadmap', '/roadmap/'],

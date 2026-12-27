@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import TerminalHero from '../components/TerminalHero.svelte';
 import GlitchText from '../components/GlitchText.svelte';
-import Film from '../components/Film.astro';
+import Stage from '../components/Stage.astro';
 import FeatureGrid from '../components/FeatureGrid.astro';
 import InstallBlock from '../components/InstallBlock.astro';
 import KeysNote from '../components/KeysNote.astro';
@@ -14,6 +14,7 @@ import ShotViewer from '../components/ShotViewer.astro';
 import Bars from '../components/Bars.astro';
 import Rich from '../components/Rich.astro';
 import { front, provisional } from '../lib/benchmarks';
+import { names as films } from '../lib/films';
 import { pictures } from '../lib/pictures';
 import { base } from '../lib/base';
 import { words as common } from '../lib/common';
@@ -46,23 +47,24 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
 ---
 
 <Base title={words['page.name']} description={words['page.description']}>
-  <section class="hero">
-    <div class="container">
+  <section class="container hero">
+    <div class="hero-name">
       <GlitchText client:load text="Oriterm" tag="h1" speed={30} />
       <p class="hero-top">{words['top.label']}</p>
-      <p class="hero-lead"><Rich text={words['top.lead']} /></p>
-      <div class="hero-buttons">
-        <a class="hero-button main" href={`${base}/install/`}>{common['install.label']}</a>
-        <a class="hero-button" href="https://github.com/upstat-io/ori-term">GitHub</a>
-      </div>
     </div>
-    <TerminalHero
-      client:load
-      version={release.version}
-      noise={words['noise.message'].split('\n')}
-      words={{ dead: words['dead.message'], again: words['again.message'] }}
-    />
-    <a class="onward" href={`${base}/screenshots/`}>{words['pictures.label']} <Arrow /></a>
+    <p class="hero-lead"><Rich text={words['top.lead']} /></p>
+    <div class="hero-buttons">
+      <a class="hero-button main" href={`${base}/install/`}>{common['install.label']}</a>
+      <a class="hero-button" href="https://github.com/upstat-io/ori-term">GitHub</a>
+    </div>
+  </section>
+
+  <section class="container shown" aria-labelledby="films-label">
+    <div class="shown-head">
+      <h2 id="films-label" class="section-label"><span aria-hidden="true">// </span>{texts('films')['front.label']}</h2>
+      <a href={`${base}/videos/`} class="onward">{texts('films')['all.label']} <Arrow /></a>
+    </div>
+    <Stage names={films.slice(0, 6)} />
   </section>
 
   <section class="facts" aria-label={words['what.label']}>
@@ -75,13 +77,6 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="part" aria-labelledby="film-label">
-    <div class="container">
-      <h2 id="film-label" class="section-label"><span aria-hidden="true">// </span>{texts('films')['killed.label']}</h2>
-      <Film name="killed" />
     </div>
   </section>
 
@@ -141,57 +136,68 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     </div>
   </section>
 
+  <div class="drawn">
+    <TerminalHero
+      client:visible
+      version={release.version}
+      noise={words['noise.message'].split('\n')}
+      words={{ dead: words['dead.message'], again: words['again.message'] }}
+    />
+  </div>
   <InstallBlock />
   <Projects />
   <ShotViewer />
 </Base>
 
 <style>
+  /* The name and the way to get it on the left, what it is on the right, so that the app itself is seen at once below. */
   .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 72px 0 40px;
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto minmax(0, 52ch);
+    grid-template-areas: 'name lead' 'buttons lead';
+    justify-content: space-between;
+    gap: 28px 48px;
+    padding-block: 56px 48px;
+  }
+
+  .hero-name {
+    grid-area: name;
   }
 
   .hero :global(h1) {
-    font-size: clamp(2.75rem, 11vw, 6.5rem);
+    font-size: clamp(2.75rem, 7.4vw, 6.5rem);
     letter-spacing: 0.06em;
+    /* The letters begin on the line on which everything below does. */
+    margin-left: -0.012em;
     line-height: 1;
-  }
-
-  .hero p {
-    margin-inline: auto;
   }
 
   .hero .hero-top {
     max-width: none;
-    margin-top: 20px;
-    font-size: clamp(0.75rem, 2.4vw, 1rem);
+    margin-top: 16px;
+    font-size: clamp(0.75rem, 1.4vw, 1rem);
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--accent);
   }
 
   .hero .hero-lead {
-    max-width: 58ch;
-    margin-top: 16px;
+    grid-area: lead;
+    align-self: center;
     font-size: 1.0625rem;
     line-height: 1.7;
-    text-wrap: balance;
   }
 
   .hero-buttons {
+    grid-area: buttons;
     display: flex;
-    justify-content: center;
     gap: 12px;
-    margin: 28px 0 40px;
   }
 
   .hero-button {
     min-width: 148px;
     padding: 12px 28px;
+    text-align: center;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -215,8 +221,27 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     border-color: var(--text-bright);
   }
 
-  .hero > .onward {
-    margin-top: 16px;
+  .shown {
+    padding-bottom: 72px;
+  }
+
+  .shown-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 24px;
+    margin-bottom: 8px;
+  }
+
+  .shown-head h2 {
+    margin: 0;
+  }
+
+  .drawn {
+    display: flex;
+    justify-content: center;
+    padding-top: 64px;
   }
 
   .facts {
@@ -317,9 +342,32 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     }
   }
 
+  @media (max-width: 1000px) {
+    .hero {
+      grid-template-columns: minmax(0, 65ch);
+      grid-template-areas: 'name' 'lead' 'buttons';
+      justify-content: start;
+      gap: 20px;
+      padding-block: 40px;
+    }
+
+    .hero :global(h1) {
+      font-size: clamp(2.75rem, 13.6vw, 6.5rem);
+    }
+  }
+
   @media (max-width: 768px) {
     .hero {
-      padding-top: 48px;
+      padding-block: 28px 32px;
+    }
+
+    .hero .hero-lead {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .shown {
+      padding-bottom: 48px;
     }
 
     .part {
@@ -353,10 +401,6 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
   }
 
   @media (max-width: 480px) {
-    .hero-buttons {
-      align-self: stretch;
-    }
-
     .hero-button {
       flex: 1;
       min-width: 0;

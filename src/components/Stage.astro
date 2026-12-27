@@ -1,0 +1,272 @@
+---
+import Film from './Film.astro';
+import { base } from '../lib/base';
+import { clock } from '../lib/clock';
+import { film } from '../lib/films';
+import { texts } from '../lib/texts';
+
+interface Props {
+  names: string[];
+  /** The films to choose from as a wall of their still pictures below, in place of a bar of tabs above. */
+  wall?: boolean;
+}
+
+const { names, wall = false } = Astro.props;
+const words = texts('films');
+const all = names.map((name) => ({ name, ...film(name) }));
+---
+
+{/* One film is seen, the others are a click away. Their pictures are not loaded before that. Without scripts each choice is a
+    link to the page with all of them, where they stand one below the other. */}
+<div class:list={['stage', { wall }]}>
+  <ul class="choice">
+    {all.map((one, i) => {
+      const first = i === 0 ? 'true' : undefined;
+      return (
+        <li>
+          {['a', 'button'].map((Tag) => (
+            <Tag class="pick" data-pick={one.name} aria-current={first} {...(Tag === 'a' ? { href: `${wall ? '' : `${base}/videos/`}#${one.name}` } : { type: 'button', hidden: true })}>
+              {wall && Tag === 'a' && <img class="pick-still" src={`${one.small.files}.webp`} width={one.small.width} height={one.small.height} alt="" loading="lazy" decoding="async" />}
+              <span class="pick-label">{one.label}</span>
+              <span class="pick-time"><i aria-hidden="true"></i>{clock(one.seconds)}</span>
+            </Tag>
+          ))}
+        </li>
+      );
+    })}
+  </ul>
+  <div class="panels">
+    {all.map((one, i) => (
+      <div class="panel" data-film={one.name} id={wall ? one.name : undefined} hidden={i > 0}>
+        <Film name={one.name} eager={i === 0} />
+        <p class="panel-more">{words['more.label']}: <a href={one.more.href}>{one.more.title}</a></p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  function ready(stage: HTMLElement) {
+    const panels = [...stage.querySelectorAll<HTMLElement>('.panel')];
+    const buttons = [...stage.querySelectorAll<HTMLButtonElement>('button.pick')];
+    const wall = stage.classList.contains('wall');
+
+    function show(name: string) {
+      const panel = panels.find((one) => one.dataset.film === name);
+      if (!panel) return;
+      for (const one of panels) {
+        if (one !== panel) one.querySelector('video')?.pause();
+        one.hidden = one !== panel;
+      }
+      for (const one of buttons) one.ariaCurrent = one.dataset.pick === name ? 'true' : null;
+      // What was hidden had no place on the page, and its picture has to find the pixels of the screen now.
+      dispatchEvent(new Event('resize'));
+      return panel;
+    }
+
+    for (const button of buttons) {
+      const link = button.previousElementSibling as HTMLElement;
+      // The picture is there once, and goes over to the button.
+      button.prepend(...link.querySelectorAll('img'));
+      [link.hidden, button.hidden] = [true, false];
+      button.addEventListener('click', () => {
+        const panel = show(button.dataset.pick!)!;
+        // From the wall it is far, and a page that still moves would take the film out of sight, where it stops.
+        panel.querySelector('.film-frame')!.scrollIntoView(wall ? { block: 'start', behavior: 'instant' } : { block: 'nearest' });
+        const play = panel.querySelector<HTMLButtonElement>('button.film-button')!;
+        if (play.hidden) return;
+        play.click();
+        if (!wall) return;
+        history.replaceState(null, '', `#${button.dataset.pick}`);
+        // The film stands far above the wall, and whoever uses the keyboard goes on there.
+        play.focus({ preventScroll: true });
+      });
+    }
+
+    if (!wall) return;
+    const follow = () => show(location.hash.slice(1))?.scrollIntoView();
+    addEventListener('hashchange', follow);
+    follow();
+  }
+
+  document.querySelectorAll<HTMLElement>('.stage').forEach(ready);
+</script>
+
+<style>
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .choice {
+    display: grid;
+    list-style: none;
+  }
+
+  .pick {
+    display: flex;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .pick[hidden],
+  .panel[hidden] {
+    display: none;
+  }
+
+  .pick-label {
+    text-wrap: balance;
+  }
+
+  .pick-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pick-time i {
+    width: 9px;
+    height: 10px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .pick:hover .pick-label {
+    color: var(--accent);
+  }
+
+  .pick[aria-current] .pick-label {
+    color: var(--text-bright);
+  }
+
+  .panel,
+  .panel :global(.film-frame) {
+    scroll-margin: calc(var(--nav-height) + 24px) 0 24px;
+  }
+
+  .panel-more {
+    margin-top: 12px;
+    font-size: var(--copy);
+    color: var(--text-muted);
+  }
+
+  /* A bar of tabs as the app has it: each a film, and the one that is shown is open to the picture below. */
+  .stage:not(.wall) .choice {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: var(--border-weight) solid var(--border-strong);
+    border-bottom: 0;
+    background: var(--border-strong);
+    gap: var(--border-weight);
+  }
+
+  .stage:not(.wall) .choice li {
+    display: flex;
+    background: var(--bg-surface);
+  }
+
+  .stage:not(.wall) .pick:not([hidden]) {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 12px 14px 10px;
+    font-size: var(--note);
+    line-height: 1.4;
+    border-top: var(--border-weight) solid transparent;
+  }
+
+  .stage:not(.wall) .pick[aria-current] {
+    background: var(--bg);
+    border-top-color: var(--accent);
+  }
+
+  .pick:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .stage:not(.wall) .panel :global(figcaption) {
+    /* As high with a short text as with the longest, so that nothing below moves. */
+    min-height: calc(4 * 1.7em + 16px);
+  }
+
+  /* Below the film, in two columns as wide as the pictures, which are never scaled. */
+  .wall .choice {
+    order: 1;
+    grid-template-columns: repeat(2, 564px);
+    justify-content: space-between;
+    gap: 40px 24px;
+    margin-top: 64px;
+  }
+
+  .wall .pick:not([hidden]) {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 16px;
+  }
+
+  .pick-still {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  .wall .pick:hover .pick-still,
+  .wall .pick[aria-current] .pick-still {
+    border-color: var(--accent);
+  }
+
+  .wall .pick-label {
+    font-size: var(--copy);
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+
+  @media (max-width: 1199px) {
+    .wall .choice {
+      grid-template-columns: repeat(2, minmax(0, 564px));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .stage:not(.wall) .choice {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage:not(.wall) .pick:not([hidden]) {
+      padding: 10px 12px 8px;
+      font-size: var(--small);
+    }
+
+    .stage:not(.wall) .panel :global(figcaption) {
+      min-height: 0;
+    }
+
+    .wall .choice {
+      grid-template-columns: minmax(0, 564px);
+      gap: 32px;
+      margin-top: 48px;
+    }
+  }
+
+  @media (scripting: none) {
+    .wall .panel[hidden] {
+      display: block;
+    }
+
+    .wall .panel + .panel {
+      margin-top: 64px;
+    }
+
+    .wall .pick[aria-current] .pick-still {
+      border-color: var(--border-strong);
+    }
+  }
+</style>

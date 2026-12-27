@@ -48,10 +48,11 @@ const { label, caption, alt, seconds, wide, small } = film(name);
 
     function show() {
       const [now, all] = [video!.currentTime, video!.duration || Number(place.max)];
-      place.max = String(all);
-      place.value = String(now);
-      // The handle stands on whole steps only, and the line has to end at it.
-      place.style.setProperty('--at', `${(100 * place.valueAsNumber) / all}%`);
+      // The handle stands on whole steps only. A film ends between two of them, so the last step is its end.
+      const last = Math.ceil(all / Number(place.step)) * Number(place.step);
+      place.max = String(last);
+      place.value = String(now >= all ? last : now);
+      place.style.setProperty('--at', `${(100 * place.valueAsNumber) / last}%`);
       place.setAttribute('aria-valuetext', `${clock(now)} / ${clock(all)}`);
       time.textContent = `${clock(now)} / ${clock(all)}`;
     }
@@ -125,7 +126,8 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     button.addEventListener('click', turn);
     stage.addEventListener('click', () => film.classList.contains('ready') && turn());
     place.addEventListener('input', () => {
-      const to = Number(place.value);
+      // How long the film is to the fraction is known only once it is loaded. Beyond its end it goes to its end.
+      const to = place.value === place.max ? Number.MAX_SAFE_INTEGER : Number(place.value);
       (video ?? load()).currentTime = to;
     });
     new ResizeObserver(settle).observe(document.body);

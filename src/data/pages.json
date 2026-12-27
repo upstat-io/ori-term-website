@@ -43,9 +43,7 @@
    "page.name": "Oriterm: terminal emulator for Linux, Windows, and macOS",
    "page.description": "GPU terminal emulator in Rust for Linux, Windows, and macOS. Tabs, splits, and floating panes included. Programs keep running if a window crashes.",
    "top.label": "GPU terminal emulator",
-   "top.lead": "Oriterm is a terminal emulator in Rust for Linux, Windows, and macOS. If a window crashes or is killed, programs keep running and are back in their panes on the next launch. Output from before the crash returns only when a setting is on.",
-   "pictures.label": "See screenshots of Oriterm",
-   "films.label": "Watch videos of Oriterm",
+   "top.lead": "A terminal emulator written in Rust for Linux, Windows, and macOS. If a window crashes or is killed, programs keep running and are back in their panes when you reopen Oriterm.",
    "noise.message": [
     "KERNEL PANIC",
     "SEGMENTATION FAULT",
@@ -1265,7 +1263,7 @@
     "`nothing`: Oriterm writes nothing down about the windows."
    ],
    "crash.heading": "Crash recovery",
-   "crash.text": "If Oriterm crashes or is killed, programs keep running and return to their places on the next start. Output from before the crash comes back only when `app.restore` is set to `text`. See {daemon} for how recovery works.",
+   "crash.text": "If Oriterm crashes or is killed, programs keep running, and they are back in their places on the next start. Output from before the crash returns when `app.restore` is `text`; otherwise, it is gone on Linux and macOS, while Windows still brings back the last screen. See {daemon} for how recovery works.",
    "workspaces.heading": "Workspaces",
    "workspaces.text": "A workspace is one window or all windows saved under a name as a JSON file beside the settings file. In the command palette, the actions are {save} and {open}. Commands in a workspace wait at the prompt until you press Enter, unless the file says they run on their own."
   },
@@ -3551,7 +3549,7 @@
    "ask_running.text": "Asks only if a program is running in what you close. A shell waiting at its prompt closes at once.",
    "ask_always.text": "Asks every time before closing a pane, tab, or window, or before quitting.",
    "ask_never.text": "Does not ask before closing or quitting. Any programs running in what is closed are stopped.",
-   "app_restore.text": "What Oriterm restores when started again without a command or folder. Applies after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting, but their earlier output is restored only with `text`.",
+   "app_restore.text": "What Oriterm restores when started again without a command or folder, after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting. Their earlier output returns only with `text`; on Windows, the last screen comes back even without `text`.",
    "app_on_close.text": "What happens to running programs when a whole window is closed or Oriterm quits. Closing a single tab or pane never leaves its programs running without a window.",
    "on_close_end.text": "Stops running programs. If another window is open, Oriterm waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When Oriterm quits, they are stopped at once.",
    "links_click.text": "Whether a link opens with a plain click or only with a key held: Ctrl on Linux and Windows, or Command on macOS. Right-clicking a link with that key held copies its address. In programs that use the mouse, links to files need Shift as well.",
@@ -3624,7 +3622,7 @@
    "place.label": "Playback position",
    "failed.label": "Cannot play video",
    "killed.label": "Programs outlive the window",
-   "killed.caption": "The shell at the lower right runs `kill -9` on Oriterm itself. When Oriterm starts again, the running programs and the unsaved line in vim are still there. The times printed before the kill are gone; they come back only with `app.restore` set to `text`.",
+   "killed.caption": "The shell at the lower right runs `kill -9` with Oriterm's own process number. When Oriterm starts again, the unsaved line in vim and the running programs are still there. The times printed before the kill are gone. Setting `app.restore` to `text` brings earlier output back.",
    "killed.alt": "An Oriterm window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on Oriterm. The window vanishes, leaving a drawn landscape desktop background for a second. When Oriterm starts again, the panes return. Earlier times are gone, while those since the kill are there, printing without a gap. That line is still in vim and is saved.",
    "day.label": "Panes in one tab",
    "day.caption": "A test fails in one pane, a fix is saved in another, and tests pass while a third keeps printing. The pointer drags the divider to resize the panes. One pane expands to fill the tab, then returns.",

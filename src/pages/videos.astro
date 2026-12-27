@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Stage from '../components/Stage.astro';
+import { names } from '../lib/films';
+import { texts } from '../lib/texts';
+
+const words = texts('films');
+---
+
+<Base title={words['page.name']} description={words['page.description']}>
+  <PageHead title={words['page.heading']} lead={words['page.lead']} />
+  <div class="container all">
+    <Stage names={names} wall />
+  </div>
+</Base>
+
+<style>
+  .all {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+
+  @media (max-width: 768px) {
+    .all {
+      padding-top: 32px;
+      padding-bottom: 64px;
+    }
+  }
+</style>
