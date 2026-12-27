@@ -16,10 +16,13 @@ const GROUPS: Record<string, string[]> = {
   looks: ['themes', 'maker', 'dark', 'light', 'window', 'backdrop', 'fonts', 'settings'],
   output: ['images', 'demo'],
 };
-const groups = Object.entries(GROUPS).map(([key, names]) => ({
-  key,
-  shots: names.flatMap((name) => pictures.filter((one) => one.name === name)),
-}));
+const groups = Object.entries(GROUPS).map(([key, names]) => {
+  const shots = names.flatMap((name) => pictures.filter((one) => one.name === name));
+  // Two stand side by side. Where one would be left over, the first has the whole width.
+  const odd = shots.filter((one) => one.small).length % 2 === 1;
+  const wide = odd ? shots.find((one) => one.small) : undefined;
+  return { key, shots: shots.map((shot) => ({ shot, small: Boolean(shot.small) && shot !== wide })) };
+});
 const left = pictures.filter((one) => !Object.values(GROUPS).flat().includes(one.name));
 if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((one) => one.name).join(', ')}`);
 ---
@@ -29,22 +32,20 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
     <Contents parts={groups.map(({ key }) => ({ id: key, text: words[`${key}.heading`] }))} />
   </PageHead>
 
-    {groups.map(({ key, shots }, n) => (
-      <section class="gallery" aria-labelledby={key}>
-        <div class="container">
-          <h2 id={key} class="section-label"><span aria-hidden="true">// </span>{words[`${key}.heading`]}</h2>
-          {shots.filter((shot) => shot.name !== 'light').map((shot, i) =>
-            shot.name === 'dark' ? (
-              <div class="pair">
-                {[shot, shots.find((one) => one.name === 'light')!].map((one) => <Shot shot={one} open={words['open.label']} small />)}
-              </div>
-            ) : (
-              <Shot shot={shot} open={words['open.label']} eager={n + i < 1} />
-            )
-          )}
+  {groups.map(({ key, shots }, n) => (
+    <section class="gallery" aria-labelledby={key}>
+      <div class="container">
+        <h2 id={key} class="section-label"><span aria-hidden="true">// </span>{words[`${key}.heading`]}</h2>
+        <div class="wall">
+          {shots.map(({ shot, small }, i) => (
+            <div class:list={{ wide: !small }}>
+              <Shot shot={shot} open={words['open.label']} small={small} eager={n + i < 1} />
+            </div>
+          ))}
         </div>
-      </section>
-    ))}
+      </div>
+    </section>
+  ))}
 
   <ShotViewer />
 </Base>
@@ -60,28 +61,37 @@ if (left.length > 0) throw new Error(`no subject for the pictures ${left.map((on
   }
 
   .gallery h2 {
-    margin-bottom: 0;
+    margin-bottom: 32px;
   }
 
-  .gallery .container {
+  .wall {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 24px;
   }
 
-  .gallery h2 + :global(*) {
-    margin-top: -24px;
+  .wide {
+    grid-column: 1 / -1;
   }
 
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
-    gap: 24px;
+  /* With less room than two of them take, they are scaled and not cut, as a click shows them large. */
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .wall :global(.shot.small .shot-frame) {
+      height: auto;
+    }
+
+    .wall :global(.shot.small .shot-frame img) {
+      position: static;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
   }
 
   @media (max-width: 768px) {
-    .pair {
-      gap: 56px;
+    .wall {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
     }
   }
 </style>

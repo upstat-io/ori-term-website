@@ -6,11 +6,18 @@ import KeysNote from '../../components/KeysNote.astro';
 import KeyTables from '../../components/KeyTables.astro';
 import Rich from '../../components/Rich.astro';
 import { guides } from '../../lib/docs-nav';
+import { base } from '../../lib/base';
+import { clock } from '../../lib/clock';
+import { featuresOf } from '../../lib/features';
+import { film, filmsOf } from '../../lib/films';
 import { keysOf, samples, texts } from '../../lib/texts';
 
-export const getStaticPaths = () => guides.map(([page, name]) => ({ params: { page }, props: { name } }));
+export const getStaticPaths = () => guides.map(([page, name]) => ({ params: { page }, props: { page, name } }));
 
-const { name } = Astro.props;
+const { page, name } = Astro.props;
+/** The videos of what this page tells how to do. */
+const shown = featuresOf(page).flatMap(filmsOf);
+const mark = texts('films')['mark.label'];
 const words = texts(`help_${name}`);
 const code = samples(`help_${name}`);
 /** Lists whose entries are done one after the other. */
@@ -36,6 +43,11 @@ const toc = [
 
 <Docs title={words['page.heading']} description={words['page.description']} toc={toc}>
   <p class="docs-lead"><Rich text={words['page.lead']} /></p>
+  {shown.length > 0 && (
+    <ul class="shown">
+      {shown.map((one) => <li><i aria-hidden="true"></i>{mark} {clock(film(one.name).seconds)} <a href={`${base}/videos/#${one.name}`}>{film(one.name).label}</a></li>)}
+    </ul>
+  )}
   {keys.length > 0 && <KeysNote />}
   {parts.map(({ key, part, kind, code: own }) => (
     <Fragment>
@@ -50,3 +62,30 @@ const toc = [
   {keys.length > 0 && <h2 id="mac-keys">{onMac}</h2>}
   {keys.length > 0 && <KeyTable rows={keys} />}
 </Docs>
+
+<style>
+  ul.shown {
+    margin: -16px 0 32px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--note);
+    color: var(--text-muted);
+  }
+
+  .shown li {
+    margin-bottom: 4px;
+  }
+
+  .shown a {
+    margin-left: 1ch;
+  }
+
+  .shown i {
+    display: inline-block;
+    width: 9px;
+    height: 10px;
+    margin-right: 1ch;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+</style>

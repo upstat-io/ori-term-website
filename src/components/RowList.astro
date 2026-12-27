@@ -12,9 +12,11 @@ interface Row {
 
 interface Props {
   groups: { label: string; rows: Row[] }[];
+  /** Three side by side where there is room, for a long list whose names are looked through. */
+  dense?: boolean;
 }
 
-const { groups } = Astro.props;
+const { groups, dense = false } = Astro.props;
 ---
 
 {/* A list of pages in groups. Those with a picture come first, two in a row, the others as lines below. Each is one link. */}
@@ -51,7 +53,7 @@ const { groups } = Astro.props;
           </ul>
         )}
         {rows.length > 0 && (
-          <ul class="rows">
+          <ul class:list={['rows', { dense }]}>
             {rows.map((row) => (
               <li>
                 <a href={row.href} class="row">
@@ -210,6 +212,30 @@ const { groups } = Astro.props;
   :is(.row, .card):hover .row-title,
   .row:hover :global(svg) {
     color: var(--accent);
+  }
+
+  @media (min-width: 769px) {
+    .dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+      column-gap: 40px;
+      margin-top: 16px;
+    }
+
+    .dense li {
+      border-top: 1px solid var(--border);
+    }
+
+    .dense .row {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      height: 100%;
+      padding-bottom: 20px;
+    }
+
+    .dense .row :global(svg) {
+      display: none;
+    }
   }
 
   @media (max-width: 768px) {

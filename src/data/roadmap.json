@@ -6,19 +6,19 @@
   "entries": [
    {
     "text": "Tab groups with a name and a color, each collapsible and movable as a whole.",
-    "state": "planned"
+    "state": "doing"
    },
    {
     "text": "Individual text and background colors for each tab, kept readable.",
-    "state": "planned"
+    "state": "doing"
    },
    {
     "text": "Tab titles built from chosen parts such as program, folder, and user, with a separate form for shells on a remote host.",
-    "state": "planned"
+    "state": "doing"
    },
    {
-    "text": "Restoring windows will also bring back each tab's group, text and background colors, and title format.",
-    "state": "planned"
+    "text": "Window restore also bringing back each tab's group, text and background colors, and title format.",
+    "state": "doing"
    },
    {
     "text": "Compact form for the tab bar and a choice of which buttons to show.",
@@ -77,7 +77,7 @@
     "state": "planned"
    },
    {
-    "text": "Confirmation before showing a tmux session coming from outside the foreground program of a pane, such as over ssh.",
+    "text": "Confirmation before opening a tmux session as tabs unless started directly in the pane, such as when requested by a remote host over ssh or by program output.",
     "state": "planned"
    },
    {
@@ -93,7 +93,7 @@
     "state": "planned"
    },
    {
-    "text": "Shells of a Windows machine shown on another computer over the Windows OpenSSH server.",
+    "text": "Tabs and panes on this computer with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
     "state": "planned"
    },
    {
@@ -128,7 +128,7 @@
     "state": "planned"
    },
    {
-    "text": "A window saving nothing of its contents, plus one action to delete everything saved.",
+    "text": "Private windows writing nothing to disk, plus an action to delete everything saved by Oriterm from other windows.",
     "state": "planned"
    },
    {
@@ -196,7 +196,7 @@
   "released": false,
   "entries": [
    {
-    "text": "IBM 3270 and 5250 mainframe terminals and other terminals sending a filled screen as a whole.",
+    "text": "Connecting to IBM mainframes and midrange computers as a 3270 or 5250 terminal, and to similar systems, filling in a form on screen and sending it with one key.",
     "state": "planned"
    }
   ]

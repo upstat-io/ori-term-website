@@ -84,8 +84,20 @@ const inset = lines.map((line) => line.match(/^ */)![0].length);
     /* What goes on in the next line stands further in than its own line begins, so one sees what it belongs to. */
     .line {
       display: block;
+      position: relative;
       padding-left: calc(var(--inset, 0ch) + var(--step));
       text-indent: calc(-1 * (var(--inset, 0ch) + var(--step)));
+    }
+
+    /* One bar for each line as it was written, however many it takes here. So a long command is not read as several. */
+    .line:not(:empty)::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: -10px;
+      width: 2px;
+      background: var(--border-strong);
     }
 
     .piece {

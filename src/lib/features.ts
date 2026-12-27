@@ -56,6 +56,9 @@ export function guideOf(page: string) {
   return found;
 }
 
+/** The features that a page of the docs tells how to use. */
+export const featuresOf = (guide: string) => Object.keys(GUIDES).filter((page) => GUIDES[page] === guide);
+
 const list = texts('features');
 
 export const groups = Object.entries(GROUPS).map(([key, pages]) => ({
