@@ -16,15 +16,18 @@ const front = texts('features')['home.label'];
 
 <!-- The head of every page but the front page, so that all begin on the same lines. -->
 <header class="page-head">
-  <div class="container">
-    {above && (
-      <p class="breadcrumb trail">
-        <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={above.href}>{above.label}</a>
-      </p>
-    )}
-    <h1>{title}</h1>
-    {lead && <p class="page-lead"><Rich text={lead} /></p>}
-    <slot />
+  <div class:list={['container', { beside: Astro.slots.has('beside') }]}>
+    <div>
+      {above && (
+        <p class="breadcrumb trail">
+          <a href={`${base}/`}>{front}</a> <span aria-hidden="true">/</span> <a href={above.href}>{above.label}</a>
+        </p>
+      )}
+      <h1>{title}</h1>
+      {lead && <p class="page-lead"><Rich text={lead} /></p>}
+      <slot />
+    </div>
+    <slot name="beside" />
   </div>
 </header>
 
@@ -58,6 +61,18 @@ const front = texts('features')['home.label'];
     font-size: var(--note);
   }
 
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (max-width: 1000px) {
+    .beside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 
   @media (max-width: 768px) {
     .page-head {

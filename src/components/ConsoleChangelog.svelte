@@ -85,7 +85,7 @@
         {#each releases as release, i}
           <h2 id={release.version}>
             <button type="button" class="release-row" aria-expanded={expanded.has(release.version)} onclick={() => toggle(release.version)}>
-              <span class="r-arrow" aria-hidden="true">{expanded.has(release.version) ? 'v' : '>'}</span>
+              <span class="r-arrow" class:open={expanded.has(release.version)} aria-hidden="true"></span>
               <span class="r-tag">{release.version}</span>
               <span class="r-date">{day(release.date)}</span>
             </button>
@@ -176,7 +176,16 @@
   }
 
   .release-row:hover .r-tag { color: var(--accent); }
-  .r-arrow { min-width: 1ch; font-weight: 700; color: var(--accent); }
+  /* Drawn, as the letter v before a number reads as the word version. */
+  .r-arrow {
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+  .r-arrow.open { transform: translateY(-2px) rotate(45deg); }
   .r-tag { font-weight: 700; color: var(--text-bright); }
   .r-date { margin-left: auto; font-size: var(--note); color: var(--text-muted); }
 

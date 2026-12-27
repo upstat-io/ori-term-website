@@ -639,8 +639,8 @@
  "feature_mouse_selection": {
   "texts": {
    "page.heading": "Mouse and clipboard",
-   "page.lead": "Copy and paste, mouse input in programs, file drops, and touch pad scrolling on Linux, Windows, and macOS.",
-   "page.description": "Use the mouse and clipboard in Oriterm: select text, copy and paste, pass mouse input to programs, drop files, and scroll with a touch pad.",
+   "page.lead": "Copy and paste, mouse input in programs, clicks at a prompt, dropped files, and touchpad scrolling.",
+   "page.description": "Select words, lines, and blocks in Oriterm. Copy and paste, use the mouse in programs, click at a prompt, drop files, and scroll by pixels with a touchpad.",
    "select.heading": "Selection",
    "select.point": [
     "Drag across a pane to select text.",
@@ -658,11 +658,11 @@
    ],
    "programs.heading": "Mouse in programs",
    "programs.text": "When a program uses the mouse, it receives clicks, drags, and scroll wheel input. Hold Shift to select text with the mouse anyway.",
-   "more.heading": "Prompts, files, and scrolling",
+   "more.heading": "Prompts, files, and touchpads",
    "more.point": [
-    "Clicking at a prompt moves the cursor there.",
-    "Drop files onto a pane to insert their paths.",
-    "Panes scroll by pixels with a touch pad."
+    "Click at a prompt to move the cursor there.",
+    "Dropping files on a pane inserts their paths.",
+    "With a touchpad, panes scroll by pixels."
    ]
   },
   "data": {
@@ -817,7 +817,16 @@
    "page.lead": "Several shells per tab: layouts, floating panes, input broadcast, reopening closed panes, and tmux sessions.",
    "page.description": "Split and drag panes in Oriterm on Linux, Windows, and macOS, with layouts, floating panes, input broadcast, reopening closed panes, and tmux sessions.",
    "splits.heading": "Splits",
-   "splits.text": "Split a pane right, down, left, or up, to any depth. {split_right} splits right, and {split_down} splits down. No shortcut is set by default for splitting left or up; both actions are in the command palette. Splitting in the same direction again keeps panes equal in size until one is resized by hand. Move to a pane with {go} and resize it with {resize}. In both shortcuts, Arrow is one of the four arrow keys, chosen by direction. {even} sizes all panes evenly. {zoom} expands one pane to fill the tab, and a second press restores the other panes. Close a pane with {close}. For working with tabs, see {tabs}.",
+   "splits.text": "Split a pane right, down, left, or up, as deep as needed. Splitting in the same direction again keeps panes equal until a size is set by hand. The actions to split left and up have no shortcut by default; both are in the command palette. See {tabs} for working with tabs.",
+   "splits.point": [
+    "{split_right} splits the current pane to the right.",
+    "{split_down} splits the current pane down.",
+    "{go} moves to the pane in that direction; Arrow is one of the four arrow keys.",
+    "{resize} resizes the current pane in that direction.",
+    "{even} makes all panes equal in size.",
+    "{zoom} expands the current pane to fill the tab; a second press restores all panes.",
+    "{close} closes the current pane."
+   ],
    "drag.heading": "Dragging and layouts",
    "drag.text": "Dividers can be dragged to resize panes. Drag a pane by the dots above its text to move it beside another pane, onto a tab bar, or out as a window. The command palette lists {layout} to step through layouts such as columns, rows, a grid, or one large pane; each layout has its own action.",
    "float.heading": "Floating panes",
@@ -1182,7 +1191,7 @@
    "lua.heading": "Lua plugins",
    "lua.text": "Plugins are written in Lua and add actions, lists, panels, and parts of the status bar. Oriterm exposes {events} events, such as a tab opening or a command ending, and {commands} actions. `plugin.install` fetches plugins from GitHub or any address git accepts, and they reload when their code changes; see {plugins} for details.",
    "rights.heading": "Plugin permissions",
-   "rights.text": "A plugin you add runs only after you turn it on along with its permissions. Oriterm comes with three plugins and does not ask for approval. Two are on from the start, and their code loads only on first use: `hints` has no permissions; `projects`, a list of open tabs and project folders, may run programs and use files. The third is off until you turn it on; the `plugins.features` setting controls which of the three are on or off.",
+   "rights.text": "A plugin you add runs only after you turn it on and allow its permissions. Three plugins are part of Oriterm, so you are not asked to allow their permissions. On by default, loaded only on first use: `hints` shows what can follow the first key of a key sequence and has no permissions; `projects`, a list of open tabs and project folders, may run programs and use files. `segments`, off by default, puts the git branch and time in the status bar and may run programs; `plugins.features` sets which of the three are on.",
    "shell.heading": "Command line",
    "shell.text": "By default, no outside program or language model can read a pane, change anything, or type; Oriterm does not even listen. You allow external control by hand on the settings screen, under Permissions, External control, and it ends when you quit. Then `ori-term do` runs an action by name from a shell, and while something outside uses Oriterm, each status bar says a script or AI reads or controls the window. There are three levels:",
    "shell.point": [
@@ -1217,13 +1226,23 @@
    "ways.heading": "Regular expressions and case",
    "ways.text": "You can search for plain text or regular expressions. By default, case is ignored unless you type a capital letter. That rule can be switched for one search in the search bar, or for all searches in settings.",
    "move.heading": "Match order and copying",
-   "move.text": "Search starts at the newest match and moves backward, because output grows downward and what you want is usually near the end. From the keyboard, you can step to older matches and back to newer ones. When the search ends, the current match is selected and can be copied right away."
+   "move.text": "Search starts at the newest match because output grows downward and what you look for is usually near the end. Press {older} for an older match and {newer} for a newer one. When the search ends, the current match is selected so you can copy it right away. {prompt_up} moves to the prompt above, and {fold} collapses the command's output to one line or opens it again. See {shell} for more on both."
   },
   "data": {
-   "find": "Ctrl+Shift+F"
+   "find": "Ctrl+Shift+F",
+   "older": "Enter",
+   "newer": "Shift+Enter",
+   "prompt_up": "Ctrl+Shift+K",
+   "fold": "Ctrl+Shift+X",
+   "shell": "[Shell integration](/features/shell-integration/)"
   },
   "keys": [
-   "find"
+   "find",
+   "fold",
+   "newer",
+   "older",
+   "prompt_up",
+   "shell"
   ],
   "code": {},
   "on_mac": [
@@ -1242,10 +1261,88 @@
       "selected": false
      }
     ]
+   },
+   {
+    "id": "find.older",
+    "title": "Find previous match (up)",
+    "keys": [
+     {
+      "keys": "Enter",
+      "selected": false,
+      "within": true
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Enter",
+      "selected": false,
+      "within": true
+     },
+     {
+      "keys": "Command+G",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "find.newer",
+    "title": "Find next match (down)",
+    "keys": [
+     {
+      "keys": "Shift+Enter",
+      "selected": false,
+      "within": true
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Shift+Enter",
+      "selected": false,
+      "within": true
+     },
+     {
+      "keys": "Command+Shift+G",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.go",
+    "title": "Scroll to previous command",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+K",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Up",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.fold",
+    "title": "Collapse or open last command output",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+X",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+X",
+      "selected": false
+     }
+    ]
    }
   ],
   "mac": {
-   "Ctrl+Shift+F": "Command+F"
+   "Ctrl+Shift+F": "Command+F",
+   "Ctrl+Shift+K": "Command+Up",
+   "Ctrl+Shift+X": "Command+X"
   }
  },
  "feature_sessions": {
@@ -1287,17 +1384,118 @@
    "setup.heading": "Shells without setup",
    "setup.text": "Shell integration works in bash, zsh, fish, PowerShell, and cmd, including bash in WSL. It needs no setup, changes none of your files, and can be turned off. On macOS, it works in zsh and a newer bash you install, but not in the old bash that comes with the system.",
    "prompts.heading": "Prompt navigation",
-   "prompts.text": "Jump to the previous or next prompt, however much output sits in between, instead of scrolling to find where a command began. A click on the line being typed moves the cursor there, so you do not have to step across it character by character.",
+   "prompts.text": "Jump to the previous prompt with {prompt_up} or the next with {prompt_down}. Either shortcut skips any amount of output, so you do not have to scroll to find where a command began. You can click on the line you are typing to move the cursor there instead of stepping with arrow keys.",
    "output.heading": "Command output",
-   "output.text": "Select or copy a command's full output at once without dragging across screens of scrollback. You can also collapse it to one line, keeping long output out of the way until you open it again.",
+   "output.text": "Press {output_copy} to copy the full output of one command or {output_select} to select it, without dragging across screens of text. With {fold}, you can collapse a command's output to one line or open it again. Once collapsed, long output stays out of the way until you need to read it.",
    "folder.heading": "Folders in new panes",
    "folder.text": "New tabs, splits, and windows start in the current pane's folder, with no need to change into it again.",
    "ended.heading": "Notifications for long commands",
    "ended.text": "When a command takes longer than 10 seconds and ends while you are looking elsewhere, Oriterm marks its tab, and the desktop shows a notification. That tab is marked in red if the command failed. You can change the 10-second minimum."
   },
-  "data": {},
-  "keys": [],
-  "code": {}
+  "data": {
+   "prompt_up": "Ctrl+Shift+K",
+   "prompt_down": "Ctrl+Shift+J",
+   "output_copy": "Ctrl+Shift+G",
+   "output_select": "Ctrl+Shift+S",
+   "fold": "Ctrl+Shift+X"
+  },
+  "keys": [
+   "fold",
+   "output_copy",
+   "output_select",
+   "prompt_down",
+   "prompt_up"
+  ],
+  "code": {},
+  "on_mac": [
+   {
+    "id": "prompt.go",
+    "title": "Scroll to previous command",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+K",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Up",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.go",
+    "title": "Scroll to next command",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+J",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Down",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.copy",
+    "title": "Copy last command output",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+G",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Shift+C",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.select",
+    "title": "Select command output",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+S",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+S",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "prompt.fold",
+    "title": "Collapse or open last command output",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+X",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+X",
+      "selected": false
+     }
+    ]
+   }
+  ],
+  "mac": {
+   "Ctrl+Shift+K": "Command+Up",
+   "Ctrl+Shift+J": "Command+Down",
+   "Ctrl+Shift+G": "Command+Shift+C",
+   "Ctrl+Shift+S": "Command+S",
+   "Ctrl+Shift+X": "Command+X"
+  }
  },
  "feature_tabs": {
   "texts": {
@@ -1644,14 +1842,14 @@
  "feature_window": {
   "texts": {
    "page.heading": "Window",
-   "page.lead": "Opacity, blur, background pictures, per-screen and fractional scaling, window sizing, and full screen.",
-   "page.description": "Oriterm windows on Linux, Windows, and macOS: tab bar as title bar, opacity, blur, background pictures, fractional scaling, sizing, and full screen.",
+   "page.lead": "Scaled to each screen and sized in columns and rows, with opacity, blur, a background image, and full screen.",
+   "page.description": "Oriterm's tab bar is the title bar, and window buttons match the desktop. Opacity, blur, a background image, per-screen scaling, sizing, and full screen.",
    "frame.heading": "Title bar and buttons",
    "frame.text": "The tab bar is the title bar. Window buttons match the desktop: the same ones, on the same side, with the look of Windows, KDE, or GNOME. On Linux and Windows, Oriterm can use the desktop's title bar instead, or no title bar; on macOS, the system always draws the window and its buttons.",
    "through.heading": "Opacity and blur",
    "through.text": "Reducing opacity shows the desktop through pane backgrounds, while text stays solid. Background blur works on KDE, macOS, Windows 11, and some other desktops on Wayland. For screen sharing, the {solid} action in the command palette makes the window solid.",
-   "picture.heading": "Background picture",
-   "picture.text": "A picture can serve as the background behind the text. Supported formats are PNG, JPEG, and BMP; for a GIF, only the first picture is shown.",
+   "picture.heading": "Background image",
+   "picture.text": "A PNG, JPEG, or BMP file can be placed behind the text as a background image. With a GIF, Oriterm shows only the first frame.",
    "scale.heading": "Screen scaling",
    "scale.text": "Oriterm draws text and the rest of the window for each screen's scale, including high and fractional scales.",
    "size.heading": "Size and full screen",

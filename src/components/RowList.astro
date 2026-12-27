@@ -2,33 +2,78 @@
 import Arrow from './Arrow.astro';
 import Rich from './Rich.astro';
 
+interface Row {
+  title: string;
+  desc: string;
+  href: string;
+  mark?: string;
+  picture?: { src: string; srcset?: string; width: number; height: number };
+}
+
 interface Props {
-  groups: { label: string; rows: { title: string; desc: string; href: string; mark?: string }[] }[];
+  groups: { label: string; rows: Row[] }[];
 }
 
 const { groups } = Astro.props;
 ---
 
-<!-- A list of pages in groups, each row one link. -->
-{groups.map((group) => (
-  <section class="group">
-    <div class="container">
-      <h2 class="section-label"><span aria-hidden="true">// </span>{group.label}</h2>
-      <ul>
-        {group.rows.map((row) => (
-          <li>
-            <a href={row.href} class="row">
-              <span class="row-title">{row.title}</span>
-              <span class="row-desc"><Rich text={row.desc} links={false} /></span>
-              {row.mark && <span class="row-mark"><i aria-hidden="true"></i>{row.mark}</span>}
-              <Arrow />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-))}
+{/* A list of pages in groups. Those with a picture come first, two in a row, the others as lines below. Each is one link. */}
+{groups.map((group) => {
+  const cards = group.rows.filter((row) => row.picture);
+  const rows = group.rows.filter((row) => !row.picture);
+  return (
+    <section class="group">
+      <div class="container">
+        <h2 class="section-label"><span aria-hidden="true">// </span>{group.label}</h2>
+        {cards.length > 0 && (
+          <ul class="cards">
+            {cards.map((row) => (
+              <li>
+                <a href={row.href} class="card">
+                  <span class="card-frame">
+                    <img
+                      src={row.picture!.src}
+                      srcset={row.picture!.srcset}
+                      sizes={row.picture!.srcset && `(max-width: 768px) min(${row.picture!.width}px, 100vw - 52px), ${row.picture!.width}px`}
+                      width={row.picture!.width}
+                      height={row.picture!.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="row-title">{row.title}</span>
+                  {row.mark && <span class="row-mark"><i aria-hidden="true"></i>{row.mark}</span>}
+                  <span class="row-desc"><Rich text={row.desc} links={false} /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {rows.length > 0 && (
+          <ul class="rows">
+            {rows.map((row) => (
+              <li>
+                <a href={row.href} class="row">
+                  <span class="row-title">{row.title}</span>
+                  <span class="row-desc"><Rich text={row.desc} links={false} /></span>
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+})}
+
+<script>
+  import { align } from '../lib/align';
+
+  const pictures = document.querySelectorAll<HTMLImageElement>('.card-frame img');
+  if (pictures.length) new ResizeObserver(() => align(pictures)).observe(document.body);
+</script>
 
 <style>
   .group {
@@ -36,7 +81,7 @@ const { groups } = Astro.props;
     border-bottom: var(--border-weight) solid var(--border);
   }
 
-  .group:last-child {
+  .group:last-of-type {
     border-bottom: none;
   }
 
@@ -48,13 +93,65 @@ const { groups } = Astro.props;
     list-style: none;
   }
 
-  li + li {
+  .cards {
+    display: grid;
+    /* As wide as the pictures with their frame, which are never scaled where there is room. */
+    grid-template-columns: repeat(2, minmax(0, 564px));
+    justify-content: space-between;
+    gap: 40px 24px;
+    margin: 24px 0 40px;
+  }
+
+  .cards:last-child {
+    margin-bottom: 24px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: baseline;
+    color: inherit;
+    border-bottom: none;
+  }
+
+  .card-frame {
+    position: relative;
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+    border: var(--border-weight) solid var(--border-strong);
+    overflow: hidden;
+  }
+
+  .card-frame img {
+    position: relative;
+    left: var(--dx, 0px);
+    top: var(--dy, 0px);
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .card .row-desc {
+    grid-column: 1 / -1;
+  }
+
+  .card:hover .card-frame,
+  .card:focus-visible .card-frame {
+    border-color: var(--accent);
+  }
+
+  .rows li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .cards + .rows {
     border-top: 1px solid var(--border);
   }
 
   .row {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr) 8ch 14px;
+    grid-template-columns: 280px minmax(0, 1fr) 14px;
     gap: 4px 24px;
     align-items: baseline;
     margin: 0 -16px;
@@ -89,10 +186,10 @@ const { groups } = Astro.props;
 
   .row-mark {
     display: flex;
-    align-self: center;
     align-items: center;
     gap: 8px;
     font-size: var(--small);
+    font-variant-numeric: tabular-nums;
     color: var(--text);
   }
 
@@ -104,30 +201,29 @@ const { groups } = Astro.props;
   }
 
   .row :global(svg) {
-    grid-column: -2;
     width: 14px;
     height: 14px;
     align-self: center;
     color: var(--text-muted);
   }
 
-  .row:hover .row-title,
+  :is(.row, .card):hover .row-title,
   .row:hover :global(svg) {
     color: var(--accent);
   }
 
   @media (max-width: 768px) {
+    .cards {
+      grid-template-columns: minmax(0, 564px);
+      gap: 32px;
+    }
+
     .row {
       grid-template-columns: minmax(0, 1fr) 14px;
     }
 
-    .row-desc {
+    .row .row-desc {
       grid-row: 2;
-      grid-column: 1;
-    }
-
-    .row-mark {
-      grid-row: 3;
       grid-column: 1;
     }
 

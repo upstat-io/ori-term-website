@@ -27,12 +27,14 @@ const keys = keysOf(`feature_${page.replaceAll('-', '_')}`);
 const parts = Object.keys(words)
   .filter((key) => key.endsWith('.heading') && key !== 'page.heading')
   .map((key) => key.replace('.heading', ''));
+const macKeys = texts('reference')['on_mac.heading'];
+const contents = [...parts.map((key) => ({ id: key, label: words[`${key}.heading`] })), ...(keys.length ? [{ id: 'mac-keys', label: macKeys }] : [])];
 ---
 
-<Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
-  {keys.length > 0 && <KeysNote />}
+<Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']} parts={contents}>
   {top && <Film name={top} eager />}
   {shot && <Shot shot={shot} open={open} eager bare />}
+  {keys.length > 0 && <KeysNote />}
   {parts.map((key) => (
     <section class="part" aria-labelledby={key}>
       <h2 id={key}>{words[`${key}.heading`]}</h2>
@@ -46,7 +48,7 @@ const parts = Object.keys(words)
   ))}
   {keys.length > 0 && (
     <section class="part" aria-labelledby="mac-keys">
-      <h2 id="mac-keys">{texts('reference')['on_mac.heading']}</h2>
+      <h2 id="mac-keys">{macKeys}</h2>
       <div><KeyTable rows={keys} /></div>
     </section>
   )}

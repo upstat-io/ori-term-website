@@ -48,15 +48,6 @@
   ],
   "groups": [
    {
-    "label": "Upgrading",
-    "points": [
-     "Quit Oriterm and start it again after updating so the new limits for scripts, AI assistants, and plugins take effect; already open windows stay on the older version.",
-     "For scripts and AI assistants, `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes` now require Full instead of Read only. Read only still gives window text, pictures, and other single settings; choose Full on the settings screen under Permissions, External control (not in the settings file; resets on quit).",
-     "Rearrange now covers only moving, resizing, and switching tabs and panes; `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel` require Full. Choose Full on the settings screen under Permissions, External control after each start, and pass `--allow everything` to `ori-term mcp` for AI assistants.",
-     "In scripts, `tab.show` now requires a `tab` argument and `pane.show` requires `pane`, failing and naming what is missing when omitted. `tab.duplicate` is new."
-    ]
-   },
-   {
     "label": "Additions and improvements",
     "points": [
      "Set `app.new_start` to `tab` to open a tab in the last window when started again (`--new-window` opens a window). Programs in your account can then run commands in tabs.",
@@ -71,6 +62,15 @@
      "File transfer approval covers only the named files, or the whole transfer when names are unknown, and Oriterm asks again for later files. Long names keep both ends.",
      "CPU use is lower when lists or bars update, when searching settings, with multi-character emoji, with thousands of small images, and with `colors.contrast` set.",
      "`window.picture_fit` now uses `center` instead of `centre`; settings files and scripts with `centre` still work."
+    ]
+   },
+   {
+    "label": "Upgrading",
+    "points": [
+     "Quit Oriterm and start it again after updating so the new limits for scripts, AI assistants, and plugins take effect; already open windows stay on the older version.",
+     "For scripts and AI assistants, `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes` now require Full instead of Read only. Read only still gives window text, pictures, and other single settings; choose Full on the settings screen under Permissions, External control (not in the settings file; resets on quit).",
+     "Rearrange now covers only moving, resizing, and switching tabs and panes; `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel` require Full. Choose Full on the settings screen under Permissions, External control after each start, and pass `--allow everything` to `ori-term mcp` for AI assistants.",
+     "In scripts, `tab.show` now requires a `tab` argument and `pane.show` requires `pane`, failing and naming what is missing when omitted. `tab.duplicate` is new."
     ]
    },
    {

@@ -21,7 +21,7 @@
     id: string;
     label: string;
     status?: Status;
-    /** Which entries are finished or under way, in percent. Nothing where work has not begun, as an empty bar says nothing. */
+    /** Which entries are finished or under way, in percent. Nothing where none is finished. */
     begun?: { done: number; doing: number };
     entries: Entry[];
   }
@@ -36,8 +36,8 @@
   const part = (tier: Tier, status: Status) => (100 * tier.sections.filter((s) => s.status === status).length) / tier.sections.length;
   function begun(tier: Tier) {
     const [done, doing] = [part(tier, 'complete'), part(tier, 'in-progress')];
-    // How much of a goal is done cannot be counted.
-    return !tier.goals && done + doing > 0 ? { done, doing } : undefined;
+    // How much of a goal is done cannot be counted, and a bar with nothing done looks as if half of it were.
+    return !tier.goals && done > 0 ? { done, doing } : undefined;
   }
 
   const found = order.filter((status) => of(status).length);
@@ -104,7 +104,7 @@
         {#each views[view] as group (group.id)}
           <h2>
             <button type="button" class="head {group.status ?? ''}" data-row aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
-              <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
+              <span class="fold" class:open={!closed.has(group.id)} aria-hidden="true"></span>
               <span class="name">{group.label}</span>
               {#if group.begun}
                 <span class="bar" aria-hidden="true"><i style="width: {group.begun.done}%"></i><i class="doing" style="width: {group.begun.doing}%"></i></span>
@@ -247,9 +247,19 @@
     background: var(--bg-surface);
   }
 
+  /* Drawn, as the letter v before a number reads as the word version. */
   .fold {
-    width: 1ch;
-    color: var(--accent);
+    flex-shrink: 0;
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+
+  .fold.open {
+    transform: translateY(-2px) rotate(45deg);
   }
 
   .rows {
