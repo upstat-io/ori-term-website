@@ -55,24 +55,8 @@
   "released": false,
   "entries": [
    {
-    "text": "Target: faster output reading, key response, and launch than every terminal ori-term is compared with.",
-    "state": "doing"
-   },
-   {
     "text": "Code separated into parts with fewer dependencies, each measured before and after for less CPU time, memory, and disk space.",
     "state": "doing"
-   },
-   {
-    "text": "Running the public vttest and esctest terminal test suites and fixing what they find.",
-    "state": "planned"
-   },
-   {
-    "text": "Tab bar: a compact form, plus choosing which buttons appear.",
-    "state": "planned"
-   },
-   {
-    "text": "Drag files from a program on a remote host to this computer, with file transfer progress and a way to stop; programs can also ask for files you pick in the system dialog.",
-    "state": "planned"
    }
   ]
  },
@@ -82,7 +66,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Tab groups with a name and a color: collapsing a group, moving it as a whole, and dragging tabs in and out.",
+    "text": "Tab groups with a name and color, also in the vertical side tab bar; collapsible and movable as a whole, with tabs dragged in and out.",
     "state": "planned"
    },
    {
@@ -91,6 +75,10 @@
    },
    {
     "text": "Adding tab groups, text and background colors, and title format to existing tab restoration, plus keeping a name or color set right before a crash.",
+    "state": "planned"
+   },
+   {
+    "text": "Compact form for the tab bar, plus choosing which buttons to show in it.",
     "state": "planned"
    },
    {
@@ -112,6 +100,42 @@
    {
     "text": "More plugins included with ori-term alongside the existing three, starting with a list of remote hosts for ssh.",
     "state": "planned"
+   },
+   {
+    "text": "Dragging files from a program on another computer to the local machine, with progress and a way to stop; files requested by a program and picked in the system dialog.",
+    "state": "planned"
+   },
+   {
+    "text": "Showing look-alike link letters and invisible or text-reversing pasted characters; stopping input broadcast on hidden input (passwords); asking before showing a tmux session from elsewhere.",
+    "state": "planned"
+   },
+   {
+    "text": "Pane signs for root, another machine, or a container; optional colored line around the focused pane; action to fix a hidden cursor or captured mouse after a program crash, keeping the text.",
+    "state": "planned"
+   },
+   {
+    "text": "ori-term as the default terminal on Windows 11 for console programs started by Win+R or a shortcut; offered on first install and toggled in settings.",
+    "state": "planned"
+   },
+   {
+    "text": "Faster restoration of many tabs on Windows, with their consoles created in parallel.",
+    "state": "planned"
+   },
+   {
+    "text": "Shells from a Windows machine shown on another computer over Windows OpenSSH.",
+    "state": "planned"
+   },
+   {
+    "text": "Images passed through shared memory for the kitty graphics protocol on Windows (already on Linux and macOS).",
+    "state": "planned"
+   },
+   {
+    "text": "Programs in a pane requesting macOS permission for the microphone, camera, photos, and local network, with an explanation of why.",
+    "state": "planned"
+   },
+   {
+    "text": "Running the public terminal test suites (vttest and esctest) and fixing the problems found.",
+    "state": "planned"
    }
   ]
  },
@@ -122,6 +146,18 @@
   "entries": [
    {
     "text": "Unwrapped long lines with sideways scrolling in the pane.",
+    "state": "planned"
+   },
+   {
+    "text": "Searching across all tabs; looking at and copying from the ordinary screen behind a full-screen program.",
+    "state": "planned"
+   },
+   {
+    "text": "Opening a window without saving anything in it, plus an action to delete all saved data.",
+    "state": "planned"
+   },
+   {
+    "text": "Scripts opening a pane to run a command, waiting for it to finish, and getting its exit code.",
     "state": "planned"
    }
   ]
@@ -209,6 +245,25 @@
    {
     "text": "Connections to bulletin boards and videotex services such as Minitel and Prestel, showing pages with their own characters, colors, and block graphics, including ANSI art.",
     "state": "planned"
+   }
+  ]
+ },
+ {
+  "version": null,
+  "until": null,
+  "released": false,
+  "entries": [
+   {
+    "text": "Working toward the highest speed of all terminals compared against ori-term, with the next comparison published on the website.",
+    "state": "doing"
+   },
+   {
+    "text": "Working toward the lowest memory use of all terminals compared against ori-term.",
+    "state": "doing"
+   },
+   {
+    "text": "Working toward the shortest delay from a key press to the screen.",
+    "state": "doing"
    }
   ]
  }

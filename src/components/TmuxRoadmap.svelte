@@ -34,15 +34,17 @@
 
   const all: Entry[] = tiers.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
   const of = (status: Status) => all.filter((one) => one.section.status === status);
+  const named = (tier: Tier) => (tier.goals ? words['goals.label'] : tier.id);
   const done = (tier: Tier) => tier.sections.filter((s) => s.status === 'complete').length;
   const part = (some: number, whole: number) => Math.round((100 * some) / whole);
 
   const views: Group[][] = [
     tiers.map((tier, i) => ({
       id: tier.id,
-      label: tier.id,
+      label: named(tier),
       date: tier.date,
-      done: done(tier),
+      // How much of a goal is done cannot be counted.
+      done: tier.goals ? undefined : done(tier),
       entries: tier.sections.map((section) => ({ section, tier })),
       over: tiers[i - 1]?.released === tier.released ? undefined : words[tier.released ? 'out.label' : 'coming.label'],
     })),
@@ -124,7 +126,7 @@
             <ul class="rows">
               {#each group.entries as one}
                 <!-- The numbers count within a version, so by status they would say nothing. -->
-                {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
+                {@render row(one, view === 0 ? names[one.section.status] : named(one.tier), view === 0)}
               {/each}
             </ul>
             <!-- What it brought, with how one gets it, is told in full there. -->

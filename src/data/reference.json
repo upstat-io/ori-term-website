@@ -4,7 +4,7 @@
    "id": "colors.scheme",
    "group": "colors/scheme",
    "title": "Main",
-   "help": "Name of the color scheme for dark, also used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action shows each one on what is open. Add more as files in the `themes` folder beside the settings file.",
+   "help": "Color scheme for dark appearance, by name. Used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action lists and previews schemes in the window. Add more as files in the `themes` folder beside the settings file.",
    "default": "\"Brutal\"",
    "words": "theme color palette dark colors scheme",
    "heading": "Color scheme"
@@ -13,7 +13,7 @@
    "id": "colors.mode",
    "group": "colors/scheme",
    "title": "Appearance",
-   "help": "",
+   "help": "Sets which of your two color schemes is used: the main one (usually dark) or the one for light mode.",
    "options": [
     {
      "name": "system",
@@ -340,7 +340,7 @@
    "id": "window.picture_fit",
    "group": "background/picture",
    "title": "Fit",
-   "help": "",
+   "help": "Sets how the background image fits the window when its size or shape does not match.",
    "options": [
     {
      "name": "cover",
@@ -355,7 +355,7 @@
      "help": "Fills the window with nothing cut off, but the image may look distorted."
     },
     {
-     "name": "centre",
+     "name": "center",
      "help": "Shows the image at its original size without resizing."
     },
     {
@@ -390,7 +390,7 @@
    "id": "window.effects_move",
    "group": "background/effects",
    "title": "Animation",
-   "help": "",
+   "help": "Sets how often animated shaders are redrawn, which affects battery life and GPU use.",
    "options": [
     {
      "name": "changes",
@@ -413,7 +413,7 @@
    "id": "window.interface_font",
    "group": "window/frame",
    "title": "Interface font",
-   "help": "Uses the first installed font for tabs, menus, bars and the settings window, not panes. The rest are fallbacks. Empty means the system font.",
+   "help": "For tabs, menus, bars, and the settings screen, not pane text. Uses the first installed font; others fill in. Empty by default: system font.",
    "default": null,
    "words": "ui typeface family tabs menus desktop window frame",
    "heading": "Title and status bars"
@@ -422,7 +422,7 @@
    "id": "window.interface_size",
    "group": "window/frame",
    "title": "Scale",
-   "help": "Scales tabs, menus, bars and the settings window from 80% to 200%. Pane text has its own font size setting.",
+   "help": "Makes tabs, menus, bars, and the settings screen smaller or larger, from 80% to 200%. Pane text has its own font size setting.",
    "default": "100",
    "unit": "%",
    "words": "ui scale zoom interface font bigger window frame",
@@ -765,6 +765,25 @@
    "heading": "Tab bar"
   },
   {
+   "id": "tabs.numbers",
+   "group": "tabs/bar",
+   "title": "Shortcut numbers",
+   "help": "Tabs 1 to 8 show their shortcut number; with nine or more, the last shows 9. Tabs in between have no shortcut. Narrow tabs show no number.",
+   "options": [
+    {
+     "name": "never",
+     "help": ""
+    },
+    {
+     "name": "always",
+     "help": ""
+    }
+   ],
+   "default": "\"never\"",
+   "words": "digit index badge keys position tabs bar Never Always",
+   "heading": "Tab bar"
+  },
+  {
    "id": "tabs.tear_off",
    "group": "tabs/bar",
    "title": "Drag to detach",
@@ -980,7 +999,7 @@
    "id": "shell.new_tab",
    "group": "shell/places",
    "title": "New tab",
-   "help": "",
+   "help": "Sets which folder the shell starts in when you open a new tab.",
    "options": [
     {
      "name": "here",
@@ -999,7 +1018,7 @@
    "id": "shell.new_split",
    "group": "shell/places",
    "title": "New split",
-   "help": "",
+   "help": "Sets which folder the shell starts in when you split a pane.",
    "options": [
     {
      "name": "here",
@@ -1018,7 +1037,7 @@
    "id": "shell.new_window",
    "group": "shell/places",
    "title": "New window",
-   "help": "",
+   "help": "Sets which folder the shell starts in when you open a new window.",
    "options": [
     {
      "name": "here",
@@ -1055,7 +1074,7 @@
    "id": "shell.host",
    "group": "shell/machines",
    "title": "Default remote host",
-   "help": "Enter the name you pass to `ssh`. New panes run there; leave empty for this computer. Useful in a profile. The app must be installed there.",
+   "help": "Remote host for `ssh`, or empty for this computer. Install this app there, or let it copy itself if OS and CPU match. Useful in a profile.",
    "default": null,
    "words": "remote ssh server host machine default shell machines",
    "heading": "Remote host and ssh"
@@ -1090,6 +1109,37 @@
    ],
    "default": "\"layout\"",
    "words": "session restore resume startup launch tabs text fresh sessions closing start start Windows With output Nothing",
+   "heading": "Startup and crash recovery"
+  },
+  {
+   "id": "app.default_terminal",
+   "group": "start/start",
+   "title": "Default terminal",
+   "help": "On macOS, turning this off restores the previous app for these files and links, except where another app has been chosen since.",
+   "default": "false",
+   "words": "default terminal macos command tool ssh link double click handler start start",
+   "systems": [
+    "macOS"
+   ],
+   "heading": "Startup and crash recovery"
+  },
+  {
+   "id": "app.new_start",
+   "group": "start/start",
+   "title": "When already running",
+   "help": "Applies only if the app is already running when started. Using `--new-window` opens a new window for that start, no matter what is set.",
+   "options": [
+    {
+     "name": "window",
+     "help": "Opens a separate window. The running app is not involved."
+    },
+    {
+     "name": "tab",
+     "help": "Opens a tab in the last-used window and brings it to the front. The tab gets the starting folder, command, and environment variables. Starting with a command waits until that command ends and returns its exit code. Git editors need this. Starting as administrator or with different permissions still opens a new window. While this is chosen, any program under the same user account can open tabs and run commands."
+    }
+   ],
+   "default": "\"window\"",
+   "words": "instance single one reuse launch open tab window startup start start New window New tab",
    "heading": "Startup and crash recovery"
   },
   {
@@ -1612,7 +1662,7 @@
    "id": "pick.patterns",
    "group": "links/picking",
    "title": "Extra patterns",
-   "help": "Name and regular expression. Use single quotes in the settings file: `ticket = '#[0-9]+'`. With parentheses, only the group inside is used.",
+   "help": "Links, email and IP addresses, file paths, colors (`#a0b0c0`), commits, and 4+ digit numbers always get jump labels; plain words do not. Add named regular expressions, single-quoted in the settings file: `ticket = '#[0-9]+'`. Parentheses pick only the group.",
    "default": null,
    "words": "hints regex quick select letters links picking",
    "heading": "Jump labels"
@@ -1722,7 +1772,7 @@
    "id": "transfer.same_name",
    "group": "permissions/files",
    "title": "Existing files",
-   "help": "",
+   "help": "Sets what happens when a program sends a file and the folder for received files already has one with that name.",
    "options": [
     {
      "name": "number",
@@ -1749,15 +1799,15 @@
     },
     {
      "name": "reading",
-     "help": "Outside tools can read pane text and the list of tabs, but change nothing."
+     "help": "Programs can only see window text, screenshots, tabs, panes, recent commands, and settings, not files, environment variables, or shortcuts."
     },
     {
      "name": "arranging",
-     "help": "Can also move, resize, or switch tabs and panes. No typing, opening, closing, or starting."
+     "help": "Programs can also move, resize, and switch tabs and panes. They see the same things and cannot type, open, close, start, or add anything."
     },
     {
      "name": "everything",
-     "help": "Outside tools can also type and run commands as if they were you."
+     "help": "Programs can also type, run commands and read files as if they were you."
     }
    ],
    "default": "\"nothing\"",
@@ -1768,7 +1818,7 @@
    "id": "window.control",
    "group": "permissions/outside",
    "title": "Window control",
-   "help": "By default, a program can only resize the window; other values block changes or also allow moving, minimizing, maximizing, and making it fill the screen. This applies only while the pane is alone in its window. A program can never bring the window to the front, only mark it as needing attention.",
+   "help": "Controls which window changes are allowed when programs in a pane send escape sequences. Size, position, and full screen change only if the window has a single pane. Programs can never bring the window to the front.",
    "options": [
     {
      "name": "nothing",
@@ -1959,7 +2009,7 @@
    "arguments": [
     {
      "name": "path",
-     "help": "Path to the file or folder. `~` stands for the home folder."
+     "help": "Path to a file, not a folder. You can use `~` for the home folder."
     },
     {
      "name": "text",
@@ -1974,7 +2024,7 @@
    "arguments": [
     {
      "name": "directory",
-     "help": "Path to the file or folder. `~` stands for the home folder."
+     "help": "Path to the folder whose contents are returned. You can use `~` for the home folder."
     }
    ]
   },
@@ -1985,7 +2035,7 @@
    "arguments": [
     {
      "name": "path",
-     "help": "Path to the file or folder. `~` stands for the home folder."
+     "help": "Path to a file, not a folder. You can use `~` for the home folder."
     },
     {
      "name": "from",
@@ -2012,14 +2062,14 @@
   {
    "id": "find.newer",
    "group": "Edit",
-   "title": "Go to next search match",
+   "title": "Find next match (down)",
    "arguments": [],
    "help": "Moves to the next match, newer and further down. In the search bar, Shift+Enter runs this action on all systems."
   },
   {
    "id": "find.older",
    "group": "Edit",
-   "title": "Go to previous search match",
+   "title": "Find previous match (up)",
    "arguments": [],
    "help": "Moves to the previous match, older and further up. In the search bar, Enter runs this action on all systems."
   },
@@ -2566,7 +2616,17 @@
   {
    "id": "pane.font_size",
    "group": "View",
-   "title": "Increase font size in current pane",
+   "title": "Adjust font size in the current pane",
+   "names": [
+    {
+     "name": "Increase font size in the current pane",
+     "value": 1.0
+    },
+    {
+     "name": "Decrease font size in the current pane",
+     "value": -1.0
+    }
+   ],
    "arguments": [
     {
      "name": "pane",
@@ -2581,7 +2641,7 @@
   {
    "id": "pane.font_size_reset",
    "group": "View",
-   "title": "Reset font size in current pane",
+   "title": "Reset font size in the current pane",
    "arguments": [
     {
      "name": "pane",
@@ -2719,7 +2779,7 @@
    "arguments": [
     {
      "name": "pane",
-     "help": "ID number of the pane to switch to, which can be in any window. When omitted, nothing changes."
+     "help": "ID of the pane to focus for keyboard input. The pane can be in any tab or window, and its tab is brought to the front in that window. Required."
     }
    ]
   },
@@ -2968,7 +3028,7 @@
   {
    "id": "picker.open",
    "group": "View",
-   "help": "Shows a searchable list and returns the chosen item, or null if canceled.",
+   "help": "Shows a searchable list and returns the chosen value, or no value if nothing is chosen.",
    "arguments": [
     {
      "name": "items",
@@ -3146,25 +3206,35 @@
   {
    "id": "prompt.dismiss",
    "group": "Edit",
-   "title": "Discard restored command",
+   "title": "Forget command from before restart",
    "arguments": [],
    "help": "Discards a waiting restored command. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits."
   },
   {
    "id": "prompt.fold",
    "group": "View",
-   "title": "Collapse or open latest command output",
+   "title": "Collapse or open last command output",
    "arguments": [
     {
      "name": "all",
-     "help": "Applies to every command in the pane instead of only the latest visible one."
+     "help": "Apply to every command in the pane instead of only the last visible one."
     }
    ]
   },
   {
    "id": "prompt.go",
    "group": "View",
-   "title": "Scroll to previous command",
+   "title": "Scroll to previous or next command",
+   "names": [
+    {
+     "name": "Scroll to previous command",
+     "value": -1
+    },
+    {
+     "name": "Scroll to next command",
+     "value": 1
+    }
+   ],
    "arguments": [
     {
      "name": "by",
@@ -3175,7 +3245,7 @@
   {
    "id": "prompt.insert",
    "group": "Edit",
-   "title": "Put restored command at the prompt",
+   "title": "Put command from before restart at the prompt",
    "arguments": [],
    "help": "Puts a waiting restored command at the prompt without running it. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits and the status bar names it."
   },
@@ -3197,7 +3267,7 @@
   {
    "id": "prompt.select",
    "group": "Edit",
-   "title": "Select from previous command",
+   "title": "Select last command output",
    "names": [
     {
      "name": "Select command output",
@@ -3466,7 +3536,7 @@
   {
    "id": "settings.revert",
    "group": "Settings",
-   "title": "Undo or redo last settings save",
+   "title": "Undo or redo the last settings save",
    "arguments": []
   },
   {
@@ -3552,9 +3622,30 @@
    ]
   },
   {
+   "id": "tab.duplicate",
+   "group": "Tabs",
+   "title": "Duplicate tab",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    }
+   ]
+  },
+  {
    "id": "tab.go",
    "group": "Tabs",
-   "title": "Switch to next tab",
+   "title": "Switch to a tab left or right",
+   "names": [
+    {
+     "name": "Switch to next tab",
+     "value": 1
+    },
+    {
+     "name": "Switch to previous tab",
+     "value": -1
+    }
+   ],
    "arguments": [
     {
      "name": "by",
@@ -3582,7 +3673,17 @@
   {
    "id": "tab.move",
    "group": "Tabs",
-   "title": "Move tab right",
+   "title": "Move tab left or right",
+   "names": [
+    {
+     "name": "Move tab right",
+     "value": 1
+    },
+    {
+     "name": "Move tab left",
+     "value": -1
+    }
+   ],
    "arguments": [
     {
      "name": "by",
@@ -3641,7 +3742,7 @@
   {
    "id": "tab.select",
    "group": "Tabs",
-   "title": "Switch to tab by number",
+   "title": "Switch to tab by position",
    "arguments": [
     {
      "name": "number",
@@ -3656,21 +3757,21 @@
    "arguments": [
     {
      "name": "tab",
-     "help": "ID number of the tab to switch to, which can be in any window. When omitted, nothing changes."
+     "help": "ID of the tab to bring to the front in its window. The tab can be in any window. Required."
     }
    ]
   },
   {
    "id": "tab.show_again",
    "group": "Tabs",
-   "title": "Mirror tab",
+   "title": "Open a new window sharing this tab",
    "arguments": [
     {
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
     }
    ],
-   "help": "Opens a second window with the same tab. Both windows show the same programs and accept typing. The size matches the window you typed in last. Does not work on Windows yet, nor for panes on a remote host or in a tmux session."
+   "help": "Opens a second window with the same tab. Both windows show the same programs, and you can type in either. The tab uses the size of the window you last typed in. This action does not work on Windows yet, nor for panes on a remote host or in a tmux session."
   },
   {
    "id": "tab.to_window",
@@ -3851,7 +3952,17 @@
   {
    "id": "view.font_size",
    "group": "View",
-   "title": "Increase font size",
+   "title": "Adjust font size",
+   "names": [
+    {
+     "name": "Increase font size",
+     "value": 1.0
+    },
+    {
+     "name": "Decrease font size",
+     "value": -1.0
+    }
+   ],
    "arguments": [
     {
      "name": "by",
@@ -3891,7 +4002,17 @@
   {
    "id": "view.scroll_lines",
    "group": "View",
-   "title": "Scroll down one line",
+   "title": "Scroll by lines",
+   "names": [
+    {
+     "name": "Scroll up one line",
+     "value": -1
+    },
+    {
+     "name": "Scroll down one line",
+     "value": 1
+    }
+   ],
    "arguments": [
     {
      "name": "lines",
@@ -3902,7 +4023,17 @@
   {
    "id": "view.scroll_pages",
    "group": "View",
-   "title": "Scroll down one page",
+   "title": "Scroll by pages",
+   "names": [
+    {
+     "name": "Scroll up one page",
+     "value": -1
+    },
+    {
+     "name": "Scroll down one page",
+     "value": 1
+    }
+   ],
    "arguments": [
     {
      "name": "pages",
@@ -3967,7 +4098,7 @@
   {
    "id": "window.fullscreen",
    "group": "Windows",
-   "title": "Toggle fullscreen",
+   "title": "Enter or exit full screen",
    "arguments": []
   },
   {
@@ -4046,7 +4177,7 @@
   {
    "id": "window.solid",
    "group": "Windows",
-   "title": "Turn solid window background on or off",
+   "title": "Make this window opaque or restore opacity",
    "arguments": []
   },
   {
@@ -4078,7 +4209,7 @@
   {
    "id": "workspace.last",
    "group": "Windows",
-   "title": "Reopen previous windows and tabs",
+   "title": "Reopen previous windows, keeping current ones",
    "arguments": []
   },
   {
@@ -4227,14 +4358,14 @@
   {
    "keys": "Ctrl+Shift+X",
    "id": "prompt.fold",
-   "title": "Collapse or open latest command output",
+   "title": "Collapse or open last command output",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Ctrl+Shift+H",
    "id": "prompt.insert",
-   "title": "Put restored command at the prompt",
+   "title": "Put command from before restart at the prompt",
    "arguments": {},
    "selected": false
   },
@@ -4276,7 +4407,7 @@
   {
    "keys": "F11",
    "id": "window.fullscreen",
-   "title": "Toggle fullscreen",
+   "title": "Enter or exit full screen",
    "arguments": {},
    "selected": false
   },
@@ -4670,14 +4801,14 @@
   {
    "keys": "Command+X",
    "id": "prompt.fold",
-   "title": "Collapse or open latest command output",
+   "title": "Collapse or open last command output",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Command+I",
    "id": "prompt.insert",
-   "title": "Put restored command at the prompt",
+   "title": "Put command from before restart at the prompt",
    "arguments": {},
    "selected": false
   },
@@ -4719,7 +4850,7 @@
   {
    "keys": "F11",
    "id": "window.fullscreen",
-   "title": "Toggle fullscreen",
+   "title": "Enter or exit full screen",
    "arguments": {},
    "selected": false
   },
@@ -4915,7 +5046,7 @@
   {
    "keys": "Ctrl+Command+F",
    "id": "window.fullscreen",
-   "title": "Toggle fullscreen",
+   "title": "Enter or exit full screen",
    "arguments": {},
    "selected": false
   },
@@ -4929,14 +5060,14 @@
   {
    "keys": "Command+G",
    "id": "find.older",
-   "title": "Go to previous search match",
+   "title": "Find previous match (up)",
    "arguments": {},
    "selected": false
   },
   {
    "keys": "Command+Shift+G",
    "id": "find.newer",
-   "title": "Go to next search match",
+   "title": "Find next match (down)",
    "arguments": {},
    "selected": false
   },
@@ -5111,7 +5242,7 @@
    "payload": [
     {
      "name": "mode",
-     "help": "Name of the key mode. `nil` for normal keys."
+     "help": "Name of the current key mode. No value if normal keys are active."
     }
    ]
   },
@@ -5121,23 +5252,23 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "text",
-     "help": "Text of the question. `nil` if the plugin lacks the `screens` permission."
+     "help": "What the program asks. No value if the plugin does not have the `screens` permission."
     },
     {
      "name": "hidden",
-     "help": "Whether typed characters are hidden, as with passwords. `nil` if unknown, for example on Windows or over ssh."
+     "help": "True if typed text is not shown, as with passwords. No value if the app cannot tell, such as on Windows or over ssh."
     }
    ]
   },
@@ -5147,15 +5278,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5165,15 +5296,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "exit",
@@ -5181,7 +5312,7 @@
     },
     {
      "name": "seconds",
-     "help": "Duration of the command, in seconds. `nil` if Enter was pressed with nothing typed."
+     "help": "Seconds the command took. No value if only Enter was pressed on an empty line."
     },
     {
      "name": "command",
@@ -5195,15 +5326,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5213,15 +5344,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5231,15 +5362,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "id",
@@ -5247,7 +5378,7 @@
     },
     {
      "name": "state",
-     "help": "Program state: `working`, `blocked`, `done`, `error`, or `idle`. `nil` when the program clears it."
+     "help": "One of `working`, `blocked`, `done`, `error`, or `idle`. No value if the program has cleared its state."
     },
     {
      "name": "kind",
@@ -5277,15 +5408,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5295,15 +5426,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "directory",
@@ -5317,15 +5448,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "title",
@@ -5343,15 +5474,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5361,15 +5492,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "lines",
@@ -5387,19 +5518,19 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "program",
-     "help": "Name of the running program. `nil` while the shell is idle."
+     "help": "Program running in the pane. No value if the shell is waiting at its prompt."
     }
    ]
   },
@@ -5409,15 +5540,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5427,15 +5558,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     }
    ]
   },
@@ -5445,15 +5576,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "kind",
@@ -5471,15 +5602,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "title",
@@ -5493,15 +5624,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "name",
@@ -5509,7 +5640,7 @@
     },
     {
      "name": "value",
-     "help": "New content. `nil` when removed. Any program can set it, so do not trust it."
+     "help": "Current value of the variable. No value if it was removed. Any program can set it, so do not trust it."
     }
    ]
   },
@@ -5519,7 +5650,7 @@
    "payload": [
     {
      "name": "id",
-     "help": "Name used when opening the list. Sent only to the plugin that opened it."
+     "help": "The name the list was opened with. Only the plugin that opened it and external programs with full access receive this event."
     },
     {
      "name": "text",
@@ -5527,7 +5658,7 @@
     },
     {
      "name": "value",
-     "help": "Value of the current row. `nil` if no row matches."
+     "help": "Value of the highlighted row. No value if no row matches what was typed."
     }
    ]
   },
@@ -5537,7 +5668,7 @@
    "payload": [
     {
      "name": "id",
-     "help": "Name used when opening the list. Sent only to the plugin that opened it."
+     "help": "The name the list was opened with. Only the plugin that opened it and external programs with full access receive this event."
     },
     {
      "name": "text",
@@ -5545,11 +5676,11 @@
     },
     {
      "name": "value",
-     "help": "Value of the chosen row. `nil` if canceled."
+     "help": "Value of the chosen row. No value if nothing was chosen."
     },
     {
      "name": "action",
-     "help": "Name of the extra key that closed the list. `nil` for Enter."
+     "help": "Extra key that closed the list. No value if Enter closed it."
     }
    ]
   },
@@ -5569,11 +5700,11 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     }
    ]
   },
@@ -5583,11 +5714,11 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     }
    ]
   },
@@ -5597,15 +5728,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "name",
-     "help": "Custom name. `nil` when the title comes from programs again."
+     "help": "Custom tab name. No value if the tab uses the title of its program again."
     },
     {
      "name": "auto",
@@ -5663,7 +5794,7 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     }
    ]
   },
@@ -5673,7 +5804,7 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     }
    ]
   }

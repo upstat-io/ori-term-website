@@ -15,12 +15,16 @@ const words = texts(`help_${name}`);
 const code = samples(`help_${name}`);
 /** Lists whose entries are done one after the other. */
 const STEPS = ['update_mac.point'];
-// The order of the texts is that of the page. A sample stands behind the text of its name.
+/** The text a sample stands behind: that of its whole name, or of the first word if a text has several samples. */
+const place = (sample: string) => [sample, sample.split('_')[0]].find((part) => `${part}.text` in words);
+const lost = Object.keys(code).filter((one) => !place(one));
+if (lost.length) throw new Error(`help_${name} has no text for the samples ${lost.join(', ')}`);
+// The order of the texts is that of the page.
 const parts = Object.keys(words)
   .filter((key) => !key.startsWith('page.'))
   .map((key) => {
     const [part, kind] = key.split('.');
-    return { key, part, kind, code: kind === 'text' ? Object.keys(code).filter((one) => one.split('_')[0] === part) : [] };
+    return { key, part, kind, code: kind === 'text' ? Object.keys(code).filter((one) => place(one) === part) : [] };
   });
 const keys = keysOf(`help_${name}`);
 const onMac = texts('reference')['on_mac.heading'];

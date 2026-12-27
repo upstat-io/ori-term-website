@@ -318,5 +318,18 @@ const macs = ['mac_14', 'mac_15'];
       flex-basis: 100%;
       padding-left: calc(1ch + 12px);
     }
+
+    /* The name of the installer then stays in one piece, on a phone of 360 pixels too. */
+    .systems > div {
+      padding-inline: 14px;
+    }
+
+    .systems :global(pre) {
+      padding-inline: 8px;
+    }
+
+    .systems :global(.line) {
+      --step: 1ch;
+    }
   }
 </style>

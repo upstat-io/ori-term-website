@@ -12,6 +12,8 @@ export interface Section {
 export interface Tier {
   id: string;
   released: boolean;
+  /** What every version works on, and none ends. */
+  goals?: boolean;
   /** When it came out. */
   date?: string;
   sections: Section[];
@@ -36,7 +38,8 @@ export function loadRoadmapTiers(): Tier[] {
   const planned = plan
     .filter((v) => !released.some((r) => r.id === v.version))
     .map((v): Tier => ({
-      id: v.until ? `${v.version}\u2013${v.until}` : v.version,
+      id: v.version === null ? 'goals' : v.until ? `${v.version}\u2013${v.until}` : v.version,
+      goals: v.version === null,
       released: false,
       sections: numbered(v.entries.map((e) => ({ text: e.text, status: STATES[e.state] }))),
     }));
