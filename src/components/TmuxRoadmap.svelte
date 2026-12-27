@@ -21,7 +21,8 @@
     id: string;
     label: string;
     status?: Status;
-    done?: number;
+    /** Which entries are finished or under way, in percent. Nothing where work has not begun, as an empty bar says nothing. */
+    begun?: { done: number; doing: number };
     entries: Entry[];
   }
 
@@ -32,16 +33,19 @@
   const all: Entry[] = tiers.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
   const of = (status: Status) => all.filter((one) => one.section.status === status);
   const named = (tier: Tier) => (tier.goals ? words['goals.label'] : tier.id);
-  const done = (tier: Tier) => tier.sections.filter((s) => s.status === 'complete').length;
-  const part = (some: number, whole: number) => Math.round((100 * some) / whole);
+  const part = (tier: Tier, status: Status) => (100 * tier.sections.filter((s) => s.status === status).length) / tier.sections.length;
+  function begun(tier: Tier) {
+    const [done, doing] = [part(tier, 'complete'), part(tier, 'in-progress')];
+    // How much of a goal is done cannot be counted.
+    return !tier.goals && done + doing > 0 ? { done, doing } : undefined;
+  }
 
   const found = order.filter((status) => of(status).length);
   const views: Group[][] = [
     tiers.map((tier) => ({
       id: tier.id,
       label: named(tier),
-      // How much of a goal is done cannot be counted.
-      done: tier.goals ? undefined : done(tier),
+      begun: begun(tier),
       entries: tier.sections.map((section) => ({ section, tier })),
     })),
     found.map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
@@ -75,10 +79,6 @@
   }
 </script>
 
-{#snippet bar(some: number, whole: number)}
-  <span class="bar" aria-hidden="true"><i style="width: {part(some, whole)}%"></i></span>
-{/snippet}
-
 {#snippet row(one: Entry, tail: string, numbered = true)}
   <li class="row {one.section.status}">
     <span class="mark" aria-hidden="true">{MARKS[one.section.status]}</span>
@@ -106,12 +106,10 @@
             <button type="button" class="head {group.status ?? ''}" data-row aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
               <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
               <span class="name">{group.label}</span>
-              {#if group.done !== undefined}
-                {@render bar(group.done, group.entries.length)}
-                <span class="count">{group.done}/{group.entries.length}</span>
-              {:else}
-                <span class="count">{group.entries.length}</span>
+              {#if group.begun}
+                <span class="bar" aria-hidden="true"><i style="width: {group.begun.done}%"></i><i class="doing" style="width: {group.begun.doing}%"></i></span>
               {/if}
+              <span class="count">{group.entries.length}</span>
             </button>
           </h2>
           <!-- Always in the page, so that it can be read without scripts. -->
@@ -312,6 +310,7 @@
   .not-started .mark { color: var(--text-muted); }
 
   .bar {
+    display: flex;
     flex: 0 0 96px;
     align-self: center;
     height: 10px;
@@ -319,9 +318,12 @@
   }
 
   .bar i {
-    display: block;
     height: 100%;
     background: var(--accent);
+  }
+
+  .bar .doing {
+    background: var(--text-bright);
   }
 
   dt {

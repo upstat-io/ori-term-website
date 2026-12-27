@@ -5,7 +5,7 @@
   "summary": "ori-term 0.11.0 can duplicate tabs, open a tab instead of a window when started again, and be set as the default terminal on Linux and macOS (not Windows). CPU time is lower, and limits are tighter for scripts, AI assistants, plugins, and file transfers.",
   "points": [
    "Set `app.new_start` to `tab` to open a tab in the last window when started again (`--new-window` opens a window). Programs in your account can then run commands in tabs.",
-   "`Duplicate tab` in the tab menu and command palette copies a tab's splits, folders, profile, name, and color without output. Tabs in a tmux session cannot be duplicated.",
+   "`Duplicate tab` in a tab's menu and the command palette opens a copy right beside the original tab with the same splits, folders, profile, name, and color. Output is not copied. If a pane is running a program, its command appears at the prompt in the new pane and waits for Enter, except in `cmd` or for programs that fill the screen. Tabs from a tmux session cannot be duplicated.",
    "`tabs.numbers` set to `always` (default `never`) shows each tab's shortcut digit: 1 to 8, and 9 on the last tab when nine or more are open.",
    "The command palette gives each direction of an action its own row and shortcut, such as next and previous tab. Actions that only return values to scripts are not listed.",
    "Settings explain each choice; plugins list all permissions, gravest first. Renamed actions like `Open a new window sharing this tab` (was `Mirror tab`) keep their IDs.",
@@ -41,7 +41,7 @@
    "In a short window, the section list on the settings screen now scrolls to the end with the mouse wheel while the pointer is over it, and shows a scrollbar.",
    "Windows: with the bundled Microsoft console, new tabs and splits no longer occasionally show a prompt without reacting to keys.",
    "Windows: `.bat` and `.cmd` files started as a shell or command now receive arguments intact, including `&` and `%`. Arguments with a line break are rejected.",
-   "Windows: after a crash, `cmd` and PowerShell panes restore the last screen, prompt, and partial line in 16 colors only. Some PowerShell grays appear as normal text, and most emoji become replacement signs.",
+   "On Windows, a `cmd` or PowerShell pane shows its last screen again after ori-term crashes, including the prompt and any partially typed line. The pane came back empty in 0.10.2 and earlier, even though its shell kept running. The restored screen uses 16 colors, and most emoji appear as a replacement character.",
    "Windows: after a crash, scrollback returns only with `app.restore` set to `text`, and saved lines still on screen appear once rather than twice.",
    "Windows: uninstalling with settings removed while open no longer recreates the data folder or notification entries. Open windows keep working without notifications.",
    "Windows: with `app.new_start` set to `tab`, starting ori-term as administrator still opens its own window."
@@ -60,7 +60,7 @@
     "label": "Additions and improvements",
     "points": [
      "Set `app.new_start` to `tab` to open a tab in the last window when started again (`--new-window` opens a window). Programs in your account can then run commands in tabs.",
-     "`Duplicate tab` in the tab menu and command palette copies a tab's splits, folders, profile, name, and color without output. Tabs in a tmux session cannot be duplicated.",
+     "`Duplicate tab` in a tab's menu and the command palette opens a copy right beside the original tab with the same splits, folders, profile, name, and color. Output is not copied. If a pane is running a program, its command appears at the prompt in the new pane and waits for Enter, except in `cmd` or for programs that fill the screen. Tabs from a tmux session cannot be duplicated.",
      "`tabs.numbers` set to `always` (default `never`) shows each tab's shortcut digit: 1 to 8, and 9 on the last tab when nine or more are open.",
      "The command palette gives each direction of an action its own row and shortcut, such as next and previous tab. Actions that only return values to scripts are not listed.",
      "Settings explain each choice; plugins list all permissions, gravest first. Renamed actions like `Open a new window sharing this tab` (was `Mirror tab`) keep their IDs.",
@@ -77,13 +77,13 @@
     "label": "Linux",
     "points": [
      "New installs ask to make ori-term the default terminal; run `~/.local/lib/ori-term/current/ori-setup` (`--default` or `--no-default`) later. On KDE Plasma, Ctrl+Alt+T still opens Konsole.",
-     "Linux on Cinnamon and MATE: ori-term now appears in the application menu right after installation without logging out, including on new accounts.",
-     "Linux on Cinnamon: a new window takes keyboard focus when you open it, and leaves focus alone when a script opens one while you type elsewhere.",
-     "Linux on Wayland: a window started from the menu now gets keyboard focus on GNOME and KDE Plasma, even under strict focus rules.",
+     "On Cinnamon and MATE: ori-term now appears in the application menu right after installation without logging out, including on new accounts.",
+     "On Cinnamon: a new window takes keyboard focus when you open it, and leaves focus alone when a script opens one while you type elsewhere.",
+     "On Wayland: a window started from the menu now gets keyboard focus on GNOME and KDE Plasma, even under strict focus rules.",
      "ori-term can now keep more than about 250 panes open at once, while programs inside panes keep the original open-file limit.",
-     "Linux without a GPU: ori-term uses less memory and fewer threads, except with shaders or windows below full opacity.",
-     "Linux on X11: heavy output uses less CPU, and fully covered windows no longer draw.",
-     "Linux on X11: ori-term uses less CPU time before drawing the first window.",
+     "Without a GPU: ori-term uses less memory and fewer threads, except with shaders or windows below full opacity.",
+     "On X11: heavy output uses less CPU, and fully covered windows no longer draw.",
+     "On X11: ori-term uses less CPU time before drawing the first window.",
      "A pane whose folder was deleted no longer shows `(deleted)` after the folder name."
     ]
    },
@@ -92,7 +92,7 @@
     "points": [
      "`ori-term -e` with a command in PowerShell or `cmd` now waits until it ends and returns its full exit code. Starting without a command still returns at once.",
      "With the bundled Microsoft console, new tabs and splits no longer occasionally show a prompt without reacting to keys.",
-     "After a crash, `cmd` and PowerShell panes restore the last screen, prompt, and partial line in 16 colors only. Some PowerShell grays appear as normal text, and most emoji become replacement signs.",
+     "A `cmd` or PowerShell pane shows its last screen again after ori-term crashes, including the prompt and any partially typed line. The pane came back empty in 0.10.2 and earlier, even though its shell kept running. The restored screen uses 16 colors, and most emoji appear as a replacement character.",
      "After a crash, scrollback returns only with `app.restore` set to `text`, and saved lines still on screen appear once rather than twice.",
      "`.bat` and `.cmd` files started as a shell or command now receive arguments intact, including `&` and `%`. Arguments with a line break are rejected.",
      "Files received through a file transfer are marked as coming from elsewhere, so Windows can ask before running them.",

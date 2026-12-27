@@ -17,7 +17,7 @@
     "state": "planned"
    },
    {
-    "text": "Tab groups, text and background colors, and title forms added to tab restore, along with keeping a tab name or color set right before a crash.",
+    "text": "Restoring windows will also bring back each tab's group, text and background colors, and title format.",
     "state": "planned"
    },
    {

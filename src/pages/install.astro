@@ -19,6 +19,8 @@ const systems = [
   { system: 'macos', label: 'macOS', text: words['mac.text'] },
 ].map((one) => ({ ...one, files: files.filter((f) => f.system === one.system && !f.archive) }));
 const archives = files.filter((f) => f.archive);
+/** A checksum in two halves, so that one that needs a second line is broken in its middle and can be compared by eye. */
+const halves = (sum: string) => [sum.slice(0, sum.length / 2), sum.slice(sum.length / 2)];
 /** The macOS that the steps are for. The first are those that have been tried. */
 const macs = ['mac_14', 'mac_15'];
 ---
@@ -44,7 +46,7 @@ const macs = ['mac_14', 'mac_15'];
                   </a>
                   {refused(one.system) && <p class="refused"><a href={`#${one.system}`}>{refused(one.system)}</a></p>}
                   <p class="name"><code>{f.name}</code></p>
-                  <p class="name"><span data-is>SHA-256</span> <code>{f.sha256}</code></p>
+                  <p class="name"><span data-is>SHA-256</span> <code class="sum">{halves(f.sha256).map((half, n) => <Fragment>{n > 0 && <wbr />}<span>{half}</span></Fragment>)}</code></p>
                 </div>
               ))}
             </div>
@@ -66,7 +68,7 @@ const macs = ['mac_14', 'mac_15'];
             {archives.map((f) => (
               <li>
                 <a href={f.url} download><span aria-hidden="true">&#8595;</span> {f.name}</a> <span class="size">{size(f.size)}</span>
-                <p class="name"><span data-is>SHA-256</span> <code>{f.sha256}</code></p>
+                <p class="name"><span data-is>SHA-256</span> <code class="sum">{halves(f.sha256).map((half, n) => <Fragment>{n > 0 && <wbr />}<span>{half}</span></Fragment>)}</code></p>
               </li>
             ))}
           </ul>
@@ -213,6 +215,10 @@ const macs = ['mac_14', 'mac_15'];
     line-height: 1.5;
     color: var(--text-muted);
     overflow-wrap: anywhere;
+  }
+
+  .sum span {
+    white-space: nowrap;
   }
 
   .systems code {

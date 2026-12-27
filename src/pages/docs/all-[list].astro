@@ -189,6 +189,8 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   .shortcut {
     display: flex;
     flex-wrap: wrap;
+    /* A system without keys has no box, whose edge would push its line down. */
+    align-items: baseline;
     gap: 6px 24px;
     max-width: none;
     color: var(--text-muted);

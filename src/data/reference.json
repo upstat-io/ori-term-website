@@ -1092,7 +1092,7 @@
    "id": "app.restore",
    "group": "start/start",
    "title": "Reopen",
-   "help": "Applies when opened without a command or folder.",
+   "help": "What ori-term restores when started again without a command or folder. Applies after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting, but their earlier output is restored only with `text`.",
    "options": [
     {
      "name": "layout",

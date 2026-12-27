@@ -8,8 +8,9 @@ interface Props {
 const lines = Astro.props.text.split(/(?<=\n)/);
 /** Where no line is set in, a small step is enough to tell what goes on from what begins. */
 const step = lines.some((line) => /^\s+\S/.test(line)) ? 4 : 2;
-/** Names and paths, which a browser would else break at a hyphen or a slash. In two pieces they look like two. */
-const pieces = lines.map((line) => line.split(/(\s+)/).filter(Boolean).map((text) => ({ text, whole: /\S[-/]\S/.test(text) })));
+/** Names and paths, which a browser would else break at a hyphen or a slash. In two pieces they look like two. A sign
+ *  that sends output to a file stays with the name of that file. */
+const pieces = lines.map((line) => line.split(/((?<!>)\s+)/).filter(Boolean).map((text) => ({ text, whole: /\S[-/]\S/.test(text) })));
 /** A path that no line of a phone can hold goes on after a slash, and not after a hyphen. */
 const folders = (path: string) => path.split(/(?<=\/)(?=[^/])/);
 const SHORT = 20;

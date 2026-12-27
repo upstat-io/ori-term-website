@@ -70,16 +70,16 @@ const words = texts('screenshots');
     full(phone.matches);
   }
 
-  links.forEach((link, n) =>
-    link.addEventListener('click', (e) => {
-      // A click with a key held opens a tab or a window, as with any link.
-      if (!link.hasAttribute('href') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      // Opened first, as what is not laid out cannot be scrolled to its place.
-      viewer.showModal();
-      show(n);
-    })
-  );
+  // Heard on the page and not on each picture: one that hears clicks is told to screen readers as a link, also without an address.
+  document.addEventListener('click', (e) => {
+    const n = links.indexOf((e.target as Element).closest<HTMLAnchorElement>('a[data-shot][href]')!);
+    // A click with a key held opens a tab or a window, as with any link.
+    if (n < 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    // Opened first, as what is not laid out cannot be scrolled to its place.
+    viewer.showModal();
+    show(n);
+  });
   addEventListener('resize', () => viewer.open && align([picture]));
   viewer.addEventListener('click', (e) => {
     const on = e.target as HTMLElement;

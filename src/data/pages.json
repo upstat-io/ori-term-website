@@ -42,7 +42,7 @@
    "page.name": "ori-term: terminal emulator for Linux, Windows, and macOS",
    "page.description": "GPU terminal emulator in Rust for Linux, Windows, and macOS. Tabs, splits, and floating panes included. Programs keep running if a window crashes.",
    "top.label": "GPU terminal emulator",
-   "top.lead": "A terminal emulator written in Rust for Linux, Windows, and macOS. Programs keep running when a window crashes or is killed. Open ori-term again and they are back.",
+   "top.lead": "ori-term is a terminal emulator in Rust for Linux, Windows, and macOS. If a window crashes or is killed, programs keep running and are back in their panes on the next launch. Output from before the crash returns only when a setting is on.",
    "pictures.label": "See screenshots of ori-term",
    "noise.message": [
     "KERNEL PANIC",
@@ -330,7 +330,7 @@
    "page.lead": "Programs keep running on their own after a crash; after closing a window, only if you choose. Reopen what you close by mistake.",
    "page.description": "If ori-term crashes, programs keep running on their own. Closing a window leaves them running only if you choose to. Reopen a closed tab, pane, or window.",
    "crash.heading": "App crashes",
-   "crash.text": "On Linux, Windows, and macOS, a small background process owns the programs in the panes. If ori-term crashes or is killed, they keep running and return to their places at the next start, along with what they printed while no window was open. Output printed before the crash is gone from the pane by default; a setting restores it by writing pane output to disk. The programs do not survive a restart of the computer.",
+   "crash.text": "On Linux, Windows, and macOS, a background process keeps programs running if ori-term crashes or is killed, so they return on the next start. Output printed without a window is kept, and programs that fill the screen, such as editors, redraw; earlier output is gone by default, except the last screen on Windows. Setting `app.restore` to `text` brings back the last 2,000 lines per pane, written to disk a few seconds after a new prompt or another change in the window; later lines before a crash are missing. Programs do not survive a computer restart.",
    "leave.heading": "Programs left running",
    "leave.text": "Closing a window or quitting while a program runs shows its name and asks: stop it, keep it running without a window until ori-term opens again, or cancel so nothing closes. A setting leaves programs running without asking. The {take} action in the command palette brings back what runs without a window. For a single tab or pane, the question offers only close or cancel.",
    "back.heading": "Closing by mistake",
@@ -817,7 +817,7 @@
    "page.lead": "Several shells per tab: layouts, floating panes, input broadcast, reopening closed panes, and tmux sessions.",
    "page.description": "Split and drag panes in ori-term on Linux, Windows, and macOS, with layouts, floating panes, input broadcast, reopening closed panes, and tmux sessions.",
    "splits.heading": "Splits",
-   "splits.text": "Split a pane right, down, left, or up, as deeply as needed. Splitting left or up has no default shortcut; both actions are in the command palette. Repeated splits in the same direction give equal panes until a size is set by hand. Shortcuts also move between panes, resize them, make all panes even, expand one to fill the tab until undone, and close a pane. The table at the end of the page lists these shortcuts. In that table, Arrow is one of the four arrow keys. See {tabs} for working with tabs.",
+   "splits.text": "Split a pane right, down, left, or up, to any depth. {split_right} splits right, and {split_down} splits down. No shortcut is set by default for splitting left or up; both actions are in the command palette. Splitting in the same direction again keeps panes equal in size until one is resized by hand. Move to a pane with {go} and resize it with {resize}. In both shortcuts, Arrow is one of the four arrow keys, chosen by direction. {even} sizes all panes evenly. {zoom} expands one pane to fill the tab, and a second press restores the other panes. Close a pane with {close}. For working with tabs, see {tabs}.",
    "drag.heading": "Dragging and layouts",
    "drag.text": "Dividers can be dragged to resize panes. Drag a pane by the dots above its text to move it beside another pane, onto a tab bar, or out as a window. The command palette lists {layout} to step through layouts such as columns, rows, a grid, or one large pane; each layout has its own action.",
    "float.heading": "Floating panes",
@@ -863,6 +863,126 @@
   ],
   "code": {},
   "on_mac": [
+   {
+    "id": "pane.split",
+    "title": "Split pane right",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+O",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+O",
+      "selected": false
+     },
+     {
+      "keys": "Command+D",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.split",
+    "title": "Split pane below",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+E",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+E",
+      "selected": false
+     },
+     {
+      "keys": "Command+Shift+D",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.go",
+    "title": "Focus neighboring pane",
+    "keys": [
+     {
+      "keys": "Ctrl+Alt+Arrow",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Option+Arrow",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.resize",
+    "title": "Resize pane",
+    "keys": [
+     {
+      "keys": "Ctrl+Alt+Shift+Arrow",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Option+Shift+Arrow",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.even",
+    "title": "Equalize pane sizes",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+Backspace",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Backspace",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.zoom",
+    "title": "Expand or restore pane",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+Enter",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+Enter",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "pane.close",
+    "title": "Close pane",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+W",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Command+W",
+      "selected": false
+     }
+    ]
+   },
    {
     "id": "float.toggle",
     "title": "Show or hide floating pane",
@@ -913,6 +1033,13 @@
    }
   ],
   "mac": {
+   "Ctrl+Shift+O": "Command+O",
+   "Ctrl+Shift+E": "Command+E",
+   "Ctrl+Alt+Arrow": "Command+Option+Arrow",
+   "Ctrl+Alt+Shift+Arrow": "Command+Option+Shift+Arrow",
+   "Ctrl+Shift+Backspace": "Command+Backspace",
+   "Ctrl+Shift+Enter": "Command+Enter",
+   "Ctrl+Shift+W": "Command+W",
    "Ctrl+Shift+Y": "Command+Y",
    "Ctrl+Shift+B": "Command+B",
    "Ctrl+Shift+Z": "Command+Z"
@@ -1055,7 +1182,7 @@
    "lua.heading": "Lua plugins",
    "lua.text": "Plugins are written in Lua and add actions, lists, panels, and parts of the status bar. ori-term exposes {events} events, such as a tab opening or a command ending, and {commands} actions. `plugin.install` fetches plugins from GitHub or any address git accepts, and they reload when their code changes; see {plugins} for details.",
    "rights.heading": "Plugin permissions",
-   "rights.text": "No plugin runs until you turn it on together with its permissions.",
+   "rights.text": "A plugin you add runs only after you turn it on along with its permissions. ori-term comes with three plugins and does not ask for approval. Two are on from the start, and their code loads only on first use: `hints` has no permissions; `projects`, a list of open tabs and project folders, may run programs and use files. The third is off until you turn it on; the `plugins.features` setting controls which of the three are on or off.",
    "shell.heading": "Command line",
    "shell.text": "By default, no outside program or language model can read a pane, change anything, or type; ori-term does not even listen. You allow external control by hand on the settings screen, under Permissions, External control, and it ends when you quit. Then `ori-term do` runs an action by name from a shell, and while something outside uses ori-term, each status bar says a script or AI reads or controls the window. There are three levels:",
    "shell.point": [
@@ -1136,7 +1263,7 @@
     "`nothing`: ori-term writes nothing down about the windows."
    ],
    "crash.heading": "Crash recovery",
-   "crash.text": "If ori-term crashes or is killed, programs keep running and return to their places on the next start. See {daemon} for how recovery works.",
+   "crash.text": "If ori-term crashes or is killed, programs keep running and return to their places on the next start. Output from before the crash comes back only when `app.restore` is set to `text`. See {daemon} for how recovery works.",
    "workspaces.heading": "Workspaces",
    "workspaces.text": "A workspace is one window or all windows saved under a name as a JSON file beside the settings file. In the command palette, the actions are {save} and {open}. Commands in a workspace wait at the prompt until you press Enter, unless the file says they run on their own."
   },
@@ -1195,7 +1322,7 @@
    "names.heading": "Names and numbers",
    "names.text": "Double-click a tab to set its name. Setting `tabs.numbers` to `always` puts the shortcut digit on tabs 1 to 8, and 9 on the last tab when nine or more are open. The default is `never`.",
    "copy.heading": "Duplicating a tab",
-   "copy.text": "The {duplicate} action appears only in a tab's right-click menu and the command palette. It opens a copy right beside the original with the same splits, folders, profile, name, and color, leaving previous output behind. Except in `cmd` on Windows, a command typed at a prompt is copied to the new prompt and waits for Enter; no command runs by itself. Tabs from a tmux session cannot be duplicated.",
+   "copy.text": "{duplicate}, in a tab's right-click menu and the command palette, opens a copy beside the tab with its splits, folders, profile, name, and color. Output and unrun input stay behind, and tmux tabs cannot be duplicated. A running program's command waits for Enter at the copy's prompt, but not in `cmd` on Windows or for full screen programs like editors. Only a command run instead of a shell starts on its own.",
    "back.heading": "Closed tabs",
    "back.text": "{reopen} reopens a closed tab. See {daemon} for how long its programs keep running.",
    "side.heading": "Tab bar position",
@@ -1335,12 +1462,12 @@
    "cursor.text": "The cursor appears as a block, a bar, or an underline, set by you or by the program.",
    "protocols.heading": "Protocols",
    "protocols.point": [
-    "Synchronized output: a full screen program is drawn whole and never half.",
-    "The kitty keyboard protocol: a program can tell apart keys that look the same to it elsewhere, such as Tab and Ctrl+I.",
-    "Marked links.",
-    "Focus reports.",
-    "Bracketed paste.",
-    "Mouse reports."
+    "Synchronized output: a program's redraws appear whole, never half drawn.",
+    "Kitty keyboard protocol: programs can distinguish keys that otherwise look the same, such as Tab and Ctrl+I.",
+    "Marked links (OSC 8): a program puts an address behind any words, and a click with a key held opens the link.",
+    "Focus reports: when a pane gets or loses the keyboard, the program knows, letting an editor check whether a file changed.",
+    "Bracketed paste: a program can tell pasted text from typed text, so a shell runs nothing before Enter.",
+    "Mouse reports: clicks, drags, and the scroll wheel go to the program, as in htop or vim."
    ],
    "history.heading": "Scrollback",
    "history.text": "By default, scrollback keeps 10,000 lines, and `scrollback.lines` sets the line count. Long lines wrap again when the width changes. A window grows by about 6 MB once it holds 10,000 lines of plain text, including about 2 MB for the text itself."
@@ -1357,7 +1484,7 @@
    "bring.heading": "Schemes from other terminals",
    "bring.text": "The {bring} action in the command palette checks where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and others keep their color schemes and imports them. A command run in the shell imports a file or folder; see {guide}.",
    "choose.heading": "Scheme previews",
-   "choose.text": "Two schemes come with ori-term: Brutal (dark) and Brutal Light. A new installation lists no others; the two Solarized schemes in the picture above were imported. Run {choose} from the command palette to open the scheme list. As you move through it, the tabs, panes, and bars already show each scheme's colors.",
+   "choose.text": "Two color schemes come with ori-term: Brutal (dark) and Brutal Light. A new installation lists only those two; the other six in the video above were imported. Running {choose} from the command palette opens the scheme list. As you move through it, the window's tabs, panes, and bars show the colors of each scheme.",
    "light.heading": "Light and dark",
    "light.text": "ori-term follows the desktop for light and dark. The `colors.light_scheme` setting names the color scheme used when the desktop is light.",
    "make.heading": "Scheme editor",
@@ -1594,7 +1721,7 @@
    "source.label": "Source code on GitHub",
    "archives.heading": "Plain archives",
    "archives.text": "These archives are for packaging ori-term for others or fetching it with a program.",
-   "linux.text": "ori-term needs an x86-64 processor, glibc 2.28 or newer, and Wayland or X11. Drawing uses a Vulkan or OpenGL GPU if present, or the CPU. The installer puts ori-term under `~/.local` for your account alone, without administrator rights. Run the command below in the folder containing the installer.",
+   "linux.text": "ori-term needs Linux on an x86-64 processor, glibc 2.28 or newer, and Wayland or X11. The installer puts ori-term under `~/.local` for your account alone, without administrator rights. ori-term has run on NVIDIA and Intel GPUs. It uses a GPU with Vulkan or OpenGL when available; without one, the CPU draws. In a shell, go to the folder where you downloaded the installer and run the command below.",
    "windows.text": "ori-term needs Windows 10 version 1809 or newer on a 64-bit x86-64 processor (Intel or AMD). Open the downloaded program to install ori-term for your account alone, without administrator rights. ori-term has run on Windows 11 in virtual machines only, without a real GPU, and has not been tried on Windows 10.",
    "mac.text": "ori-term needs macOS 11 or later, with one download for Apple and Intel processors. Open the disk image, drag the app onto Applications, and eject the image. Finished packages were tried on macOS 14 with an Intel processor, in virtual machines without a GPU. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1; no finished package ran there.",
    "mac_first.heading": "First opening on macOS",
@@ -1987,9 +2114,9 @@
    "get.text": "See {install} for downloads and how to install ori-term.",
    "systems.heading": "Systems and hardware",
    "systems.point": [
-    "Linux: ori-term runs on Wayland and X11. It uses a GPU with Vulkan or OpenGL if there is one; otherwise the CPU draws.",
-    "Windows: ori-term is for Windows 10 version 1809 and later on x86-64 processors. It has run only in Windows 11 virtual machines without a real GPU, and it has not been tried on Windows 10.",
-    "macOS: ori-term is built for macOS 11 and later on Apple and Intel processors. The finished packages were tried in virtual machines running macOS 14 on an Intel processor, without a GPU. Development builds of 0.10.0 ran on a Mac with Apple's M4 processor and macOS 27.0.1."
+    "Linux: ori-term runs on Wayland and X11. It uses a GPU with Vulkan or OpenGL if available; otherwise, the CPU draws. ori-term has been tried on NVIDIA and Intel graphics cards.",
+    "Windows: ori-term is for Windows 10 version 1809 and later on x86-64 processors. It has run only on Windows 11 in virtual machines, without a real GPU. On Windows 10, ori-term has not been tried.",
+    "macOS: ori-term is built for macOS 11 and later on Apple and Intel processors. Its finished packages were tried in macOS 14 virtual machines on an Intel processor, without a GPU. Development builds of 0.10.0 ran on a Mac with an Apple M4 processor and macOS 27.0.1."
    ],
    "systems.seek": "requirements minimum prerequisites compatibility compatible supported operating os platforms specs graphics vm",
    "files.heading": "Settings and data folders",
@@ -2352,11 +2479,11 @@
    "open.heading": "New tabs and switching",
    "open.text": "Open a tab with {new_tab}; it starts in the folder of the active pane. {next_tab} moves to the next tab, {last_tab} moves to the previous one, and {new_window} opens a new window. Right-click the plus button after the tabs to list every installed shell.",
    "drag.heading": "Tab dragging",
-   "drag.text": "Drag a tab along the tab bar, onto another window's tab bar, into a split, or out as its own window; its programs keep running. While dragging, Escape puts the tab back. Setting `tabs.tear_off` to `false` keeps tabs on the bar. Without the mouse, run the actions {move_left}, {move_right}, and {out} in the command palette.",
+   "drag.text": "Drag a tab along the tab bar, onto another window's tab bar, into a split, or out as a new window; its programs keep running. Pressing Escape during a drag puts the tab back. Set `tabs.tear_off` to `false` to keep tabs from leaving the bar. Without the mouse, {left} moves the active tab one place to the left, and {right} to the right. The action {out} has no shortcut by default; run it in the command palette to move the tab to a new window.",
    "again.heading": "Starting ori-term again",
    "again.text": "`app.new_start` is `window` by default: starting ori-term while it is running opens a new window. With `tab`, as in the example below, ori-term opens a tab in the last-used window; the starting folder and command go along. That window comes to the front, on Windows and macOS even if minimized. Run `ori-term --new-window` to open a window instead. When `tab` is set, any program running under your account can run commands in new tabs, as the settings screen also says.",
    "copy.heading": "Tab duplication",
-   "copy.text": "Run the action {duplicate} from a tab's right-click menu or the command palette to open a copy right beside the original. The copy keeps the tab's splits, folders, profile, name, and color. Existing output stays behind, and tmux tabs cannot be duplicated. A command typed at a prompt carries over and waits for Enter, except in `cmd` on Windows. When a pane's folder is not known, which can happen on Windows, the copy opens where the tab began.",
+   "copy.text": "Run the action {duplicate} from a tab's right-click menu or the command palette. A copy opens right beside the tab with its splits, folders, profile, name, and color. Output and any line typed but not run stay behind. A running program's command appears at the prompt in the new pane and waits for Enter. The prompt stays empty for programs that fill the screen, such as editors, and in `cmd` on Windows. Only a command that a pane was opened with, instead of a shell, starts again by itself. On Windows, if a pane's folder is unknown, the copy opens where the tab started. Tabs of a tmux session cannot be duplicated.",
    "names.heading": "Names, numbers, and previews",
    "names.text": "Double-click a tab, or run the action {rename} in the command palette, to rename it. `tabs.numbers` is `never` by default. With `always`, tabs show their shortcut digits: 1 to 8, and 9 on the last tab when nine or more are open. Rest the pointer on an inactive tab to see a live preview.",
    "many.heading": "Many tabs and search",
@@ -2376,8 +2503,8 @@
   },
   "data": {
    "duplicate": "[Duplicate tab](/docs/all-commands/#tab.duplicate)",
-   "move_left": "[Move tab left](/docs/all-commands/#tab.move)",
-   "move_right": "[Move tab right](/docs/all-commands/#tab.move)",
+   "left": "Ctrl+Shift+PageUp",
+   "right": "Ctrl+Shift+PageDown",
    "out": "[Move tab to new window](/docs/all-commands/#tab.to_window)",
    "rename": "[Rename tab](/docs/all-commands/#tab.rename)",
    "list": "[List all tabs](/docs/all-commands/#tab.list)",
@@ -2391,15 +2518,15 @@
   "keys": [
    "duplicate",
    "last_tab",
+   "left",
    "list",
-   "move_left",
-   "move_right",
    "new_tab",
    "new_window",
    "next_tab",
    "out",
    "rename",
    "reopen",
+   "right",
    "sessions"
   ],
   "code": {
@@ -2408,6 +2535,38 @@
    "drop": "[dropdown]\nkey = \"ctrl+alt+j\""
   },
   "on_mac": [
+   {
+    "id": "tab.move",
+    "title": "Move tab left",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+PageUp",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Ctrl+Shift+PageUp",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "id": "tab.move",
+    "title": "Move tab right",
+    "keys": [
+     {
+      "keys": "Ctrl+Shift+PageDown",
+      "selected": false
+     }
+    ],
+    "mac": [
+     {
+      "keys": "Ctrl+Shift+PageDown",
+      "selected": false
+     }
+    ]
+   },
    {
     "id": "tab.new",
     "title": "Open new tab",
@@ -2709,7 +2868,7 @@
    "page.heading": "Shell integration",
    "page.lead": "Jump to prompts, copy or collapse output, open panes in the same folder, and get long command notifications.",
    "shells.heading": "Shells and setup",
-   "shells.text": "Prompt marks need no edits to your files in bash, zsh, fish, PowerShell, cmd, and bash in WSL. On macOS, `/bin/bash` 3.2 is too old for prompt marks, so nothing using them works there. A newer bash works, as does zsh, the usual macOS shell. Set `shell.marks` to `false` to turn off shell integration.",
+   "shells.text": "With shell integration, ori-term knows where each prompt, each command, and its output begin. It reads prompt marks, invisible codes the shell prints with every prompt. No setup is needed: when starting bash, zsh, fish, PowerShell, cmd, or bash in WSL, ori-term has the shell print them without changing your files. On macOS, `/bin/bash` is version 3.2 and too old to mark prompts; a newer bash installed on the Mac works, as does zsh, the default shell. Set `shell.marks` to `false` to turn shell integration off.",
    "prompts.heading": "Prompt to prompt",
    "prompts.text": "Press {prompt_up} to jump to the previous prompt and {prompt_down} to jump to the next. That steps directly between commands without scrolling through their output.",
    "output.heading": "Command output",
@@ -3024,7 +3183,9 @@
    "page.heading": "Background sessions, ssh, tmux",
    "page.lead": "Programs keep running automatically if ori-term crashes, but only by choice when you close a window or quit. You can restore windows after restarts, run shells on remote hosts over ssh, and open tmux sessions as tabs.",
    "crash.heading": "Programs after a crash",
-   "crash.text": "A small background process owns the programs in panes on Linux, macOS, and Windows. If ori-term crashes or is killed, those programs keep running and return to their places when ori-term starts again. Set `app.outlive` to `false` to run without this background process.",
+   "crash.text": "A small background process owns the programs in your panes on Linux, Windows, and macOS. If ori-term crashes or is killed, those programs keep running. Starting ori-term again puts them back in their places. Set `app.outlive` to `false` to run without the background process.",
+   "output.text": "After a crash, output printed with no window open appears on the next start. A program that fills the screen, such as an editor, redraws itself. On Windows, the last screen is also back. Other output and scrollback are lost unless `app.restore` is `text`; the default is `layout`. With `text`, ori-term saves the last 2,000 lines of each pane in files only you can read. It writes to disk a few seconds after a new prompt or another change in the window. Lines printed after the last write are missing. To keep output, add this setting to the settings file:",
+   "crash.seek": "history buffer transcript log stdout recover recovery persist preserve gone blank empty cleared wiped died oom",
    "close.heading": "Background sessions",
    "close.text": "Closing a window or quitting while a program runs asks what to do and names the program:",
    "close.point": [
@@ -3061,6 +3222,7 @@
    "take"
   ],
   "code": {
+   "output": "[app]\nrestore = \"text\"",
    "remote": "[profiles.server]\nshell.host = \"example.org\"",
    "hosts": "ori-term do pane.split host=example.org\nori-term do tab.new host=example.org\nori-term do window.take host=example.org",
    "workspace": "ori-term --workspace shop",
@@ -3133,7 +3295,7 @@
    "install.heading": "Installation and updates",
    "install.text": "With git installed, `plugin.install` fetches a plugin from GitHub or any git address at its newest version tag. Fetched plugins stay at that version until updated: `plugin.updates` lists newer versions, and `plugin.update` installs one. `plugin.remove` deletes a fetched plugin. Files you changed are never overwritten. Running an action from a shell with `ori-term do` requires External control; see {scripts}.",
    "own.heading": "Included plugins",
-   "own.text": "Two of the three included plugins are on from the start and load when first used: `hints` shows what can follow the first key of a key sequence, and `projects` lists open tabs and project folders. `projects.open` lists subfolders of each folder in `projects.folders` as projects, along with folders zoxide knows. The third, `segments`, is off until you turn it on; it puts the git branch and the time in the status bar. `plugins.features` is the setting that lists which included plugins are on. The source code has example plugins in {examples}; they do not come with ori-term. To add one, copy its folder into the `plugins` folder.",
+   "own.text": "Two included plugins are on by default and load on first use: `hints` shows what can follow the first key in a key sequence, and `projects` lists open tabs and project folders. `projects.folders` names the folders whose subfolders `projects.open` lists as projects, and folders zoxide knows appear too. The third, `segments`, is off until you turn it on; it puts the git branch and the time in the status bar. `plugins.features` lists which of the three are on. You are not asked to allow their permissions: `hints` has none, `projects` has `processes` and `files`, and `segments` has `processes`. The {examples} folder of the source code holds example plugins that do not come with ori-term. To use one, copy its folder into the `plugins` folder.",
    "write.heading": "Writing a plugin",
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
@@ -3387,6 +3549,7 @@
    "ask_running.text": "Asks only if a program is running in what you close. A shell waiting at its prompt closes at once.",
    "ask_always.text": "Asks every time before closing a pane, tab, or window, or before quitting.",
    "ask_never.text": "Does not ask before closing or quitting. Any programs running in what is closed are stopped.",
+   "app_restore.text": "What ori-term restores when started again without a command or folder. Applies after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting, but their earlier output is restored only with `text`.",
    "app_on_close.text": "What happens to running programs when a whole window is closed or ori-term quits. Closing a single tab or pane never leaves its programs running without a window.",
    "on_close_end.text": "Stops running programs. If another window is open, ori-term waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When ori-term quits, they are stopped at once.",
    "links_click.text": "Whether a link opens with a plain click or only with a key held: Ctrl on Linux and Windows, or Command on macOS. Right-clicking a link with that key held copies its address. In programs that use the mouse, links to files need Shift as well.",
@@ -3451,14 +3614,38 @@
    "place.label": "Playback position",
    "failed.label": "Cannot play video",
    "killed.label": "Programs outlive the window",
-   "killed.caption": "The number after `kill -9` is ori-term's own process number. Nothing in the panes stops. When ori-term starts again, the running programs and the unsaved line in vim are still there.",
-   "killed.alt": "An ori-term window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on ori-term. The window vanishes, leaving the desktop, a drawn landscape, for about a second. ori-term starts again: the panes return, the times go on with no gap, and the line is still in vim, then saved.",
+   "killed.caption": "The shell at the lower right runs `kill -9` on ori-term itself. When ori-term starts again, the running programs and the unsaved line in vim are still there. The times printed before the kill are gone; they come back only with `app.restore` set to `text`.",
+   "killed.alt": "An ori-term window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on ori-term. The window vanishes, leaving a drawn landscape desktop background for a second. When ori-term starts again, the panes return. Earlier times are gone, while those since the kill are there, printing without a gap. That line is still in vim and is saved.",
    "day.label": "Panes in one tab",
    "day.caption": "A test fails in one pane, a fix is saved in another, and tests pass while a third keeps printing. The pointer drags the divider to resize the panes. One pane expands to fill the tab, then returns.",
    "day.alt": "An ori-term window, three panes: left, a Python file in vim; top right, a shell runs tests and one fails; below it, a program prints made-up orders. In vim, a missing digit is added so a discount is taken in percent; the file is saved. Tests run again and pass. The pointer drags the vertical divider, resizing the panes. The orders pane expands to fill the tab for a few seconds, then returns. Orders print throughout.",
    "tear.label": "Tabs out and back",
    "tear.caption": "Dragging the orders tab out turns it into its own window. When dragged back over the first window, it becomes a pane there, and the second window is gone. The orders program runs the whole time.",
-   "tear.alt": "An ori-term window, two tabs: in prices, a Python file in vim; in orders, a program prints made-up orders, four a second. The pointer drags the orders tab out. At once it is a new window, follows the pointer, and is dropped beside the first. Its tab is dragged over the first window. An outline shows where it will go. Dropped there, it joins the prices tab as a pane, and the second window vanishes. Orders never stop."
+   "tear.alt": "An ori-term window, two tabs: in prices, a Python file in vim; in orders, a program prints made-up orders, four a second. The pointer drags the orders tab out. At once it is a new window, follows the pointer, and is dropped beside the first. Its tab is dragged over the first window. An outline shows where it will go. Dropped there, it joins the prices tab as a pane, and the second window vanishes. Orders never stop.",
+   "search.label": "Search and collapse output",
+   "search.caption": "As a word is typed, matches update in the text and as marks on the scrollbar. After stepping back through them, a shortcut jumps to the prompt above, and another collapses that command's output into one line.",
+   "search.alt": "An ori-term window with 400 printed orders, then test output. A search bar opens at the bottom. Typing the word refused updates text matches and scrollbar marks with each letter until 18 remain, the last selected. Enter steps to the previous match three times; Escape closes search. A shortcut jumps to the prompt where the orders begin, and another collapses that output to one line with its line count. The tests appear below.",
+   "settings.label": "Settings changed and undone",
+   "settings.caption": "The `tabs.side` setting moves the tabs to the left edge. Nothing changes before Save is pressed: Cancel drops the choice, Save moves them at once without a restart, and Undo last save puts them back.",
+   "settings.alt": "An ori-term window, two tabs at the top. A key opens the settings screen over it. Typing `tabs.side` in search leaves only the tab placement setting. Choosing Left shows a line for one unsaved change, and Cancel resets it. Left is chosen again and saved; the tabs move to the left edge at once. The screen closes, showing the window with tabs on the left. The screen reopens, Undo last save is pressed, and the tabs return to the top.",
+   "floating.label": "Floating pane toggled",
+   "floating.caption": "A floating pane opens over vim. One shortcut hides and shows it while its program keeps running. After the pointer moves the pane, an action from the command palette turns it into a split.",
+   "floating.alt": "An ori-term window with a Python file in vim. A key opens a floating pane in the middle, where a program prints made-up orders, four a second. The same key hides the pane, and in vim the cursor moves to another line. Another press shows the pane again; orders kept printing. The pointer drags it by its upper edge to the lower right. An action from the command palette makes it an ordinary split. Orders continue.",
+   "tmux.label": "tmux tabs and splits",
+   "tmux.caption": "With `tmux -CC attach`, the windows of a tmux session become tabs. Splitting a pane with the usual shortcut makes a split in tmux too. After an action from the command palette detaches, the tmux session keeps running.",
+   "tmux.alt": "An ori-term window, one shell tab. `tmux ls` lists one tmux session, shop, with two windows. `tmux -CC attach` adds them as tabs: edit and orders. The edit tab has vim with a Python file above a shell. The usual key splits it to the right; `tmux list-panes` in the new pane counts three. In orders, a program prints made-up orders. A command palette action detaches; both tabs vanish. In the first tab, `tmux ls` shows shop still running.",
+   "labels.label": "Jump labels for copying",
+   "labels.caption": "A shortcut draws a jump label over each visible commit and file. Typing its letter copies that commit or file name, which is then pasted into the next command. The pointer is never used.",
+   "labels.alt": "An ori-term window, a shell with five commits. `git show` is typed with arguments and no commit. A key puts jump labels on commits, the folder in the prompt, and arguments. Typing F clears the labels and copies the last commit. It is pasted; `git show` lists three files. `wc -l` is typed. The key labels it all, files too. S copies the last file name, which is pasted; its lines are counted. The pointer is not used.",
+   "duplicate.label": "Tab duplicated",
+   "duplicate.caption": "Choosing Duplicate tab opens a copy with the same splits and folders, without the earlier output. Where a program is running in the first tab, its command waits at the prompt. Enter runs it.",
+   "duplicate.alt": "An ori-term window, a tab named shop, three panes: left, a shell in the shop folder with commits; top right, a program prints made-up orders; below, a shell in the garden folder. A right-click opens the tab menu; Duplicate tab adds a copy: same name, panes, and folders, no prior output. `python3 orders.py` waits at the prompt. Enter starts orders from the first one. The first tab has a mark; its program still prints.",
+   "themes.label": "Color schemes and editing",
+   "themes.caption": "Moving down the color scheme list recolors the whole window at each step. Next, one color is changed in the scheme editor, which reports its contrast. The pane text gets the new color only on Save.",
+   "themes.alt": "An ori-term window with `git log` output. Typing in the command palette finds the action listing color schemes. Moving down recolors the window, bars, and list: one light, then four dark. Enter keeps nord. The command palette opens the scheme editor on the right. Yellow is set to light cyan. A click darkens it; the editor reports 2.7 to 1 contrast and offers a more readable color. Undo restores light cyan. Only on Save does yellow text turn cyan.",
+   "images.label": "Images in the output",
+   "images.caption": "A small Python script prints a still image and an animated GIF into the output. Both sit between the commands and scroll with the text while the GIF keeps playing.",
+   "images.alt": "An ori-term window with a shell. A small Python script prints a still image of hills under a sun, then an animated GIF in which the sun sets behind hills and rises again in a loop. Both stand in the output between the commands. The mouse wheel scrolls up and back down; the images move with the text while the GIF keeps playing."
   },
   "data": {},
   "keys": [],
@@ -3610,7 +3797,7 @@
    "kitten-unicode.caption": "Unicode letters. Higher is better.",
    "kitten-csi.caption": "Short control sequences with few letters between them. Higher is better.",
    "kitten-long-escape-codes.caption": "Long control sequences. Higher is better.",
-   "kitten_how.text": "The benchmark bundled with kitty ran inside each terminal as `kitten __benchmark__ --render --repetitions=20`. Terminals took turns in random order for {kitten_rounds} rounds.",
+   "kitten_how.text": "`kitten __benchmark__` is the benchmark that comes with kitty. It was run inside each terminal with `--render` and `--repetitions=20`. Terminals took turns in random order for {kitten_rounds} rounds.",
    "kitten_mind.text": "Unlike every other table on this page, these figures are in megabytes per second, so higher is better. Timing stops when the terminal answers a question sent after the output. Four of the benchmark's five kinds of text appear here; the fifth, with images, was not run.",
    "memory.heading": "Memory",
    "memory-start.caption": "Memory freed by closing the terminal, one window at rest after start. Median, lower is better.",
@@ -3683,7 +3870,7 @@
    "tab_groups.point": "Tab groups with a name and a color, each collapsible and movable as a whole.",
    "tab_look.point": "Individual text and background colors for each tab, kept readable.",
    "tab_title.point": "Tab titles built from chosen parts such as program, folder, and user, with a separate form for shells on a remote host.",
-   "tab_return.point": "Tab groups, text and background colors, and title forms added to tab restore, along with keeping a tab name or color set right before a crash.",
+   "tab_return.point": "Restoring windows will also bring back each tab's group, text and background colors, and title format.",
    "ssh_split.point": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing ori-term on that host.",
    "pane_colors.point": "Per-pane colors, also set by rules matching the host.",
    "paste_picture.point": "Pasting an image into a text-only program by saving a private file and typing its file path.",

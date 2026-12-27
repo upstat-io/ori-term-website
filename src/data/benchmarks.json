@@ -4,7 +4,7 @@
   "cpu": "Intel Core i5-10300H, 2.50 GHz",
   "graphics": "Intel UHD Graphics",
   "memory": "8 GB",
-  "system": "Fedora release 44 (Forty Four), Linux 7.3.6-200.fc44.x86_64",
+  "system": "Fedora 44, Linux 7.3.6",
   "desktop": "kwin 6.8.3, Wayland, 1920x1080 at 144 Hz"
  },
  "metrics": [

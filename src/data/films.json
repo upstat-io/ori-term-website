@@ -27,6 +27,54 @@
     "wide": 13.2,
     "small": 13.3
    }
+  },
+  "search": {
+   "seconds": {
+    "wide": 13.4,
+    "small": 13.3
+   }
+  },
+  "settings": {
+   "seconds": {
+    "wide": 18.9,
+    "small": 18.8
+   }
+  },
+  "floating": {
+   "seconds": {
+    "wide": 16.7,
+    "small": 16.6
+   }
+  },
+  "tmux": {
+   "seconds": {
+    "wide": 19.1,
+    "small": 18.8
+   }
+  },
+  "themes": {
+   "seconds": {
+    "wide": 26.4,
+    "small": 26.7
+   }
+  },
+  "duplicate": {
+   "seconds": {
+    "wide": 10.1,
+    "small": 10.1
+   }
+  },
+  "labels": {
+   "seconds": {
+    "wide": 14.4,
+    "small": 14.7
+   }
+  },
+  "images": {
+   "seconds": {
+    "wide": 17.4,
+    "small": 17.3
+   }
   }
  }
 }
