@@ -33,7 +33,6 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
       </strong>
     )}
     {metric.unproved && <span class="note">{words['unproved.text']}</span>}
-    {long.some((one) => one.cut) && <span class="note">{words['cut.text']}</span>}
   </div>
   <div>
     <table class:list={['bars', { full, slim }]} aria-labelledby={name}>
@@ -55,7 +54,7 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
             {range && <td class="number range">{shown(r.low, digits)}–{shown(r.high, digits)}</td>}
             {rss && <td class="number aside">{r.rss === undefined ? '' : shown(r.rss, digits)}</td>}
             <td class="level">{level.includes(r.name) && words['tie.label']}</td>
-            <td class="bar" aria-hidden="true">{r.value > 0 && <i class:list={{ cut: long[i].cut }} style={`width: ${long[i].wide}%`}></i>}</td>
+            <td class="bar" aria-hidden="true">{r.value > 0 && <i style={`width: ${long[i]}%`}></i>}</td>
           </tr>
         ))}
       </tbody>
@@ -153,11 +152,6 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
     height: 14px;
     min-width: 2px;
     background: var(--border-strong);
-  }
-
-  /* The gap says that the bar goes on beyond the scale. */
-  .bar .cut {
-    clip-path: polygon(0 0, 88% 0, calc(88% - 6px) 100%, 0 100%, 0 0, 100% 0, 100% 100%, calc(88% + 2px) 100%, calc(88% + 8px) 0, 100% 0);
   }
 
   .ours th,

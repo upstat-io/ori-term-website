@@ -1,140 +1,111 @@
 [
  {
-  "version": "0.9.0",
-  "until": null,
-  "released": true,
-  "entries": [
-   {
-    "text": "Settings screen reworked.",
-    "state": "done"
-   },
-   {
-    "text": "Make a color scheme in the app and see it at once.",
-    "state": "done"
-   },
-   {
-    "text": "All text across the app reworded.",
-    "state": "done"
-   },
-   {
-    "text": "Cursor, mouse, and bell settings.",
-    "state": "done"
-   },
-   {
-    "text": "Installers for Linux and Windows, and a disk image for macOS.",
-    "state": "done"
-   },
-   {
-    "text": "Dedicated app icon for ori-term.",
-    "state": "done"
-   }
-  ]
- },
- {
-  "version": "0.10.0",
-  "until": null,
-  "released": true,
-  "entries": [
-   {
-    "text": "Reworked main window covering the tab bar, status bar, and menus.",
-    "state": "done"
-   },
-   {
-    "text": "Lower memory use and CPU time.",
-    "state": "done"
-   },
-   {
-    "text": "Programs can query and restore cursor state, tab stops, and colors, and get more exact reports of what the terminal can do.",
-    "state": "done"
-   }
-  ]
- },
- {
-  "version": "0.11.0",
-  "until": null,
-  "released": false,
-  "entries": [
-   {
-    "text": "Code separated into parts with fewer dependencies, each measured before and after for less CPU time, memory, and disk space.",
-    "state": "doing"
-   }
-  ]
- },
- {
   "version": "0.12.0",
   "until": null,
   "released": false,
   "entries": [
    {
-    "text": "Tab groups with a name and color, also in the vertical side tab bar; collapsible and movable as a whole, with tabs dragged in and out.",
+    "text": "Tab groups with a name and a color, each collapsible and movable as a whole.",
     "state": "planned"
    },
    {
-    "text": "Per-tab text and background colors kept readable; titles from chosen parts such as program, folder, and user, with another format for remote shells.",
+    "text": "Individual text and background colors for each tab, kept readable.",
     "state": "planned"
    },
    {
-    "text": "Adding tab groups, text and background colors, and title format to existing tab restoration, plus keeping a name or color set right before a crash.",
+    "text": "Tab titles built from chosen parts such as program, folder, and user, with a separate form for shells on a remote host.",
     "state": "planned"
    },
    {
-    "text": "Compact form for the tab bar, plus choosing which buttons to show in it.",
+    "text": "Tab groups, text and background colors, and title forms added to tab restore, along with keeping a tab name or color set right before a crash.",
     "state": "planned"
    },
    {
-    "text": "New split or tab in the same folder on the same remote host over ssh, without ori-term installed on that host; per-pane colors, also by rules for each machine.",
+    "text": "Compact form for the tab bar and a choice of which buttons to show.",
     "state": "planned"
    },
    {
-    "text": "Pasting an image into a text-only program, with ori-term saving it as a private file and typing the file path.",
+    "text": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing ori-term on that host.",
     "state": "planned"
    },
    {
-    "text": "Timestamp and duration of each command at its prompt, plus an optional cursor trail (off by default).",
+    "text": "Per-pane colors, also set by rules matching the host.",
     "state": "planned"
    },
    {
-    "text": "Multiple actions in order on one shortcut; links from custom patterns, such as ticket numbers, with addresses built from the matched text.",
+    "text": "A sign on each pane running as root, on a remote host, or in a container, plus a setting for a colored line around the pane with keyboard focus.",
     "state": "planned"
    },
    {
-    "text": "More plugins included with ori-term alongside the existing three, starting with a list of remote hosts for ssh.",
+    "text": "Pasting an image into a text-only program by saving a private file and typing its file path.",
     "state": "planned"
    },
    {
-    "text": "Dragging files from a program on another computer to the local machine, with progress and a way to stop; files requested by a program and picked in the system dialog.",
+    "text": "Command duration and timestamp shown at each prompt.",
     "state": "planned"
    },
    {
-    "text": "Showing look-alike link letters and invisible or text-reversing pasted characters; stopping input broadcast on hidden input (passwords); asking before showing a tmux session from elsewhere.",
+    "text": "Cursor trail setting, off by default.",
     "state": "planned"
    },
    {
-    "text": "Pane signs for root, another machine, or a container; optional colored line around the focused pane; action to fix a hidden cursor or captured mouse after a program crash, keeping the text.",
+    "text": "Running several actions in order from one shortcut.",
     "state": "planned"
    },
    {
-    "text": "ori-term as the default terminal on Windows 11 for console programs started by Win+R or a shortcut; offered on first install and toggled in settings.",
+    "text": "Custom link patterns, such as ticket numbers, with each link address built from the matched text.",
     "state": "planned"
    },
    {
-    "text": "Faster restoration of many tabs on Windows, with their consoles created in parallel.",
+    "text": "More plugins bundled with ori-term alongside the existing three, starting with a list of ssh hosts.",
     "state": "planned"
    },
    {
-    "text": "Shells from a Windows machine shown on another computer over Windows OpenSSH.",
+    "text": "Dragging files out of a program on another computer to this computer, with file transfer progress and a way to stop.",
     "state": "planned"
    },
    {
-    "text": "Images passed through shared memory for the kitty graphics protocol on Windows (already on Linux and macOS).",
+    "text": "File transfer requested by a program, with files picked in the system dialog.",
     "state": "planned"
    },
    {
-    "text": "Programs in a pane requesting macOS permission for the microphone, camera, photos, and local network, with an explanation of why.",
+    "text": "Warnings for look-alike letters in a link address and for invisible or text-reversing characters in pasted text.",
     "state": "planned"
    },
    {
-    "text": "Running the public terminal test suites (vttest and esctest) and fixing the problems found.",
+    "text": "Input broadcast stopped at any pane hiding typed input, such as for a password.",
+    "state": "planned"
+   },
+   {
+    "text": "Confirmation before showing a tmux session coming from outside the foreground program of a pane, such as over ssh.",
+    "state": "planned"
+   },
+   {
+    "text": "Reset action to recover a pane left by a crashed program with a hidden cursor or captured mouse while keeping its text.",
+    "state": "planned"
+   },
+   {
+    "text": "ori-term as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
+    "state": "planned"
+   },
+   {
+    "text": "Faster restore of many tabs on Windows by creating their consoles in parallel.",
+    "state": "planned"
+   },
+   {
+    "text": "Shells of a Windows machine shown on another computer over the Windows OpenSSH server.",
+    "state": "planned"
+   },
+   {
+    "text": "Images passed through shared memory for kitty's protocol on Windows, matching Linux and macOS.",
+    "state": "planned"
+   },
+   {
+    "text": "macOS permission requests from programs in a pane for the microphone, camera, photos, and local network, with the reason shown.",
+    "state": "planned"
+   },
+   {
+    "text": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
     "state": "planned"
    }
   ]
@@ -145,15 +116,19 @@
   "released": false,
   "entries": [
    {
-    "text": "Unwrapped long lines with sideways scrolling in the pane.",
+    "text": "Long lines kept unwrapped, with sideways scrolling in the pane.",
     "state": "planned"
    },
    {
-    "text": "Searching across all tabs; looking at and copying from the ordinary screen behind a full-screen program.",
+    "text": "Search across all tabs.",
     "state": "planned"
    },
    {
-    "text": "Opening a window without saving anything in it, plus an action to delete all saved data.",
+    "text": "Viewing and copying from the ordinary screen behind a program running in full screen.",
+    "state": "planned"
+   },
+   {
+    "text": "A window saving nothing of its contents, plus one action to delete everything saved.",
     "state": "planned"
    },
    {
@@ -168,7 +143,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Automated builds and tests of the existing Linux and Windows installers and macOS disk image, for every version.",
+    "text": "Automated builds and tests of the existing Linux and Windows installers and the macOS disk image for every version.",
     "state": "planned"
    },
    {
@@ -191,15 +166,15 @@
     "state": "planned"
    },
    {
-    "text": "Playback of recorded sessions.",
+    "text": "Playback of recorded terminal sessions.",
     "state": "planned"
    },
    {
-    "text": "Unlimited scrollback kept on disk.",
+    "text": "Unlimited scrollback stored on disk.",
     "state": "planned"
    },
    {
-    "text": "Menus and messages in your language.",
+    "text": "Menus and messages translated into other languages.",
     "state": "planned"
    }
   ]
@@ -221,7 +196,7 @@
   "released": false,
   "entries": [
    {
-    "text": "IBM mainframe terminals (3270 and 5250) and other terminals where the screen is filled in and sent as a whole.",
+    "text": "IBM 3270 and 5250 mainframe terminals and other terminals sending a filled screen as a whole.",
     "state": "planned"
    }
   ]
@@ -232,7 +207,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Tektronix and ReGIS terminal graphics.",
+    "text": "Tektronix terminal graphics and ReGIS.",
     "state": "planned"
    }
   ]
@@ -243,7 +218,7 @@
   "released": false,
   "entries": [
    {
-    "text": "Connections to bulletin boards and videotex services such as Minitel and Prestel, showing pages with their own characters, colors, and block graphics, including ANSI art.",
+    "text": "Connections to bulletin boards and videotex services like Minitel and Prestel, showing pages with original characters, colors, and block graphics, including ANSI art.",
     "state": "planned"
    }
   ]
@@ -254,15 +229,15 @@
   "released": false,
   "entries": [
    {
-    "text": "Working toward the highest speed of all terminals compared against ori-term, with the next comparison published on the website.",
+    "text": "Higher speed than every compared terminal as a target, with the next comparison to be published on the website.",
     "state": "doing"
    },
    {
-    "text": "Working toward the lowest memory use of all terminals compared against ori-term.",
+    "text": "Lowest memory use of all compared terminals as a target.",
     "state": "doing"
    },
    {
-    "text": "Working toward the shortest delay from a key press to the screen.",
+    "text": "Shortest delay from a key to the screen as a target.",
     "state": "doing"
    }
   ]

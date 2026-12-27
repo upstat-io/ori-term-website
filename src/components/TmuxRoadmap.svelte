@@ -1,31 +1,28 @@
 <script lang="ts">
   import TermFrame from './TermFrame.svelte';
-  import type { Section, Status, Tier } from '../lib/roadmap-data';
+  import type { Release, Section, Status, Tier } from '../lib/roadmap-data';
   import { rich } from '../lib/rich';
   import { day, fill } from '../lib/texts-fill';
 
   interface Props {
-    /** Those still to come first, and then those that are out. */
+    /** Those still to come. */
     tiers: Tier[];
+    /** Those that are out. */
+    releases: Release[];
     words: Record<string, string>;
-    /** The page with the list of changes, and its name. */
+    /** The page with the list of changes. */
     log: string;
-    logName: string;
   }
 
-  let { tiers, words, log, logName }: Props = $props();
+  let { tiers, releases, words, log }: Props = $props();
 
   type Entry = { section: Section; tier: Tier };
   interface Group {
     id: string;
     label: string;
     status?: Status;
-    /** When a version came out. */
-    date?: string;
     done?: number;
     entries: Entry[];
-    /** What stands over the first of its kind. */
-    over?: string;
   }
 
   const MARKS: Record<Status, string> = { complete: '*', 'in-progress': '~', 'not-started': '-' };
@@ -38,29 +35,25 @@
   const done = (tier: Tier) => tier.sections.filter((s) => s.status === 'complete').length;
   const part = (some: number, whole: number) => Math.round((100 * some) / whole);
 
+  const found = order.filter((status) => of(status).length);
   const views: Group[][] = [
-    tiers.map((tier, i) => ({
+    tiers.map((tier) => ({
       id: tier.id,
       label: named(tier),
-      date: tier.date,
       // How much of a goal is done cannot be counted.
       done: tier.goals ? undefined : done(tier),
       entries: tier.sections.map((section) => ({ section, tier })),
-      over: tiers[i - 1]?.released === tier.released ? undefined : words[tier.released ? 'out.label' : 'coming.label'],
     })),
-    order.filter((status) => of(status).length).map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
+    found.map((status) => ({ id: status, label: names[status], status, entries: of(status) })),
   ];
   const tabs = [words['all.label'], words['state.label']];
-  // What is released is folded at first, so that the page opens on the work under way.
-  const folded = () => new Set<string>([...tiers.filter((t) => t.released).map((t) => t.id), 'complete']);
 
   let view = $state(0);
-  let closed = $state(folded());
+  let closed = $state(new Set<string>());
   let body: HTMLDivElement;
 
   const left = [{ label: fill(words['count.label'], { count: all.length }) }];
   const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
-
 
   function toggle(id: string) {
     const now = new Set(closed);
@@ -100,19 +93,19 @@
   <div class="body" bind:this={body} onkeydown={step}>
       <div class="main">
         <dl class="states" aria-label={words['states.label']}>
-          {#each order as status}
+          {#each found as status}
             <div class={status}>
               <dt><span class="mark" aria-hidden="true">{MARKS[status]}</span> {names[status]}</dt>
               <dd>{of(status).length}</dd>
             </div>
           {/each}
         </dl>
+        {#if view === 0}<p class="over"><span aria-hidden="true">{'// '}</span>{words['coming.label']}</p>{/if}
         {#each views[view] as group (group.id)}
-          {#if group.over}<p class="over"><span aria-hidden="true">{'// '}</span>{group.over}</p>{/if}
           <h2>
             <button type="button" class="head {group.status ?? ''}" data-row aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
               <span class="fold" aria-hidden="true">{closed.has(group.id) ? '>' : 'v'}</span>
-              <span class="name"><span class:version={view === 0}>{group.label}</span> {#if group.date}<time datetime={group.date}>{day(group.date)}</time>{/if}</span>
+              <span class="name">{group.label}</span>
               {#if group.done !== undefined}
                 {@render bar(group.done, group.entries.length)}
                 <span class="count">{group.done}/{group.entries.length}</span>
@@ -129,10 +122,16 @@
                 {@render row(one, view === 0 ? names[one.section.status] : named(one.tier), view === 0)}
               {/each}
             </ul>
-            <!-- What it brought, with how one gets it, is told in full there. -->
-            {#if group.date}<p class="log"><a href="{log}#{group.id}">{logName} {group.id}</a></p>{/if}
           </div>
         {/each}
+        {#if view === 0}
+          <h2 class="over"><span aria-hidden="true">{'// '}</span>{words['out.label']}</h2>
+          <ul class="out">
+            {#each releases as one}
+              <li><a href="{log}#{one.id}"><span class="version">{one.id}</span> <time datetime={one.date}>{day(one.date)}</time></a></li>
+            {/each}
+          </ul>
+        {/if}
       </div>
   </div>
 </TermFrame>
@@ -165,7 +164,7 @@
     color: var(--text-bright);
   }
 
-  .over {
+  .main .over {
     max-width: none;
     margin: 24px 8px 4px;
     font-size: var(--note);
@@ -216,9 +215,22 @@
     border-bottom: 1px solid var(--border);
   }
 
+  .out {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 32ch), 1fr));
+    padding: 6px 8px;
+    list-style: none;
+  }
+
+  .out a {
+    display: inline-block;
+    padding: 5px 0;
+  }
+
+  /* A date stays in one piece beside the number of its version. */
   time {
-    margin-left: 2ch;
-    font-weight: 400;
+    margin-left: 1ch;
+    white-space: nowrap;
     color: var(--text-muted);
   }
 
@@ -264,12 +276,6 @@
     .fold {
       visibility: hidden;
     }
-  }
-
-  /* Under the texts of the rows, past their mark and number. */
-  .log {
-    margin: -6px 0 16px;
-    padding-left: calc(28px + 3ch + 24px);
   }
 
   .row {
@@ -346,18 +352,8 @@
       padding-left: calc(1ch + 8px);
     }
 
-    .log {
-      padding-left: calc(1ch + 16px);
-    }
-
     .head .bar {
       flex-basis: 40px;
-    }
-
-    /* A date stays in one piece beside the longest number of a version. */
-    time {
-      margin-left: 0.5ch;
-      white-space: nowrap;
     }
   }
 </style>

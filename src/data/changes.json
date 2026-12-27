@@ -46,13 +46,6 @@
    "Windows: after such a crash or abrupt exit, scrollback returns only when `app.restore` is set to `text`. Lines saved by `app.restore` that are still on screen appear once, not twice. Tested on Windows 11 with `cmd`.",
    "Windows: uninstalling ori-term with settings removal while a window is open no longer recreates the data folder or notification entries when that window closes. The final screen of the uninstaller names the folder Windows will delete at the next sign-in. Any window still open keeps working without showing further notifications. Tested on Windows 11."
   ],
-  "notes": [
-   6,
-   12,
-   13,
-   14,
-   15
-  ],
   "groups": [
    {
     "label": "Upgrading",
@@ -201,13 +194,6 @@
    "Clearing a pane also clears its stored lines in the background session and on a remote host, so cleared lines do not return later.",
    "Windows: clearing a pane also clears the screen when only Command Prompt runs in it with the newer console. In PowerShell, other programs, or the system console, only scrollback clears; the status bar says so and how to clear the rest.",
    "The code that reads output uses less CPU than in 0.9.1: about two-thirds less for plain text lines, and 18% to 28% less for non-Latin text (such as Chinese and Cyrillic) and box-drawing characters. Measured in CPU instructions, not time."
-  ],
-  "notes": [
-   1,
-   2,
-   3,
-   5,
-   6
   ],
   "groups": [
    {

@@ -19,10 +19,10 @@ const GROUPS: Record<string, [string, string?][]> = {
   app: [['configuration', 'settings'], ['sessions'], ['daemon'], ['scripting'], ['platform']],
 };
 
-/** The page of the docs that tells how a feature is used, or what it needs. */
-const GUIDES: Record<string, string> = {
-  'gpu-rendering': 'installation',
-  'terminal-emulation': 'all-settings',
+/** The page of the docs that tells how a feature is used, or what it needs. Those that work by themselves have none. */
+const GUIDES: Record<string, string | undefined> = {
+  'gpu-rendering': undefined,
+  'terminal-emulation': undefined,
   fonts: 'font-config',
   images: 'images',
   multiplexer: 'panes',
@@ -51,7 +51,7 @@ const docs = docSections.flatMap((section) => section.pages);
 
 export function guideOf(page: string) {
   const found = docs.find((one) => one.page === GUIDES[page]);
-  if (!found) throw new Error(`the feature ${page} has no page in the docs`);
+  if (!found && !(page in GUIDES && GUIDES[page] === undefined)) throw new Error(`the feature ${page} has no page in the docs`);
   return found;
 }
 

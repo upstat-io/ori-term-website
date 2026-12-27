@@ -151,11 +151,11 @@ const macs = ['mac_14', 'mac_15'];
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Heading, files and text of all three stand on the same lines. */
+  /* The text follows its own file: not all have a warning under the button, and a line shared with those that do
+     would leave a hole in the others. */
   .systems > div {
     display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 3;
+    align-content: start;
     gap: 20px;
     padding: 28px 24px;
   }

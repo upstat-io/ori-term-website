@@ -20,26 +20,18 @@
   let noise = $state('');
 
   function glitch() {
-    const original = text;
-    let iterations = 0;
-    const maxIterations = original.length;
+    let at = 0;
 
+    // One sign at a time, so that the name can be read from the first moment.
     const interval = setInterval(() => {
-      noise = original
-        .split('')
-        .map((char, index) => {
-          if (index < iterations) return original[index];
-          if (char === ' ') return ' ';
-          return glitchChars[Math.floor(Math.random() * glitchChars.length)];
-        })
-        .join('');
-
-      iterations += 1;
-
-      if (iterations > maxIterations) {
+      if (at >= text.length) {
         clearInterval(interval);
         noise = '';
+        return;
       }
+      const sign = glitchChars[Math.floor(Math.random() * glitchChars.length)];
+      noise = text.slice(0, at) + sign + text.slice(at + 1);
+      at += 1;
     }, speed);
   }
 

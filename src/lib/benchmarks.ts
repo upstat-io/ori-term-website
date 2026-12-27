@@ -68,13 +68,11 @@ export function standing({ results, better }: Metric) {
   return { place, count: results.length, level: level.map((r) => r.name) };
 }
 
-/** How long the bars are, in percent. Where the slowest would leave ours too short to be told from others, the scale
- *  ends early, and `cut` says which bars are longer than there is room for. */
+/** How long the bars are, in percent of the longest. No scale ends early, however short that leaves some: bars that
+ *  were cut off would look alike with values far apart. */
 export function bars({ results }: Metric) {
-  const ours = results.find((r) => r.name === 'ori-term')!.value;
-  const most = Math.max(...results.map((r) => r.value));
-  const end = ours > 0 && ours < most / 20 ? 10 * ours : most;
-  return results.map((r) => ({ wide: (100 * Math.min(r.value, end)) / (end || 1), cut: r.value > end }));
+  const most = Math.max(...results.map((r) => r.value)) || 1;
+  return results.map((r) => (100 * r.value) / most);
 }
 
 export const shown = (value: number, places = 1) => (value >= 100 ? value.toFixed(0) : value.toFixed(places));
