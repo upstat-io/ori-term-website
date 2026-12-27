@@ -15,6 +15,18 @@
     "wide": 14.5,
     "small": 14.4
    }
+  },
+  "day": {
+   "seconds": {
+    "wide": 17.7,
+    "small": 17.3
+   }
+  },
+  "tear": {
+   "seconds": {
+    "wide": 13.2,
+    "small": 13.3
+   }
   }
  }
 }

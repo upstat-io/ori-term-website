@@ -50,7 +50,8 @@ const { label, caption, alt, seconds, wide, small } = film(name);
       const [now, all] = [video!.currentTime, video!.duration || Number(place.max)];
       place.max = String(all);
       place.value = String(now);
-      place.style.setProperty('--at', `${(100 * now) / all}%`);
+      // The handle stands on whole steps only, and the line has to end at it.
+      place.style.setProperty('--at', `${(100 * place.valueAsNumber) / all}%`);
       place.setAttribute('aria-valuetext', `${clock(now)} / ${clock(all)}`);
       time.textContent = `${clock(now)} / ${clock(all)}`;
     }

@@ -3452,7 +3452,13 @@
    "failed.label": "Cannot play video",
    "killed.label": "Programs outlive the window",
    "killed.caption": "The number after `kill -9` is ori-term's own process number. Nothing in the panes stops. When ori-term starts again, the running programs and the unsaved line in vim are still there.",
-   "killed.alt": "An ori-term window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on ori-term. The window vanishes, leaving the desktop, a drawn landscape, for about a second. ori-term starts again: the panes return, the times go on with no gap, and the line is still in vim, then saved."
+   "killed.alt": "An ori-term window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on ori-term. The window vanishes, leaving the desktop, a drawn landscape, for about a second. ori-term starts again: the panes return, the times go on with no gap, and the line is still in vim, then saved.",
+   "day.label": "Panes in one tab",
+   "day.caption": "A test fails in one pane, a fix is saved in another, and tests pass while a third keeps printing. The pointer drags the divider to resize the panes. One pane expands to fill the tab, then returns.",
+   "day.alt": "An ori-term window, three panes: left, a Python file in vim; top right, a shell runs tests and one fails; below it, a program prints made-up orders. In vim, a missing digit is added so a discount is taken in percent; the file is saved. Tests run again and pass. The pointer drags the vertical divider, resizing the panes. The orders pane expands to fill the tab for a few seconds, then returns. Orders print throughout.",
+   "tear.label": "Tabs out and back",
+   "tear.caption": "Dragging the orders tab out turns it into its own window. When dragged back over the first window, it becomes a pane there, and the second window is gone. The orders program runs the whole time.",
+   "tear.alt": "An ori-term window, two tabs: in prices, a Python file in vim; in orders, a program prints made-up orders, four a second. The pointer drags the orders tab out. At once it is a new window, follows the pointer, and is dropped beside the first. Its tab is dragged over the first window. An outline shows where it will go. Dropped there, it joins the prices tab as a pane, and the second window vanishes. Orders never stop."
   },
   "data": {},
   "keys": [],

@@ -15,12 +15,12 @@ export const getStaticPaths = () => groups.flatMap((g) => g.pages.map(({ page, p
 /** Pictures that belong to one part of a page, by the name of the part. */
 const WITHIN: Record<string, string> = { many: 'many', picture: 'backdrop' };
 
-/** The film at the top of a page. */
-const FILMS: Record<string, string> = { daemon: 'killed' };
+/** The film at the top of a page. It stands in the place of the picture, which would show the same once more. */
+const FILMS: Record<string, string> = { daemon: 'killed', multiplexer: 'day', 'multi-window': 'tear' };
 
 const { page, picture, words } = Astro.props;
 const find = (name?: string) => pictures.find((one) => one.name === name);
-const shot = find(picture);
+const shot = FILMS[page] ? undefined : find(picture);
 const open = texts('screenshots')['open.label'];
 const keys = keysOf(`feature_${page.replaceAll('-', '_')}`);
 const parts = Object.keys(words)
@@ -48,5 +48,5 @@ const parts = Object.keys(words)
       <div><KeyTable rows={keys} /></div>
     </section>
   )}
-  {shot && <ShotViewer />}
+  {(shot || parts.some((key) => find(WITHIN[key]))) && <ShotViewer />}
 </Feature>
