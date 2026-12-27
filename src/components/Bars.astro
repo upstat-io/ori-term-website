@@ -42,7 +42,8 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
           <th scope="col" class="number">{!once && words[metric.statistic === 'mean' ? 'mean.label' : 'median.label']} <span data-is>({metric.unit})</span>{range && <small class="below">{words['range.label']}</small>}</th>
           {range && <th scope="col" class="number range">{words['range.label']} <span data-is>({metric.unit})</span></th>}
           {rss && <th scope="col" class="number aside">{words['rss.label']} <span data-is>({metric.unit})</span></th>}
-          <td class="level" aria-hidden="true"></td>
+          {/* Unseen, it keeps the room of the word in every table, so that the columns of all of them stand in line. */}
+          <td class="level" aria-hidden="true"><span>{words['tie.label']}</span></td>
           <td class="bar" aria-hidden="true"></td>
         </tr>
       </thead>
@@ -135,6 +136,10 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
   .level {
     color: var(--text-muted);
     font-size: var(--small);
+  }
+
+  thead .level span {
+    visibility: hidden;
   }
 
   /* Where there is no room for a column of its own, the range stands under the number. */

@@ -2,6 +2,7 @@
 import Feature from '../../layouts/Feature.astro';
 import KeysNote from '../../components/KeysNote.astro';
 import KeyTable from '../../components/KeyTable.astro';
+import Film from '../../components/Film.astro';
 import Rich from '../../components/Rich.astro';
 import Shot from '../../components/Shot.astro';
 import ShotViewer from '../../components/ShotViewer.astro';
@@ -13,6 +14,9 @@ export const getStaticPaths = () => groups.flatMap((g) => g.pages.map(({ page, p
 
 /** Pictures that belong to one part of a page, by the name of the part. */
 const WITHIN: Record<string, string> = { many: 'many', picture: 'backdrop' };
+
+/** The film at the top of a page. */
+const FILMS: Record<string, string> = { daemon: 'killed' };
 
 const { page, picture, words } = Astro.props;
 const find = (name?: string) => pictures.find((one) => one.name === name);
@@ -26,6 +30,7 @@ const parts = Object.keys(words)
 
 <Feature page={page} title={words['page.heading']} subtitle={words['page.lead']} description={words['page.description']}>
   {keys.length > 0 && <KeysNote />}
+  {FILMS[page] && <Film name={FILMS[page]} eager />}
   {shot && <Shot shot={shot} open={open} eager bare />}
   {parts.map((key) => (
     <section class="part" aria-labelledby={key}>

@@ -24,6 +24,7 @@ const narrow = shot.small ?? shot.large;
     data-shot={shot.name}
     data-src={shot.large.src}
     data-srcset={shot.large.srcset}
+    data-small={shot.small && JSON.stringify(shot.small)}
     data-x={shot.x}
     data-y={shot.y}
     data-alt={shot.alt}

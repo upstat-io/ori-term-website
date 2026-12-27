@@ -1,6 +1,6 @@
 /** Moves pictures by a part of a pixel onto the pixels of the screen. The layout puts them between two
  *  at some scales and widths, and the browser then blends neighbors, which blurs the letters. */
-export function align(images: Iterable<HTMLImageElement>) {
+export function align(images: Iterable<HTMLElement>) {
   for (const image of images) {
     image.style.setProperty('--dx', '0px');
     image.style.setProperty('--dy', '0px');

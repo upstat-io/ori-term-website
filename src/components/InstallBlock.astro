@@ -9,6 +9,9 @@ import release from '../data/release.json';
 const words = texts('install');
 // An archive is for packagers; everybody else takes the installer.
 const files = release.files.filter((f) => !f.archive);
+/** On what it has run so far, a line for each system in this order. */
+const SYSTEMS = ['linux', 'windows', 'macos'];
+const tried = words['front_tried.point'].split('\n');
 ---
 
 <section class="install" id="install" aria-labelledby="install-label">
@@ -16,7 +19,7 @@ const files = release.files.filter((f) => !f.archive);
     <h2 id="install-label" class="section-label"><span aria-hidden="true">// </span>{common['install.label']} {release.version}</h2>
     {files.length ? (
       <ul class="files">
-        {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a>{refused(f.system) && <p class="refused"><a href={`${base}/install/#${f.system}`}>{refused(f.system)}</a></p>}</li>)}
+        {files.map((f) => <li><a href={f.url} data-system={f.system} download><span aria-hidden="true">&#8595;</span> {fill(words['front_ready.label'], { system: f.label })}</a><p class="tried">{tried[SYSTEMS.indexOf(f.system)]}</p>{refused(f.system) && <p class="refused"><a href={`${base}/install/#${f.system}`}>{refused(f.system)}</a></p>}</li>)}
       </ul>
     ) : (
       <ul class="files"><li><a href={`${base}/install/`}>{words['front_none.label']}</a></li></ul>
@@ -72,10 +75,14 @@ const files = release.files.filter((f) => !f.archive);
     border-color: var(--text-bright);
   }
 
-  .files .refused {
+  .files :is(.tried, .refused) {
     margin-top: 10px;
     font-size: 0.875rem;
     line-height: 1.5;
+  }
+
+  .files .tried {
+    color: var(--text-muted);
   }
 
   p {

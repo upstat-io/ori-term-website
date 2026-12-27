@@ -1,0 +1,326 @@
+---
+import Rich from './Rich.astro';
+import { clock } from '../lib/clock';
+import { film } from '../lib/films';
+import { texts } from '../lib/texts';
+
+interface Props {
+  name: string;
+  /** At the top of a page, where it is seen at once. */
+  eager?: boolean;
+}
+
+const { name, eager = false } = Astro.props;
+const words = texts('films');
+const { label, caption, alt, seconds, wide, small } = film(name);
+---
+
+{/* Nothing of a film is loaded and nothing moves before somebody asks for it. Without scripts the button is a link to the file. */}
+<figure class="film" data-wide={wide.files} data-small={small.files} style={`--shape: ${wide.width} / ${wide.height}; --shape-small: ${small.width} / ${small.height}; --most: ${small.width}px`}>
+  <div class="film-frame">
+    <div class="film-stage">
+      <picture>
+        <source media="(max-width: 768px)" srcset={`${small.files}.webp`} width={small.width} height={small.height} />
+        <img src={`${wide.files}.webp`} width={wide.width} height={wide.height} {alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      </picture>
+    </div>
+    <div class="film-bar">
+      <a class="film-button" href={`${wide.files}.mp4`} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</a>
+      <button class="film-button" type="button" hidden data-play={words['play.label']} data-pause={words['pause.label']} data-name={label} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</button>
+      <input class="film-place" type="range" min="0" max={seconds} step="0.5" value="0" hidden aria-label={words['place.label']} aria-valuetext={`${clock(0)} / ${clock(seconds)}`} />
+      <span class="film-time" data-failed={words['failed.label']}>{clock(seconds)}</span>
+    </div>
+  </div>
+  <figcaption><Rich text={caption} /></figcaption>
+</figure>
+
+<script>
+  import { align } from '../lib/align';
+  import { clock } from '../lib/clock';
+
+  function ready(film: HTMLElement) {
+    const find = <T extends HTMLElement>(what: string) => film.querySelector<T>(what)!;
+    const [stage, still, link, button] = [find('.film-stage'), find<HTMLImageElement>('img'), find('a.film-button'), find('button')];
+    const [place, time] = [find<HTMLInputElement>('.film-place'), find('.film-time')];
+    let video: HTMLVideoElement | undefined;
+
+    const settle = () => align(video ? [still, video] : [still]);
+
+    function show() {
+      const [now, all] = [video!.currentTime, video!.duration || Number(place.max)];
+      place.max = String(all);
+      place.value = String(now);
+      place.style.setProperty('--at', `${(100 * now) / all}%`);
+      place.setAttribute('aria-valuetext', `${clock(now)} / ${clock(all)}`);
+      time.textContent = `${clock(now)} / ${clock(all)}`;
+    }
+
+    function name() {
+      const now = (video!.paused ? button.dataset.play : button.dataset.pause)!;
+      button.textContent = now;
+      button.setAttribute('aria-label', `${now}: ${button.dataset.name}`);
+    }
+
+    /** What the browser cannot play here it may still open or save by the link. */
+    function fail() {
+      const held = document.activeElement === button || document.activeElement === place;
+      still.alt = video!.getAttribute('aria-label')!;
+      video!.remove();
+      video = undefined;
+      film.classList.remove('ready', 'begun');
+      [button.hidden, place.hidden, link.hidden] = [true, true, false];
+      time.setAttribute('role', 'status');
+      time.textContent = time.dataset.failed!;
+      if (held) link.focus();
+    }
+
+    function load() {
+      const phone = matchMedia('(max-width: 768px)').matches;
+      const files = phone ? film.dataset.small : film.dataset.wide;
+      const made = document.createElement('video');
+      made.muted = made.playsInline = true;
+      made.setAttribute('aria-label', still.alt);
+      for (const [end, type] of [
+        // What a device has to be able to play: twice as fine at 60 a second takes a higher level.
+        ['webm', `video/webm; codecs="av01.0.${phone ? '08' : '12'}M.08"`],
+        ['mp4', 'video/mp4'],
+      ]) {
+        const source = document.createElement('source');
+        [source.src, source.type] = [`${files}.${end}`, type];
+        made.append(source);
+      }
+      made.lastElementChild!.addEventListener('error', fail);
+      made.addEventListener('error', fail);
+      // The still picture stays below until there is another one.
+      made.addEventListener('loadeddata', () => (still.alt = ''));
+      for (const on of ['timeupdate', 'loadedmetadata', 'seeked']) made.addEventListener(on, show);
+      for (const on of ['play', 'pause', 'ended']) made.addEventListener(on, name);
+      // Out of sight it would only use up the battery. Who starts it by the keyboard may do so while the page still
+      // scrolls there, so only one that was in sight can leave it.
+      let was = false;
+      new IntersectionObserver((all) => {
+        const now = all.at(-1)!.isIntersecting;
+        if (was && !now) made.pause();
+        was = now;
+      }).observe(film);
+      video = made;
+      stage.append(made);
+      film.classList.add('begun');
+      settle();
+      return made;
+    }
+
+    function turn() {
+      const one = video ?? load();
+      // Paused before it began, it says so by a refusal. What fails to load is told of above.
+      if (one.paused) one.play().catch(() => {});
+      else one.pause();
+    }
+
+    film.classList.add('ready');
+    [button.hidden, place.hidden, link.hidden] = [false, false, true];
+    // As long as it will be while the film runs, so that the slider keeps its width.
+    time.textContent = place.getAttribute('aria-valuetext');
+    button.addEventListener('click', turn);
+    stage.addEventListener('click', () => film.classList.contains('ready') && turn());
+    place.addEventListener('input', () => {
+      const to = Number(place.value);
+      (video ?? load()).currentTime = to;
+    });
+    new ResizeObserver(settle).observe(document.body);
+    addEventListener('resize', settle);
+  }
+
+  document.querySelectorAll<HTMLElement>('.film').forEach(ready);
+</script>
+
+<style>
+  .film {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .film-frame {
+    border: var(--border-weight) solid var(--border-strong);
+    background: var(--bg);
+  }
+
+  .film-stage {
+    position: relative;
+    aspect-ratio: var(--shape);
+    overflow: hidden;
+  }
+
+  .film-stage img,
+  .film-stage :global(video) {
+    position: absolute;
+    left: var(--dx, 0px);
+    top: var(--dy, 0px);
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ready .film-stage {
+    cursor: pointer;
+  }
+
+  /* The mark in the middle, for the mouse and the finger. The button below says the same to everybody else. */
+  .ready:not(.begun) .film-stage::before,
+  .ready:not(.begun) .film-stage::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+  }
+
+  .ready:not(.begun) .film-stage::before {
+    width: 72px;
+    height: 72px;
+    margin: -36px;
+    background: var(--accent);
+  }
+
+  .ready:not(.begun) .film-stage::after {
+    width: 24px;
+    height: 28px;
+    margin: -14px -10px;
+    background: var(--bg);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .ready:not(.begun) .film-stage:hover::before {
+    background: var(--text-bright);
+  }
+
+  .film-bar {
+    display: flex;
+    align-items: stretch;
+    border-top: var(--border-weight) solid var(--border-strong);
+    font-size: var(--note);
+  }
+
+  .film-button {
+    /* As wide with one word as with the other, so that nothing beside it moves. */
+    min-width: 12ch;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    border-right: var(--border-weight) solid var(--border-strong);
+    cursor: pointer;
+  }
+
+  .film-button:hover {
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  .film-button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .film-place {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-inline: 16px;
+    background: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .film-place:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .film-button[hidden],
+  .film-place[hidden] {
+    display: none;
+  }
+
+  .film-place::-webkit-slider-runnable-track {
+    height: 4px;
+    background: linear-gradient(var(--accent), var(--accent)) left / var(--at, 0%) 100% no-repeat var(--border-strong);
+  }
+
+  .film-place::-moz-range-track {
+    height: 4px;
+    background: linear-gradient(var(--accent), var(--accent)) left / var(--at, 0%) 100% no-repeat var(--border-strong);
+  }
+
+  .film-place::-webkit-slider-thumb {
+    width: 10px;
+    height: 20px;
+    margin-top: -8px;
+    background: var(--accent);
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+  }
+
+  .film-place::-moz-range-thumb {
+    width: 10px;
+    height: 20px;
+    background: var(--accent);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .film-time {
+    margin-left: auto;
+    padding: 12px 16px 12px 4px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  figcaption {
+    max-width: 78ch;
+    padding-top: 16px;
+    font-size: var(--copy);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 768px) {
+    .film-frame {
+      max-width: calc(var(--most) + 2 * var(--border-weight));
+    }
+
+    .film-stage {
+      aspect-ratio: var(--shape-small);
+    }
+
+    .ready:not(.begun) .film-stage::before {
+      width: 56px;
+      height: 56px;
+      margin: -28px;
+    }
+
+    .ready:not(.begun) .film-stage::after {
+      width: 19px;
+      height: 22px;
+      margin: -11px -8px;
+    }
+
+    .film-button {
+      min-width: 10ch;
+      padding-inline: 12px;
+    }
+
+    .film-place {
+      padding-inline: 12px;
+    }
+
+    .film-time {
+      padding-inline: 4px 12px;
+    }
+  }
+</style>

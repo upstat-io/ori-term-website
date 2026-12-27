@@ -280,7 +280,9 @@ p a,
   color: var(--accent-dim);
 }
 
-.prose code {
+/* As all text here has a fixed width, code within a sentence needs a box to be seen as such, on every page. */
+.prose code,
+:where(p, li, figcaption) code {
   font-family: var(--font-mono);
   font-size: max(0.875em, var(--small));
   padding: 1px 6px;

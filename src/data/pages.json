@@ -260,7 +260,7 @@
    "page.lead": "All settings have defaults, so no settings file is needed. Change them inside ori-term or in one TOML file.",
    "page.description": "ori-term settings on Linux, Windows, and macOS: a searchable screen, one TOML settings file, changes without a restart, and profiles for tabs.",
    "screen.heading": "Settings screen",
-   "screen.text": "Press {settings} to open the settings screen: all {settings_all} ori-term settings plus plugin settings outside that count, searchable by typing. Changes apply together only when you press Save, which writes them to the settings file. Cancel discards unsaved edits, and you can undo the last save until you quit ori-term.",
+   "screen.text": "The settings screen opens with {settings} and shows all {settings_all} ori-term settings, as well as any settings from plugins. Type to search. Changes take effect together once you press Save, which writes them to the settings file. Cancel discards unsaved changes. You can undo the last save until you quit ori-term.",
    "file.heading": "Settings file",
    "file.text": "The same TOML settings file works on Linux, Windows, and macOS. It holds only what differs from the defaults, staying short enough to keep in a repository. You can include other files, for example to keep colors separate; see {guide} for where the file is stored and how includes work.",
    "live.heading": "Changes and errors",
@@ -330,7 +330,7 @@
    "page.lead": "Programs keep running on their own after a crash; after closing a window, only if you choose. Reopen what you close by mistake.",
    "page.description": "If ori-term crashes, programs keep running on their own. Closing a window leaves them running only if you choose to. Reopen a closed tab, pane, or window.",
    "crash.heading": "App crashes",
-   "crash.text": "A small background process owns the programs in each pane. If ori-term crashes or is killed, they keep running and return to their places on the next start. Running programs do not survive a computer restart.",
+   "crash.text": "On Linux, Windows, and macOS, a small background process owns the programs in the panes. If ori-term crashes or is killed, they keep running and return to their places at the next start, along with what they printed while no window was open. Output printed before the crash is gone from the pane by default; a setting restores it by writing pane output to disk. The programs do not survive a restart of the computer.",
    "leave.heading": "Programs left running",
    "leave.text": "Closing a window or quitting while a program runs shows its name and asks: stop it, keep it running without a window until ori-term opens again, or cancel so nothing closes. A setting leaves programs running without asking. The {take} action in the command palette brings back what runs without a window. For a single tab or pane, the question offers only close or cancel.",
    "back.heading": "Closing by mistake",
@@ -432,7 +432,7 @@
    "styles.heading": "Bold, italic, and weights",
    "styles.text": "If a font family lacks a bold or italic style, ori-term makes it from the regular font. Regular and bold weights can be set separately.",
    "size.heading": "Font choice and size",
-   "size.text": "The {choose} action in the command palette lists installed fonts that fit a terminal and lets you try each one. Shortcuts increase, decrease, or reset font size."
+   "size.text": "The {choose} action in the command palette lists installed fonts suited to a terminal and previews each one. Press {larger} to increase the font size, {smaller} to decrease it, and {reset} to reset it."
   },
   "data": {
    "choose": "[Choose font](/docs/all-commands/#font.choose)",
@@ -558,7 +558,7 @@
    "own.heading": "Custom patterns",
    "own.text": "Custom regular expressions in the settings file match extra text, such as ticket numbers. They apply alongside the default matches instead of replacing them. With parentheses in a pattern, only the enclosed part of a match is copied or opened.",
    "colors.heading": "Pattern coloring",
-   "colors.text": "A separate setting colors output text that matches a pattern."
+   "colors.text": "The `text.highlights` setting colors text in the output that matches custom patterns, showing words like \"error\" and \"failed\" in red. It works on its own without a key press; each pattern uses a color from the color scheme or any other color. Programs that fill the screen, such as editors, are left alone."
   },
   "data": {
    "hints": "Ctrl+Shift+L"
@@ -864,126 +864,6 @@
   "code": {},
   "on_mac": [
    {
-    "id": "pane.split",
-    "title": "Split pane right",
-    "keys": [
-     {
-      "keys": "Ctrl+Shift+O",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+O",
-      "selected": false
-     },
-     {
-      "keys": "Command+D",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.split",
-    "title": "Split pane below",
-    "keys": [
-     {
-      "keys": "Ctrl+Shift+E",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+E",
-      "selected": false
-     },
-     {
-      "keys": "Command+Shift+D",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.go",
-    "title": "Focus neighboring pane",
-    "keys": [
-     {
-      "keys": "Ctrl+Alt+Arrow",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+Option+Arrow",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.resize",
-    "title": "Resize pane",
-    "keys": [
-     {
-      "keys": "Ctrl+Alt+Shift+Arrow",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+Option+Shift+Arrow",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.even",
-    "title": "Equalize pane sizes",
-    "keys": [
-     {
-      "keys": "Ctrl+Shift+Backspace",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+Backspace",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.zoom",
-    "title": "Expand or restore pane",
-    "keys": [
-     {
-      "keys": "Ctrl+Shift+Enter",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+Enter",
-      "selected": false
-     }
-    ]
-   },
-   {
-    "id": "pane.close",
-    "title": "Close pane",
-    "keys": [
-     {
-      "keys": "Ctrl+Shift+W",
-      "selected": false
-     }
-    ],
-    "mac": [
-     {
-      "keys": "Command+W",
-      "selected": false
-     }
-    ]
-   },
-   {
     "id": "float.toggle",
     "title": "Show or hide floating pane",
     "keys": [
@@ -1033,13 +913,6 @@
    }
   ],
   "mac": {
-   "Ctrl+Shift+O": "Command+O",
-   "Ctrl+Shift+E": "Command+E",
-   "Ctrl+Alt+Arrow": "Command+Option+Arrow",
-   "Ctrl+Alt+Shift+Arrow": "Command+Option+Shift+Arrow",
-   "Ctrl+Shift+Backspace": "Command+Backspace",
-   "Ctrl+Shift+Enter": "Command+Enter",
-   "Ctrl+Shift+W": "Command+W",
    "Ctrl+Shift+Y": "Command+Y",
    "Ctrl+Shift+B": "Command+B",
    "Ctrl+Shift+Z": "Command+Z"
@@ -1081,7 +954,7 @@
  "feature_power_features": {
   "texts": {
    "page.heading": "Tools for daily use",
-   "page.lead": "Open scrollback in an editor, show a tab in two windows, make panes read-only, and restart a pane's program.",
+   "page.lead": "A command palette, scrollback in your editor, one tab in two windows (Linux and macOS), read-only panes, and pane restarts.",
    "page.description": "ori-term tools for daily use: the command palette, scrollback in your editor, a tab in two windows, read-only panes, and restarting a pane's program.",
    "palette.heading": "Command palette",
    "palette.text": "{palette} opens the command palette. Type a few letters to find any of the {commands} actions and see their shortcuts. The command palette also lists what plugins add, profiles to open a tab with, and actions with no default shortcut.",
@@ -1177,18 +1050,23 @@
  "feature_scripting": {
   "texts": {
    "page.heading": "Plugins, CLI, shaders",
-   "page.lead": "Add plugins, control ori-term from a shell or language model when allowed, and run GPU shaders.",
+   "page.lead": "Run plugins, control ori-term from scripts and language models, and change how panes look with GLSL shaders.",
    "page.description": "ori-term supports Lua plugins with permissions, command line and Model Context Protocol (MCP) control for scripts and language models, and GLSL shaders.",
    "lua.heading": "Lua plugins",
    "lua.text": "Plugins are written in Lua and add actions, lists, panels, and parts of the status bar. ori-term exposes {events} events, such as a tab opening or a command ending, and {commands} actions. `plugin.install` fetches plugins from GitHub or any address git accepts, and they reload when their code changes; see {plugins} for details.",
    "rights.heading": "Plugin permissions",
    "rights.text": "No plugin runs until you turn it on together with its permissions.",
    "shell.heading": "Command line",
-   "shell.text": "At first, ori-term does not listen, so no outside program or language model can read a pane, change anything, or type. Set External control by hand in Settings under Permissions: Read only (`reading`), Rearrange (`arranging`), or Full (`everything`). That permission ends when ori-term quits; until then, `ori-term do` runs an action by name from a shell. While a script or AI reads or controls ori-term, each window's status bar says so.",
+   "shell.text": "By default, no outside program or language model can read a pane, change anything, or type; ori-term does not even listen. You allow external control by hand on the settings screen, under Permissions, External control, and it ends when you quit. Then `ori-term do` runs an action by name from a shell, and while something outside uses ori-term, each status bar says a script or AI reads or controls the window. There are three levels:",
+   "shell.point": [
+    "Read only: Window text and images, tabs, panes, latest commands, and settings. No files, environment variables, or shortcut text.",
+    "Rearrange: Read only, plus arranging windows, tabs, and panes.",
+    "Full: Everything, including typing into panes, your files, program environment variables, and the text your shortcuts type."
+   ],
    "models.heading": "Language models",
-   "models.text": "`ori-term mcp` is a Model Context Protocol server giving language models ori-term actions as tools. Two limits apply, and a model gets only what both allow: first, External control in Settings covers outside access and is off at each start. Second, the `ori-term mcp` command limits the server alone to reading unless `--allow arranging` or `--allow everything` raises that limit. Reading covers shown text and pictures, windows, tabs, panes, latest commands and exit codes, and single settings; files, environment variables, and text typed by shortcuts take Full. See {scripts} for command line and MCP details.",
+   "models.text": "`ori-term mcp` is a Model Context Protocol server that exposes the same actions as tools for a language model. Two limits apply, and a model gets only what both allow. The first is the level chosen under External control, covering all outside access until you quit. The second belongs to the server alone: a model can only read, even with Full, until an option in the `ori-term mcp` command raises the limit. See {scripts} for that option and CLI details.",
    "shaders.heading": "Shaders",
-   "shaders.text": "`window.effects` takes GLSL shaders like those shared for Ghostty and Shadertoy. They require a GPU."
+   "shaders.text": "ori-term runs GLSL shaders as people share them for Ghostty and Shadertoy. The graphics driver draws them on the GPU where there is one. On Linux without a GPU, they still work: ori-term loads a driver that draws on the CPU for shaders and windows with reduced opacity."
   },
   "data": {
    "commands": "162",
@@ -1517,7 +1395,7 @@
    "safe.heading": "Targets and allowed kinds",
    "safe.text": "Before you click, the status bar shows where a link leads. Web and email links open by default, along with links to files on this computer. Links of any other kind stay blocked until you allow that kind in settings, because some can start programs.",
    "letters.heading": "Links by keyboard",
-   "letters.text": "Press {hints} to place jump labels on links in the output. Typing the letters shown on a link opens or copies it without the mouse."
+   "letters.text": "Pressing {hints} draws jump labels over visible links. Type the letters of a jump label to copy the link, or hold Shift while typing them to open it."
   },
   "data": {
    "hints": "Ctrl+Shift+L"
@@ -1694,6 +1572,11 @@
    "front_none.text": "Version {version} cannot be downloaded yet. Release files for Linux, Windows, and macOS are planned.",
    "front_none.label": "Install details",
    "front_ready.label": "Download for {system}",
+   "front_tried.point": [
+    "Tried: NVIDIA and Intel GPUs.",
+    "Tried: Windows 11 in virtual machines, drawing without a GPU.",
+    "Tried: development builds on a Mac with an M4 processor; finished packages in virtual machines."
+   ],
    "front_ready.text": "All downloads, SHA-256 checksums, and system requirements on the install page.",
    "none.heading": "No downloads yet",
    "none.text": "Version {version} has no files to download yet. A Linux installer, a Windows installer, and a macOS disk image are planned.",
@@ -2659,7 +2542,7 @@
    ],
    "make.seek": "custom theme themes customize make create edit modify change own tweak builder design palette remove",
    "own.heading": "Color scheme files",
-   "own.text": "The settings folder is `~/.config/ori-term` on Linux and macOS, and `%APPDATA%\\ori-term` on Windows. Color scheme files go in its `themes` folder in any format ori-term imports, and changes show at once. `theme.export` prints a color scheme in ori-term's own format; `chrome` holds tab, border, and menu colors. The command below writes Brutal to a file in `themes` for editing. It uses the Linux and macOS folder.",
+   "own.text": "Put color scheme files in `~/.config/ori-term/themes` on Linux and macOS, or `%APPDATA%\\ori-term\\themes` on Windows. Any format ori-term imports works. Changes show at once. `theme.export` prints a color scheme in ori-term's format, with `chrome` for tabs, borders, and menus. For Linux and macOS, the command below writes Brutal into a file in `themes` to edit; on Windows, change the folder. The shell needs the External control permission; see {scripts}.",
    "contrast.heading": "Text contrast",
    "contrast.text": "Some programs print text in a color that is hard to read on the background. `colors.contrast` sets the minimum contrast for text, showing anything below it in a stronger color. The default is 1, which changes nothing; 4.5 is readable for most people.",
    "window.heading": "Window opacity and blur",
@@ -2963,12 +2846,12 @@
    "moving.heading": "Animations",
    "moving.text": "`kitten icat` plays animated GIFs with the kitty protocol, and `imgcat` plays them with the iTerm2 protocol. Sixel shows still images only. If all frames of a GIF together use more than the pane's image memory limit, the GIF stays on its first frame.",
    "memory.heading": "Limits",
-   "memory.text": "`panes.picture_memory` limits image memory per pane: 160 MB by default, up to 4096 MB, or 0 to disable images. When that memory is full, ori-term drops the oldest images first, off-screen before visible. Each image can be at most 10,000 pixels on a side.",
+   "memory.text": "`panes.picture_memory` limits image memory per pane (default 160 MB, up to 4,096 MB; 0 turns images off). At the limit, the oldest images are dropped first, off-screen before visible. No image can exceed 10,000 pixels per side. Images scroll with the text.",
    "missing.heading": "Images not showing",
    "missing.point": [
-    "`panes.picture_memory` is 0, which disables images. Raise the setting above 0, up to 4096 MB, or use the 160 MB default.",
-    "A single image that exceeds `panes.picture_memory` or 10,000 pixels on a side is not shown. Images are held unpacked, so file size does not count. Raise the memory limit or resize the image.",
-    "On Windows, the kitty and Sixel protocols do not come through if `shell.console` selects another console. Return the setting to its default, or use the iTerm2 protocol, which works with either."
+    "Images are off if `panes.picture_memory` is 0. Set it above 0, up to 4,096 MB (the default is 160 MB).",
+    "A single image over the memory limit or 10,000 pixels per side is not shown. Images are held uncompressed, so file size does not reflect memory use. Raise `panes.picture_memory` or resize the image.",
+    "On Windows, if `shell.console` selects another console, the kitty and Sixel protocols do not come through. Change that setting back to the default, or use the iTerm2 protocol."
    ]
   },
   "data": {},
@@ -2989,9 +2872,9 @@
    "open.text": "Ctrl+click opens a link or file on Linux and Windows; use Command+click on a Mac. Right-clicking a link with the same key held copies its address. To open links without the key, set `links.click` to `plain`. The status bar shows where a link leads before you click. Web, email, and program-marked local file links open by default.",
    "missing.heading": "Links not opening",
    "missing.point": [
-    "The link kind is not in `links.kinds`, which lists `http`, `https`, and `mailto` by default. Other kinds stay blocked because some start programs. Add the kind to `links.kinds` to allow it.",
-    "A marked file link, such as one from `ls --hyperlink`, leads to a file on another computer. File links open only if the file is on this computer.",
-    "A program in the pane uses the mouse itself. Hold Shift as well when clicking a file link."
+    "The link kind is not in `links.kinds`. That setting lists only `http`, `https`, and `mailto` by default; other kinds do not open because some start programs. To open another kind, add it to `links.kinds`.",
+    "A program-marked file link, such as one from `ls --hyperlink`, leads to a file on another computer. Marked file links open only for files on this computer.",
+    "In a program that uses the mouse, hold Shift as well to open a file name. Web and email links still open as usual."
    ],
    "editor.heading": "File names",
    "editor.text": "Names of existing files are links by default, including any line number after the name. To turn file links off, set `links.files` to `false`. Files open in the editor set by `links.editor`, or else `$VISUAL` or `$EDITOR`. The settings below open them in VS Code at that line.",
@@ -3152,7 +3035,7 @@
    "kept.text": "The {take} action in the command palette also brings back background sessions. Set `app.on_close` to `leave` to keep programs running without asking.",
    "single.text": "Leaving programs running applies only to windows and quitting. For a single tab or pane, the question has two answers: close and cancel. If you close it, its programs run for 10 seconds, then end. Press {reopen} during that time to bring it back as it was. `tabs.keep_closed` sets the time.",
    "restart.heading": "Computer restarts",
-   "restart.text": "After a computer restart, windows, tabs, splits, names, and folders return. The command that was running in each pane waits at the prompt and runs again when you press Enter. The `app.restore` setting takes `layout`, `text`, or `nothing`. By default it is `layout`, which restores everything described above. With `text`, the last 2000 lines of each pane come back too. With `nothing`, no window data is written down.",
+   "restart.text": "After a computer restart, ori-term restores windows, tabs, splits, names, and folders. What was running in a pane waits at the prompt; press Enter to run it again. `app.restore` can be `layout`, `text`, or `nothing`. The default is `layout`. `text` also brings back the last 2,000 lines of each pane. With `nothing`, ori-term does not save anything about the windows.",
    "workspace.heading": "Workspaces",
    "workspace.text": "A workspace is one window or all windows saved under a name. The command palette lists the {save} and {open} actions. Each workspace is a JSON file in the `workspaces` folder beside the settings file. Commands wait at the prompt until you press Enter, unless the workspace file sets them to run automatically. The workspace list shows how many run automatically; check that count before opening a file from someone else. `ori-term --workspace` with a name opens that workspace at startup instead of the windows from last time. To start ori-term with the shop workspace:",
    "remote.heading": "Remote hosts",
@@ -3238,7 +3121,7 @@
    "page.heading": "Plugins",
    "page.lead": "ori-term includes three plugins, and you can install others with git or write your own in Lua.",
    "on.heading": "Settings and permissions",
-   "on.text": "Plugins you add stay off until turned on in the settings file or on the settings screen, with their permissions. One asking for more than allowed does not run, so updates cannot gain any. Optional permissions are for parts you can omit; plugins run without them. A removed permission is gone at once, even for running code. Settings use a plugin's folder name. Below, `clock` is not included; to write this small plugin, see {writing}.",
+   "on.text": "A plugin you add does not run until you turn it on and allow its permissions, on the settings screen or in the settings file. Optional permissions cover parts you can leave out; a plugin runs without them. If a plugin asks for any other permission you did not allow, it does not run. An update cannot give it new permissions on its own. Removing a permission takes effect at once, even for code still running. Settings use a plugin's folder name. `clock` below does not come with ori-term; it is the small plugin you write in {writing}.",
    "rights.point": [
     "`processes` runs programs. A plugin with this permission can do anything those programs can. While a program asks for a password, a list from a plugin without `processes` does not open, and a message says why.",
     "`files` reads, lists, and writes files: it adds text to the end of any file you can write to, creating the file and missing folders. With `screens`, it can also overwrite any such file with a picture of the window.",
@@ -3338,9 +3221,17 @@
    "page.heading": "Scripts and language models",
    "page.lead": "Once you give permission, scripts can run ori-term actions with `ori-term do` and language models can use the same actions through `ori-term mcp`.",
    "allow.heading": "Access permission",
-   "allow.text": "Before you give permission, external programs and language models cannot read a pane, change anything, or type. ori-term does not even listen for them. Give permission by hand on the settings screen under Permissions, External control: Read only (`reading`), Rearrange (`arranging`), or Full (`everything`). The settings file cannot give this permission, and it ends when ori-term quits. The one other way is starting with `ori-term --control`. That start allows everything until ori-term quits; the next does not. The window shows when an external program is using ori-term.",
-   "reading.text": "For external programs and language models, Read only covers what windows show as text and pictures; the windows, tabs, and panes; the latest commands with their exit codes; and single settings with `settings.get`. This level does not cover your files, the environment variables set for your programs, or the text that your shortcuts type. For that reason, `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes` need Full.",
-   "arranging.text": "Rearrange adds moving, resizing, and switching tabs and panes, plus scrolling and setting a status label on a pane's tab with `pane.flag`. It does not allow typing, opening, closing, or starting anything, nor placing anything that could act later. Full is needed for `view.show`, `picker.open` lists, key modes with `keys.enter`, the mouse wheel with `input.wheel`, `pane.watch` for read-only panes, `settings.set`, and `settings.cancel`, which discards unsaved settings.",
+   "allow.text": "Until you allow access, no program or language model can read a pane, change anything, or type; ori-term does not even listen. You give permission by hand on the settings screen under Permissions, External control. The settings file cannot. Permission ends when ori-term quits. The only other way: `ori-term --control` starts ori-term with all actions allowed until it quits, for that start only. There are three levels; `--allow` takes the word in parentheses for each:",
+   "allow.point": [
+    "Read only (`reading`): See windows, tabs, and panes; read window text and pictures, latest commands with exit codes, and single settings. Not your files, environment variables, or text that shortcuts type.",
+    "Rearrange (`arranging`): Includes Read only. Move, resize, and switch tabs and panes, scroll, and set tab status labels. Does not type, open, close, or start anything, nor place anything that could act later.",
+    "Full (`everything`): All ori-term actions. Type, open, close, and start anything; read your files, environment variables, and text that shortcuts type; change settings; and place text or lists in the window."
+   ],
+   "needs.text": "Some actions you might expect under a lower level need Full, and `--allow everything` for language models:",
+   "needs.point": [
+    "Not in Read only: `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes`. They can expose your files, environment variables, or text that shortcuts type.",
+    "Not in Rearrange: `view.show` (places text in the window), `picker.open` (opens lists), `keys.enter` (enters key modes), `input.wheel` (sends wheel input), `pane.watch` (read-only panes), `settings.set` (edits the settings file), and `settings.cancel` (discards unsaved settings)."
+   ],
    "do.heading": "Actions from a shell",
    "do.text": "With permission, `ori-term do` runs an action by name from any shell of the same user, in an ori-term pane or outside. Pass text as `name=text` and other values as `name:=json`. `app.commands` lists all actions with their arguments.",
    "start.text": "This first command opens a new ori-term window where all external actions are allowed until ori-term quits. If you already gave permission on the settings screen, skip this step.",
@@ -3553,6 +3444,20 @@
   "keys": [],
   "code": {}
  },
+ "films": {
+  "texts": {
+   "play.label": "Play",
+   "pause.label": "Pause",
+   "place.label": "Playback position",
+   "failed.label": "Cannot play video",
+   "killed.label": "Programs outlive the window",
+   "killed.caption": "The number after `kill -9` is ori-term's own process number. Nothing in the panes stops. When ori-term starts again, the running programs and the unsaved line in vim are still there.",
+   "killed.alt": "An ori-term window, three panes: left, a line is typed into a Python file in vim, unsaved; top right, a loop prints the time each second; below it, a shell runs `kill -9` on ori-term. The window vanishes, leaving the desktop, a drawn landscape, for about a second. ori-term starts again: the panes return, the times go on with no gap, and the line is still in vim, then saved."
+  },
+  "data": {},
+  "keys": [],
+  "code": {}
+ },
  "screenshots": {
   "texts": {
    "page.name": "Screenshots of ori-term",
@@ -3760,9 +3665,9 @@
    "doing.label": "In progress",
    "planned.label": "Planned",
    "goals.label": "Ongoing goals",
-   "speed.point": "Higher speed than every compared terminal as a target, with the next comparison to be published on the website.",
-   "memory.point": "Lowest memory use of all compared terminals as a target.",
-   "delay.point": "Shortest delay from a key to the screen as a target.",
+   "speed.point": "Run faster than all other terminals in the comparison on this website.",
+   "memory.point": "Use less memory than any of them.",
+   "delay.point": "Have the shortest delay between pressing a key and seeing the screen update.",
    "suites.point": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
    "bar.point": "Compact form for the tab bar and a choice of which buttons to show.",
    "win_shells.point": "Shells of a Windows machine shown on another computer over the Windows OpenSSH server.",
@@ -3779,7 +3684,7 @@
    "prompt.point": "Command duration and timestamp shown at each prompt.",
    "trail.point": "Cursor trail setting, off by default.",
    "keys.point": "Running several actions in order from one shortcut.",
-   "own_links.point": "Custom link patterns, such as ticket numbers, with each link address built from the matched text.",
+   "own_links.point": "Clickable links in output for custom patterns, such as ticket numbers, opening a web page in the browser at an address built from the matched text.",
    "plugins.point": "More plugins bundled with ori-term alongside the existing three, starting with a list of ssh hosts.",
    "win_default.point": "ori-term as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
    "win_start.point": "Faster restore of many tabs on Windows by creating their consoles in parallel.",

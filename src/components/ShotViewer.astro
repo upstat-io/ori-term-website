@@ -29,14 +29,17 @@ const words = texts('screenshots');
   const room = viewer.querySelector<HTMLElement>('.viewer-room')!;
   const size = viewer.querySelector<HTMLElement>('[data-size]')!;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-shot]')];
+  const phone = matchMedia('(max-width: 768px)');
+  const usual = { width: picture.width, height: picture.height };
   let at = 0;
+  /** From where on the picture is seen in full size. */
+  let from = [0, 0];
 
-  /** On a narrow screen a picture is first seen whole, and in full size from the part it is about. */
   function full(on: boolean) {
     viewer.classList.toggle('full', on);
     size.textContent = (on ? size.dataset.fit : size.dataset.zoom)!;
     align([picture]);
-    room.scrollTo(on ? Number(links[at].dataset.x) : 0, on ? Number(links[at].dataset.y) : 0);
+    room.scrollTo(on ? from[0] : 0, on ? from[1] : 0);
   }
 
   /** The next one in a direction that is there to be seen larger. */
@@ -49,12 +52,22 @@ const words = texts('screenshots');
 
   function show(n: number) {
     at = n;
-    const { src, srcset, alt, label: name } = links[at].dataset;
-    picture.srcset = srcset!;
-    picture.src = src!;
+    const { src, srcset, small, alt, label: name, x, y } = links[at].dataset;
+    // On a phone it is the picture that was touched, not that of a window three times as wide.
+    const own = phone.matches && small ? JSON.parse(small) : undefined;
+    const { width, height } = own ?? usual;
+    picture.sizes = `${width}px`;
+    picture.width = width;
+    picture.height = height;
+    picture.style.setProperty('--w', `${width}px`);
+    picture.style.setProperty('--h', `${height}px`);
+    picture.srcset = own?.srcset ?? srcset;
+    picture.src = own?.src ?? src;
     picture.alt = alt!;
     label.textContent = name!;
-    full(false);
+    from = own ? [0, 0] : [Number(x), Number(y)];
+    // Who touches it there wants to read it. On a wider screen the page shows a part, and here is the whole.
+    full(phone.matches);
   }
 
   links.forEach((link, n) =>
@@ -62,9 +75,9 @@ const words = texts('screenshots');
       // A click with a key held opens a tab or a window, as with any link.
       if (!link.hasAttribute('href') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      show(n);
+      // Opened first, as what is not laid out cannot be scrolled to its place.
       viewer.showModal();
-      align([picture]);
+      show(n);
     })
   );
   addEventListener('resize', () => viewer.open && align([picture]));

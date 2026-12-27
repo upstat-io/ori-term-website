@@ -53,7 +53,7 @@
     "state": "planned"
    },
    {
-    "text": "Custom link patterns, such as ticket numbers, with each link address built from the matched text.",
+    "text": "Clickable links in output for custom patterns, such as ticket numbers, opening a web page in the browser at an address built from the matched text.",
     "state": "planned"
    },
    {
@@ -229,15 +229,15 @@
   "released": false,
   "entries": [
    {
-    "text": "Higher speed than every compared terminal as a target, with the next comparison to be published on the website.",
+    "text": "Run faster than all other terminals in the comparison on this website.",
     "state": "doing"
    },
    {
-    "text": "Lowest memory use of all compared terminals as a target.",
+    "text": "Use less memory than any of them.",
     "state": "doing"
    },
    {
-    "text": "Shortest delay from a key to the screen as a target.",
+    "text": "Have the shortest delay between pressing a key and seeing the screen update.",
     "state": "doing"
    }
   ]
