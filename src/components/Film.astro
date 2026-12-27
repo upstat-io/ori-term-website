@@ -27,7 +27,7 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     <div class="film-bar">
       <a class="film-button" href={`${wide.files}.mp4`} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</a>
       <button class="film-button" type="button" hidden data-play={words['play.label']} data-pause={words['pause.label']} data-name={label} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</button>
-      <input class="film-place" type="range" min="0" max={seconds} step="0.5" value="0" hidden aria-label={words['place.label']} aria-valuetext={`${clock(0)} / ${clock(seconds)}`} />
+      <input class="film-place" type="range" min="0" max={seconds} step="any" value="0" hidden aria-label={words['place.label']} aria-valuetext={`${clock(0)} / ${clock(seconds)}`} />
       <span class="film-time" data-failed={words['failed.label']}>{clock(seconds)}</span>
     </div>
   </div>
@@ -46,15 +46,40 @@ const { label, caption, alt, seconds, wide, small } = film(name);
 
     const settle = () => align(video ? [still, video] : [still]);
 
+    /** While somebody holds the handle, it stands where they have it, and not where the film is. */
+    let held = false;
+    let frame = 0;
+
+    function tell(now: number, all: number) {
+      place.style.setProperty('--at', `${(100 * now) / all}%`);
+      const words = `${clock(now)} / ${clock(all)}`;
+      if (time.textContent === words) return;
+      time.textContent = words;
+      place.setAttribute('aria-valuetext', words);
+    }
+
     function show() {
-      const [now, all] = [video!.currentTime, video!.duration || Number(place.max)];
-      // The handle stands on whole steps only. A film ends between two of them, so the last step is its end.
-      const last = Math.ceil(all / Number(place.step)) * Number(place.step);
-      place.max = String(last);
-      place.value = String(now >= all ? last : now);
-      place.style.setProperty('--at', `${(100 * place.valueAsNumber) / last}%`);
-      place.setAttribute('aria-valuetext', `${clock(now)} / ${clock(all)}`);
-      time.textContent = `${clock(now)} / ${clock(all)}`;
+      if (held || !video) return;
+      const all = video.duration || Number(place.max);
+      const now = Math.min(video.currentTime, all);
+      if (Number(place.max) !== all) place.max = String(all);
+      place.value = String(now);
+      tell(now, all);
+    }
+
+    /** The film tells its place about four times a second, which would have the handle jump. */
+    function follow() {
+      show();
+      frame = requestAnimationFrame(follow);
+    }
+
+    const rest = () => cancelAnimationFrame(frame);
+
+    function seek() {
+      // How long the film is to the fraction is known only once it is loaded. Beyond its end it goes to its end.
+      const [to, all] = [place.valueAsNumber, Number(place.max)];
+      (video ?? load()).currentTime = to < all ? to : Number.MAX_SAFE_INTEGER;
+      tell(to, all);
     }
 
     function name() {
@@ -65,7 +90,8 @@ const { label, caption, alt, seconds, wide, small } = film(name);
 
     /** What the browser cannot play here it may still open or save by the link. */
     function fail() {
-      const held = document.activeElement === button || document.activeElement === place;
+      rest();
+      const focused = document.activeElement === button || document.activeElement === place;
       still.alt = video!.getAttribute('aria-label')!;
       video!.remove();
       video = undefined;
@@ -73,7 +99,7 @@ const { label, caption, alt, seconds, wide, small } = film(name);
       [button.hidden, place.hidden, link.hidden] = [true, true, false];
       time.setAttribute('role', 'status');
       time.textContent = time.dataset.failed!;
-      if (held) link.focus();
+      if (focused) link.focus();
     }
 
     function load() {
@@ -95,7 +121,12 @@ const { label, caption, alt, seconds, wide, small } = film(name);
       made.addEventListener('error', fail);
       // The still picture stays below until there is another one.
       made.addEventListener('loadeddata', () => (still.alt = ''));
-      for (const on of ['timeupdate', 'loadedmetadata', 'seeked']) made.addEventListener(on, show);
+      for (const on of ['timeupdate', 'loadedmetadata', 'seeked', 'ended']) made.addEventListener(on, show);
+      for (const on of ['pause', 'waiting', 'ended']) made.addEventListener(on, rest);
+      made.addEventListener('playing', () => {
+        rest();
+        follow();
+      });
       for (const on of ['play', 'pause', 'ended']) made.addEventListener(on, name);
       // Out of sight it would only use up the battery. Who starts it by the keyboard may do so while the page still
       // scrolls there, so only one that was in sight can leave it.
@@ -125,10 +156,25 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     time.textContent = place.getAttribute('aria-valuetext');
     button.addEventListener('click', turn);
     stage.addEventListener('click', () => film.classList.contains('ready') && turn());
-    place.addEventListener('input', () => {
-      // How long the film is to the fraction is known only once it is loaded. Beyond its end it goes to its end.
-      const to = place.value === place.max ? Number.MAX_SAFE_INTEGER : Number(place.value);
-      (video ?? load()).currentTime = to;
+    place.addEventListener('input', seek);
+    place.addEventListener('pointerdown', (event) => (held = event.button === 0));
+    for (const on of ['pointerup', 'pointercancel']) {
+      addEventListener(on, () => {
+        if (!held) return;
+        held = false;
+        // The film ran on meanwhile, and goes on from where the handle was let go.
+        if (video) seek();
+      });
+    }
+    // Without steps of its own, a slider goes by a hundredth in one browser and by a second in another.
+    place.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      const all = Number(place.max);
+      const by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -all / 10, PageUp: all / 10, Home: -all, End: all }[event.key];
+      if (by === undefined) return;
+      event.preventDefault();
+      place.value = String(place.valueAsNumber + by);
+      seek();
     });
     new ResizeObserver(settle).observe(document.body);
     addEventListener('resize', settle);
