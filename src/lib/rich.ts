@@ -1,8 +1,8 @@
 import { base } from './base';
 
-/** What stands in a text beside plain words: a link to a page or a folder of ours or its full address, code in backticks, keys, and our own name. */
+/** What stands in a text beside plain words: a link to a page or a folder of ours or its full address, code in backticks, and keys. */
 const PARTS =
-  /(\[[^\]]+\]\((?:\/|https:)[^)]*\)|https:\/\/oriterm\.com\/[\w/-]*|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your|how|names|what|which|one|each)\b)|\bori-term\b)/;
+  /(\[[^\]]+\]\((?:\/|https:)[^)]*\)|https:\/\/oriterm\.com\/[\w/-]*|`[^`]+`|(?:(?:Ctrl|Shift|Alt|Command|Option)\+)+(?:[A-Za-z]{2,}|[^\s.;:)])|\bF\d+\b|\b(?:Escape|Enter)\b(?! (?:a|an|the|your|how|names|what|which|one|each)\b))/;
 
 const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -40,7 +40,6 @@ export function rich(text: string, links = true, entry?: (name: string) => strin
       if (one.startsWith('https:')) {
         return links ? `<a href="${base}${safe(new URL(one).pathname)}">${whole(one)}</a>` : whole(one);
       }
-      if (one === 'ori-term') return whole(one);
       const other = mac?.(one);
       return other ? `<kbd data-mac="${safe(other)}">${safe(one)}</kbd>` : `<kbd>${safe(one)}</kbd>`;
     })

@@ -25,7 +25,7 @@
     "state": "planned"
    },
    {
-    "text": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing ori-term on that host.",
+    "text": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing Oriterm on that host.",
     "state": "planned"
    },
    {
@@ -57,7 +57,7 @@
     "state": "planned"
    },
    {
-    "text": "More plugins bundled with ori-term alongside the existing three, starting with a list of ssh hosts.",
+    "text": "More plugins bundled with Oriterm alongside the existing three, starting with a list of ssh hosts.",
     "state": "planned"
    },
    {
@@ -85,7 +85,7 @@
     "state": "planned"
    },
    {
-    "text": "ori-term as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
+    "text": "Oriterm as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
     "state": "planned"
    },
    {

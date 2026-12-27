@@ -1092,7 +1092,7 @@
    "id": "app.restore",
    "group": "start/start",
    "title": "Reopen",
-   "help": "What ori-term restores when started again without a command or folder. Applies after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting, but their earlier output is restored only with `text`.",
+   "help": "What Oriterm restores when started again without a command or folder. Applies after quitting, a computer restart, or a crash. After a crash, programs in panes are still running regardless of this setting, but their earlier output is restored only with `text`.",
    "options": [
     {
      "name": "layout",
@@ -1155,7 +1155,7 @@
    "id": "app.ask_before_closing",
    "group": "start/close",
    "title": "Confirm",
-   "help": "Whether ori-term asks before closing a pane, tab, or window, or before quitting. Unsaved changes in the settings screen are asked about regardless.",
+   "help": "Whether Oriterm asks before closing a pane, tab, or window, or before quitting. Unsaved changes in the settings screen are asked about regardless.",
    "options": [
     {
      "name": "running",
@@ -1178,11 +1178,11 @@
    "id": "app.on_close",
    "group": "start/close",
    "title": "Running programs",
-   "help": "What happens to running programs when a whole window is closed or ori-term quits. Closing a single tab or pane never leaves its programs running without a window.",
+   "help": "What happens to running programs when a whole window is closed or Oriterm quits. Closing a single tab or pane never leaves its programs running without a window.",
    "options": [
     {
      "name": "end",
-     "help": "Stops running programs. If another window is open, ori-term waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When ori-term quits, they are stopped at once."
+     "help": "Stops running programs. If another window is open, Oriterm waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When Oriterm quits, they are stopped at once."
     },
     {
      "name": "leave",
@@ -1246,7 +1246,7 @@
    "id": "mouse.motion",
    "group": "scrolling/wheel",
    "title": "Scroll animation",
-   "help": "How text moves when you scroll. ori-term draws more often only while text moves.",
+   "help": "How text moves when you scroll. Oriterm draws more often only while text moves.",
    "options": [
     {
      "name": "nothing",
@@ -1683,7 +1683,7 @@
     },
     {
      "name": "never",
-     "help": "No program can read the clipboard. ori-term does not ask."
+     "help": "No program can read the clipboard. Oriterm does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -1706,7 +1706,7 @@
     },
     {
      "name": "never",
-     "help": "No program can change the clipboard. ori-term does not ask."
+     "help": "No program can change the clipboard. Oriterm does not ask."
     }
    ],
    "default": "\"always\"",
@@ -1729,7 +1729,7 @@
     },
     {
      "name": "never",
-     "help": "No program can save files on this computer. ori-term does not ask."
+     "help": "No program can save files on this computer. Oriterm does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -1752,7 +1752,7 @@
     },
     {
      "name": "never",
-     "help": "No program can take files from this computer. ori-term does not ask."
+     "help": "No program can take files from this computer. Oriterm does not ask."
     }
    ],
    "default": "\"ask\"",
@@ -1791,7 +1791,7 @@
    "id": "control.outside",
    "group": "permissions/outside",
    "title": "Access",
-   "help": "What external programs (scripts, test tools, language models) may do with ori-term. Allows nothing at first and resets to nothing when ori-term quits. Set by hand in the settings screen under Permissions, External control, not in the settings file. Starting with `ori-term --control` allows everything for that start without this setting. While an external program uses it, a line in each window's status bar says that window is read or controlled by a script or AI.",
+   "help": "What external programs (scripts, test tools, language models) may do with Oriterm. Allows nothing at first and resets to nothing when Oriterm quits. Set by hand in the settings screen under Permissions, External control, not in the settings file. Starting with `ori-term --control` allows everything for that start without this setting. While an external program uses it, a line in each window's status bar says that window is read or controlled by a script or AI.",
    "options": [
     {
      "name": "nothing",
@@ -3208,7 +3208,7 @@
    "group": "Edit",
    "title": "Forget command from before restart",
    "arguments": [],
-   "help": "Discards a waiting restored command. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits."
+   "help": "Discards a waiting restored command. When Oriterm restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits."
   },
   {
    "id": "prompt.fold",
@@ -3247,7 +3247,7 @@
    "group": "Edit",
    "title": "Put command from before restart at the prompt",
    "arguments": [],
-   "help": "Puts a waiting restored command at the prompt without running it. When ori-term restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits and the status bar names it."
+   "help": "Puts a waiting restored command at the prompt without running it. When Oriterm restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits and the status bar names it."
   },
   {
    "id": "prompt.list",
@@ -3852,7 +3852,7 @@
     },
     {
      "name": "format",
-     "help": "Program the color scheme file comes from, needed only if ori-term does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+     "help": "Program the color scheme file comes from, needed only if Oriterm does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
     },
     {
      "name": "replace",

@@ -18,7 +18,7 @@ export function GET() {
   const words = texts('llms');
   return new Response(
     [
-      '# ori-term',
+      '# Oriterm',
       '',
       `> ${fill(words['about.text'], release)} ${words[release.files.length ? 'ready.text' : 'none.text']}`,
       '',

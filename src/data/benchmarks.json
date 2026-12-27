@@ -43,7 +43,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 40.92,
      "low": 40.78,
@@ -143,7 +143,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 46.84,
      "low": 46.81,
@@ -222,7 +222,7 @@
    "how": "until the terminal has taken in 32 MB of the load ascii_lines, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 110.75,
      "low": 97.29,
@@ -299,7 +299,7 @@
    "how": "until the terminal has taken in 32 MB of the load unicode, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 198.59,
      "low": 187.16,
@@ -376,7 +376,7 @@
    "how": "until the terminal has taken in 32 MB of the load true_colour, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 166.11,
      "low": 147.32,
@@ -453,7 +453,7 @@
    "how": "until the terminal has taken in 32 MB of the load cursor_motion, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 174.26,
      "low": 162.1,
@@ -530,7 +530,7 @@
    "how": "until the terminal has taken in 32 MB of the load scroll_region, written at once: from the first byte written until its answer to a question sent after the last one. Terminals answer while they read, so this has no word on whether or how often they drew meanwhile",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 176.29,
      "low": 160.97,
@@ -607,7 +607,7 @@
    "how": "from starting the program until the desktop has its window with a first picture. That picture may still be empty, and drawn before the graphics driver is loaded, as ours is",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 19.18,
      "low": 16.82,
@@ -693,7 +693,7 @@
      "tie": true
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 40.75,
      "low": 37.88,
@@ -761,7 +761,7 @@
    "how": "processor time of all processes of the terminal in 20 seconds, taken as a minute, from 10 seconds after its start or later, with one active window and nothing going on, the cursor blinking or not as each has it by default. What the desktop does to show it is not in it",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 0.0,
      "low": 0.0,
@@ -838,7 +838,7 @@
    "how": "how often a thread of the terminal was woken in the same 20 seconds",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 0.0,
      "low": 0.0,
@@ -924,7 +924,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 214.0,
      "low": 200.9,
@@ -1001,7 +1001,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 173.1,
      "low": 159.8,
@@ -1069,7 +1069,7 @@
    "how": "kitty's own benchmark, kitten __benchmark__ --render --repetitions=20 csi, run inside each terminal. It too stops at the answer to a question sent after the output",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 124.9,
      "low": 120.6,
@@ -1155,7 +1155,7 @@
      "tie": true
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 416.0,
      "low": 395.4,
@@ -1232,7 +1232,7 @@
      "tie": true
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 28.15,
      "low": 25.79,
@@ -1300,7 +1300,7 @@
    "how": "until the terminal has taken in 4 MB or a little more of vtebench's load dense_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 29.29,
      "low": 26.95,
@@ -1386,7 +1386,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 10.47,
      "low": 9.34,
@@ -1454,7 +1454,7 @@
    "how": "until the terminal has taken in 4 MB or a little more of vtebench's load medium_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 26.38,
      "low": 24.84,
@@ -1558,7 +1558,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 91.62,
      "low": 89.66,
@@ -1626,7 +1626,7 @@
      "tie": true
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 81.77,
      "low": 79.28,
@@ -1694,7 +1694,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 101.18,
      "low": 95.57,
@@ -1762,7 +1762,7 @@
    "how": "until the terminal has taken in 4 MB or a little more of vtebench's load scrolling_fullscreen. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 13.68,
      "low": 11.74,
@@ -1848,7 +1848,7 @@
      "tie": true
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 79.72,
      "low": 77.36,
@@ -1934,7 +1934,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 99.42,
      "low": 97.57,
@@ -1993,7 +1993,7 @@
    "how": "until the terminal has taken in 4 MB or a little more of vtebench's load sync_medium_cells. The load is made by vtebench's own scripts, the clock is ours: vtebench stops at the end of the write, this one at the answer to a question sent after it",
    "results": [
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 27.24,
      "low": 24.01,
@@ -2079,7 +2079,7 @@
      "tie": false
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 22.51,
      "low": 20.37,
@@ -2159,7 +2159,7 @@
      "place": 1
     },
     {
-     "name": "ori-term",
+     "name": "Oriterm",
      "version": "0.9.1",
      "value": 8.75,
      "low": 8.23,

@@ -61,8 +61,8 @@ export const front = parts.filter(({ key }) => key === 'launch');
 /** Where ours stands in the table, and which cannot be told apart from it. With those nobody can rank it, so its place
  *  is a span: from ahead of all that are level with it to behind them all. */
 export function standing({ results, better }: Metric) {
-  const ours = results.find((r) => r.name === 'ori-term')!.value;
-  const level = results.filter((r) => r.name !== 'ori-term' && (r.tie || r.value === ours));
+  const ours = results.find((r) => r.name === 'Oriterm')!.value;
+  const level = results.filter((r) => r.name !== 'Oriterm' && (r.tie || r.value === ours));
   const ahead = results.filter((r) => !level.includes(r) && (better === 'lower' ? r.value < ours : r.value > ours)).length;
   const place = level.length ? `${ahead + 1}\u2013${ahead + 1 + level.length}` : `${ahead + 1}`;
   return { place, count: results.length, level: level.map((r) => r.name) };

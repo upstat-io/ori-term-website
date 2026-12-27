@@ -43,7 +43,7 @@
     return [...map.entries()];
   });
   const statusRight = [
-    { label: 'ori-term', accent: true },
+    { label: 'Oriterm', accent: true },
     { label: words['page.heading'], accent: false },
   ];
 

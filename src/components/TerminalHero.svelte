@@ -280,7 +280,7 @@
                   <span class="prompt">{line.prompt}</span>
                   <span class="separator">&#x276f;</span>
                 <!-- Blanks count here, so none may stand before what the command answers. -->
-                {/if}<span class="cmd">{i === visibleLines ? getCurrentCmd() : line.cmd}</span>
+                {/if}<code class="cmd">{i === visibleLines ? getCurrentCmd() : line.cmd}</code>
                 {#if i === cursorLine && (currentlyTyping || i === lines.length - 1)}
                   <span class="cursor"></span>
                 {/if}

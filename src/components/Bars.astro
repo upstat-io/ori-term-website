@@ -49,7 +49,7 @@ const name = `about-${metric.id.replaceAll('_', '-')}`;
       </thead>
       <tbody>
         {metric.results.map((r, i) => (
-          <tr class:list={{ ours: r.name === 'ori-term' }}>
+          <tr class:list={{ ours: r.name === 'Oriterm' }}>
             <th scope="row" data-is>{r.name}</th>
             <td class="number">{shown(r.value, digits)}{range && <small class="below">{shown(r.low, digits)}–{shown(r.high, digits)}</small>}</td>
             {range && <td class="number range">{shown(r.low, digits)}–{shown(r.high, digits)}</td>}

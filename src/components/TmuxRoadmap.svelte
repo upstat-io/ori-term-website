@@ -57,7 +57,7 @@
   let body: HTMLDivElement;
 
   const left = [{ label: fill(words['count.label'], { count: all.length }) }];
-  const right = [{ label: 'ori-term', accent: true }, { label: words['page.heading'] }];
+  const right = [{ label: 'Oriterm', accent: true }, { label: words['page.heading'] }];
 
   function toggle(id: string) {
     const now = new Set(closed);

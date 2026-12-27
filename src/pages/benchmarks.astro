@@ -18,7 +18,7 @@ for (const r of parts.flatMap(({ metrics }) => metrics.flatMap((m) => m.results)
 const compared = versions.size;
 ---
 
-<Base title={`${words['page.heading']} - ori-term`} description={words['page.description']}>
+<Base title={`${words['page.heading']} - Oriterm`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={fill(words['page.lead'], { count: compared })}>
     {release.measured !== release.version && <p><strong><Rich text={words['as_of.text']} /></strong></p>}
     {provisional && <p><strong>{words['provisional.text']}</strong></p>}
@@ -58,7 +58,7 @@ const compared = versions.size;
       <div class="container">
         <h2 id="versions">{words['versions.heading']}</h2>
         <dl>
-          {[...versions].sort(([a], [b]) => Number(b === 'ori-term') - Number(a === 'ori-term') || a.localeCompare(b)).map(([name, version]) => (
+          {[...versions].sort(([a], [b]) => Number(b === 'Oriterm') - Number(a === 'Oriterm') || a.localeCompare(b)).map(([name, version]) => (
             <div>
               <dt data-is>{name}</dt>
               <dd data-is>{version}</dd>

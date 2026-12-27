@@ -1,5 +1,5 @@
 {
- "maker.text": "ori-term is a project by {maker}.",
+ "maker.text": "Oriterm is a project by {maker}.",
  "skip.label": "Skip to main content",
  "open_menu.label": "Menu",
  "menu.label": "Main links",
@@ -11,6 +11,7 @@
  "changes.label": "Changelog",
  "benchmarks.label": "Benchmarks",
  "screenshots.label": "Screenshots",
+ "films.label": "Videos",
  "sponsor.label": "Sponsor",
  "others.label": "Other projects by the author",
  "copy.label": "Copy",
@@ -25,9 +26,9 @@
  "next.label": "Next",
  "keys_here.label": "Shortcuts in the text are for Linux and Windows; see the table for macOS",
  "keys_mac.label": "Shortcuts in the text are for macOS; see the table for Linux and Windows",
- "lost.name": "Page not found | ori-term",
+ "lost.name": "Page not found | Oriterm",
  "lost.heading": "Page not found",
- "moved.name": "Redirecting | ori-term",
+ "moved.name": "Redirecting | Oriterm",
  "moved.label": "Go to the new address",
  "lost.text": "This address is wrong or out of date. Use the links below to reach the main pages."
 }
