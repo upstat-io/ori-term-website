@@ -1,8 +1,21 @@
 [
  {
+  "version": "0.11.1",
+  "date": "2026-12-27",
+  "summary": "Oriterm 0.11.1 is a small release: Ctrl+C stops programs on Windows again.",
+  "points": [
+   "Windows: Ctrl+C again stops a program running in a pane, such as `ping -t`. When `Shells survive crashes` was on (the default), the program kept going. With that setting off, Ctrl+C worked. Cause: the background process that keeps shells running was launched so that it and everything it started ignored Ctrl+C. Seen in 0.11.0. Earlier versions back to 0.8.0 start shells the same way, so their code has this bug, though they were not tested. Linux and macOS were not affected.",
+   "Windows: install 0.11.1, close Oriterm, and start it again. Installing over an open Oriterm leaves the old version running until closed. Ctrl+C stops programs in new tabs and splits only after restarting. If you let shells end on closing, you are done. `Keep running in background` restores old tabs with shells and programs running. Those tabs keep the bug even for later programs; close each once and open a new tab. With `Shells survive crashes` off, this bug did not happen.",
+   "Security: an `ori-term mcp` client limited to reading or arranging remains restricted even when Oriterm stayed open during the update on a version before 0.11.0. Before, what an open settings screen shows and settings file error text could still reach that client and repeat a password in the settings. Both are now omitted, and `settings.file` is refused with a message to restart Oriterm.",
+   "`app.state`, which scripts and plugins use to read Oriterm's state, no longer holds up program output. If the system does not report in time which program runs in a pane, Oriterm does not wait: `running` is empty, and that pane's new `unknown` field names `running`.",
+   "Plugin authors: A setting declared under `[[settings]]` in `plugin.toml` or with `ori.setting` accepts `secret = true` for a password or token. Only the plugin itself, plugins with the `processes` permission, and scripts and AI assistants at level Full can read the setting's value. Older versions of Oriterm ignore `secret = true`.",
+   "The example shortcut for the quick terminal on the settings screen and in the docs is now `ctrl+alt+j`. The previous example, `ctrl+alt+t`, is taken on many Linux desktops, where it opens a terminal."
+  ]
+ },
+ {
   "version": "0.11.0",
   "date": "2026-12-27",
-  "summary": "Oriterm 0.11.0 can duplicate tabs, open a tab instead of a window when started again, and be set as the default terminal on Linux and macOS (not Windows). CPU time is lower, and limits are tighter for scripts, AI assistants, plugins, and file transfers.",
+  "summary": "In version 0.11.0, you can duplicate tabs, open a tab instead of a window when starting Oriterm again, and make it the default terminal on Linux and macOS (not Windows). Oriterm uses less CPU time, and scripts, language models, plugins, and file transfers have tighter limits.",
   "points": [
    "Set `app.new_start` to `tab` to open a tab in the last window when started again (`--new-window` opens a window). Programs in your account can then run commands in tabs.",
    "`Duplicate tab` in a tab's menu and the command palette opens a copy right beside the original tab with the same splits, folders, profile, name, and color. Output is not copied. If a pane is running a program, its command appears at the prompt in the new pane and waits for Enter, except in `cmd` or for programs that fill the screen. Tabs from a tmux session cannot be duplicated.",
@@ -13,10 +26,10 @@
    "Screen readers now announce each setting with its group, report the window title, and read only the lines of output that changed.",
    "CPU use is lower when lists or bars update, when searching settings, with multi-character emoji, with thousands of small images, and with `colors.contrast` set.",
    "In scripts, `tab.show` now requires a `tab` argument and `pane.show` requires `pane`, failing and naming what is missing when omitted. `tab.duplicate` is new.",
-   "Quit Oriterm and start it again after updating so the new limits for scripts, AI assistants, and plugins take effect; already open windows stay on the older version.",
-   "For scripts and AI assistants, `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes` now require Full instead of Read only. Read only still gives window text, pictures, and other single settings; choose Full on the settings screen under Permissions, External control (not in the settings file; resets on quit).",
-   "Rearrange now covers only moving, resizing, and switching tabs and panes; `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel` require Full. Choose Full on the settings screen under Permissions, External control after each start, and pass `--allow everything` to `ori-term mcp` for AI assistants.",
-   "Plugins need `screens` for screen text; removing a permission ends it at once. Plugins unable to run programs, like `recent` and `snippets`, cannot open lists during password entry.",
+   "Security: Quit Oriterm and start it again after updating. If Oriterm was open during the update, it keeps running the older version. The new limits for scripts, language models, and plugins apply only from the next start.",
+   "Security: Read only bars scripts or language models from files, environment variables, and all shortcuts (not only text-typing). Window text/images and other single settings stay open. `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` (`shell.environment`, `input.keys`, and `input.modes`) need Full (set after each start in settings: Permissions, External control; the settings file cannot).",
+   "Security: Rearrange lets scripts and language models move, resize, and switch tabs and panes. Nine actions now need Full: `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel`. Set Full in settings (Permissions, External control) after each start; for language models, also start `ori-term mcp` with `--allow everything`.",
+   "Security: Plugins get text from the screen only with the `screens` permission, in every action and event. Removing a permission takes effect at once, even for code still running. While a program asks for a password, lists from plugins without permission to run programs do not open, and a message says why.",
    "Dropped file names are escaped for the pane's shell, or skipped with a message if no safe form exists. Commands offered again after a restart follow the same rule.",
    "When a program requests a file transfer, approval now covers only the files named in the question. Oriterm asks again for later files. If no file name is known, approval covers the whole transfer, and the question says so. Long file names in the question are shortened in the middle so their endings stay readable.",
    "Windows: files received through a file transfer are marked as coming from elsewhere, so Windows can ask before running them.",
@@ -57,7 +70,7 @@
      "Every choice for a setting is now explained. The list of plugins shows all permissions for each, riskiest first. Several actions have new names, such as `Open a new window sharing this tab` in place of `Mirror tab`. Their IDs are unchanged.",
      "Screen readers now announce each setting with its group, report the window title, and read only the lines of output that changed.",
      "`ori-term -e` with a command in its own window now ends with the command's exit code instead of 0, or 1 if closed early, so `git` sees when an editor gives up.",
-     "Plugins need `screens` for screen text; removing a permission ends it at once. Plugins unable to run programs, like `recent` and `snippets`, cannot open lists during password entry.",
+     "Security: Plugins get text from the screen only with the `screens` permission, in every action and event. Removing a permission takes effect at once, even for code still running. While a program asks for a password, lists from plugins without permission to run programs do not open, and a message says why.",
      "Dropped file names are escaped for the pane's shell, or skipped with a message if no safe form exists. Commands offered again after a restart follow the same rule.",
      "When a program requests a file transfer, approval now covers only the files named in the question. Oriterm asks again for later files. If no file name is known, approval covers the whole transfer, and the question says so. Long file names in the question are shortened in the middle so their endings stay readable.",
      "CPU use is lower when lists or bars update, when searching settings, with multi-character emoji, with thousands of small images, and with `colors.contrast` set.",
@@ -67,9 +80,9 @@
    {
     "label": "Upgrading",
     "points": [
-     "Quit Oriterm and start it again after updating so the new limits for scripts, AI assistants, and plugins take effect; already open windows stay on the older version.",
-     "For scripts and AI assistants, `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` for `shell.environment`, `input.keys`, and `input.modes` now require Full instead of Read only. Read only still gives window text, pictures, and other single settings; choose Full on the settings screen under Permissions, External control (not in the settings file; resets on quit).",
-     "Rearrange now covers only moving, resizing, and switching tabs and panes; `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel` require Full. Choose Full on the settings screen under Permissions, External control after each start, and pass `--allow everything` to `ori-term mcp` for AI assistants.",
+     "Security: Quit Oriterm and start it again after updating. If Oriterm was open during the update, it keeps running the older version. The new limits for scripts, language models, and plugins apply only from the next start.",
+     "Security: Read only bars scripts or language models from files, environment variables, and all shortcuts (not only text-typing). Window text/images and other single settings stay open. `files.read`, `files.list`, `settings.list`, `shell.list`, and `settings.get` (`shell.environment`, `input.keys`, and `input.modes`) need Full (set after each start in settings: Permissions, External control; the settings file cannot).",
+     "Security: Rearrange lets scripts and language models move, resize, and switch tabs and panes. Nine actions now need Full: `keys.enter`, `view.show`, `picker.open`, `picker.items`, `picker.preview`, `input.wheel`, `input.focus`, `pane.watch`, and `settings.cancel`. Set Full in settings (Permissions, External control) after each start; for language models, also start `ori-term mcp` with `--allow everything`.",
      "In scripts, `tab.show` now requires a `tab` argument and `pane.show` requires `pane`, failing and naming what is missing when omitted. `tab.duplicate` is new."
     ]
    },

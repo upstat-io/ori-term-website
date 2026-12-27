@@ -1,20 +1,23 @@
 <script lang="ts">
   import TermFrame from './TermFrame.svelte';
-  import type { Release, Section, Status, Tier } from '../lib/roadmap-data';
+  import type { Goal, Release, Section, Status, Tier } from '../lib/roadmap-data';
   import { rich } from '../lib/rich';
   import { day, fill } from '../lib/texts-fill';
 
   interface Props {
     /** Those still to come. */
     tiers: Tier[];
+    goals: Goal[];
     /** Those that are out. */
     releases: Release[];
     words: Record<string, string>;
     /** The page with the list of changes. */
     log: string;
+    /** The page with the comparison. */
+    benchmarks: string;
   }
 
-  let { tiers, releases, words, log }: Props = $props();
+  let { tiers, goals, releases, words, log, benchmarks }: Props = $props();
 
   type Entry = { section: Section; tier: Tier };
   interface Group {
@@ -32,19 +35,18 @@
 
   const all: Entry[] = tiers.flatMap((tier) => tier.sections.map((section) => ({ section, tier })));
   const of = (status: Status) => all.filter((one) => one.section.status === status);
-  const named = (tier: Tier) => (tier.goals ? words['goals.label'] : tier.id);
   const part = (tier: Tier, status: Status) => (100 * tier.sections.filter((s) => s.status === status).length) / tier.sections.length;
   function begun(tier: Tier) {
     const [done, doing] = [part(tier, 'complete'), part(tier, 'in-progress')];
-    // How much of a goal is done cannot be counted, and a bar with nothing done looks as if half of it were.
-    return !tier.goals && done > 0 ? { done, doing } : undefined;
+    // A bar with nothing done looks as if half of it were.
+    return done > 0 ? { done, doing } : undefined;
   }
 
   const found = order.filter((status) => of(status).length);
   const views: Group[][] = [
     tiers.map((tier) => ({
       id: tier.id,
-      label: named(tier),
+      label: tier.id,
       begun: begun(tier),
       entries: tier.sections.map((section) => ({ section, tier })),
     })),
@@ -55,9 +57,6 @@
   let view = $state(0);
   let closed = $state(new Set<string>());
   let body: HTMLDivElement;
-
-  const left = [{ label: fill(words['count.label'], { count: all.length }) }];
-  const right = [{ label: 'Oriterm', accent: true }, { label: words['page.heading'] }];
 
   function toggle(id: string) {
     const now = new Set(closed);
@@ -88,7 +87,20 @@
   </li>
 {/snippet}
 
-<TermFrame tabs={tabs.map((title, i) => ({ title, active: view === i }))} statusLeft={left} statusRight={right} ontabclick={(to: number) => { view = to; }}>
+{#snippet head(id: string, label: string, count: number, status = '', bar?: Group['begun'])}
+  <h2>
+    <button type="button" class="head {status}" data-row aria-expanded={!closed.has(id)} onclick={() => toggle(id)}>
+      <span class="fold" class:open={!closed.has(id)} aria-hidden="true"></span>
+      <span class="name">{label}</span>
+      {#if bar}
+        <span class="bar" aria-hidden="true"><i style="width: {bar.done}%"></i><i class="doing" style="width: {bar.doing}%"></i></span>
+      {/if}
+      <span class="count">{count}</span>
+    </button>
+  </h2>
+{/snippet}
+
+<TermFrame tabs={tabs.map((title, i) => ({ title, active: view === i }))} status={fill(words['count.label'], { count: all.length })} ontabclick={(to: number) => { view = to; }}>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="body" bind:this={body} onkeydown={step}>
       <div class="main">
@@ -102,26 +114,29 @@
         </dl>
         {#if view === 0}<p class="over"><span aria-hidden="true">{'// '}</span>{words['coming.label']}</p>{/if}
         {#each views[view] as group (group.id)}
-          <h2>
-            <button type="button" class="head {group.status ?? ''}" data-row aria-expanded={!closed.has(group.id)} onclick={() => toggle(group.id)}>
-              <span class="fold" class:open={!closed.has(group.id)} aria-hidden="true"></span>
-              <span class="name">{group.label}</span>
-              {#if group.begun}
-                <span class="bar" aria-hidden="true"><i style="width: {group.begun.done}%"></i><i class="doing" style="width: {group.begun.doing}%"></i></span>
-              {/if}
-              <span class="count">{group.entries.length}</span>
-            </button>
-          </h2>
+          {@render head(group.id, group.label, group.entries.length, group.status, group.begun)}
           <!-- Always in the page, so that it can be read without scripts. -->
           <div class:folded={closed.has(group.id)}>
             <ul class="rows">
               {#each group.entries as one}
                 <!-- The numbers count within a version, so by status they would say nothing. -->
-                {@render row(one, view === 0 ? names[one.section.status] : named(one.tier), view === 0)}
+                {@render row(one, view === 0 ? names[one.section.status] : one.tier.id, view === 0)}
               {/each}
             </ul>
           </div>
         {/each}
+        <!-- Nobody can mark a goal as begun or done. How far it is stands in the tables. -->
+        {@render head('goals', words['goals.label'], goals.length)}
+        <div class:folded={closed.has('goals')}>
+          <ul class="rows">
+            {#each goals as goal}
+              <li class="row goal">
+                <span class="name">{@html rich(goal.text)}</span>
+                <a class="tail" href="{benchmarks}#{goal.part}">{fill(words['goal_place.label'], { place: goal.place, count: goal.count })}</a>
+              </li>
+            {/each}
+          </ul>
+        </div>
         {#if view === 0}
           <h2 class="over"><span aria-hidden="true">{'// '}</span>{words['out.label']}</h2>
           <ul class="out">
@@ -312,6 +327,10 @@
     font-size: var(--small);
   }
 
+  a.tail {
+    color: var(--accent);
+  }
+
   /* One green for what is done, white for what is being worked on, and gray for the rest. */
   .complete .mark { color: var(--accent); }
   .in-progress .mark,
@@ -360,8 +379,12 @@
       flex-basis: calc(100% - 1ch - 8px);
     }
 
-    .row .tail {
+    .row:not(.goal) .tail {
       padding-left: calc(1ch + 8px);
+    }
+
+    .goal .name {
+      flex-basis: 100%;
     }
 
     .head .bar {

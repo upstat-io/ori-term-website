@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import Rich from '../../components/Rich.astro';
+import ToContents from '../../components/ToContents.astro';
 import { LISTS } from '../../lib/docs-nav';
 import { words as common } from '../../lib/common';
 import { keysWithin, texts } from '../../lib/texts';
@@ -34,7 +35,10 @@ export const getStaticPaths = () => LISTS.map((list) => ({ params: { list }, pro
 const { list } = Astro.props;
 const words = texts('reference');
 const rows: Row[] = reference[list];
-const groups = [...new Set(rows.map((row) => row.group ?? ''))];
+/** The app hands over its actions by name alone. What is used every day comes first here, and what only scripts call last. */
+const FIRST = ['Tabs', 'Panes', 'Windows', 'Edit', 'View', 'Settings', 'App', 'Plugins', 'Scripting'];
+const all = [...new Set(rows.map((row) => row.group ?? ''))];
+const groups = list === 'commands' ? [...FIRST.filter((group) => all.includes(group)), ...all.filter((group) => !FIRST.includes(group))] : all;
 /** The names that the command palette and the tables of shortcuts have for an action, each with its keys, so that whoever
  *  comes from there finds the same words. First comes the action's own name, which stands above them already. */
 const ways = (row: Row) => {
@@ -53,10 +57,21 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 <Docs title={words[`${list}.heading`]} description={words[`${list}.description`]} toc={toc}>
   <p class="docs-lead"><Rich text={words[`${list}.lead`]} /></p>
   {words[`${list}.text`] && <p class="docs-more"><Rich text={words[`${list}.text`]} /></p>}
-  <div class="find" hidden>
-    <label for="find">{common['search.label']}</label>
-    <input id="find" type="search" autocomplete="off" spellcheck="false" data-found={common['found.label']} data-nothing={common['nothing.label']} />
-    <span role="status"></span>
+  <div id="contents">
+    <div class="find" hidden>
+      <label for="find">{common['search.label']}</label>
+      <input id="find" type="search" autocomplete="off" spellcheck="false" data-found={common['found.label']} data-nothing={common['nothing.label']} />
+      <span role="status"></span>
+    </div>
+    {/* On a wide screen the list beside the page has them. */}
+    {toc.length > 1 && (
+      <details class="fold">
+        <summary>{common['contents.label']}</summary>
+        <ul>
+          {toc.map(({ id, text }) => <li><a href={`#${id}`}>{text}</a></li>)}
+        </ul>
+      </details>
+    )}
   </div>
   {groups.map((group) => (
     <section class="group">
@@ -99,6 +114,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
           );
         })}
       </ul>
+      {toc.length > 1 && <ToContents />}
     </section>
   ))}
 </Docs>
@@ -135,6 +151,46 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
   .find [role='status']:empty {
     display: none;
+  }
+
+  .fold {
+    display: none;
+    margin-bottom: 32px;
+    font-size: var(--note);
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  .fold summary {
+    padding: 12px 16px;
+    color: var(--text-bright);
+    cursor: pointer;
+  }
+
+  .fold[open] summary {
+    color: var(--accent);
+  }
+
+  .fold ul {
+    margin: 0;
+    padding: 0 16px 10px;
+    list-style: none;
+  }
+
+  .fold li {
+    margin: 0;
+  }
+
+  .fold a {
+    display: block;
+    padding: 8px 0;
+    color: var(--text);
+    border-bottom: none;
+  }
+
+  @media (max-width: 860px) {
+    .fold {
+      display: block;
+    }
   }
 
   .group {
@@ -278,14 +334,14 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   const told = box.querySelector('[role=status]')!;
   const groups = [...document.querySelectorAll<HTMLElement>('.group')].map((group) => ({
     group,
-    // The menu lists the groups, and a group that is hidden can't be gone to.
-    entry: document.querySelector<HTMLElement>(`.toc-link[href="#${group.querySelector('h2')?.id}"]`)?.parentElement,
+    // The menu and the list above the groups name them, and a group that is hidden can't be gone to.
+    entries: [...document.querySelectorAll<HTMLElement>(`:is(.toc-link, .fold a)[href="#${group.querySelector('h2')?.id}"]`)].map((link) => link.parentElement!),
     rows: [...group.querySelectorAll<HTMLElement>('.rows > li')].map((row) => ({ row, texts: parts([`${row.textContent} ${row.dataset.also ?? ''}`]) })),
   }));
   input.addEventListener('input', () => {
     const place = finder(input.value);
     let count = 0;
-    for (const { group, entry, rows } of groups) {
+    for (const { group, entries, rows } of groups) {
       let some = false;
       for (const { row, texts } of rows) {
         const fits = !place || place(texts) !== null;
@@ -294,7 +350,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
         count += Number(fits);
       }
       group.hidden = !some;
-      if (entry) entry.hidden = !some;
+      for (const entry of entries) entry.hidden = !some;
     }
     told.textContent = !place ? '' : count ? input.dataset.found!.replace('{count}', String(count)) : input.dataset.nothing!;
   });

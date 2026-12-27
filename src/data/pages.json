@@ -1193,7 +1193,7 @@
    "rights.heading": "Plugin permissions",
    "rights.text": "A plugin you add runs only after you turn it on and allow its permissions. Three plugins are part of Oriterm, so you are not asked to allow their permissions. On by default, loaded only on first use: `hints` shows what can follow the first key of a key sequence and has no permissions; `projects`, a list of open tabs and project folders, may run programs and use files. `segments`, off by default, puts the git branch and time in the status bar and may run programs; `plugins.features` sets which of the three are on.",
    "shell.heading": "Command line",
-   "shell.text": "By default, no outside program or language model can read a pane, change anything, or type; Oriterm does not even listen. You allow external control by hand on the settings screen, under Permissions, External control, and it ends when you quit. Then `ori-term do` runs an action by name from a shell, and while something outside uses Oriterm, each status bar says a script or AI reads or controls the window. There are three levels:",
+   "shell.text": "By default, no program or language model can read a pane, change anything, or type; Oriterm does not even listen. `ori-term do` runs an action by name from a shell once you allow outside access. While something outside uses Oriterm, each window's status bar shows that the window is read or controlled from outside. Access ends when you quit; you choose a level manually on the settings screen, under Permissions, External control:",
    "shell.point": [
     "Read only: Window text and images, tabs, panes, latest commands, and settings. No files, environment variables, or shortcut text.",
     "Rearrange: Read only, plus arranging windows, tabs, and panes.",
@@ -1903,6 +1903,7 @@
     "Tried: development builds on a Mac with an M4 processor; finished packages in virtual machines."
    ],
    "front_ready.text": "All downloads, SHA-256 checksums, and system requirements on the install page.",
+   "front_name.text": "Oriterm appears as Ori Term in Linux and Windows menus and in Applications on macOS.",
    "none.heading": "No downloads yet",
    "none.text": "Version {version} has no files to download yet. A Linux installer, a Windows installer, and a macOS disk image are planned.",
    "ready.heading": "Downloads for version {version}",
@@ -1913,6 +1914,7 @@
    "remove.label": "Removing Oriterm",
    "by_hand.heading": "Updates",
    "by_hand.text": "Oriterm does not check for newer versions or update itself. Download new releases from this page. On Linux and Windows, run the new installer over the installed version. On macOS, quit Ori Term first, drag the new app from the disk image onto Applications, and choose Replace. Settings stay on all three systems.",
+   "win_why.text": "If you have Oriterm 0.11.0 or older, update to 0.11.1 or later. In 0.11.0, Ctrl+C does not end a program running in a pane while the setting `Shells survive crashes` is on (the default); in 0.11.1 and later, Ctrl+C does. Install the new version, close Oriterm, and start it again. Choosing \"Keep running in background\" when closing leaves old tabs with the fault, so close each old tab or pane and open a new one.",
    "by_hand.label": "Installation help",
    "source.heading": "Source code",
    "source.text": "The source code is public on GitHub under the MIT license. Anyone can build Oriterm from it.",
@@ -1954,7 +1956,7 @@
    "earlier.label": "0.2.0-alpha builds on GitHub"
   },
   "data": {
-   "version": "0.11.0"
+   "version": "0.11.1"
   },
   "keys": [],
   "code": {}
@@ -3400,7 +3402,7 @@
    "page.name": "Background sessions, workspaces, ssh, tmux | Oriterm",
    "page.description": "Programs survive an Oriterm crash and can be left running by choice when closing a window. Restored windows after restarts, workspaces, ssh, and tmux.",
    "page.heading": "Background sessions, ssh, tmux",
-   "page.lead": "If Oriterm crashes, programs keep running on their own. Closing a window or quitting leaves them running only if you choose that. Restored windows, ssh, and tmux.",
+   "page.lead": "Programs keep running after a crash, and on closing a window or quitting only by choice. Windows return after a restart, shells can run on remote hosts, and tmux sessions show as tabs.",
    "crash.heading": "Programs after a crash",
    "crash.text": "A small background process owns the programs in your panes on Linux, Windows, and macOS. If Oriterm crashes or is killed, those programs keep running. Starting Oriterm again puts them back in their places. Set `app.outlive` to `false` to run without the background process.",
    "output.text": "After a crash, output printed with no window open appears on the next start. A program that fills the screen, such as an editor, redraws itself. On Windows, the last screen is also back. Other output and scrollback are lost unless `app.restore` is `text`; the default is `layout`. With `text`, Oriterm saves the last 2,000 lines of each pane in files only you can read. It writes to disk a few seconds after a new prompt or another change in the window. Lines printed after the last write are missing. To keep output, add this setting to the settings file:",
@@ -3519,7 +3521,7 @@
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
   "data": {
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.0/extensions)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.1/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)",
    "writing": "[Writing plugins](/docs/writing-plugins/)"
   },
@@ -3555,6 +3557,8 @@
    "pick.text": "`ori.pick` lets the user choose from a list while the plugin keeps running. `typed` can supply different rows as the user types, and `preview` shows more detail for the selected row beside the list. `actions` adds extra keys, and `done` receives the chosen item, or nothing if no choice is made.",
    "keep.heading": "State, storage, and regex",
    "keep.text": "`ori.state` holds values while Oriterm runs, even when the plugin code reloads. `ori.storage.set` and `ori.storage.get` keep values from one start of Oriterm to the next, up to 1 MB total. `ori.regex` builds a function from a regular expression. Given text, that function returns a table with the parts of the first match, 0 for the whole match, or nil. A plugin can have 64 regular expressions, and each inspects the first 64 KB of text.",
+   "secret.heading": "Secret settings",
+   "secret.text": "A setting under `[[settings]]` in the manifest appears on the settings screen before the Lua code loads. There or in `ori.setting`, set `secret = true` for a password or token. The plugin itself can read the value; other plugins require the `processes` permission, and scripts and language models require the Full level. The settings screen still shows the value to the user. In the settings file, it is plain text.",
    "answer.heading": "Questions from programs",
    "answer.text": "When a program prints an unfinished line and waits, as when asking a question, Oriterm sends the `pane.asked` event. `hidden` marks input that does not show as typed, such as a password, and is nil when that cannot be known. `text` holds the question only with the `screens` permission; what the user types is never reported. To answer, pass the pane to `ori.edit.paste` or `ori.input.key`, which require the `input` permission. If that pane is gone, nothing is typed anywhere.",
    "sample_clock.label": "Clock",
@@ -3563,6 +3567,7 @@
    "sample_branch.label": "Branch",
    "sample_delete.label": "Delete",
    "sample_commits.label": "Latest commits on",
+   "sample_token.label": "API token",
    "sample_ask.label": "Continue",
    "sample_release.label": "version",
    "try.heading": "Debugging",
@@ -3571,8 +3576,8 @@
   "data": {
    "commands": "[Actions](/docs/all-commands/)",
    "events": "[Events](/docs/all-events/)",
-   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.11.0/assets/plugins)",
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.0/extensions)",
+   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.11.1/assets/plugins)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.1/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3591,6 +3596,7 @@
    "time": "ori.while_seen(60, function()\n    ori.run({ \"uptime\" }, function(result)\n        ori.view.show({ id = \"clock.up\", place = \"status_end\", view = result and result.output or \"\" })\n    end)\nend)",
    "pick": "ori.pick({\n    hint = \"Branch\",\n    items = { { title = \"main\", value = \"main\" }, { title = \"next\", value = \"next\" } },\n    actions = { { keys = \"ctrl+x\", name = \"delete\", title = \"Delete\" } },\n    preview = function(branch) return \"Latest commits on \" .. branch end,\n    done = function(branch, action) print(branch, action) end,\n})",
    "keep": "ori.storage.set(\"starts\", (ori.storage.get(\"starts\") or 0) + 1)\nlocal version = ori.regex([[(\\d+)\\.(\\d+)]])\nlocal parts = version(\"version 1.2\")\nori.log(parts[1])",
+   "secret": "# plugin.toml\n[[settings]]\nid = \"clock.token\"\ntitle = \"API token\"\npage = \"plugins/clock\"\nkind = { type = \"text\" }\ndefault = \"\"\nsecret = true",
    "answer": "ori.on(\"pane.asked\", function(asked)\n    if asked.text and asked.text:find(\"Continue%?\") then\n        ori.edit.paste({ text = \"yes\", pane = asked.pane })\n        ori.input.key({ keys = \"enter\", pane = asked.pane })\n    end\nend)",
    "try": "ori-term do plugin.list\nori-term do plugin.log name=clock\nori-term do plugin.stubs > ori.lua"
   }
@@ -3649,7 +3655,7 @@
    "side.label": "Documentation pages"
   },
   "data": {
-   "version": "0.11.0"
+   "version": "0.11.1"
   },
   "keys": [],
   "code": {}
@@ -3684,7 +3690,7 @@
    "no_keys.label": "No default"
   },
   "data": {
-   "version": "0.11.0",
+   "version": "0.11.1",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3856,7 +3862,7 @@
    "settings.caption": "The `tabs.side` setting moves the tabs to the left edge. Nothing changes before Save is pressed: Cancel drops the choice, Save moves them at once without a restart, and Undo last save puts them back.",
    "settings.alt": "An Oriterm window, two tabs at the top. A key opens the settings screen over it. Typing `tabs.side` in search leaves only the tab placement setting. Choosing Left shows a line for one unsaved change, and Cancel resets it. Left is chosen again and saved; the tabs move to the left edge at once. The screen closes, showing the window with tabs on the left. The screen reopens, Undo last save is pressed, and the tabs return to the top.",
    "floating.label": "Floating pane toggled",
-   "floating.caption": "A floating pane opens over vim. One shortcut hides and shows it while its program keeps running. After the pointer moves the pane, an action from the command palette turns it into a split.",
+   "floating.caption": "A shortcut hides and shows the floating pane while its program keeps running. The pointer moves it, and an action from the command palette makes it a split. In this video, the pane is set to 60 percent of the tab's width and height. The default is 80 percent.",
    "floating.alt": "An Oriterm window with a Python file in vim. A key opens a floating pane in the middle, where a program prints made-up orders, four a second. The same key hides the pane, and in vim the cursor moves to another line. Another press shows the pane again; orders kept printing. The pointer drags it by its upper edge to the lower right. An action from the command palette makes it an ordinary split. Orders continue.",
    "tmux.label": "tmux tabs and splits",
    "tmux.caption": "With `tmux -CC attach`, the windows of a tmux session become tabs. Splitting a pane with the usual shortcut makes a split in tmux too. After an action from the command palette detaches, the tmux session keeps running.",
@@ -4085,9 +4091,10 @@
    "doing.label": "In progress",
    "planned.label": "Planned",
    "goals.label": "Ongoing goals",
-   "speed.point": "Run faster than all other terminals in the comparison on this website.",
-   "memory.point": "Use less memory than any of them.",
-   "delay.point": "Have the shortest delay between pressing a key and seeing the screen update.",
+   "goal_place.label": "Rank {place} of {count} in {version}",
+   "speed.point": "Reach first place in every speed benchmark table on this website.",
+   "memory.point": "Bring memory use down to the lowest in the benchmarks.",
+   "delay.point": "Reduce the delay between a key press and the change on screen to the shortest in the benchmarks.",
    "suites.point": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
    "bar.point": "Compact form for the tab bar and a choice of which buttons to show.",
    "win_shells.point": "Tabs and panes on this computer with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
@@ -4132,7 +4139,7 @@
    "boards.point": "Connections to bulletin boards and videotex services like Minitel and Prestel, showing pages with original characters, colors, and block graphics, including ANSI art."
   },
   "data": {
-   "version": "0.11.0"
+   "version": "0.9.1"
   },
   "keys": [],
   "code": {}
@@ -4146,14 +4153,14 @@
    "pages.label": "Pages"
   },
   "data": {
-   "version": "0.11.0"
+   "version": "0.11.1"
   },
   "keys": [],
   "code": {}
  },
  "praetorian": {
   "texts": {
-   "sign.label": "Pi sign: a joke animation with sound, played full screen; Escape ends it",
+   "sign.label": "A joke: a whole screen animation. Esc ends it. Silent until you turn on its Sound switch",
    "swallow.caption": "The page drops straight into the small pi sign.",
    "call.caption": "An old modem makes a call. Bright bars show its noise.",
    "street.caption": "That noise was a city all along, its towers rushing past.",

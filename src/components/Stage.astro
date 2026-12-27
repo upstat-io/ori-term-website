@@ -1,7 +1,7 @@
 ---
 import Film from './Film.astro';
+import Length from './Length.astro';
 import { base } from '../lib/base';
-import { clock } from '../lib/clock';
 import { film } from '../lib/films';
 import { texts } from '../lib/texts';
 
@@ -28,7 +28,7 @@ const all = names.map((name) => ({ name, ...film(name) }));
             <Tag class="pick" data-pick={one.name} aria-current={first} {...(Tag === 'a' ? { href: `${wall ? '' : `${base}/videos/`}#${one.name}` } : { type: 'button', hidden: true })}>
               {wall && Tag === 'a' && <img class="pick-still" src={`${one.small.files}.webp`} width={one.small.width} height={one.small.height} alt="" loading="lazy" decoding="async" />}
               <span class="pick-label">{one.label}</span>
-              <span class="pick-time"><i aria-hidden="true"></i>{clock(one.seconds)}</span>
+              <span class="pick-time"><i aria-hidden="true"></i><Length seconds={one.seconds} /></span>
             </Tag>
           ))}
         </li>
@@ -38,6 +38,7 @@ const all = names.map((name) => ({ name, ...film(name) }));
   <div class="panels">
     {all.map((one, i) => (
       <div class="panel" data-film={one.name} id={wall ? one.name : undefined} hidden={i > 0}>
+        {wall && <h2>{one.label}</h2>}
         <Film name={one.name} eager={i === 0} />
         <p class="panel-more">{words['more.label']}: <a href={one.more.href}>{one.more.title}</a></p>
       </div>
@@ -72,7 +73,8 @@ const all = names.map((name) => ({ name, ...film(name) }));
       button.addEventListener('click', () => {
         const panel = show(button.dataset.pick!)!;
         // From the wall it is far, and a page that still moves would take the film out of sight, where it stops.
-        panel.querySelector('.film-frame')!.scrollIntoView(wall ? { block: 'start', behavior: 'instant' } : { block: 'nearest' });
+        if (wall) panel.scrollIntoView({ behavior: 'instant' });
+        else panel.querySelector('.film-frame')!.scrollIntoView({ block: 'nearest' });
         const play = panel.querySelector<HTMLButtonElement>('button.film-button')!;
         if (play.hidden) return;
         play.click();
@@ -146,9 +148,12 @@ const all = names.map((name) => ({ name, ...film(name) }));
     color: var(--text-bright);
   }
 
-  .panel,
   .panel :global(.film-frame) {
-    scroll-margin: calc(var(--nav-height) + 24px) 0 24px;
+    scroll-margin-bottom: 24px;
+  }
+
+  .panel h2 {
+    margin-bottom: 20px;
   }
 
   .panel-more {
@@ -218,9 +223,15 @@ const all = names.map((name) => ({ name, ...film(name) }));
     border: var(--border-weight) solid var(--border-strong);
   }
 
-  .wall .pick:hover .pick-still,
-  .wall .pick[aria-current] .pick-still {
+  .wall .pick:hover .pick-still {
     border-color: var(--accent);
+  }
+
+  /* The film above would be there twice, so the wall has only the others. */
+  @media (scripting: enabled) {
+    .wall li:has(button[aria-current]) {
+      display: none;
+    }
   }
 
   .wall .pick-label {
@@ -263,10 +274,6 @@ const all = names.map((name) => ({ name, ...film(name) }));
 
     .wall .panel + .panel {
       margin-top: 64px;
-    }
-
-    .wall .pick[aria-current] .pick-still {
-      border-color: var(--border-strong);
     }
   }
 </style>

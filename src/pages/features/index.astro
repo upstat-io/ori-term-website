@@ -30,7 +30,7 @@ const lists = groups.map((group) => ({
       title: one['page.heading'],
       desc: one['page.lead'],
       href: `${base}/features/${page}/`,
-      mark: first && `${mark} ${clock(film(first.name).seconds)}`,
+      mark: first && `${mark} ${clock(film(first.name).seconds.wide)}`,
       picture: still(page, picture),
     };
   }),

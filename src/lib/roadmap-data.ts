@@ -1,5 +1,6 @@
 import plan from '../data/roadmap.json';
 import changes from '../data/changes.json';
+import { parts, standing } from './benchmarks';
 
 export type Status = 'complete' | 'in-progress' | 'not-started';
 
@@ -11,9 +12,16 @@ export interface Section {
 
 export interface Tier {
   id: string;
-  /** What every version works on, and none ends. */
-  goals?: boolean;
   sections: Section[];
+}
+
+/** What every version works on, and none ends. */
+export interface Goal {
+  text: string;
+  /** Where Oriterm stood in the tables that measure it, and the part of the page where the first of them is. */
+  place: string;
+  count: number;
+  part: string;
 }
 
 export interface Release {
@@ -28,9 +36,21 @@ export const releases: Release[] = changes.map((v) => ({ id: v.version, date: v.
 
 /** The versions still to come, the next one first. */
 export const tiers: Tier[] = plan
-  .filter((v) => !releases.some((r) => r.id === v.version))
+  .filter((v) => v.version !== null && !releases.some((r) => r.id === v.version))
   .map((v) => ({
-    id: v.version === null ? 'goals' : v.until ? `${v.version}\u2013${v.until}` : v.version,
-    goals: v.version === null,
-    sections: v.entries.map((e, i) => ({ num: String(i + 1).padStart(2, '0'), text: e.text, status: STATES[e.state] })),
+    id: v.until ? `${v.version}\u2013${v.until}` : v.version!,
+    sections: v.entries.map((e, i) => ({ num: String(i + 1).padStart(2, '0'), text: e.text, status: STATES[e.state!] })),
   }));
+
+export const goals: Goal[] = plan
+  .filter((v) => v.version === null)
+  .flatMap((v) => v.entries)
+  .map(({ text, tables = [] }) => {
+    const of = parts.filter(({ key }) => tables.includes(key)).flatMap(({ metrics }) => metrics);
+    if (!of.length) throw new Error(`nothing was measured for the goal: ${text}`);
+    const all = of.map(standing);
+    // From the best place in any of the tables to the worst.
+    const ends = all.flatMap(({ place }) => place.split('\u2013').map(Number));
+    const [best, worst] = [Math.min(...ends), Math.max(...ends)];
+    return { text, place: best === worst ? `${best}` : `${best}\u2013${worst}`, count: Math.max(...all.map(({ count }) => count)), part: tables[0] };
+  });

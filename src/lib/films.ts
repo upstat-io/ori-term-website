@@ -40,7 +40,7 @@ export function film(name: string) {
     caption: words[`${name}.caption`],
     // Heard, never drawn, so the marks that set code apart have no place in it.
     alt: words[`${name}.alt`].replaceAll('`', ''),
-    seconds: told.seconds.wide,
+    seconds: told.seconds,
     wide: size('wide'),
     small: size('small'),
     more: { title: texts(`feature_${page.replaceAll('-', '_')}`)['page.heading'], href: `${base}/features/${page}/${part ? `#${part}` : ''}` },

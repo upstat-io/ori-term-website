@@ -1,0 +1,29 @@
+---
+import { clock } from '../lib/clock';
+
+interface Props {
+  seconds: { wide: number; small: number };
+}
+
+const { seconds } = Astro.props;
+const [wide, small] = [clock(seconds.wide), clock(seconds.small)];
+---
+
+{/* How long a film is. A phone gets a film of its own, which may be a little longer or shorter. */}
+{wide === small ? wide : <Fragment><span class="wide">{wide}</span><span class="small">{small}</span></Fragment>}
+
+<style>
+  .small {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .wide {
+      display: none;
+    }
+
+    .small {
+      display: inline;
+    }
+  }
+</style>

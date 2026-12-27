@@ -18,8 +18,8 @@ const SETTLED = 800;
 
 /** Ends the show that is there, also when only the guard of it is left on the page. */
 let leave: (() => void) | undefined;
-/** What the visitor chose the last time counts for the next one too. */
-let loud = true;
+/** Nobody expects a sound behind the sign, so it waits for the switch. What was chosen counts for the next show too. */
+let loud = false;
 
 export function open(button: HTMLElement) {
   leave?.();

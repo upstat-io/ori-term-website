@@ -8,7 +8,7 @@ import { texts } from '../lib/texts';
 const words = texts('films');
 ---
 
-<Base title={words['page.name']} description={words['page.description']}>
+<Base title={`${words['page.heading']} - Oriterm`} description={words['page.description']}>
   <PageHead title={words['page.heading']} lead={words['page.lead']} />
   <div class="container all">
     <Stage names={names} wall />

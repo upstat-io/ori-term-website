@@ -33,19 +33,13 @@
 
   // Without a public log there is only one thing to show, and a single tab would switch nothing.
   let tabs = $derived(commits.log.length ? [{ title: words['list.label'], active: view === 'releases' }, { title: words['commits.label'], active: view === 'commits' }] : []);
-  let statusLeft = $derived([
-    { label: view === 'releases' ? fill(words['count.label'], { count: releases.length }) : fill(words['commits_count.label'], { count: commits.log.length }), accent: false },
-  ]);
+  let status = $derived(view === 'releases' ? fill(words['count.label'], { count: releases.length }) : fill(words['commits_count.label'], { count: commits.log.length }));
 
   let grouped = $derived.by(() => {
     const map = new Map<string, Commit[]>();
     for (const c of commits.log) map.set(c.date, [...(map.get(c.date) ?? []), c]);
     return [...map.entries()];
   });
-  const statusRight = [
-    { label: 'Oriterm', accent: true },
-    { label: words['page.heading'], accent: false },
-  ];
 
   // Whoever follows a link to a version wants to read it, so it is opened, and then stands where the browser looked for it.
   async function follow() {
@@ -70,7 +64,7 @@
   }
 </script>
 
-  <TermFrame {tabs} {statusLeft} {statusRight} ontabclick={(i: number) => { view = i === 0 ? 'releases' : 'commits'; }}>
+  <TermFrame {tabs} {status} ontabclick={(i: number) => { view = i === 0 ? 'releases' : 'commits'; }}>
     <div class="content">
 
       <!-- Prompt line, which looks like the command that printed what follows -->

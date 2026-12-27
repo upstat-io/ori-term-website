@@ -333,6 +333,21 @@ const gallery = ['multiplexer', 'tabs', 'palette', 'settings', 'themes', 'images
     .tables {
       grid-template-columns: 1fr 1fr;
     }
+
+    /* The notes stand below the tables in the same two columns: which version was measured, and beside it how to read them. */
+    .mind {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 48px;
+    }
+
+    .mind p {
+      grid-column: 2;
+    }
+
+    .mind p:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
   }
 
   @media (max-width: 1199px) {

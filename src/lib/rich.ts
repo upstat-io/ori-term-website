@@ -41,7 +41,9 @@ export function rich(text: string, links = true, entry?: (name: string) => strin
         return links ? `<a href="${base}${safe(new URL(one).pathname)}">${whole(one)}</a>` : whole(one);
       }
       const other = mac?.(one);
-      return other ? `<kbd data-mac="${safe(other)}">${safe(one)}</kbd>` : `<kbd>${safe(one)}</kbd>`;
+      // A long one that ends the text can stand alone on the last line.
+      const last = one.length > 9 && /^\.?$/.test(all.slice(i + 1).join(''));
+      return `<kbd${last ? ' data-last' : ''}${other ? ` data-mac="${safe(other)}"` : ''}>${safe(one)}</kbd>`;
     })
     .join('');
 }

@@ -9,15 +9,10 @@
     active?: boolean;
   }
 
-  interface StatusItem {
-    label: string;
-    accent?: boolean;
-  }
-
   interface Props {
     tabs?: Tab[];
-    statusLeft?: StatusItem[];
-    statusRight?: StatusItem[];
+    /** What the bar at the foot says about what is on show. */
+    status?: string;
     /** Without it the tabs only show a name. */
     ontabclick?: (index: number) => void;
     /** The buttons of a window are there only where they do something. */
@@ -25,7 +20,7 @@
     children: Snippet;
   }
 
-  let { tabs = [{ title: 'zsh', active: true }], statusLeft = [], statusRight = [], ontabclick, window: buttons, children }: Props = $props();
+  let { tabs = [{ title: 'zsh', active: true }], status, ontabclick, window: buttons, children }: Props = $props();
 
   let platform = $state<Platform>('linux');
 
@@ -78,17 +73,7 @@
     {@render children()}
   </div>
 
-  {#if statusLeft.length > 0 || statusRight.length > 0}
-    <div class="status-bar">
-      {#each statusLeft as item}
-        <span class:accent={item.accent}>{item.label}</span>
-      {/each}
-      <span class="between"></span>
-      {#each statusRight as item}
-        <span class="right" class:accent={item.accent}>{item.label}</span>
-      {/each}
-    </div>
-  {/if}
+  {#if status}<div class="status-bar">{status}</div>{/if}
 </div>
 
 <style>
@@ -194,30 +179,11 @@
   }
 
   .status-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 20px;
     padding: 5px 16px;
     font-size: var(--small);
     color: var(--text-muted);
     background: var(--bg-surface);
     border-top: 1px solid var(--border);
-  }
-
-  .between {
-    flex: 1;
-  }
-
-  .accent {
-    color: var(--accent);
-  }
-
-  @media (max-width: 580px) {
-    /* It says once more where the reader is, and would take a second line. */
-    .right {
-      display: none;
-    }
   }
 
   @media (max-width: 480px) {

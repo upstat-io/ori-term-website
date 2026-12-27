@@ -27,18 +27,24 @@ const inset = lines.map((line) => line.match(/^ */)![0].length);
   for (const box of document.querySelectorAll<HTMLElement>('.sample')) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = box.dataset.copy!;
     button.setAttribute('aria-live', 'polite');
+    const code = box.querySelector('code')!;
+    const word = document.createElement('span');
+    word.textContent = box.dataset.copy!;
+    // Heard and not seen: how the sample begins, which tells the buttons of a page apart.
+    const which = document.createElement('span');
+    which.className = 'sr-only';
+    which.textContent = `: ${code.textContent!.replace(/\s+/g, ' ').trim().slice(0, 60)}`;
+    button.append(word, which);
     button.addEventListener('click', async () => {
-      const code = box.querySelector('code')!;
       try {
         await navigator.clipboard.writeText(code.textContent!);
-        button.textContent = box.dataset.copied!;
-        setTimeout(() => (button.textContent = box.dataset.copy!), 2000);
+        word.textContent = box.dataset.copied!;
+        setTimeout(() => (word.textContent = box.dataset.copy!), 2000);
       } catch {
         // A browser may refuse, and has no clipboard at all for a page without a certificate. What is marked can still be copied by hand.
         getSelection()!.selectAllChildren(code);
-        button.textContent = box.dataset.refused!;
+        word.textContent = box.dataset.refused!;
       }
     });
     box.append(button);

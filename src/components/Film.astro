@@ -1,6 +1,6 @@
 ---
+import Length from './Length.astro';
 import Rich from './Rich.astro';
-import { clock } from '../lib/clock';
 import { film } from '../lib/films';
 import { texts } from '../lib/texts';
 
@@ -27,8 +27,8 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     <div class="film-bar">
       <a class="film-button" href={`${wide.files}.mp4`} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</a>
       <button class="film-button" type="button" hidden data-play={words['play.label']} data-pause={words['pause.label']} data-name={label} aria-label={`${words['play.label']}: ${label}`}>{words['play.label']}</button>
-      <input class="film-place" type="range" min="0" max={seconds} step="any" value="0" hidden aria-label={words['place.label']} aria-valuetext={`${clock(0)} / ${clock(seconds)}`} />
-      <span class="film-time" data-failed={words['failed.label']}>{clock(seconds)}</span>
+      <input class="film-place" type="range" min="0" max={seconds.wide} data-small={seconds.small} step="any" value="0" hidden aria-label={words['place.label']} />
+      <span class="film-time" data-failed={words['failed.label']}><Length seconds={seconds} /></span>
     </div>
   </div>
   <figcaption><Rich text={caption} /></figcaption>
@@ -44,6 +44,7 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     const [place, time] = [find<HTMLInputElement>('.film-place'), find('.film-time')];
     let video: HTMLVideoElement | undefined;
 
+    const phone = () => matchMedia('(max-width: 768px)').matches;
     const settle = () => align(video ? [still, video] : [still]);
 
     /** While somebody holds the handle, it stands where they have it, and not where the film is. */
@@ -103,14 +104,13 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     }
 
     function load() {
-      const phone = matchMedia('(max-width: 768px)').matches;
-      const files = phone ? film.dataset.small : film.dataset.wide;
+      const files = phone() ? film.dataset.small : film.dataset.wide;
       const made = document.createElement('video');
       made.muted = made.playsInline = true;
       made.setAttribute('aria-label', still.alt);
       for (const [end, type] of [
         // What a device has to be able to play: twice as fine at 60 a second takes a higher level.
-        ['webm', `video/webm; codecs="av01.0.${phone ? '08' : '12'}M.08"`],
+        ['webm', `video/webm; codecs="av01.0.${phone() ? '08' : '12'}M.08"`],
         ['mp4', 'video/mp4'],
       ]) {
         const source = document.createElement('source');
@@ -153,7 +153,9 @@ const { label, caption, alt, seconds, wide, small } = film(name);
     film.classList.add('ready');
     [button.hidden, place.hidden, link.hidden] = [false, false, true];
     // As long as it will be while the film runs, so that the slider keeps its width.
-    time.textContent = place.getAttribute('aria-valuetext');
+    if (phone()) place.max = place.dataset.small!;
+    time.textContent = `${clock(0)} / ${clock(Number(phone() ? place.dataset.small : place.max))}`;
+    place.setAttribute('aria-valuetext', time.textContent);
     button.addEventListener('click', turn);
     stage.addEventListener('click', () => film.classList.contains('ready') && turn());
     place.addEventListener('input', seek);
@@ -225,16 +227,17 @@ const { label, caption, alt, seconds, wide, small } = film(name);
   }
 
   .ready:not(.begun) .film-stage::before {
-    width: 72px;
-    height: 72px;
-    margin: -36px;
+    /* No larger than a finger needs, as the text of the terminal lies under it. */
+    width: 44px;
+    height: 44px;
+    margin: -22px;
     background: var(--accent);
   }
 
   .ready:not(.begun) .film-stage::after {
-    width: 24px;
-    height: 28px;
-    margin: -14px -10px;
+    width: 15px;
+    height: 18px;
+    margin: -9px -6px;
     background: var(--bg);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
@@ -345,18 +348,6 @@ const { label, caption, alt, seconds, wide, small } = film(name);
 
     .film-stage {
       aspect-ratio: var(--shape-small);
-    }
-
-    .ready:not(.begun) .film-stage::before {
-      width: 56px;
-      height: 56px;
-      margin: -28px;
-    }
-
-    .ready:not(.begun) .film-stage::after {
-      width: 19px;
-      height: 22px;
-      margin: -11px -8px;
     }
 
     .film-button {

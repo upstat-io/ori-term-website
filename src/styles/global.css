@@ -67,10 +67,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-}
-
-[id] {
-  scroll-margin-top: calc(var(--nav-height) + 24px);
+  /* What lies under the bar at the top is not in sight, neither for a link that leads somewhere nor for the Tab key. */
+  scroll-padding-top: calc(var(--nav-height) + 24px);
 }
 
 body {
@@ -319,6 +317,12 @@ p,
 li,
 dd {
   text-wrap: pretty;
+}
+
+/* A key is long and stays in one piece. At the end of a text the browser would shorten all lines before it only to give
+   it company, and it can stand alone. */
+:is(p, li, dd):has(> kbd[data-last]) {
+  text-wrap: wrap;
 }
 
 .prose pre {

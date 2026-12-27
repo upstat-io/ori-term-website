@@ -573,7 +573,7 @@
    "id": "dropdown.key",
    "group": "window/dropdown",
    "title": "Shortcut",
-   "help": "Works in any program while the app is running, such as `ctrl+alt+t` (not F12 on Windows). Start `ori-term --dropdown --hidden` at login.",
+   "help": "Works in any program if the app is running (like `ctrl+alt+j`, not F12 on Windows). Run `ori-term --dropdown --hidden` at login so it is ready.",
    "default": null,
    "words": "quake global hotkey summon dropdown show window dropdown",
    "heading": "Quick terminal"
@@ -5750,15 +5750,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "session",
@@ -5772,15 +5772,15 @@
    "payload": [
     {
      "name": "window",
-     "help": "Window ID number."
+     "help": "Unique ID of the window."
     },
     {
      "name": "tab",
-     "help": "Tab ID number."
+     "help": "Unique ID of the tab."
     },
     {
      "name": "pane",
-     "help": "Pane ID number."
+     "help": "Unique ID of the pane."
     },
     {
      "name": "session",

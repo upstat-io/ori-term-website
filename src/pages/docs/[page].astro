@@ -4,10 +4,10 @@ import Code from '../../components/Code.astro';
 import KeyTable from '../../components/KeyTable.astro';
 import KeysNote from '../../components/KeysNote.astro';
 import KeyTables from '../../components/KeyTables.astro';
+import Length from '../../components/Length.astro';
 import Rich from '../../components/Rich.astro';
 import { guides } from '../../lib/docs-nav';
 import { base } from '../../lib/base';
-import { clock } from '../../lib/clock';
 import { featuresOf } from '../../lib/features';
 import { film, filmsOf } from '../../lib/films';
 import { keysOf, samples, texts } from '../../lib/texts';
@@ -45,7 +45,7 @@ const toc = [
   <p class="docs-lead"><Rich text={words['page.lead']} /></p>
   {shown.length > 0 && (
     <ul class="shown">
-      {shown.map((one) => <li><i aria-hidden="true"></i>{mark} {clock(film(one.name).seconds)} <a href={`${base}/videos/#${one.name}`}>{film(one.name).label}</a></li>)}
+      {shown.map((one) => <li><i aria-hidden="true"></i>{mark} <Length seconds={film(one.name).seconds} /> <a href={`${base}/videos/#${one.name}`}>{film(one.name).label}</a></li>)}
     </ul>
   )}
   {keys.length > 0 && <KeysNote />}

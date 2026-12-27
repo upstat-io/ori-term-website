@@ -19,7 +19,14 @@
    {
     "text": "Window restore also bringing back each tab's group, text and background colors, and title format.",
     "state": "doing"
-   },
+   }
+  ]
+ },
+ {
+  "version": "0.13.0",
+  "until": null,
+  "released": false,
+  "entries": [
    {
     "text": "Compact form for the tab bar and a choice of which buttons to show.",
     "state": "planned"
@@ -107,14 +114,7 @@
    {
     "text": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
     "state": "planned"
-   }
-  ]
- },
- {
-  "version": "0.13.0",
-  "until": null,
-  "released": false,
-  "entries": [
+   },
    {
     "text": "Long lines kept unwrapped, with sideways scrolling in the pane.",
     "state": "planned"
@@ -229,16 +229,25 @@
   "released": false,
   "entries": [
    {
-    "text": "Run faster than all other terminals in the comparison on this website.",
-    "state": "doing"
+    "text": "Reach first place in every speed benchmark table on this website.",
+    "tables": [
+     "launch",
+     "output",
+     "vtebench",
+     "kitten"
+    ]
    },
    {
-    "text": "Use less memory than any of them.",
-    "state": "doing"
+    "text": "Bring memory use down to the lowest in the benchmarks.",
+    "tables": [
+     "memory"
+    ]
    },
    {
-    "text": "Have the shortest delay between pressing a key and seeing the screen update.",
-    "state": "doing"
+    "text": "Reduce the delay between a key press and the change on screen to the shortest in the benchmarks.",
+    "tables": [
+     "lag"
+    ]
    }
   ]
  }

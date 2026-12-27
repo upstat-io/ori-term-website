@@ -61,7 +61,7 @@ const { sections, currentPath, toc, name } = Astro.props;
   }
   show(current);
 
-  const landing = parts.length ? parseFloat(getComputedStyle(parts[0]).scrollMarginTop) + 8 : 0;
+  const landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8;
   let marked: HTMLElement | undefined;
   function mark() {
     // The part being read is the last one whose heading has come to where a link puts it. A line further down would
