@@ -202,7 +202,7 @@
    "list.label": "Other projects",
    "upstat.point": "Incident handling and operations knowledge for DevOps teams and SREs.",
    "orijs.point": "NestJS-like Bun backend framework: provider dependency injection, no decorators.",
-   "ori_lang.point": "Expression-based language using automatic reference counting. No GC or borrow checker.",
+   "ori_lang.point": "Experimental Rust compiler for fast builds, targeting x86-64 Linux. Not for real work.",
    "warpkit.point": "Svelte 5 SPA framework with state-based routing and swappable providers.",
    "cloudlayer.point": "API service that turns HTML into PDF files and images."
   },
