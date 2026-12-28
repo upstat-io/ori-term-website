@@ -132,7 +132,7 @@
             {#each goals as goal}
               <li class="row goal">
                 <span class="name">{@html rich(goal.text)}</span>
-                <a class="tail" href="{benchmarks}#{goal.part}">{fill(words['goal_place.label'], { place: goal.place, count: goal.count })}</a>
+                <a class="tail" href="{benchmarks}#{goal.part}">{fill(words[`goal_${goal.kind}.label`], { place: goal.best, best: goal.best, worst: goal.worst, count: goal.count })}</a>
               </li>
             {/each}
           </ul>
@@ -385,6 +385,11 @@
 
     .goal .name {
       flex-basis: 100%;
+    }
+
+    /* As high as a finger needs. */
+    .goal .tail {
+      padding-block: 12px;
     }
 
     .head .bar {

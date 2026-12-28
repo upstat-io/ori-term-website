@@ -19,6 +19,8 @@ const all = names.map((name) => ({ name, ...film(name) }));
 {/* One film is seen, the others are a click away. Their pictures are not loaded before that. Without scripts each choice is a
     link to the page with all of them, where they stand one below the other. */}
 <div class:list={['stage', { wall }]}>
+  {/* The keyboard goes through them as they are seen: the wall is below the film, and the bar of tabs above it. */}
+  {(wall ? ['panels', 'choice'] : ['choice', 'panels']).map((part) => part === 'choice' ? (
   <ul class="choice">
     {all.map((one, i) => {
       const first = i === 0 ? 'true' : undefined;
@@ -35,6 +37,7 @@ const all = names.map((name) => ({ name, ...film(name) }));
       );
     })}
   </ul>
+  ) : (
   <div class="panels">
     {all.map((one, i) => (
       <div class="panel" data-film={one.name} id={wall ? one.name : undefined} hidden={i > 0}>
@@ -44,6 +47,7 @@ const all = names.map((name) => ({ name, ...film(name) }));
       </div>
     ))}
   </div>
+  ))}
 </div>
 
 <script>
@@ -202,7 +206,6 @@ const all = names.map((name) => ({ name, ...film(name) }));
 
   /* Below the film, in two columns as wide as the pictures, which are never scaled. */
   .wall .choice {
-    order: 1;
     grid-template-columns: repeat(2, 564px);
     justify-content: space-between;
     gap: 40px 24px;
@@ -227,11 +230,8 @@ const all = names.map((name) => ({ name, ...film(name) }));
     border-color: var(--accent);
   }
 
-  /* The film above would be there twice, so the wall has only the others. */
-  @media (scripting: enabled) {
-    .wall li:has(button[aria-current]) {
-      display: none;
-    }
+  .wall .pick[aria-current] .pick-still {
+    border-color: var(--accent);
   }
 
   .wall .pick-label {
@@ -264,6 +264,13 @@ const all = names.map((name) => ({ name, ...film(name) }));
       grid-template-columns: minmax(0, 564px);
       gap: 32px;
       margin-top: 48px;
+    }
+  }
+
+  /* One below the other, the film above would be there twice in a row. */
+  @media (scripting: enabled) and (max-width: 768px) {
+    .wall li:has(button[aria-current]) {
+      display: none;
     }
   }
 

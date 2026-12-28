@@ -4,7 +4,7 @@
    "id": "colors.scheme",
    "group": "colors/scheme",
    "title": "Main",
-   "help": "Color scheme for dark appearance, by name. Used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action lists and previews schemes in the window. Add more as files in the `themes` folder beside the settings file.",
+   "help": "Color scheme for dark, and for light unless it has a light version or `colors.light_scheme` sets one. Takes a name. Over 700 are included; add files to the `themes` folder beside the settings file. `theme.choose` opens the list and previews each in the window.",
    "default": "\"Brutal\"",
    "words": "theme color palette dark colors scheme",
    "heading": "Color scheme"
@@ -58,11 +58,13 @@
    "options": [
     {
      "name": "same",
-     "help": "Bold text keeps the color of text that is not bold."
+     "help": "Bold text keeps the color of text that is not bold.",
+     "title": "Normal"
     },
     {
      "name": "bright",
-     "help": "Uses the bright version of the color from the color scheme."
+     "help": "Uses the bright version of the color from the color scheme.",
+     "title": "Bright"
     }
    ],
    "default": "\"same\"",
@@ -91,7 +93,7 @@
    "id": "text.family",
    "group": "text/font",
    "title": "Family",
-   "help": "Uses the first installed font in the list. The rest are fallbacks. Empty by default, using the system fixed-width font.",
+   "help": "Font for panes, as a list in priority order. Only the first installed font is used; later entries are for computers without that font. Missing characters come from system fonts, not from the list. An empty list (the default) uses the system fixed-width font.",
    "default": null,
    "words": "typeface face fallback nerd desktop text font",
    "heading": "Font and line spacing"
@@ -213,11 +215,13 @@
    "options": [
     {
      "name": "one",
-     "help": "Each character takes one column."
+     "help": "Each character takes one column.",
+     "title": "1 column"
     },
     {
      "name": "two",
-     "help": "Each character takes two columns."
+     "help": "Each character takes two columns.",
+     "title": "2 columns"
     }
    ],
    "default": "\"one\"",
@@ -255,15 +259,18 @@
    "options": [
     {
      "name": "program",
-     "help": "Stays steady unless a program asks it to blink."
+     "help": "Stays steady unless a program asks it to blink.",
+     "title": "Follow program"
     },
     {
      "name": "always",
-     "help": "Keeps blinking even when you are not typing, unless a program sets a steady cursor."
+     "help": "Keeps blinking even when you are not typing, unless a program sets a steady cursor.",
+     "title": "On"
     },
     {
      "name": "never",
-     "help": "Stays steady, even when a program asks it to blink."
+     "help": "Stays steady, even when a program asks it to blink.",
+     "title": "Off"
     }
    ],
    "default": "\"program\"",
@@ -344,23 +351,28 @@
    "options": [
     {
      "name": "cover",
-     "help": "Fills the window with no empty space; edges may be cut off."
+     "help": "Fills the window with no empty space; edges may be cut off.",
+     "title": "Fill"
     },
     {
      "name": "contain",
-     "help": "Shows the whole image with nothing cut off; empty bands may appear at the sides."
+     "help": "Shows the whole image with nothing cut off; empty bands may appear at the sides.",
+     "title": "Fit"
     },
     {
      "name": "stretch",
-     "help": "Fills the window with nothing cut off, but the image may look distorted."
+     "help": "Fills the window with nothing cut off, but the image may look distorted.",
+     "title": "Stretch"
     },
     {
      "name": "center",
-     "help": "Shows the image at its original size without resizing."
+     "help": "Shows the image at its original size without resizing.",
+     "title": "Center"
     },
     {
      "name": "tile",
-     "help": "Repeats the image at its original size side by side to fill the window."
+     "help": "Repeats the image at its original size side by side to fill the window.",
+     "title": "Tile"
     }
    ],
    "default": "\"cover\"",
@@ -394,15 +406,18 @@
    "options": [
     {
      "name": "changes",
-     "help": "Redraws on text or cursor changes, plus one second for cursor trails. Saves battery."
+     "help": "Redraws on text or cursor changes, plus one second for cursor trails. Saves battery.",
+     "title": "On change"
     },
     {
      "name": "focused",
-     "help": "Redraws continuously while this window is in use. Uses GPU and battery."
+     "help": "Redraws continuously while this window is in use. Uses GPU and battery.",
+     "title": "Active window"
     },
     {
      "name": "always",
-     "help": "Redraws continuously, even in windows not in use. Uses the most battery."
+     "help": "Redraws continuously, even in windows not in use. Uses the most battery.",
+     "title": "Always"
     }
    ],
    "default": "\"changes\"",
@@ -436,23 +451,22 @@
    "options": [
     {
      "name": "ours",
-     "help": "Shows tabs and the window buttons in one bar, saving a row."
+     "help": "Shows tabs and the window buttons in one bar, saving a row.",
+     "title": "With tabs"
     },
     {
      "name": "system",
-     "help": "Shows the usual system title bar above the tab bar."
+     "help": "Shows the usual system title bar above the tab bar.",
+     "title": "System"
     },
     {
      "name": "none",
-     "help": "Shows no title bar or buttons, for window managers that move and close windows with keys."
+     "help": "Shows no title bar or buttons, for window managers that move and close windows with keys.",
+     "title": "None"
     }
    ],
    "default": "\"ours\"",
    "words": "decorations titlebar title bar border desktop window frame With tabs System None",
-   "systems": [
-    "Linux",
-    "Windows"
-   ],
    "heading": "Title and status bars"
   },
   {
@@ -463,19 +477,17 @@
    "options": [
     {
      "name": "system",
-     "help": "Matches the buttons and side of other windows, and their look on GNOME, KDE and Windows."
+     "help": "Matches the buttons and side of other windows, and their look on GNOME, KDE and Windows.",
+     "title": "System"
     },
     {
      "name": "ours",
-     "help": "Uses simple line symbols, always on the right."
+     "help": "Uses simple line symbols, always on the right.",
+     "title": "Plain"
     }
    ],
    "default": "\"system\"",
    "words": "close minimize maximize decorations style desktop window frame System Plain",
-   "systems": [
-    "Linux",
-    "Windows"
-   ],
    "heading": "Title and status bars"
   },
   {
@@ -495,15 +507,18 @@
    "options": [
     {
      "name": "same",
-     "help": "The tab bar and status bar stay visible, as in any window."
+     "help": "The tab bar and status bar stay visible, as in any window.",
+     "title": "Show"
     },
     {
      "name": "hidden",
-     "help": "Neither bar is shown, and panes use the space. Shortcuts still switch tabs."
+     "help": "Neither bar is shown, and panes use the space. Shortcuts still switch tabs.",
+     "title": "Hide"
     },
     {
      "name": "edge",
-     "help": "Move the pointer to the screen edge where a bar sits to reveal it. The bar stays visible until the pointer leaves it."
+     "help": "Move the pointer to the screen edge where a bar sits to reveal it. The bar stays visible until the pointer leaves it.",
+     "title": "Auto-hide"
     }
    ],
    "default": "\"same\"",
@@ -602,7 +617,8 @@
     },
     {
      "name": "middle",
-     "help": "Opens in the center of the monitor."
+     "help": "Opens in the center of the monitor.",
+     "title": "Center"
     }
    ],
    "default": "\"top\"",
@@ -686,7 +702,8 @@
     },
     {
      "name": "several",
-     "help": "Hides the tab bar while the window has a single tab."
+     "help": "Hides the tab bar while the window has a single tab.",
+     "title": "Multiple tabs"
     },
     {
      "name": "never",
@@ -924,35 +941,43 @@
    "options": [
     {
      "name": "free",
-     "help": "Leaves other panes in place when a pane is added or closed."
+     "help": "Leaves other panes in place when a pane is added or closed.",
+     "title": "Manual"
     },
     {
      "name": "columns",
-     "help": "Places all panes side by side with equal width."
+     "help": "Places all panes side by side with equal width.",
+     "title": "Columns"
     },
     {
      "name": "rows",
-     "help": "Stacks all panes from top to bottom with equal height."
+     "help": "Stacks all panes from top to bottom with equal height.",
+     "title": "Rows"
     },
     {
      "name": "main-left",
-     "help": "Keeps the left pane at the size you set and stacks the rest to its right."
+     "help": "Keeps the left pane at the size you set and stacks the rest to its right.",
+     "title": "Main left"
     },
     {
      "name": "main-right",
-     "help": "Keeps the right pane at the size you set and stacks the rest to its left."
+     "help": "Keeps the right pane at the size you set and stacks the rest to its left.",
+     "title": "Main right"
     },
     {
      "name": "main-top",
-     "help": "Keeps the top pane at the size you set and places the rest in a row below."
+     "help": "Keeps the top pane at the size you set and places the rest in a row below.",
+     "title": "Main top"
     },
     {
      "name": "main-bottom",
-     "help": "Keeps the bottom pane at the size you set and places the rest in a row above."
+     "help": "Keeps the bottom pane at the size you set and places the rest in a row above.",
+     "title": "Main bottom"
     },
     {
      "name": "grid",
-     "help": "Places all panes in equal rows and columns."
+     "help": "Places all panes in equal rows and columns.",
+     "title": "Grid"
     }
    ],
    "default": "\"free\"",
@@ -967,15 +992,18 @@
    "options": [
     {
      "name": "failed",
-     "help": "The pane stays open if its program exits with a code other than 0 and you typed nothing. Otherwise it closes."
+     "help": "The pane stays open if its program exits with a code other than 0 and you typed nothing. Otherwise it closes.",
+     "title": "On failure"
     },
     {
      "name": "always",
-     "help": "The pane stays open every time the program exits."
+     "help": "The pane stays open every time the program exits.",
+     "title": "Always"
     },
     {
      "name": "never",
-     "help": "The pane closes every time the program exits."
+     "help": "The pane closes every time the program exits.",
+     "title": "Never"
     }
    ],
    "default": "\"failed\"",
@@ -1074,11 +1102,13 @@
    "options": [
     {
      "name": "newer",
-     "help": "Images, tmux, faster output, and no lines lost on resize."
+     "help": "Images, tmux, faster output, and no lines lost on resize.",
+     "title": "Bundled (default)"
     },
     {
      "name": "system",
-     "help": "No images, lines may be lost on resize; fallback if needed."
+     "help": "New shells run in the Windows console. No Sixel or kitty images and no `tmux -CC`. Text is drawn over iTerm2 images, and resizing the window can lose lines. Useful if Oriterm's console causes trouble.",
+     "title": "System"
     }
    ],
    "default": "\"newer\"",
@@ -1108,11 +1138,13 @@
    "options": [
     {
      "name": "here",
-     "help": "Opens in the same folder as the current pane."
+     "help": "Opens in the same folder as the current pane.",
+     "title": "Current folder"
     },
     {
      "name": "start",
-     "help": "Always opens in the starting folder from settings."
+     "help": "Always opens in the starting folder from settings.",
+     "title": "Starting folder"
     }
    ],
    "default": "\"here\"",
@@ -1127,11 +1159,13 @@
    "options": [
     {
      "name": "here",
-     "help": "Opens in the same folder as the pane you split."
+     "help": "Opens in the same folder as the pane you split.",
+     "title": "Current folder"
     },
     {
      "name": "start",
-     "help": "Always opens in the starting folder from settings."
+     "help": "Always opens in the starting folder from settings.",
+     "title": "Starting folder"
     }
    ],
    "default": "\"here\"",
@@ -1146,11 +1180,13 @@
    "options": [
     {
      "name": "here",
-     "help": "Opens in the same folder as the current pane."
+     "help": "Opens in the same folder as the current pane.",
+     "title": "Current folder"
     },
     {
      "name": "start",
-     "help": "Always opens in the starting folder from settings."
+     "help": "Always opens in the starting folder from settings.",
+     "title": "Starting folder"
     }
    ],
    "default": "\"here\"",
@@ -1201,15 +1237,18 @@
    "options": [
     {
      "name": "layout",
-     "help": "Keeps folders and names. Any running command is typed at the prompt; press Enter to run."
+     "help": "Restores windows, tabs, tab groups, splits, names, colors, and folders. Any command that was running in a pane appears at the prompt and runs when you press Enter.",
+     "title": "Windows"
     },
     {
      "name": "text",
-     "help": "Also saves up to 2,000 lines per pane in files only you can read."
+     "help": "Also saves up to 2,000 lines per pane in files only you can read.",
+     "title": "With output"
     },
     {
      "name": "nothing",
-     "help": "Opens a single empty window."
+     "help": "Opens a single empty window.",
+     "title": "Nothing"
     }
    ],
    "default": "\"layout\"",
@@ -1223,9 +1262,6 @@
    "help": "macOS only. When on, the system opens .command files, .tool files, and ssh: links in this app. When turned off again, each returns to the app that opened it before, except where you have since chosen another app.",
    "default": "false",
    "words": "default terminal macos command tool ssh link double click handler start start",
-   "systems": [
-    "macOS"
-   ],
    "heading": "Startup and crash recovery"
   },
   {
@@ -1236,11 +1272,13 @@
    "options": [
     {
      "name": "window",
-     "help": "Opens a separate window. The running app is not involved."
+     "help": "Opens a separate window. The running app is not involved.",
+     "title": "New window"
     },
     {
      "name": "tab",
-     "help": "Opens a tab in the last-used window and brings it to the front. The tab gets the starting folder, command, and environment variables. Starting with a command waits until that command ends and returns its exit code. Git editors need this. Starting as administrator or with different permissions still opens a new window. While this is chosen, any program under the same user account can open tabs and run commands."
+     "help": "Opens a tab in the last-used window and brings it to the front. The tab gets the starting folder, command, and environment variables. Starting with a command waits until that command ends and returns its exit code. Git editors need this. Starting as administrator or with different permissions still opens a new window. While this is chosen, any program under the same user account can open tabs and run commands.",
+     "title": "New tab"
     }
    ],
    "default": "\"window\"",
@@ -1264,15 +1302,18 @@
    "options": [
     {
      "name": "running",
-     "help": "Asks only if a program is running in what you close. A shell waiting at its prompt closes at once."
+     "help": "Asks only if a program is running in what you close. A shell waiting at its prompt closes at once.",
+     "title": "When busy"
     },
     {
      "name": "always",
-     "help": "Asks every time before closing a pane, tab, or window, or before quitting."
+     "help": "Asks every time before closing a pane, tab, or window, or before quitting.",
+     "title": "Always"
     },
     {
      "name": "never",
-     "help": "Does not ask before closing or quitting. Any programs running in what is closed are stopped."
+     "help": "Does not ask before closing or quitting. Any programs running in what is closed are stopped.",
+     "title": "Never"
     }
    ],
    "default": "\"running\"",
@@ -1287,11 +1328,13 @@
    "options": [
     {
      "name": "end",
-     "help": "Stops running programs. If another window is open, Oriterm waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When Oriterm quits, they are stopped at once."
+     "help": "Stops running programs. If another window is open, Oriterm waits for the `tabs.keep_closed` delay (10 seconds by default); until then, the closed window can be reopened. When Oriterm quits, they are stopped at once.",
+     "title": "Stop"
     },
     {
      "name": "leave",
-     "help": "Programs keep running; open the app or command palette to show them. Idle shells close."
+     "help": "Programs keep running; open the app or command palette to show them. Idle shells close.",
+     "title": "Keep running"
     }
    ],
    "default": "\"end\"",
@@ -1355,15 +1398,18 @@
    "options": [
     {
      "name": "nothing",
-     "help": "Text moves to the new position at once."
+     "help": "Text moves to the new position at once.",
+     "title": "Off"
     },
     {
      "name": "wheel",
-     "help": "Each step of the scroll wheel glides to the new position."
+     "help": "Each step of the scroll wheel glides to the new position.",
+     "title": "Wheel only"
     },
     {
      "name": "everything",
-     "help": "Same as `wheel`, and on Linux text also keeps moving briefly after your fingers leave the touchpad. macOS does that on its own."
+     "help": "Same as `wheel`, and on Linux text also keeps moving briefly after your fingers leave the touchpad. macOS does that on its own.",
+     "title": "With momentum"
     }
    ],
    "default": "\"nothing\"",
@@ -1378,7 +1424,8 @@
    "options": [
     {
      "name": "scrolling",
-     "help": "Appears while scrolled up, while searching, or when the pointer is at the right edge."
+     "help": "Appears while scrolled up, while searching, or when the pointer is at the right edge.",
+     "title": "When needed"
     },
     {
      "name": "always",
@@ -1434,15 +1481,18 @@
    "options": [
     {
      "name": "none",
-     "help": "Plays no sound, but still marks the tab."
+     "help": "Plays no sound, but still marks the tab.",
+     "title": "None"
     },
     {
      "name": "desktop",
-     "help": "Plays the sound chosen in desktop settings."
+     "help": "Plays the sound chosen in desktop settings.",
+     "title": "System"
     },
     {
      "name": "file",
-     "help": "Plays the audio from the bell sound file setting."
+     "help": "Plays the audio from the bell sound file setting.",
+     "title": "Custom"
     }
    ],
    "default": "\"none\"",
@@ -1475,7 +1525,8 @@
    "options": [
     {
      "name": "unseen",
-     "help": "No notifications appear for any pane in the current tab while its window is active."
+     "help": "No notifications appear for any pane in the current tab while its window is active.",
+     "title": "Inactive tabs"
     },
     {
      "name": "always",
@@ -1544,23 +1595,28 @@
    "options": [
     {
      "name": "layout",
-     "help": "Both send Alt on US-style keyboards; on others like German, both type special characters."
+     "help": "Both send Alt on US-style keyboards; on others like German, both type special characters.",
+     "title": "Automatic"
     },
     {
      "name": "none",
-     "help": "Both keys type special characters, such as @ or accented letters."
+     "help": "Both keys type special characters, such as @ or accented letters.",
+     "title": "Neither"
     },
     {
      "name": "left",
-     "help": "The left key is for program shortcuts, and the right key types special characters."
+     "help": "The left key is for program shortcuts, and the right key types special characters.",
+     "title": "Left"
     },
     {
      "name": "right",
-     "help": "The right key is for program shortcuts, and the left key types special characters."
+     "help": "The right key is for program shortcuts, and the left key types special characters.",
+     "title": "Right"
     },
     {
      "name": "both",
-     "help": "Both Option keys send Alt to programs. Option cannot type special characters or accents."
+     "help": "Both Option keys send Alt to programs. Option cannot type special characters or accents.",
+     "title": "Both"
     }
    ],
    "default": "\"layout\"",
@@ -1590,15 +1646,18 @@
    "options": [
     {
      "name": "passwords",
-     "help": "On while a program in the pane hides what you type, then off right after."
+     "help": "On while a program in the pane hides what you type, then off right after.",
+     "title": "For passwords"
     },
     {
      "name": "off",
-     "help": "Other apps you have allowed can read what you type, including passwords."
+     "help": "Other apps you have allowed can read what you type, including passwords.",
+     "title": "Never"
     },
     {
      "name": "always",
-     "help": "On while a window has focus. Apps started from a shell, as with `open`, appear behind it."
+     "help": "On while a window has focus. Apps started from a shell, as with `open`, appear behind it.",
+     "title": "Always"
     }
    ],
    "default": "\"passwords\"",
@@ -1616,11 +1675,13 @@
    "options": [
     {
      "name": "characters",
-     "help": "Works with shells and editors."
+     "help": "Works with shells and editors.",
+     "title": "As printed"
     },
     {
      "name": "application",
-     "help": "For games and older software made for hardware terminals."
+     "help": "For games and older software made for hardware terminals.",
+     "title": "Special codes"
     }
    ],
    "default": "\"characters\"",
@@ -1707,11 +1768,13 @@
    "options": [
     {
      "name": "key",
-     "help": "A plain click still selects text inside a link."
+     "help": "A plain click still selects text inside a link.",
+     "title": "Ctrl/Cmd+click"
     },
     {
      "name": "plain",
-     "help": "No key is needed to open a link."
+     "help": "No key is needed to open a link.",
+     "title": "Click"
     }
    ],
    "default": "\"key\"",
@@ -1780,15 +1843,18 @@
    "options": [
     {
      "name": "ask",
-     "help": "A request appears in the status bar. Click it to answer."
+     "help": "A request appears in the status bar. Click it to answer.",
+     "title": "Ask"
     },
     {
      "name": "always",
-     "help": "Any program can read the clipboard without asking, so it can see a copied password."
+     "help": "Any program can read the clipboard without asking, so it can see a copied password.",
+     "title": "Allow"
     },
     {
      "name": "never",
-     "help": "No program can read the clipboard. Oriterm does not ask."
+     "help": "No program can read the clipboard. Oriterm does not ask.",
+     "title": "Deny"
     }
    ],
    "default": "\"ask\"",
@@ -1803,15 +1869,18 @@
    "options": [
     {
      "name": "ask",
-     "help": "A request appears in the status bar. Click it to answer."
+     "help": "A request appears in the status bar. Click it to answer.",
+     "title": "Ask"
     },
     {
      "name": "always",
-     "help": "Any program can change the clipboard without asking, replacing what you copied."
+     "help": "Any program can change the clipboard without asking, replacing what you copied.",
+     "title": "Allow"
     },
     {
      "name": "never",
-     "help": "No program can change the clipboard. Oriterm does not ask."
+     "help": "No program can change the clipboard. Oriterm does not ask.",
+     "title": "Deny"
     }
    ],
    "default": "\"always\"",
@@ -1826,15 +1895,18 @@
    "options": [
     {
      "name": "ask",
-     "help": "A request appears in the status bar. Click it to answer."
+     "help": "A request appears in the status bar. Click it to answer.",
+     "title": "Ask"
     },
     {
      "name": "always",
-     "help": "Risky: any output can save files in the received files folder."
+     "help": "Risky: any output can save files in the received files folder.",
+     "title": "Allow"
     },
     {
      "name": "never",
-     "help": "No program can save files on this computer. Oriterm does not ask."
+     "help": "No program can save files on this computer. Oriterm does not ask.",
+     "title": "Deny"
     }
    ],
    "default": "\"ask\"",
@@ -1849,15 +1921,18 @@
    "options": [
     {
      "name": "ask",
-     "help": "A request appears in the status bar. Click it to answer."
+     "help": "A request appears in the status bar. Click it to answer.",
+     "title": "Ask"
     },
     {
      "name": "always",
-     "help": "Risky: any program, even on remote hosts, can read any file you can open."
+     "help": "Risky: any program, even on remote hosts, can read any file you can open.",
+     "title": "Allow"
     },
     {
      "name": "never",
-     "help": "No program can take files from this computer. Oriterm does not ask."
+     "help": "No program can take files from this computer. Oriterm does not ask.",
+     "title": "Deny"
     }
    ],
    "default": "\"ask\"",
@@ -1881,11 +1956,13 @@
    "options": [
     {
      "name": "number",
-     "help": "Saves the new file with a number, such as `photo (2).png`, so both stay."
+     "help": "Saves the new file with a number, such as `photo (2).png`, so both stay.",
+     "title": "Keep both"
     },
     {
      "name": "replace",
-     "help": "Overwrites the existing file and deletes its old content. This cannot be undone."
+     "help": "Overwrites the existing file and deletes its old content. This cannot be undone.",
+     "title": "Overwrite"
     }
    ],
    "default": "\"number\"",
@@ -1900,19 +1977,23 @@
    "options": [
     {
      "name": "nothing",
-     "help": "Refuses all access from outside tools."
+     "help": "Refuses all access from outside tools.",
+     "title": "None"
     },
     {
      "name": "reading",
-     "help": "Programs can only see window text, screenshots, tabs, panes, recent commands, and settings, not files, environment variables, or shortcuts."
+     "help": "Programs can only see window text, screenshots, tabs, panes, recent commands, and settings, not files, environment variables, or shortcuts.",
+     "title": "Read only"
     },
     {
      "name": "arranging",
-     "help": "Programs can also move, resize, and switch tabs and panes. They see the same things and cannot type, open, close, start, or add anything."
+     "help": "Programs can also move, resize, and switch tabs and panes. They see the same things and cannot type, open, close, start, or add anything.",
+     "title": "Rearrange"
     },
     {
      "name": "everything",
-     "help": "Programs can also type, run commands and read files as if they were you."
+     "help": "Programs can also type, run commands and read files as if they were you.",
+     "title": "Full"
     }
    ],
    "default": "\"nothing\"",
@@ -1927,15 +2008,18 @@
    "options": [
     {
      "name": "nothing",
-     "help": "No program can change the window."
+     "help": "No program can change the window.",
+     "title": "None"
     },
     {
      "name": "size",
-     "help": "Allows programs to resize the window."
+     "help": "Allows programs to resize the window.",
+     "title": "Size only"
     },
     {
      "name": "everything",
-     "help": "Programs can resize and move the window, minimize or maximize it, and make it full screen."
+     "help": "Programs can resize and move the window, minimize or maximize it, and make it full screen.",
+     "title": "Full"
     }
    ],
    "default": "\"size\"",
@@ -2394,11 +2478,11 @@
    "names": [
     {
      "name": "Collapse or expand current tab group",
-     "value": false
+     "value": "all=false"
     },
     {
      "name": "Collapse or expand all tab groups",
-     "value": true
+     "value": "all=true"
     }
    ],
    "arguments": [
@@ -2423,11 +2507,11 @@
    "names": [
     {
      "name": "Switch to next tab group",
-     "value": 1
+     "value": "by=1"
     },
     {
      "name": "Switch to previous tab group",
-     "value": -1
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -2459,11 +2543,11 @@
    "names": [
     {
      "name": "Move tab group right",
-     "value": 1
+     "value": "by=1"
     },
     {
      "name": "Move tab group left",
-     "value": -1
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -2653,7 +2737,8 @@
       "alt",
       "ctrl",
       "super"
-     ]
+     ],
+     "several": true
     },
     {
      "name": "action",
@@ -2708,7 +2793,8 @@
       "alt",
       "ctrl",
       "super"
-     ]
+     ],
+     "several": true
     },
     {
      "name": "pixels",
@@ -2806,35 +2892,35 @@
    "names": [
     {
      "name": "Use next pane layout",
-     "value": "next"
+     "value": "as=next"
     },
     {
      "name": "Use side-by-side pane layout",
-     "value": "columns"
+     "value": "as=columns"
     },
     {
      "name": "Use stacked pane layout",
-     "value": "rows"
+     "value": "as=rows"
     },
     {
      "name": "Use layout with large pane on the left",
-     "value": "main-left"
+     "value": "as=main-left"
     },
     {
      "name": "Use layout with large pane on the right",
-     "value": "main-right"
+     "value": "as=main-right"
     },
     {
      "name": "Use layout with large pane at the top",
-     "value": "main-top"
+     "value": "as=main-top"
     },
     {
      "name": "Use layout with large pane at the bottom",
-     "value": "main-bottom"
+     "value": "as=main-bottom"
     },
     {
      "name": "Use grid pane layout",
-     "value": "grid"
+     "value": "as=grid"
     }
    ],
    "arguments": [
@@ -2865,19 +2951,19 @@
    "names": [
     {
      "name": "Toggle input broadcast for tab",
-     "value": "tab"
+     "value": "to=tab"
     },
     {
      "name": "Toggle input broadcast for entire window",
-     "value": "window"
+     "value": "to=window"
     },
     {
      "name": "Add or remove pane from input broadcast",
-     "value": "pane"
+     "value": "to=pane"
     },
     {
      "name": "Stop input broadcast",
-     "value": "off"
+     "value": "to=off"
     }
    ],
    "arguments": [
@@ -2966,11 +3052,11 @@
    "names": [
     {
      "name": "Increase font size in the current pane",
-     "value": 1.0
+     "value": "by=1"
     },
     {
      "name": "Decrease font size in the current pane",
-     "value": -1.0
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -3002,19 +3088,19 @@
    "names": [
     {
      "name": "Focus pane to the left",
-     "value": "left"
+     "value": "side=left"
     },
     {
      "name": "Focus pane to the right",
-     "value": "right"
+     "value": "side=right"
     },
     {
      "name": "Focus pane above",
-     "value": "up"
+     "value": "side=up"
     },
     {
      "name": "Focus pane below",
-     "value": "down"
+     "value": "side=down"
     }
    ],
    "arguments": [
@@ -3077,19 +3163,19 @@
    "names": [
     {
      "name": "Resize pane left",
-     "value": "left"
+     "value": "side=left"
     },
     {
      "name": "Resize pane right",
-     "value": "right"
+     "value": "side=right"
     },
     {
      "name": "Resize pane up",
-     "value": "up"
+     "value": "side=up"
     },
     {
      "name": "Resize pane down",
-     "value": "down"
+     "value": "side=down"
     }
    ],
    "arguments": [
@@ -3136,19 +3222,19 @@
    "names": [
     {
      "name": "Split pane left",
-     "value": "left"
+     "value": "side=left"
     },
     {
      "name": "Split pane right",
-     "value": "right"
+     "value": "side=right"
     },
     {
      "name": "Split pane above",
-     "value": "up"
+     "value": "side=up"
     },
     {
      "name": "Split pane below",
-     "value": "down"
+     "value": "side=down"
     }
    ],
    "arguments": [
@@ -3185,19 +3271,19 @@
    "names": [
     {
      "name": "Swap with pane to the left",
-     "value": "left"
+     "value": "side=left"
     },
     {
      "name": "Swap with pane to the right",
-     "value": "right"
+     "value": "side=right"
     },
     {
      "name": "Swap with pane above",
-     "value": "up"
+     "value": "side=up"
     },
     {
      "name": "Swap with pane below",
-     "value": "down"
+     "value": "side=down"
     }
    ],
    "arguments": [
@@ -3333,15 +3419,15 @@
    "names": [
     {
      "name": "Copy with jump labels",
-     "value": "copy"
+     "value": "does=copy"
     },
     {
      "name": "Open with jump labels",
-     "value": "open"
+     "value": "does=open"
     },
     {
      "name": "Insert at prompt with jump labels",
-     "value": "insert"
+     "value": "does=insert"
     }
    ],
    "arguments": [
@@ -3453,7 +3539,8 @@
       "clipboard",
       "input",
       "screens"
-     ]
+     ],
+     "several": true
     }
    ]
   },
@@ -3531,15 +3618,15 @@
    "names": [
     {
      "name": "Copy last command output",
-     "value": "output"
+     "value": "what=output"
     },
     {
      "name": "Copy last typed command",
-     "value": "command"
+     "value": "what=command"
     },
     {
      "name": "Copy last command and output",
-     "value": "both"
+     "value": "what=both"
     }
    ],
    "arguments": [
@@ -3574,11 +3661,11 @@
    "names": [
     {
      "name": "Scroll to previous command",
-     "value": -1
+     "value": "by=-1"
     },
     {
      "name": "Scroll to next command",
-     "value": 1
+     "value": "by=1"
     }
    ],
    "arguments": [
@@ -3617,15 +3704,15 @@
    "names": [
     {
      "name": "Select last command output",
-     "value": "output"
+     "value": "what=output"
     },
     {
      "name": "Select last command",
-     "value": "command"
+     "value": "what=command"
     },
     {
      "name": "Select last command and output",
-     "value": "both"
+     "value": "what=both"
     }
    ],
    "arguments": [
@@ -3642,7 +3729,7 @@
    "names": [
     {
      "name": "Clear scrollback",
-     "value": "history"
+     "value": "what=history"
     }
    ],
    "arguments": [
@@ -3663,11 +3750,11 @@
    "names": [
     {
      "name": "Open scrollback in text editor",
-     "value": "all"
+     "value": "what=all"
     },
     {
      "name": "Open last command output in text editor",
-     "value": "output"
+     "value": "what=output"
     }
    ],
    "arguments": [
@@ -3917,15 +4004,15 @@
    "names": [
     {
      "name": "Open shell or profile in new tab",
-     "value": "tab"
+     "value": "place=tab"
     },
     {
      "name": "Open shell or profile in split pane",
-     "value": "split"
+     "value": "place=split"
     },
     {
      "name": "Open shell or profile in new window",
-     "value": "window"
+     "value": "place=window"
     }
    ],
    "arguments": [
@@ -3978,15 +4065,15 @@
    "names": [
     {
      "name": "Set tab stripe color",
-     "value": "stripe"
+     "value": "part=stripe"
     },
     {
      "name": "Set tab background color",
-     "value": "background"
+     "value": "part=background"
     },
     {
      "name": "Set tab text color",
-     "value": "text"
+     "value": "part=text"
     }
    ],
    "arguments": [
@@ -4045,11 +4132,11 @@
    "names": [
     {
      "name": "Switch to next tab",
-     "value": 1
+     "value": "by=1"
     },
     {
      "name": "Switch to previous tab",
-     "value": -1
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -4083,11 +4170,11 @@
    "names": [
     {
      "name": "Move tab right",
-     "value": 1
+     "value": "by=1"
     },
     {
      "name": "Move tab left",
-     "value": -1
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -4366,11 +4453,11 @@
    "names": [
     {
      "name": "Increase font size",
-     "value": 1.0
+     "value": "by=1"
     },
     {
      "name": "Decrease font size",
-     "value": -1.0
+     "value": "by=-1"
     }
    ],
    "arguments": [
@@ -4416,11 +4503,11 @@
    "names": [
     {
      "name": "Scroll up one line",
-     "value": -1
+     "value": "lines=-1"
     },
     {
      "name": "Scroll down one line",
-     "value": 1
+     "value": "lines=1"
     }
    ],
    "arguments": [
@@ -4437,11 +4524,11 @@
    "names": [
     {
      "name": "Scroll up one page",
-     "value": -1
+     "value": "pages=-1"
     },
     {
      "name": "Scroll down one page",
-     "value": 1
+     "value": "pages=1"
     }
    ],
    "arguments": [
@@ -4635,11 +4722,11 @@
    "names": [
     {
      "name": "Open workspace in new windows",
-     "value": "apart"
+     "value": "where=apart"
     },
     {
      "name": "Add workspace tabs to current window",
-     "value": "here"
+     "value": "where=here"
     }
    ],
    "arguments": [

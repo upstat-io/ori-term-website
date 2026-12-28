@@ -3,35 +3,23 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import RowList from '../../components/RowList.astro';
 import { base } from '../../lib/base';
-import { clock } from '../../lib/clock';
 import { groups } from '../../lib/features';
 import { film, filmsOf } from '../../lib/films';
-import { pictures } from '../../lib/pictures';
 import { texts } from '../../lib/texts';
 
 const words = texts('features');
 const mark = texts('films')['mark.label'];
 
-/** The picture of a page as it is taken for a small window: its own one, or the still of its film. */
-function still(page: string, picture?: string) {
-  const shot = pictures.find((one) => one.name === picture)?.small;
-  if (shot) return shot;
-  const top = filmsOf(page).find(({ part }) => !part);
-  if (!top) return undefined;
-  const { files, width, height } = film(top.name).small;
-  return { src: `${files}.webp`, srcset: undefined, width, height };
-}
-
 const lists = groups.map((group) => ({
   label: group.label,
-  rows: group.pages.map(({ page, picture, words: one }) => {
+  rows: group.pages.map(({ page, still, words: one }) => {
     const [first] = filmsOf(page);
     return {
       title: one['page.heading'],
       desc: one['page.lead'],
       href: `${base}/features/${page}/`,
-      mark: first && `${mark} ${clock(film(first.name).seconds.wide)}`,
-      picture: still(page, picture),
+      film: first && { mark, seconds: film(first.name).seconds },
+      picture: still,
     };
   }),
 }));

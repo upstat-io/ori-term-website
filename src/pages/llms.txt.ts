@@ -28,6 +28,7 @@ export function GET() {
       `## ${words['pages.label']}`,
       '',
       ...places.map(([key, to]) => `- [${common[`${key}.label` as keyof typeof common]}](${site}${to})`),
+      `- [${texts('schemes')['page.heading']}](${site}/color-schemes/)`,
       '',
     ].join('\n')
   );

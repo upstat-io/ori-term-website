@@ -6,8 +6,6 @@ interface Props {
 }
 
 const lines = Astro.props.text.split(/(?<=\n)/);
-/** Where no line is set in, a small step is enough to tell what goes on from what begins. */
-const step = lines.some((line) => /^\s+\S/.test(line)) ? 4 : 2;
 /** Names and paths, which a browser would else break at a hyphen or a slash. In two pieces they look like two. A sign
  *  that sends output to a file stays with the name of that file. */
 const pieces = lines.map((line) => line.split(/((?<!>)\s+)/).filter(Boolean).map((text) => ({ text, whole: /\S[-/]\S/.test(text) })));
@@ -19,7 +17,7 @@ const inset = lines.map((line) => line.match(/^ */)![0].length);
 ---
 
 <div class="sample" data-copy={words['copy.label']} data-copied={words['copied.label']} data-refused={words['copy_refused.label']}>
-  <pre tabindex="0" style={`--step: ${step}ch`}><code>{pieces.map((line, n) => <span class="line" style={inset[n] ? `--inset: ${inset[n]}ch` : undefined}>{line.map((one) => (one.whole ? <span class:list={['piece', { first: one === line.find((it) => it.text.trim()) }]}>{folders(one.text).map((part, n) => <Fragment>{n > 0 && <wbr />}{part.length > SHORT ? part : <span class="whole">{part}</span>}</Fragment>)}</span> : one.text))}</span>)}</code></pre>
+  <pre tabindex="0"><code>{pieces.map((line, n) => <span class="line" style={inset[n] ? `--inset: ${inset[n]}ch` : undefined}>{line.map((one) => (one.whole ? <span class:list={['piece', { first: one === line.find((it) => it.text.trim()) }]}>{folders(one.text).map((part, n) => <Fragment>{n > 0 && <wbr />}{part.length > SHORT ? part : <span class="whole">{part}</span>}</Fragment>)}</span> : one.text))}</span>)}</code></pre>
 </div>
 
 <script>
@@ -31,10 +29,17 @@ const inset = lines.map((line) => line.match(/^ */)![0].length);
     const code = box.querySelector('code')!;
     const word = document.createElement('span');
     word.textContent = box.dataset.copy!;
-    // Heard and not seen: how the sample begins, which tells the buttons of a page apart.
+    // Heard and not seen: how the sample begins, which tells the buttons of a page apart. In whole lines, as a part of one
+    // would sound like a broken command. A short one, such as the heading of a table of settings, says too little alone.
+    const [first, ...others] = code.textContent!.split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    let begins = first;
+    for (const line of others) {
+      if (begins.length > 20 && begins.length + line.length > 60) break;
+      begins += `, ${line}`;
+    }
     const which = document.createElement('span');
     which.className = 'sr-only';
-    which.textContent = `: ${code.textContent!.replace(/\s+/g, ' ').trim().slice(0, 60)}`;
+    which.textContent = `: ${begins}`;
     button.append(word, which);
     button.addEventListener('click', async () => {
       try {
@@ -87,23 +92,14 @@ const inset = lines.map((line) => line.match(/^ */)![0].length);
       overflow-wrap: anywhere;
     }
 
-    /* What goes on in the next line stands further in than its own line begins, so one sees what it belongs to. */
+    /* What goes on in the next line stands further in than its own line begins, so one sees what it belongs to and does not
+       read a long command as several. Further than code itself is set in, or it would look like a block of its own. */
     .line {
+      --step: 4ch;
+
       display: block;
-      position: relative;
       padding-left: calc(var(--inset, 0ch) + var(--step));
       text-indent: calc(-1 * (var(--inset, 0ch) + var(--step)));
-    }
-
-    /* One bar for each line as it was written, however many it takes here. So a long command is not read as several. */
-    .line:not(:empty)::before {
-      content: '';
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: -10px;
-      width: 2px;
-      background: var(--border-strong);
     }
 
     .piece {

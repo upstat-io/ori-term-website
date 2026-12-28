@@ -25,7 +25,9 @@ const written = guides.flatMap(([page, name]) => {
   const words = texts(`help_${name}`);
   const code = samples(`help_${name}`);
   const href = `${base}/docs/${page}/`;
-  const out = [{ title: titles[page], page: titles[page], href, texts: [titles[page], '', plain(words['page.lead'])] }];
+  const lead = plain(words['page.lead']);
+  // Below its own name a page has what it is about.
+  const out: { title: string; page: string; href: string; texts: string[]; all?: string }[] = [{ title: titles[page], page: lead, href, texts: [titles[page], '', lead] }];
   for (const [key, text] of Object.entries(words)) {
     const [part, kind] = key.split('.');
     if (part === 'page') continue;
@@ -39,8 +41,7 @@ const written = guides.flatMap(([page, name]) => {
       last[2] = [last[2], plain(text), ...own].join(' ');
     }
   }
-  // Words that stand in different parts of a page lead to the page. A part that has them all comes before it.
-  out[0].texts.push(out.flatMap((one) => one.texts).join(' '));
+  out[0].all = out.flatMap((one) => one.texts).join(' ');
   return out;
 });
 

@@ -73,8 +73,8 @@
    "tabs_word.label": "Drag out",
    "tabs.point": "Drag tabs or panes into a new window, or back into a window or split, while programs run.",
    "themes.label": "Color schemes",
-   "themes_word.label": "Import colors",
-   "themes.point": "Keep your color scheme. Import from Alacritty, kitty, Ghostty, WezTerm, iTerm2, and more.",
+   "themes_word.label": "700+ schemes",
+   "themes.point": "More than 700 included; import schemes from Alacritty, kitty, iTerm2, and other terminals.",
    "images.label": "Images",
    "images_word.label": "3 protocols",
    "images.point": "Programs show images in the output with the kitty, Sixel, and iTerm2 protocols on Linux, Windows, and macOS.",
@@ -543,7 +543,7 @@
   "texts": {
    "page.heading": "Jump labels",
    "page.lead": "Pick links, paths, and other output from the keyboard, without the mouse. Text can be colored by pattern.",
-   "page.description": "Copy or open links, file paths, and other output in Oriterm with jump labels, without the mouse. Custom regular expressions and pattern coloring.",
+   "page.description": "Jump labels and Word coloring in Oriterm: copy or open links, file paths, and other output from the keyboard; color text matching custom patterns.",
    "labels.heading": "Jump labels on screen",
    "labels.text": "Press {hints} to place one- or two-letter jump labels on every visible match. Typing the letters copies the match to the clipboard; holding Shift while typing opens it. The settings file controls which letters are used, with the easiest to reach first.",
    "what.heading": "Default matches",
@@ -557,7 +557,7 @@
    ],
    "own.heading": "Custom patterns",
    "own.text": "Custom regular expressions in the settings file match extra text, such as ticket numbers. They apply alongside the default matches instead of replacing them. With parentheses in a pattern, only the enclosed part of a match is copied or opened.",
-   "colors.heading": "Pattern coloring",
+   "colors.heading": "Word coloring",
    "colors.text": "The `text.highlights` setting colors text in the output that matches custom patterns, showing words like \"error\" and \"failed\" in red. It works on its own without a key press; each pattern uses a color from the color scheme or any other color. Programs that fill the screen, such as editors, are left alone."
   },
   "data": {
@@ -619,7 +619,7 @@
    "modes.heading": "Conditions and key modes",
    "modes.text": "Shortcuts can be limited to certain panes, for example where vim is not running. A key mode temporarily gives keys another meaning, such as `h`, `j`, `k`, and `l` for resizing panes. Escape ends the key mode.",
    "mac.heading": "Mac keyboards and layouts",
-   "mac.text": "Mac keyboards have their own default shortcuts, most with Command: {mac_palette} opens the command palette, {mac_settings} the settings, and {mac_new_tab} a new tab. See {shortcuts} for the full list, with one column for Linux and Windows and one for macOS. Shortcuts work on keyboard layouts with other letters."
+   "mac.text": "Most default shortcuts on Mac keyboards use Command, including {mac_palette} for the command palette, {mac_settings} for settings, and {mac_new_tab} for a new tab. See {shortcuts} for the full list on Linux, Windows, and macOS. On Greek, Russian, and other keyboard layouts without Latin letters, shortcuts work without switching layouts. For a letter in a shortcut, press the key where an American keyboard has that letter."
   },
   "data": {
    "commands": "177",
@@ -836,7 +836,7 @@
    "back.heading": "Reopening closed panes",
    "back.text": "Reopen a closed pane with {reopen}. For 10 seconds by default, its programs keep running and return as they were. Once that time runs out, those programs end, and reopening starts a new shell in the same folder. The `tabs.keep_closed` setting changes the limit; see {daemon} for windows and quitting.",
    "tmux.heading": "tmux sessions",
-   "tmux.text": "Run `tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, to show tmux windows as tabs and its panes as splits with the usual shortcuts. Closing the window detaches the tmux session; its programs keep running. Oriterm requires tmux 3.2 or later. On Windows, tmux works with the newer Microsoft console from the installer, used unless `shell.console` sets another."
+   "tmux.text": "Run `tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, to show tmux windows as tabs and their panes as splits; the usual shortcuts work on them. Closing the Oriterm window detaches from the tmux session, and its programs keep running. Requires tmux 3.2 or later. On Windows, tmux sessions work by default with no setup in Oriterm."
   },
   "data": {
    "layout": "[Use next pane layout](/docs/all-commands/#pane.arrange)",
@@ -1081,7 +1081,7 @@
     "Finished packages were tested on macOS 14 on an Intel processor in virtual machines, without a real graphics card."
    ],
    "same.heading": "All three systems",
-   "same.text": "Oriterm uses the same settings file on Linux, Windows, and macOS, and most features work the same. On Windows, images using the kitty protocol and Sixel, text in several sizes, and `tmux -CC` need the newer Microsoft console included with the installer. That console is used unless `shell.console` is set otherwise."
+   "same.text": "The settings file and most features are the same on Linux, Windows, and macOS. On Windows, images, text in several sizes, and `tmux -CC` need the newer console from Microsoft. The installer includes that console, and Oriterm uses it unless the `shell.console` setting says otherwise."
   },
   "data": {},
   "keys": [],
@@ -1171,7 +1171,7 @@
    "mixed.heading": "Panes across hosts",
    "mixed.text": "Local panes and panes on remote hosts sit side by side in one tab. Any split or tab opened from a remote host pane stays on that remote host.",
    "tmux.heading": "tmux on remote hosts",
-   "tmux.text": "Running `tmux -CC attach` over ssh shows the windows of a tmux session as tabs and its panes as splits. The remote host needs only tmux 3.2 or later, not Oriterm. On Windows, tmux sessions work with the newer Microsoft console from the installer, which Oriterm uses by default; see {multiplexer} for the rest.",
+   "tmux.text": "Typing `tmux -CC attach` over ssh shows the windows of a tmux session as tabs and its panes as splits. The remote host needs only tmux 3.2 or later, not Oriterm; on Windows, tmux over ssh works with no setup once Oriterm is installed. See {multiplexer} for the rest.",
    "wsl.heading": "WSL",
    "wsl.text": "On Windows, each Linux installed in WSL appears by its own name in the shell list, opened by right-clicking the plus on the tab bar. Oriterm detects where each prompt begins in WSL bash without changing any files there, so you can move from prompt to prompt. Dropping a file onto a WSL pane inserts its Linux file path: `C:\\notes.txt` becomes `/mnt/c/notes.txt`."
   },
@@ -1349,15 +1349,15 @@
   "texts": {
    "page.heading": "Window restore",
    "page.lead": "Choose how much Oriterm brings back, and save named workspaces. Programs keep running through a crash.",
-   "page.description": "Oriterm restores windows, tabs, splits, names, and folders after a restart, keeps programs running through a crash, and saves named workspaces.",
+   "page.description": "Oriterm can restore windows, tabs, splits, folders, and pane output after a restart. If it crashes, programs keep running. Save named workspaces as JSON.",
    "restart.heading": "Restarts",
    "restart.text": "After Oriterm or the computer restarts, windows, tabs, groups, splits, names, colors, and folders come back. Any command that was running in a pane waits at the prompt. Press Enter to run it again.",
    "how_much.heading": "Amount restored",
    "how_much.text": "The `app.restore` setting controls how much Oriterm saves and brings back.",
    "how_much.point": [
-    "`layout` (default): windows, tabs, splits, names, and folders.",
-    "`text`: the same as `layout`, plus the last 2,000 lines of each pane.",
-    "`nothing`: Oriterm writes nothing down about the windows."
+    "`layout` (default): Windows, tabs, groups, splits, names, colors, and folders. Commands that were running wait at the prompt.",
+    "`text`: Everything in `layout`, plus the last 2,000 lines of each pane.",
+    "`nothing`: Oriterm saves nothing about the windows."
    ],
    "crash.heading": "Crash recovery",
    "crash.text": "If Oriterm crashes or is killed, programs keep running, and they are back in their places on the next start. Output from before the crash returns when `app.restore` is `text`; otherwise, it is gone on Linux and macOS, while Windows still brings back the last screen. See {daemon} for how recovery works.",
@@ -1528,7 +1528,7 @@
    "names.heading": "Names and numbers",
    "names.text": "Double-click a tab to set its name. Setting `tabs.numbers` to `always` puts the shortcut digit on tabs 1 to 8, and 9 on the last tab when nine or more are open. The default is `never`.",
    "copy.heading": "Duplicating a tab",
-   "copy.text": "{duplicate} is only in a tab's right-click menu and the command palette. It opens a copy beside the tab with its splits, folders, profile, name, colors, and group, without output or typed lines not run. When a program runs, even a full screen one, its command waits for Enter at the prompt, which stays empty in `cmd` on Windows. Only a command run instead of a shell starts on its own; tmux tabs cannot be duplicated.",
+   "copy.text": "Run the {duplicate} action from a tab's right-click menu or the command palette to open a copy beside the tab. The copy keeps the splits, folders, profile, name, colors, and group. Output stays behind, and a running program's command waits at the prompt in the copy until Enter is pressed.",
    "back.heading": "Closed tabs",
    "back.text": "{reopen} reopens a closed tab. See {daemon} for how long its programs keep running.",
    "side.heading": "Tab bar position",
@@ -1686,31 +1686,59 @@
   "texts": {
    "page.heading": "Color schemes",
    "page.lead": "Preview schemes live, follow desktop light and dark, make or edit your own, and set minimum text contrast.",
-   "page.description": "Color schemes in Oriterm: import from other terminals, preview live, match desktop light and dark, edit in the app, and set minimum text contrast.",
+   "page.description": "Oriterm includes {schemes} color schemes such as Dracula, Nord, Gruvbox, Solarized, and Catppuccin. Import schemes from other terminals.",
+   "choose.heading": "Included schemes and preview",
+   "choose.text": "Oriterm comes with {schemes} color schemes, including Dracula, Nord, Gruvbox, Solarized, Catppuccin, and TokyoNight; Brutal, a dark scheme, is the default. In the command palette, {choose} opens the list of schemes, where typing finds one and each is marked dark or light. Tabs, panes, and bars update live as you move through the list. See {all} to view every scheme with its colors.",
    "bring.heading": "Schemes from other terminals",
-   "bring.text": "The {bring} action in the command palette checks where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and others keep their color schemes and imports them. A command run in the shell imports a file or folder; see {guide}.",
-   "choose.heading": "Scheme previews",
-   "choose.text": "Two color schemes come with Oriterm: Brutal (dark) and Brutal Light. A new installation lists only those two; the other six in the video above were imported. Running {choose} from the command palette opens the scheme list. As you move through it, the window's tabs, panes, and bars show the colors of each scheme.",
+   "bring.text": "The {bring} action in the command palette checks where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and other terminals store their color schemes and imports them. You can also import a file or folder with a command in the shell; see {guide}.",
    "light.heading": "Light and dark",
    "light.text": "Oriterm follows the desktop for light and dark. The `colors.light_scheme` setting names the color scheme used when the desktop is light.",
    "make.heading": "Scheme editor",
    "make.text": "From the command palette, {make} opens a color picker panel at the window edge to make or edit a scheme. A sample shows each color as you pick it, while the panel reports contrast with the color underneath and marks hard-to-read colors. Nothing is written until you save; saving updates open tabs, panes, and bars.",
    "own.heading": "Scheme files",
-   "own.text": "Each color scheme is a file in the `themes` folder beside the settings file, in the format of any terminal Oriterm imports from. Changes to the file take effect at once.",
+   "own.text": "Each scheme you make or add is a file in the `themes` folder beside the settings file, in the format of any terminal Oriterm imports from. Changes to a scheme file take effect immediately. Included schemes are kept inside Oriterm, not in that folder.",
    "contrast.heading": "Text contrast",
    "contrast.text": "Some programs print text that is hard to read against the background, such as dark gray on black. `colors.contrast` sets the lowest contrast text may have: text below that limit is shown in a stronger color. The default is 1, which changes nothing; 4.5 is readable for most people."
   },
   "data": {
+   "schemes": "749",
    "bring": "[Import color schemes from other terminals](/docs/all-commands/#theme.bring)",
    "choose": "[Choose color scheme](/docs/all-commands/#theme.choose)",
    "make": "[Open color scheme editor](/docs/all-commands/#theme.make)",
-   "guide": "[Colors and appearance](/docs/theming/)"
+   "guide": "[Colors and appearance](/docs/theming/)",
+   "all": "[Included color schemes](/color-schemes/)"
   },
   "keys": [
+   "all",
    "bring",
    "choose",
    "guide",
    "make"
+  ],
+  "code": {}
+ },
+ "schemes": {
+  "texts": {
+   "page.heading": "Included color schemes",
+   "page.lead": "{schemes} dark and light color schemes ship with Oriterm.",
+   "page.description": "Find Oriterm's dark and light color schemes by name and see their colors. They include Dracula, Nord, Gruvbox, Solarized, Catppuccin, and TokyoNight.",
+   "use.text": "Run {choose} in Oriterm's command palette to open the list; as you move through it, the window shows the colors of the selected scheme. The name on each card is the one to use in your settings, as explained in {guide}. To import a color scheme not listed here, run {bring}, which looks for schemes in other terminals on your computer.",
+   "dark.heading": "Dark schemes",
+   "light.heading": "Light schemes",
+   "credits.text": "Brutal and Brutal Light are Oriterm's own; other authors made the remaining color schemes, each under a free license. Most come from the public collection iTerm2-Color-Schemes. See {credits} for the license and origin of each, and the author where stated."
+  },
+  "data": {
+   "schemes": "749",
+   "choose": "[Choose color scheme](/docs/all-commands/#theme.choose)",
+   "bring": "[Import color schemes from other terminals](/docs/all-commands/#theme.bring)",
+   "guide": "[Colors and appearance](/docs/theming/)",
+   "credits": "[assets/themes](https://github.com/upstat-io/ori-term/tree/v0.12.2/assets/themes)"
+  },
+  "keys": [
+   "bring",
+   "choose",
+   "credits",
+   "guide"
   ],
   "code": {}
  },
@@ -1921,7 +1949,8 @@
    "remove.label": "Removing Oriterm",
    "by_hand.heading": "Updates",
    "by_hand.text": "Oriterm does not update itself or check for newer versions. Download updates here. On Linux and Windows, run the installer over the old version. On macOS, quit Oriterm first, drag the app from the disk image onto Applications, and click Replace if Finder asks. Any old `Ori Term.app` can go to the Trash. Settings stay on all three systems.",
-   "win_why.text": "If you have Oriterm 0.11.0 or older, update to 0.11.1 or later. In 0.11.0, Ctrl+C does not end a program running in a pane while the setting `Shells survive crashes` is on (the default); in 0.11.1 and later, Ctrl+C does. Install the new version, close Oriterm, and start it again. Choosing \"Keep running in background\" when closing leaves old tabs with the fault, so close each old tab or pane and open a new one.",
+   "win_why.heading": "Windows: 0.11.0 or older",
+   "win_why.text": "If you have Oriterm 0.11.0 or older on Windows, update to 0.11.1 or later. In 0.11.0, Ctrl+C does not end a program in a pane while the `Shells survive crashes` setting is on (the default), and in 0.11.1 or later Ctrl+C does. Install the update, close Oriterm, and start it again. Choosing \"Keep running in background\" when closing brings back old tabs with this fault; close each old tab or pane and open a new one.",
    "by_hand.label": "Installation help",
    "source.heading": "Source code",
    "source.text": "The source code is public on GitHub under the MIT license. Anyone can build Oriterm from it.",
@@ -1963,7 +1992,7 @@
    "earlier.label": "0.2.0-alpha builds on GitHub"
   },
   "data": {
-   "version": "0.12.0"
+   "version": "0.12.2"
   },
   "keys": [],
   "code": {}
@@ -2334,7 +2363,7 @@
    ],
    "systems.seek": "requirements minimum prerequisites compatibility compatible supported operating os platforms specs graphics vm",
    "files.heading": "Settings and data folders",
-   "files.text": "Settings, color schemes, plugins, and workspaces are files in `~/.config/ori-term` on Linux and macOS, and `%APPDATA%\\ori-term` on Windows. Save on the settings screen writes the settings file; you can edit all four by hand. Copy that folder to take them to another computer. Oriterm saves its own data, such as windows to reopen, in `~/.local/state/ori-term` on Linux and macOS, and `%LOCALAPPDATA%\\ori-term` on Windows. `XDG_CONFIG_HOME` and `XDG_STATE_HOME` apply if set.",
+   "files.text": "Settings, color schemes you make or add, plugins, and workspaces are in `~/.config/ori-term` on Linux and macOS, or `%APPDATA%\\ori-term` on Windows. They are all files you can edit by hand; Save on the settings screen writes the settings file. Copy this folder to take all of it to another computer. Oriterm saves its own data, such as windows to reopen, in `~/.local/state/ori-term` or `%LOCALAPPDATA%\\ori-term`. `XDG_CONFIG_HOME` and `XDG_STATE_HOME` are used if set.",
    "files.seek": "dotfiles backup restore migrate sync export config configuration repository git directory paths location xdg",
    "first.heading": "First start",
    "first.text": "Open Oriterm like any other app: from the desktop menu on Linux, the Start menu on Windows, or Applications on macOS. A window opens with your usual shell. No settings file is needed. See {start} for what comes next. In a shell, the command below prints the installed version.",
@@ -2353,11 +2382,11 @@
    ],
    "update_mac.text": "To update Oriterm on macOS:",
    "update_mac.point": [
-    "Quit Oriterm. If a program is still running, Oriterm asks before quitting; choose Keep running in background instead of stopping it. Idle shells close.",
-    "Drag the new app to Applications and choose Replace. The Finder replaces the old app only after you quit Oriterm. Trying again while it is open does not help.",
-    "Open Oriterm from Applications. macOS asks about the new version as on the first start; see {install}. Your previous windows and tabs reopen.",
-    "Updating from before 0.12.0: the old app is called `Ori Term.app` and is not replaced. Oriterm asks once on start whether to move it to the Trash. An old Dock icon is not changed; put the new app in the Dock by hand."
+    "Quit Oriterm. If programs are still running, Oriterm asks before quitting; choose Keep running in background to keep them. Idle shells close.",
+    "Drag the new app to Applications and choose Replace. The Finder replaces the old app only after you quit it; trying again while it is open does not help.",
+    "Open Oriterm. macOS asks about the new version as it did on the first start; see {install}. Your previous windows and tabs reopen."
    ],
+   "mac_older.text": "If you update from a version before 0.12.0, the old app is called `Ori Term.app` and is not replaced. Oriterm sits beside it, takes over settings and running shells, and asks once whether to move it to the Trash. An old Dock icon does not change; put the new app in the Dock by hand.",
    "update.seek": "upgrade upgrading update updating newer latest releases reinstall overwrite automatic auto autoupdate check",
    "menu.heading": "Windows folder menu",
    "menu.text": "The Windows installer can add `Open in Oriterm` to the right-click menu for a folder and for the empty space inside one. On Windows 11, it appears under Show more options.",
@@ -2951,10 +2980,10 @@
    "page.heading": "Colors and appearance",
    "page.lead": "Change color schemes, contrast, opacity, blur, a background image, shaders, bars, and interface size.",
    "choose.heading": "Color schemes",
-   "choose.text": "Oriterm comes with two color schemes: Brutal, which is dark, and Brutal Light. Any other color scheme must be added before a setting can name it. In the command palette, {choose} opens the list of color schemes. Moving through it shows each color scheme on tabs, panes, and bars. Light and dark follow the desktop unless `colors.mode` is set to `dark` or `light`. `colors.light_scheme` sets the color scheme for light.",
-   "choose.seek": "color theme themes color palette palettes dark mode light mode system auto default switch preview",
+   "choose.text": "Oriterm comes with {schemes} color schemes. The default is Brutal, which is dark. In the command palette, {choose} opens the list: Brutal and Brutal Light first, then added ones, then the rest by name. Type to find one. Moving through the list shows each color scheme live on tabs, panes, and bars. A setting can name any included color scheme; see {all} for the names. Other color schemes must be imported first. Light and dark follow the desktop unless `colors.mode` is set to `dark` or `light`. `colors.light_scheme` names the light color scheme.",
+   "choose.seek": "theme themes palette dark mode light dracula nord gruvbox solarized catppuccin tokyonight one half rose pine",
    "import.heading": "Color scheme import",
-   "import.text": "{bring} imports color schemes from where Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and other terminals keep them, with no file or folder to name. Existing color schemes with the same name stay unchanged. For a file or folder, run `ori-term do` from a shell with the `theme.import` action and its `from` argument. The shell needs the External control permission; see {scripts}.",
+   "import.text": "In the command palette, {bring} imports color schemes from Alacritty, kitty, foot, Ghostty, WezTerm, Windows Terminal, iTerm2, Konsole, and others, no file or folder needed. Run `theme.import` with `ori-term do`, naming a file or folder in `from`. An import with an included color scheme's name, like Dracula, is added and used instead. {bring} and `theme.import` skip names already added by import or hand; `theme.import` with `replace=true` overwrites a prior import. Brutal and Brutal Light are never replaced: an import gets a number, as in Brutal 2. The shell needs the External control permission; see {scripts}.",
    "import.seek": "theme file themes install get more add load convert migrate copy format formats palette color pack",
    "make.heading": "Color scheme editor",
    "make.text": "The color scheme editor is a panel at the right edge of the window for creating or editing color schemes. Open it with {make} in the command palette. Nothing is written until the color scheme is saved; Cancel discards the changes.",
@@ -2967,7 +2996,7 @@
    ],
    "make.seek": "custom theme themes customize make create edit modify change own tweak builder design palette remove",
    "own.heading": "Color scheme files",
-   "own.text": "Put color scheme files in `~/.config/ori-term/themes` on Linux and macOS, or `%APPDATA%\\ori-term\\themes` on Windows. Any format Oriterm imports works. Changes show at once. `theme.export` prints a color scheme in Oriterm's format, with `chrome` for tabs, borders, and menus. For Linux and macOS, the command below writes Brutal into a file in `themes` to edit; on Windows, change the folder. The shell needs the External control permission; see {scripts}.",
+   "own.text": "Created or added color schemes are files in `~/.config/ori-term/themes` on Linux and macOS, and `%APPDATA%\\ori-term\\themes` on Windows, in any format Oriterm imports. Changes show at once. `theme.export` prints a color scheme in Oriterm's format; `chrome` holds the colors of tabs, borders, and menus. Linux and macOS only: the command below writes Brutal to a file in `themes` for editing. The shell needs the External control permission; see {scripts}.",
    "contrast.heading": "Text contrast",
    "contrast.text": "Some programs print text in a color that is hard to read on the background. `colors.contrast` sets the minimum contrast for text, showing anything below it in a stronger color. The default is 1, which changes nothing; 4.5 is readable for most people.",
    "window.heading": "Window opacity and blur",
@@ -2981,15 +3010,18 @@
    "interface.text": "Move tabs to another side with `tabs.side`, and hide the status bar with `window.status_bar`. On Linux and Windows, `tabs.bar` hides the tab bar and `window.frame` chooses the window frame; both settings do nothing on macOS. `window.interface_size` scales tabs, menus, and bars from 80 to 200 percent without changing pane text."
   },
   "data": {
+   "schemes": "749",
    "choose": "[Choose color scheme](/docs/all-commands/#theme.choose)",
    "bring": "[Import color schemes from other terminals](/docs/all-commands/#theme.bring)",
    "make": "[Open color scheme editor](/docs/all-commands/#theme.make)",
    "rename": "[Rename custom color scheme](/docs/all-commands/#theme.rename)",
    "delete": "[Delete custom color scheme](/docs/all-commands/#theme.delete)",
+   "all": "[Included color schemes](/color-schemes/)",
    "solid": "[Make this window opaque or restore opacity](/docs/all-commands/#window.solid)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
+   "all",
    "bring",
    "choose",
    "delete",
@@ -2999,7 +3031,7 @@
    "solid"
   ],
   "code": {
-   "choose": "[colors]\nscheme = \"Brutal\"\nlight_scheme = \"Brutal Light\"",
+   "choose": "[colors]\nscheme = \"Gruvbox Dark\"\nlight_scheme = \"Gruvbox Light\"",
    "import": "ori-term do theme.import from=~/Downloads/schemes",
    "own": "ori-term do theme.export name=Brutal > ~/.config/ori-term/themes/mine.toml",
    "window": "[window]\nopacity = 85\nblur = true",
@@ -3264,7 +3296,7 @@
    "page.heading": "Images",
    "page.lead": "Programs show images in the output with the kitty, Sixel, and iTerm2 protocols on Linux, macOS, and Windows.",
    "show.heading": "Showing an image",
-   "show.text": "No setup is needed in Oriterm. Any one of the tools below is enough, as long as it runs on your system. On Windows, the kitty and Sixel protocols require the newer Microsoft console included with the installer. Oriterm uses that console by default unless `shell.console` selects another. The iTerm2 protocol works with either.",
+   "show.text": "No setup is needed. Pick one tool below for your system. On Windows, images need the newer Microsoft console from the installer (`shell.console` default). Neither kitty nor Sixel images show with the console built into Windows. iTerm2 images do, but that console does not know how much space they take, so later text lands on them and lines get out of order.",
    "kitty.text": "For the kitty protocol, `kitten` comes with kitty and runs on Linux and macOS:",
    "sixel.text": "For Sixel, `img2sixel` comes with libsixel:",
    "iterm.text": "For the iTerm2 protocol, `imgcat` comes with iTerm2 shell integration:",
@@ -3274,9 +3306,9 @@
    "memory.text": "`panes.picture_memory` limits image memory per pane (default 160 MB, up to 4,096 MB; 0 turns images off). At the limit, the oldest images are dropped first, off-screen before visible. No image can exceed 10,000 pixels per side. Images scroll with the text.",
    "missing.heading": "Images not showing",
    "missing.point": [
-    "Images are off if `panes.picture_memory` is 0. Set it above 0, up to 4,096 MB (the default is 160 MB).",
-    "A single image over the memory limit or 10,000 pixels per side is not shown. Images are held uncompressed, so file size does not reflect memory use. Raise `panes.picture_memory` or resize the image.",
-    "On Windows, if `shell.console` selects another console, the kitty and Sixel protocols do not come through. Change that setting back to the default, or use the iTerm2 protocol."
+    "`panes.picture_memory` is 0, which turns images off. Set it above 0, up to 4,096 MB (default 160 MB).",
+    "A single image needs more memory than `panes.picture_memory` allows or exceeds 10,000 pixels on a side. File size does not count because images are held unpacked. Raise the memory limit or resize the image.",
+    "On Windows, `shell.console` is `system` (the console built into Windows): kitty and Sixel images do not show, and text lands on iTerm2 images. Switch to `newer` (default); the change applies to new shells."
    ]
   },
   "data": {},
@@ -3307,7 +3339,7 @@
    "letters.text": "Press {hints} to show jump labels on every visible match of a known kind. Typing a label copies the text; holding Shift opens it. Known by default: links, email addresses, file paths and names, commits, UUIDs, hexadecimal and IP addresses, colors like `#ff8800`, options like `--help`, and numbers with four or more digits.",
    "own.heading": "Custom patterns",
    "own.text": "Regular expressions in `pick.patterns` add to the default kinds. If a pattern has parentheses, only the text inside them is copied or opened. Below, a pattern finds ticket numbers.",
-   "color.heading": "Colors by pattern",
+   "color.heading": "Word coloring",
    "color.text": "`text.highlights` colors text that matches a pattern. Use a color from the color scheme or a value like `#ff8800`. Programs that fill the screen are left unchanged. The settings below make errors red."
   },
   "data": {
@@ -3471,7 +3503,7 @@
    "hosts.text": "The `pane.split`, `tab.new`, and `window.take` actions take a `host` argument; without it, `window.take` restores local background sessions. `ori-term do` runs actions from any of your shells, inside or outside Oriterm, and needs the External control permission (see {scripts}). These commands split a pane, open a tab, and bring over background sessions from example.org:",
    "break.text": "If the connection drops, the pane stays open and its programs keep running on the remote host. When the remote host can be reached again, the pane reconnects.",
    "tmux.heading": "tmux sessions",
-   "tmux.text": "Type `tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, to show the windows of a tmux session as tabs and its panes as splits with the usual shortcuts. Press Escape in the starting pane or close the window to detach; programs in tmux keep running. tmux 3.2 or later is required. On Windows, `tmux -CC` works with the newer Microsoft console from the installer, used unless `shell.console` says otherwise. To attach to a tmux session:"
+   "tmux.text": "`tmux -CC` or `tmux -CC attach` in any pane, locally or over ssh, shows tmux windows as tabs and panes as splits with the usual shortcuts. Press Escape in the pane where you ran it or close the window to detach; programs in tmux keep running. `tmux -CC` needs tmux 3.2 or later. On Windows, it works as installed with no setup, but not if `shell.console` is set to the built-in Windows console instead of the installer's newer one. To attach to a tmux session:"
   },
   "data": {
    "take": "[Reopen background session](/docs/all-commands/#window.take)",
@@ -3566,7 +3598,7 @@
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
   "data": {
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.0/extensions)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.2/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)",
    "writing": "[Writing plugins](/docs/writing-plugins/)"
   },
@@ -3616,13 +3648,13 @@
    "sample_ask.label": "Continue",
    "sample_release.label": "version",
    "try.heading": "Debugging",
-   "try.text": "Oriterm reloads a plugin when its code changes. If the new code is broken, the old code keeps running and the status bar says why. `plugin.list` shows each plugin and what is wrong with it, and `plugin.log` shows what a plugin wrote with `ori.log` or `print`. `plugin.stubs` prints type information for an editor. Running these app actions from a shell with `ori-term do` requires External control; see {scripts}."
+   "try.text": "A plugin reloads when its code changes. If the new code is broken, the old code keeps running and the status bar says why. `plugin.list` shows each plugin and what is wrong with it, `plugin.log` shows what a plugin wrote with `ori.log` or `print`, and `plugin.stubs` prints type information for an editor. Running these actions from a shell with `ori-term do` requires External control; see {scripts}."
   },
   "data": {
    "commands": "[Actions](/docs/all-commands/)",
    "events": "[Events](/docs/all-events/)",
-   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.12.0/assets/plugins)",
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.0/extensions)",
+   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.12.2/assets/plugins)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.2/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3700,7 +3732,7 @@
    "side.label": "Documentation pages"
   },
   "data": {
-   "version": "0.12.0"
+   "version": "0.12.2"
   },
   "keys": [],
   "code": {}
@@ -3727,6 +3759,8 @@
    "does.label": "Description",
    "default.label": "Default",
    "arguments.label": "Arguments",
+   "values.label": "One of",
+   "several.label": "Zero or more of",
    "shortcut.label": "Shortcut",
    "systems.label": "{systems} only",
    "empty.label": "None",
@@ -3735,7 +3769,7 @@
    "no_keys.label": "No default"
   },
   "data": {
-   "version": "0.12.0",
+   "version": "0.12.2",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3796,7 +3830,7 @@
    "control_nothing.text": "No program can change the window.",
    "control_size.text": "Allows programs to resize the window.",
    "control_everything.text": "Programs can resize and move the window, minimize or maximize it, and make it full screen.",
-   "colors_scheme.text": "Color scheme for dark appearance, by name. Used for light unless it has a light version or `colors.light_scheme` names one. The `theme.choose` action lists and previews schemes in the window. Add more as files in the `themes` folder beside the settings file.",
+   "colors_scheme.text": "Color scheme for dark, and for light unless it has a light version or `colors.light_scheme` sets one. Takes a name. Over 700 are included; add files to the `themes` folder beside the settings file. `theme.choose` opens the list and previews each in the window.",
    "control_outside.text": "What external programs (scripts, test tools, language models) may do with Oriterm. Allows nothing at first and resets to nothing when Oriterm quits. Set by hand in the settings screen under Permissions, External control, not in the settings file. Starting with `ori-term --control` allows everything for that start without this setting. While an external program uses it, a line in each window's status bar says that window is read or controlled by a script or AI.",
    "shell_marks.text": "Tracks where each prompt and the output of each command begin, without changing your files. Lets you jump between prompts, be told when a long command ends, and copy or collapse command output. Works in bash, zsh, fish, PowerShell, and cmd. The `/bin/bash` included with macOS is version 3.2 and too old; a newer bash works. In sh, dash, ash, ksh, and mksh, only prompts are tracked, not when a command starts.",
    "bell_sound.text": "Whether a program's bell plays a sound. The tab is marked regardless. Short melodies played by a program are also heard unless set to `none`.",
@@ -3827,6 +3861,8 @@
    "window_full_screen_bars.text": "Whether the tab bar and status bar stay visible while the window is full screen. Even when they are not shown, the status bar still appears for an error, while a key mode is on, and while the pointer is on a link.",
    "bars_same.text": "The tab bar and status bar stay visible, as in any window.",
    "bars_hidden.text": "Neither bar is shown, and panes use the space. Shortcuts still switch tabs.",
+   "restore_layout.text": "Restores windows, tabs, tab groups, splits, names, colors, and folders. Any command that was running in a pane appears at the prompt and runs when you press Enter.",
+   "text_family.text": "Font for panes, as a list in priority order. Only the first installed font is used; later entries are for computers without that font. Missing characters come from system fonts, not from the list. An empty list (the default) uses the system fixed-width font.",
    "bold_same.text": "Bold text keeps the color of text that is not bold.",
    "bold_bright.text": "Uses the bright version of the color from the color scheme.",
    "ambiguous_one.text": "Each character takes one column.",
@@ -3836,6 +3872,7 @@
    "read_never.text": "No program can read the clipboard. Oriterm does not ask.",
    "write_never.text": "No program can change the clipboard. Oriterm does not ask.",
    "receive_never.text": "No program can save files on this computer. Oriterm does not ask.",
+   "console_system.text": "New shells run in the Windows console. No Sixel or kitty images and no `tmux -CC`. Text is drawn over iTerm2 images, and resizing the window can lose lines. Useful if Oriterm's console causes trouble.",
    "send_never.text": "No program can take files from this computer. Oriterm does not ask.",
    "tab_show_again.text": "Opens a second window with the same tab. Both windows show the same programs, and you can type in either. The tab uses the size of the window you last typed in. This action does not work on Windows yet, nor for panes on a remote host or in a tmux session.",
    "prompt_insert.text": "Puts a waiting restored command at the prompt without running it. When Oriterm restarts, a pane that was running a command starts a shell with the command at its prompt. If the shell does not report its prompt, the command waits and the status bar names it.",
@@ -3929,8 +3966,8 @@
    "back.caption": "Oriterm is quit, and its programs are stopped. When Oriterm starts again, the tabs, group, colors, panes, and folders are back, without the earlier output. The command that was running waits at the prompt, and Enter starts it again.",
    "back.alt": "An Oriterm window, two tabs: orders, in a green shop group, has a shell pane with commits and one printing orders; garden is blue. On quit, Oriterm asks; Quit and stop programs closes the window, leaving a drawn landscape desktop for a second. Oriterm starts again: same tabs, group, colors, panes, and folders, no output. `python3 orders.py` waits at the prompt. Enter starts orders from the first. Clicking garden shows its shell in the garden folder.",
    "themes.label": "Color schemes and editing",
-   "themes.caption": "Moving down the color scheme list recolors the whole window at each step. Then one color is changed in the scheme editor, which reports the contrast. The panes get the new color only on Save. Oriterm comes with two color schemes: Brutal and Brutal Light. The other six in the list were imported before this video.",
-   "themes.alt": "An Oriterm window with `git log` output. Typing in the command palette finds the action listing color schemes. Moving down recolors the window, bars, and list: one light, then four dark. Enter keeps nord. The command palette opens the scheme editor on the right. Yellow is set to light cyan. A click darkens it; the editor reports 2.7 to 1 contrast and offers a more readable color. Undo restores light cyan. Only on Save does yellow text turn cyan.",
+   "themes.caption": "Moving down the color scheme list updates the whole window with each scheme's colors, and typing finds one by name. All schemes in the list come with Oriterm, more than 700 of them. Then one color is changed in the scheme editor, which reports its contrast. The panes get the new color only on Save.",
+   "themes.alt": "An Oriterm window with `git log`. A command palette action lists color schemes. Three steps down recolor the whole window: one light, two dark. Typing solarized leaves three, showing Dark then Light; nord and Enter keep Nord. The command palette opens the scheme editor. Yellow becomes light cyan. A click makes it dark: 2.7 to 1 contrast, and a readable color is offered. Undo restores the light shade. Only Save applies it; yellow commit numbers turn cyan.",
    "images.label": "Images in the output",
    "images.caption": "A small Python script prints a still image and an animated GIF into the output. Both sit between the commands and scroll with the text while the GIF keeps playing.",
    "images.alt": "An Oriterm window with a shell. A small Python script prints a still image of hills under a sun, then an animated GIF in which the sun sets behind hills and rises again in a loop. Both stand in the output between the commands. The mouse wheel scrolls up and back down; the images move with the text while the GIF keeps playing."
@@ -3976,8 +4013,8 @@
    "settings.caption": "Change settings inside Oriterm and save them when ready.",
    "settings.alt": "The Oriterm settings screen showing one setting changed and not yet saved.",
    "themes.label": "Color schemes",
-   "themes.caption": "Import color schemes like Solarized Dark and Solarized Light from other terminals. The selected scheme colors the window at once.",
-   "themes.alt": "The list of imported color schemes in Oriterm with a few letters typed. Solarized Dark is selected and already colors the open window.",
+   "themes.caption": "More than 700 color schemes come with Oriterm. Type to find one; the selected scheme colors the window at once.",
+   "themes.alt": "The color scheme list open in Oriterm with \"gruvbox\" typed. Seven schemes remain, each marked as dark or light. Gruvbox Dark is selected and already colors the open window.",
    "light.label": "Light color scheme",
    "light.caption": "Brutal Light. Oriterm switches between dark and light when the desktop does.",
    "light.alt": "Oriterm in the Brutal Light color scheme, showing vim and a git log.",
@@ -4146,7 +4183,9 @@
    "doing.label": "In progress",
    "planned.label": "Planned",
    "goals.label": "Ongoing goals",
-   "goal_place.label": "Rank {place} of {count} in {version}",
+   "goal_place.label": "Place {place} of {count} in {version}",
+   "goal_span.label": "Places {best}-{worst} of {count} across tests in {version}",
+   "goal_tie.label": "Tied for places {best}-{worst} of {count} in {version}",
    "speed.point": "Reach first place in every speed benchmark table on this website.",
    "memory.point": "Bring memory use down to the lowest in the benchmarks.",
    "delay.point": "Reduce the delay between a key press and the change on screen to the shortest in the benchmarks.",
@@ -4204,7 +4243,7 @@
    "pages.label": "Pages"
   },
   "data": {
-   "version": "0.12.0"
+   "version": "0.12.2"
   },
   "keys": [],
   "code": {}

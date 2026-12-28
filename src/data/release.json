@@ -1,50 +1,50 @@
 {
- "version": "0.12.0",
- "date": "2026-12-27",
+ "version": "0.12.2",
+ "date": "2026-12-28",
  "earlier": "https://github.com/upstat-io/ori-term/releases?q=prerelease%3Atrue",
  "files": [
   {
    "system": "linux",
-   "name": "ori-term-0.12.0-linux-x86_64.sh",
-   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.0/ori-term-0.12.0-linux-x86_64.sh",
-   "size": 9688935,
-   "sha256": "d0508444e3093cc891047769b7b3feb40fb24be03e406761d6cdfac36f85dc46",
+   "name": "ori-term-0.12.2-linux-x86_64.sh",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-linux-x86_64.sh",
+   "size": 9786101,
+   "sha256": "9f9730ebe85dafed06a7bfed8ca762c206baf32a2c60926fcfd7215cdaa86a59",
    "archive": false,
    "label": "Linux"
   },
   {
    "system": "linux",
-   "name": "ori-term-0.12.0-linux-x86_64.tar.gz",
-   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.0/ori-term-0.12.0-linux-x86_64.tar.gz",
-   "size": 12102970,
-   "sha256": "b8e992272dd4aeba1903341db86876e44cb9f3470cf25674a4881805ef5e96fb",
+   "name": "ori-term-0.12.2-linux-x86_64.tar.gz",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-linux-x86_64.tar.gz",
+   "size": 12210653,
+   "sha256": "8ba3a9fe9744bdf213764594921e62af3fb5b10c82f72db564b0b2b7990206e2",
    "archive": true,
    "label": "Linux"
   },
   {
    "system": "windows",
-   "name": "ori-term-0.12.0-windows-x86_64-setup.exe",
-   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.0/ori-term-0.12.0-windows-x86_64-setup.exe",
-   "size": 8956024,
-   "sha256": "c343a0a2146833ecd962f812ec4dc089994d6c41fb9bef3750478cd23ac9a3aa",
+   "name": "ori-term-0.12.2-windows-x86_64-setup.exe",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-windows-x86_64-setup.exe",
+   "size": 9049744,
+   "sha256": "156f8b1a5e2cf96a0f1a65e25243660d9b958ea07d02a6d316647a86b59f152a",
    "archive": false,
    "label": "Windows"
   },
   {
    "system": "macos",
-   "name": "ori-term-0.12.0-macos-universal.dmg",
-   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.0/ori-term-0.12.0-macos-universal.dmg",
-   "size": 20582914,
-   "sha256": "15bd5ce94a9cdddf5c235b5696566dc358613dd91c39b8688fbf3a475e4d28f8",
+   "name": "ori-term-0.12.2-macos-universal.dmg",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-macos-universal.dmg",
+   "size": 20787881,
+   "sha256": "93d909609619bb77624919bfd599fb576464eb4ae5fe38b8f528095b4ab58a81",
    "archive": false,
    "label": "macOS"
   },
   {
    "system": "macos",
-   "name": "ori-term-0.12.0-macos-universal.zip",
-   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.0/ori-term-0.12.0-macos-universal.zip",
-   "size": 21099722,
-   "sha256": "d3461381b19a1b18f3e1e3b7d0afcdb5d3f73da10ea2b1a0cbe432e436cb8269",
+   "name": "ori-term-0.12.2-macos-universal.zip",
+   "url": "https://github.com/upstat-io/ori-term/releases/download/v0.12.2/ori-term-0.12.2-macos-universal.zip",
+   "size": 21295643,
+   "sha256": "cddebbbe90319f4662e393437cbd5531697dc48df6711b399e228e3e8a366756",
    "archive": true,
    "label": "macOS"
   }

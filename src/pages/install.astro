@@ -52,7 +52,6 @@ const macs = ['mac_14', 'mac_15'];
             </div>
             <div class="words">
               <p class="about"><Rich text={one.text} /></p>
-              {one.system === 'windows' && files.length > 0 && <p class="about why"><Rich text={words['win_why.text']} /></p>}
               {one.system === 'linux' && one.files.map((f) => <Code text={`sh ${f.name}`} />)}
             </div>
           </div>
@@ -109,7 +108,7 @@ const macs = ['mac_14', 'mac_15'];
   )}
 
   <section class="part prose">
-    <div class="container three">
+    <div class="container two">
       {release.by_hand && (
         <div id="updates">
           <h2>{words['by_hand.heading']}</h2>
@@ -128,6 +127,12 @@ const macs = ['mac_14', 'mac_15'];
         <p><Rich text={words['earlier.text']} /></p>
         <p><a href={release.earlier}>{words['earlier.label']}</a></p>
       </div>
+      {files.length > 0 && (
+        <div id="ctrl-c">
+          <h2>{words['win_why.heading']}</h2>
+          <p><Rich text={words['win_why.text']} /></p>
+        </div>
+      )}
     </div>
   </section>
 </Base>
@@ -218,6 +223,11 @@ const macs = ['mac_14', 'mac_15'];
     overflow-wrap: anywhere;
   }
 
+  /* Below its name, so that both halves begin on the same line. */
+  .sum {
+    display: block;
+  }
+
   .sum span {
     white-space: nowrap;
   }
@@ -270,11 +280,6 @@ const macs = ['mac_14', 'mac_15'];
     color: var(--text-muted);
   }
 
-  .why {
-    margin-top: 16px;
-    color: var(--text);
-  }
-
   .about :global(code) {
     color: var(--text-bright);
     overflow-wrap: anywhere;
@@ -292,22 +297,12 @@ const macs = ['mac_14', 'mac_15'];
     border: var(--border-weight) solid var(--border);
   }
 
-  .two,
-  .three {
+  .two {
     display: grid;
     gap: 48px 64px;
-  }
-
-  .two {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
 
-  .three {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 48px;
-  }
-
-  .three h2,
   .two h2 {
     font-size: 1.25rem;
     line-height: 1.3;

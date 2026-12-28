@@ -9,6 +9,8 @@ import { words } from '../lib/common';
   <input id="docs-search" type="search" autocomplete="off" spellcheck="false" />
   <p role="status"></p>
   <ul></ul>
+  {/* The field takes what is typed before the script below is there, which then finds it. */}
+  <script is:inline>document.currentScript.parentElement.hidden = false;</script>
 </form>
 
 <script>
@@ -20,21 +22,22 @@ import { words } from '../lib/common';
     href: string;
     /** What it is found by, the most telling first. */
     texts: string[];
+    /** For a page as a whole: all that stands in its parts. */
+    all?: string;
   }
-
 
   const box = document.querySelector<HTMLFormElement>('.docs-search')!;
   const input = box.querySelector('input')!;
   const told = box.querySelector('[role=status]')!;
   const list = box.querySelector('ul')!;
-  let all: { entry: Entry; texts: string[] }[] | undefined;
+  let all: { entry: Entry; texts: string[]; whole?: string[] }[] | undefined;
   let coming: Promise<void> | undefined;
 
   const load = () =>
     (coming ??= fetch(box.dataset.from!)
       .then((answer) => (answer.ok ? answer.json() : Promise.reject()))
       .then((entries: Entry[]) => {
-        all = entries.map((entry) => ({ entry, texts: parts(entry.texts) }));
+        all = entries.map((entry) => ({ entry, texts: parts(entry.texts), whole: entry.all ? parts([...entry.texts, entry.all]) : undefined }));
       })
       // The next time somebody types it is tried again.
       .catch(() => {
@@ -50,6 +53,12 @@ import { words } from '../lib/common';
       const at = place(texts);
       return at === null ? [] : [{ entry, at }];
     });
+    // Words that stand in different parts of a page lead to the page. Where one part has them all, that part says more.
+    for (const { entry, whole } of all) {
+      if (!whole || found.some((one) => one.entry.href.split('#')[0] === entry.href)) continue;
+      const at = place(whole);
+      if (at !== null) found.push({ entry, at });
+    }
     found.sort((a, b) => a.at - b.at);
     told.textContent = found.length ? box.dataset.found!.replace('{count}', String(found.length)) : box.dataset.nothing!;
     for (const { entry } of found) {
@@ -96,7 +105,8 @@ import { words } from '../lib/common';
   });
   // A link to a place on the same page leaves the page as it is.
   list.addEventListener('click', close);
-  box.hidden = false;
+  // Somebody was in the field before this script was there. What the browser puts back in it on a return opens nothing.
+  if (document.activeElement === input) load().then(show);
 </script>
 
 <style>

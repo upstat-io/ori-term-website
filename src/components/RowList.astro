@@ -1,12 +1,14 @@
 ---
 import Arrow from './Arrow.astro';
+import Length from './Length.astro';
 import Rich from './Rich.astro';
 
 interface Row {
   title: string;
   desc: string;
   href: string;
-  mark?: string;
+  /** A film on that page: what it is called there, and how long it is. */
+  film?: { mark: string; seconds: { wide: number; small: number } };
   picture?: { src: string; srcset?: string; width: number; height: number };
 }
 
@@ -19,7 +21,8 @@ interface Props {
 const { groups, dense = false } = Astro.props;
 ---
 
-{/* A list of pages in groups. Those with a picture come first, two in a row, the others as lines below. Each is one link. */}
+{/* A list of pages in groups. Those with a picture come first, two in a row, the others as lines below. Each is one link.
+    They stand in the order they are given in, which the pages follow too. */}
 {groups.map((group) => {
   const cards = group.rows.filter((row) => row.picture);
   const rows = group.rows.filter((row) => !row.picture);
@@ -45,7 +48,7 @@ const { groups, dense = false } = Astro.props;
                     />
                   </span>
                   <span class="row-title">{row.title}</span>
-                  {row.mark && <span class="row-mark"><i aria-hidden="true"></i>{row.mark}</span>}
+                  {row.film && <span class="row-mark"><i aria-hidden="true"></i><span>{row.film.mark}{' '}<Length seconds={row.film.seconds} /></span></span>}
                   <span class="row-desc"><Rich text={row.desc} links={false} /></span>
                 </a>
               </li>

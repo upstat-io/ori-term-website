@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import Contents from '../components/Contents.astro';
+import PageHead from '../components/PageHead.astro';
+import Rich from '../components/Rich.astro';
+import ToContents from '../components/ToContents.astro';
+import schemes from '../data/schemes.json';
+import { base } from '../lib/base';
+import { words as common } from '../lib/common';
+import { texts } from '../lib/texts';
+
+const words = texts('schemes');
+const groups = [
+  { id: 'dark', all: schemes.filter((one) => !one.light) },
+  { id: 'light', all: schemes.filter((one) => one.light) },
+];
+/** The background, the text and six more, for the strip that the style draws. */
+const colors = (one: (typeof schemes)[number]) => one.colors.map((color, n) => `--${n}:${color}`).join(';');
+---
+
+<Base title={`${words['page.heading']} - Oriterm`} description={words['page.description']}>
+  <PageHead title={words['page.heading']} lead={words['page.lead']} above={{ label: texts('feature_themes')['page.heading'], href: `${base}/features/themes/` }}>
+    <p><Rich text={words['use.text']} /></p>
+    <Contents parts={groups.map(({ id }) => ({ id, text: words[`${id}.heading`] }))} />
+  </PageHead>
+
+  <div class="schemes container">
+    <div class="schemes-find" hidden>
+      <label for="find">{common['search.label']}</label>
+      <input id="find" type="search" autocomplete="off" spellcheck="false" data-found={common['found.label']} data-nothing={common['nothing.label']} />
+      <span role="status"></span>
+      {/* The field takes what is typed before the script below is there, which then finds it. */}
+      <script is:inline>document.currentScript.parentElement.hidden = false;</script>
+    </div>
+    {groups.map(({ id, all }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{words[`${id}.heading`]}</h2>
+        <ul data-is>{all.map((one) => <li style={colors(one)}>{one.name}</li>)}</ul>
+        <ToContents />
+      </section>
+    ))}
+    <p class="schemes-credits"><Rich text={words['credits.text']} /></p>
+  </div>
+</Base>
+
+<script>
+  import { finder, parts } from '../lib/find';
+
+  // Without this script the whole list is there, and the browser's own search finds everything.
+  const box = document.querySelector<HTMLElement>('.schemes-find')!;
+  const input = box.querySelector('input')!;
+  const told = box.querySelector('[role=status]')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('.schemes section')].map((group) => ({
+    group,
+    rows: [...group.querySelectorAll<HTMLElement>('li')].map((row) => ({ row, texts: parts([row.textContent!]) })),
+  }));
+
+  function show() {
+    const place = finder(input.value);
+    let count = 0;
+    for (const { group, rows } of groups) {
+      let some = false;
+      for (const { row, texts } of rows) {
+        const fits = !place || place(texts) !== null;
+        row.hidden = !fits;
+        some ||= fits;
+        count += Number(fits);
+      }
+      group.hidden = !some;
+    }
+    told.textContent = !place ? '' : count ? input.dataset.found!.replace('{count}', String(count)) : input.dataset.nothing!;
+    // What was found far down the page would else be above what is in sight, and on a phone below it, behind the keys.
+    const { top } = box.getBoundingClientRect();
+    const high = window.visualViewport?.height ?? innerHeight;
+    if (top <= parseFloat(getComputedStyle(box).top) || top > high / 2) box.parentElement!.scrollIntoView({ behavior: 'instant' });
+  }
+
+  input.addEventListener('input', show);
+  // Typed before this script was there, or put back by the browser when somebody returns to the page.
+  if (input.value) show();
+</script>
+
+{/* For all of the page and not for this file alone, which would give each of the many names a mark of its own. */}
+<style is:global>
+  .schemes {
+    padding-top: 24px;
+    padding-bottom: 64px;
+    scroll-margin-top: -24px;
+  }
+
+  .schemes [hidden] {
+    display: none !important;
+  }
+
+  .schemes-find {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 16px 0;
+    font-size: 0.875rem;
+    background: var(--bg);
+  }
+
+  .schemes-find input {
+    flex: 1 1 220px;
+    max-width: 420px;
+    min-width: 0;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--text-bright);
+    background: var(--bg-raised);
+    border: var(--border-weight) solid var(--border-strong);
+  }
+
+  .schemes-find [role='status']:empty {
+    /* It is there to be read aloud, and takes no room beside the field. */
+    position: absolute;
+  }
+
+  .schemes section {
+    padding: 24px 0;
+  }
+
+  .schemes h2 {
+    margin-bottom: 20px;
+    /* The field stays at the top, over what is gone to. */
+    scroll-margin-top: 64px;
+  }
+
+  .schemes ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 20px 16px;
+    list-style: none;
+  }
+
+  .schemes li {
+    font-size: var(--note);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .schemes li::before {
+    content: '';
+    display: block;
+    height: 44px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-strong);
+    background:
+      linear-gradient(var(--1) 0 0) 10px 11px / 55% 4px no-repeat,
+      linear-gradient(90deg, var(--2) 0 16.67%, var(--3) 0 33.33%, var(--4) 0 50%, var(--5) 0 66.67%, var(--6) 0 83.33%, var(--7) 0) 10px 22px / calc(100% - 20px) 10px no-repeat,
+      var(--0);
+  }
+
+  .schemes-credits {
+    padding-top: 24px;
+    font-size: var(--note);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 480px) {
+    .schemes ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+
+    .schemes li::before {
+      height: 36px;
+      background-position: 10px 8px, 10px 17px, 0 0;
+    }
+  }
+</style>

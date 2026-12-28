@@ -12,38 +12,38 @@
  "films": {
   "killed": {
    "seconds": {
-    "wide": 14.0,
+    "wide": 13.983,
     "small": 13.9
    }
   },
   "day": {
    "seconds": {
-    "wide": 17.7,
-    "small": 17.2
+    "wide": 17.667,
+    "small": 17.25
    }
   },
   "tear": {
    "seconds": {
-    "wide": 13.1,
-    "small": 13.1
+    "wide": 13.117,
+    "small": 13.133
    }
   },
   "search": {
    "seconds": {
-    "wide": 13.2,
-    "small": 13.2
+    "wide": 13.217,
+    "small": 13.233
    }
   },
   "settings": {
    "seconds": {
-    "wide": 20.6,
-    "small": 20.6
+    "wide": 20.617,
+    "small": 20.567
    }
   },
   "floating": {
    "seconds": {
-    "wide": 16.3,
-    "small": 16.2
+    "wide": 16.283,
+    "small": 16.25
    }
   },
   "tmux": {
@@ -54,44 +54,44 @@
   },
   "themes": {
    "seconds": {
-    "wide": 25.8,
-    "small": 26.2
+    "wide": 27.867,
+    "small": 28.233
    }
   },
   "duplicate": {
    "seconds": {
-    "wide": 10.4,
-    "small": 10.4
+    "wide": 10.433,
+    "small": 10.367
    }
   },
   "groups": {
    "seconds": {
-    "wide": 20.2,
-    "small": 20.2
+    "wide": 20.233,
+    "small": 20.217
    }
   },
   "titles": {
    "seconds": {
-    "wide": 19.4,
-    "small": 19.3
+    "wide": 19.367,
+    "small": 19.317
    }
   },
   "back": {
    "seconds": {
     "wide": 11.6,
-    "small": 11.9
+    "small": 11.95
    }
   },
   "labels": {
    "seconds": {
-    "wide": 14.2,
-    "small": 14.2
+    "wide": 14.167,
+    "small": 14.167
    }
   },
   "images": {
    "seconds": {
-    "wide": 16.5,
-    "small": 16.5
+    "wide": 16.533,
+    "small": 16.533
    }
   }
  }

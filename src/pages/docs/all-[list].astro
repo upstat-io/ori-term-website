@@ -14,7 +14,7 @@ interface Row {
   /** What stands over the group, where its own name is one of the app's settings file. */
   heading?: string;
   title?: string;
-  /** What the command palette calls it, with the value that makes it so. */
+  /** What the command palette calls it, with the argument that makes it so, as it is typed. */
   names?: { name: string; value: string }[];
   help?: string;
   default?: string | null;
@@ -24,9 +24,9 @@ interface Row {
   systems?: string[];
   /** Other words that people look for it by. */
   words?: string;
-  arguments?: { name: string; help: string; options?: string[] }[];
+  arguments?: { name: string; help: string; options?: string[]; /** It is a list, so more than one of them can be given. */ several?: boolean }[];
   /** The words a setting takes, with what each does. */
-  options?: { name: string; help: string }[];
+  options?: { name: string; help: string; /** Its name on the settings screen, which the texts use too. */ title?: string }[];
   payload?: { name: string; help: string }[];
 }
 
@@ -62,6 +62,8 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
       <label for="find">{common['search.label']}</label>
       <input id="find" type="search" autocomplete="off" spellcheck="false" data-found={common['found.label']} data-nothing={common['nothing.label']} />
       <span role="status"></span>
+      {/* The field takes what is typed before the script below is there, which then finds it. */}
+      <script is:inline>document.currentScript.parentElement.hidden = false;</script>
     </div>
     {/* On a wide screen the list beside the page has them. */}
     {toc.length > 1 && (
@@ -98,7 +100,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
                 {bare.length > 0 && <ul class="bare" aria-label={row.options ? undefined : words['arguments.label']}>{bare.map((one) => <li><code>{one.name}</code></li>)}</ul>}
                 {more.length > 0 && (
                   <dl aria-label={row.options ? undefined : words['arguments.label']}>
-                    {more.map((one) => <Fragment><dt><code>{one.name}</code></dt><dd><Rich text={one.help} />{values(one).map((value) => <Fragment> <code>{value}</code></Fragment>)}</dd></Fragment>)}
+                    {more.map((one) => <Fragment><dt><code>{one.name}</code>{'title' in one && one.title && <span class="shown-as">{one.title}</span>}</dt><dd><Rich text={one.help} />{values(one).length > 0 && <span class="values">{words['several' in one && one.several ? 'several.label' : 'values.label']}{': '}{values(one).map((value, n) => <Fragment>{n > 0 && ', '}<code>{value}</code></Fragment>)}</span>}</dd></Fragment>)}
                   </dl>
                 )}
                 {list === 'commands' && ways(row).map((one) => (
@@ -150,7 +152,8 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
   }
 
   .find [role='status']:empty {
-    display: none;
+    /* It is there to be read aloud, and takes no room beside the field. */
+    position: absolute;
   }
 
   .fold {
@@ -306,8 +309,27 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
 
   dl {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(18ch) minmax(0, 1fr);
     gap: 4px 14px;
+  }
+
+  .shown-as {
+    display: block;
+    font-size: var(--small);
+    color: var(--text-muted);
+  }
+
+  .values {
+    display: block;
+  }
+
+  /* Whoever copies a value has to see whether a hyphen is part of it. */
+  .values code {
+    white-space: nowrap;
+  }
+
+  dd:has(+ dt .shown-as) {
+    margin-bottom: 8px;
   }
 
   @media (max-width: 1020px) {
@@ -338,7 +360,7 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
     entries: [...document.querySelectorAll<HTMLElement>(`:is(.toc-link, .fold a)[href="#${group.querySelector('h2')?.id}"]`)].map((link) => link.parentElement!),
     rows: [...group.querySelectorAll<HTMLElement>('.rows > li')].map((row) => ({ row, texts: parts([`${row.textContent} ${row.dataset.also ?? ''}`]) })),
   }));
-  input.addEventListener('input', () => {
+  function show() {
     const place = finder(input.value);
     let count = 0;
     for (const { group, entries, rows } of groups) {
@@ -353,6 +375,9 @@ const toc = groups.filter(Boolean).map((group) => ({ id: place(group), text: tit
       for (const entry of entries) entry.hidden = !some;
     }
     told.textContent = !place ? '' : count ? input.dataset.found!.replace('{count}', String(count)) : input.dataset.nothing!;
-  });
-  box.hidden = false;
+  }
+
+  input.addEventListener('input', show);
+  // Typed before this script was there, or put back by the browser when somebody returns to the page.
+  if (input.value) show();
 </script>

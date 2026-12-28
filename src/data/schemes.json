@@ -1,0 +1,10488 @@
+[
+ {
+  "name": "Brutal",
+  "light": false,
+  "colors": [
+   "#0e0e12",
+   "#d4d4dc",
+   "#c87878",
+   "#98c379",
+   "#e0c454",
+   "#6d9be0",
+   "#c678dd",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "Brutal Light",
+  "light": true,
+  "colors": [
+   "#f6f6f9",
+   "#24242c",
+   "#a83636",
+   "#34701f",
+   "#7c5e00",
+   "#2a5cae",
+   "#8a34a2",
+   "#126a76"
+  ]
+ },
+ {
+  "name": "0x96f",
+  "light": false,
+  "colors": [
+   "#262427",
+   "#fcfcfa",
+   "#ff666d",
+   "#b3e03a",
+   "#ffc739",
+   "#00cde8",
+   "#a392e8",
+   "#9deaf6"
+  ]
+ },
+ {
+  "name": "0x96f Darker",
+  "light": false,
+  "colors": [
+   "#1e1c1f",
+   "#fcfcfa",
+   "#ff7272",
+   "#bcdf59",
+   "#ffca58",
+   "#49cae4",
+   "#a093e2",
+   "#aee8f4"
+  ]
+ },
+ {
+  "name": "0x96f Lighter",
+  "light": false,
+  "colors": [
+   "#2e2c2f",
+   "#fcfcfa",
+   "#ff7272",
+   "#bcdf59",
+   "#ffca58",
+   "#49cae4",
+   "#a093e2",
+   "#aee8f4"
+  ]
+ },
+ {
+  "name": "12-bit Rainbow",
+  "light": false,
+  "colors": [
+   "#040404",
+   "#feffff",
+   "#a03050",
+   "#40d080",
+   "#e09040",
+   "#3060b0",
+   "#603090",
+   "#0090c0"
+  ]
+ },
+ {
+  "name": "1K Confetti",
+  "light": false,
+  "colors": [
+   "#13131d",
+   "#eae7f0",
+   "#f28e99",
+   "#91d4a0",
+   "#f2d66d",
+   "#8daffc",
+   "#dd9bed",
+   "#68d4d0"
+  ]
+ },
+ {
+  "name": "Acoustic Alchemy",
+  "light": true,
+  "colors": [
+   "#e9ce9f",
+   "#34383a",
+   "#75392d",
+   "#445f3d",
+   "#6e491b",
+   "#2a445e",
+   "#583b55",
+   "#225454"
+  ]
+ },
+ {
+  "name": "Agent Smith",
+  "light": false,
+  "colors": [
+   "#202b22",
+   "#dedcd3",
+   "#d89991",
+   "#a8cb99",
+   "#d1cc91",
+   "#a0b9c4",
+   "#bca9ba",
+   "#93c7b1"
+  ]
+ },
+ {
+  "name": "Ainu Attus (Light)",
+  "light": true,
+  "colors": [
+   "#eee6d4",
+   "#34384a",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Ainu Kaparamip (Dark)",
+  "light": false,
+  "colors": [
+   "#141a2d",
+   "#b0b4c0",
+   "#f07e6e",
+   "#8cc878",
+   "#eecc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Aizome Kachi (Dark)",
+  "light": false,
+  "colors": [
+   "#0b1421",
+   "#a3bed6",
+   "#e66e68",
+   "#73bb83",
+   "#dcba5c",
+   "#73a9e1",
+   "#cc8bc5",
+   "#60bfc4"
+  ]
+ },
+ {
+  "name": "Aizome Kamenozoki (Light)",
+  "light": true,
+  "colors": [
+   "#e7f2f7",
+   "#213651",
+   "#ac3031",
+   "#246e3a",
+   "#7d5e07",
+   "#255691",
+   "#793974",
+   "#086a73"
+  ]
+ },
+ {
+  "name": "Alabaster",
+  "light": true,
+  "colors": [
+   "#f7f7f7",
+   "#000000",
+   "#aa3731",
+   "#448c27",
+   "#cb9000",
+   "#325cc0",
+   "#7a3e9d",
+   "#0083b2"
+  ]
+ },
+ {
+  "name": "All-Nighter",
+  "light": false,
+  "colors": [
+   "#1e1c24",
+   "#cbc7bd",
+   "#cc9293",
+   "#a2b693",
+   "#c8ad82",
+   "#9daaca",
+   "#b6a0c5",
+   "#94b8b2"
+  ]
+ },
+ {
+  "name": "AlxPro Dark",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ededed",
+   "#ff6166",
+   "#62c073",
+   "#f2a20d",
+   "#52a8ff",
+   "#bf7af0",
+   "#0bc6b4"
+  ]
+ },
+ {
+  "name": "AlxPro Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#171717",
+   "#cb2a2e",
+   "#287a3a",
+   "#a35200",
+   "#0068d6",
+   "#781fbb",
+   "#08796e"
+  ]
+ },
+ {
+  "name": "Analog Heartbeat",
+  "light": false,
+  "colors": [
+   "#211f1c",
+   "#e6ddcb",
+   "#c96f64",
+   "#94b26a",
+   "#d9ac63",
+   "#839eb2",
+   "#b28da1",
+   "#7eafa5"
+  ]
+ },
+ {
+  "name": "Analog Heartbeat: Phosphor",
+  "light": false,
+  "colors": [
+   "#101c14",
+   "#c5e6ac",
+   "#a96757",
+   "#79b95d",
+   "#b8a35b",
+   "#7b9c86",
+   "#a28b78",
+   "#73a79b"
+  ]
+ },
+ {
+  "name": "Andromeda",
+  "light": false,
+  "colors": [
+   "#262a33",
+   "#e5e5e5",
+   "#cd3131",
+   "#05bc79",
+   "#e5e512",
+   "#2472c8",
+   "#bc3fbc",
+   "#0fa8cd"
+  ]
+ },
+ {
+  "name": "Apoc",
+  "light": false,
+  "colors": [
+   "#252b1b",
+   "#dedcd3",
+   "#d59b88",
+   "#a5c18a",
+   "#d7bf80",
+   "#a0bac9",
+   "#bea4c0",
+   "#8fc4ad"
+  ]
+ },
+ {
+  "name": "Apple Pie",
+  "light": true,
+  "colors": [
+   "#f1dab6",
+   "#30251f",
+   "#832921",
+   "#366c1b",
+   "#835521",
+   "#214583",
+   "#832149",
+   "#1b6c51"
+  ]
+ },
+ {
+  "name": "Apricot Margin",
+  "light": true,
+  "colors": [
+   "#f4dfc9",
+   "#34383a",
+   "#9c404f",
+   "#47613b",
+   "#825726",
+   "#3a6086",
+   "#7a527f",
+   "#28686a"
+  ]
+ },
+ {
+  "name": "Arabian Knights",
+  "light": true,
+  "colors": [
+   "#edcd9a",
+   "#241a22",
+   "#8b243c",
+   "#28552f",
+   "#744110",
+   "#163f82",
+   "#6f296f",
+   "#075557"
+  ]
+ },
+ {
+  "name": "Atelier Sulphurpool",
+  "light": false,
+  "colors": [
+   "#202746",
+   "#979db4",
+   "#c94922",
+   "#ac9739",
+   "#c08b30",
+   "#3d8fd1",
+   "#6679cc",
+   "#22a2c9"
+  ]
+ },
+ {
+  "name": "Atom",
+  "light": false,
+  "colors": [
+   "#161719",
+   "#c5c8c6",
+   "#fd5ff1",
+   "#87c38a",
+   "#ffd7b1",
+   "#85befd",
+   "#b9b6fc",
+   "#85befd"
+  ]
+ },
+ {
+  "name": "Atom Ant",
+  "light": false,
+  "colors": [
+   "#a52b31",
+   "#fff3d9",
+   "#f8c6c9",
+   "#bede8b",
+   "#f3ce7f",
+   "#bed4f7",
+   "#ecc7ef",
+   "#a1ded3"
+  ]
+ },
+ {
+  "name": "Atom One Dark",
+  "light": false,
+  "colors": [
+   "#21252b",
+   "#abb2bf",
+   "#e06c75",
+   "#98c379",
+   "#e5c07b",
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "Atom One Light",
+  "light": true,
+  "colors": [
+   "#fafafa",
+   "#383a42",
+   "#de3e35",
+   "#3f953a",
+   "#d2b67c",
+   "#2f5af3",
+   "#950095",
+   "#0184bc"
+  ]
+ },
+ {
+  "name": "Aubergine Royale",
+  "light": false,
+  "colors": [
+   "#301a38",
+   "#dedcd3",
+   "#ec92ac",
+   "#a7d2aa",
+   "#e4c17d",
+   "#a4bcef",
+   "#d7a1e5",
+   "#7fd3c5"
+  ]
+ },
+ {
+  "name": "Aura",
+  "light": false,
+  "colors": [
+   "#15141b",
+   "#edecee",
+   "#ff6767",
+   "#61ffca",
+   "#ffca85",
+   "#a277ff",
+   "#a277ff",
+   "#61ffca"
+  ]
+ },
+ {
+  "name": "Aura Dark",
+  "light": false,
+  "colors": [
+   "#15141b",
+   "#cdccce",
+   "#ff6767",
+   "#61ffca",
+   "#ffca85",
+   "#a277ff",
+   "#61ffca",
+   "#a277ff"
+  ]
+ },
+ {
+  "name": "Aurora Pause",
+  "light": false,
+  "colors": [
+   "#24334f",
+   "#dedcd3",
+   "#d7a19d",
+   "#b2c8ae",
+   "#dcc58f",
+   "#a4c5e1",
+   "#c5b2dc",
+   "#a3d0ca"
+  ]
+ },
+ {
+  "name": "Autumn Quilt",
+  "light": false,
+  "colors": [
+   "#352a45",
+   "#f8ead5",
+   "#d79e8b",
+   "#9cd380",
+   "#d0b779",
+   "#90a9d8",
+   "#d17cbc",
+   "#7fd2be"
+  ]
+ },
+ {
+  "name": "Ayu",
+  "light": false,
+  "colors": [
+   "#0b0e14",
+   "#bfbdb6",
+   "#ea6c73",
+   "#7fd962",
+   "#f9af4f",
+   "#53bdfa",
+   "#cda1fa",
+   "#90e1c6"
+  ]
+ },
+ {
+  "name": "Ayu Light",
+  "light": true,
+  "colors": [
+   "#f8f9fa",
+   "#5c6166",
+   "#ea6c6d",
+   "#6cbf43",
+   "#eca944",
+   "#3199e1",
+   "#9e75c7",
+   "#46ba94"
+  ]
+ },
+ {
+  "name": "Ayu Mirage",
+  "light": false,
+  "colors": [
+   "#1f2430",
+   "#cccac2",
+   "#ed8274",
+   "#87d96c",
+   "#facc6e",
+   "#6dcbfa",
+   "#dabafa",
+   "#90e1c6"
+  ]
+ },
+ {
+  "name": "Banana Buggies",
+  "light": false,
+  "colors": [
+   "#245b70",
+   "#fff3d9",
+   "#f7bec1",
+   "#b9db82",
+   "#f3cc7b",
+   "#b5cef6",
+   "#e9bfec",
+   "#94d9cc"
+  ]
+ },
+ {
+  "name": "Banana Vac",
+  "light": false,
+  "colors": [
+   "#164979",
+   "#fff3d9",
+   "#f4a2a7",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "Barbenheimer Bunker",
+  "light": false,
+  "colors": [
+   "#14140b",
+   "#f2c0d7",
+   "#f672ac",
+   "#a0e0c0",
+   "#f0e0b0",
+   "#a0c0f0",
+   "#d4a8f9",
+   "#a0e0d0"
+  ]
+ },
+ {
+  "name": "Barbenheimer Dreamhouse",
+  "light": true,
+  "colors": [
+   "#fff8f0",
+   "#14140b",
+   "#f060a0",
+   "#9bcc6a",
+   "#d1b161",
+   "#7ac1ed",
+   "#ba55d3",
+   "#80cbc4"
+  ]
+ },
+ {
+  "name": "Barbenheimer Nuclear Sunrise",
+  "light": false,
+  "colors": [
+   "#0f0f0a",
+   "#ffffff",
+   "#ff69b4",
+   "#80c0a0",
+   "#c0c080",
+   "#80a0c0",
+   "#c080c0",
+   "#80c0c0"
+  ]
+ },
+ {
+  "name": "Basileous Dark",
+  "light": false,
+  "colors": [
+   "#150c0d",
+   "#eee6e8",
+   "#ff4d6d",
+   "#a6f26b",
+   "#ffd166",
+   "#6cb6ff",
+   "#ff6ac1",
+   "#4de8e0"
+  ]
+ },
+ {
+  "name": "Basileous Light",
+  "light": true,
+  "colors": [
+   "#f8f3f3",
+   "#1c1415",
+   "#d6234a",
+   "#3f7d08",
+   "#946500",
+   "#1c66cc",
+   "#c2288a",
+   "#087a75"
+  ]
+ },
+ {
+  "name": "Bauhaus Dark",
+  "light": false,
+  "colors": [
+   "#2b2119",
+   "#f2f2f2",
+   "#ff3e42",
+   "#79932d",
+   "#b18201",
+   "#6689cf",
+   "#c661cf",
+   "#099997"
+  ]
+ },
+ {
+  "name": "Bauhaus Light",
+  "light": true,
+  "colors": [
+   "#e5dbd3",
+   "#2b2119",
+   "#c5031f",
+   "#546903",
+   "#7e5c05",
+   "#4060a3",
+   "#9935a2",
+   "#036d6c"
+  ]
+ },
+ {
+  "name": "Bengal Baluchari (Dark)",
+  "light": false,
+  "colors": [
+   "#2a1220",
+   "#f2e8e0",
+   "#ff6b5e",
+   "#a6d17e",
+   "#f2c94c",
+   "#7ea6ff",
+   "#e58ad0",
+   "#5ccfbe"
+  ]
+ },
+ {
+  "name": "Bengal Laal Paar (Light)",
+  "light": true,
+  "colors": [
+   "#fbfaf7",
+   "#201c1e",
+   "#c0202a",
+   "#3c7a22",
+   "#7e5a00",
+   "#2847b0",
+   "#a0287e",
+   "#00786a"
+  ]
+ },
+ {
+  "name": "Bingo",
+  "light": true,
+  "colors": [
+   "#e87e20",
+   "#241a22",
+   "#5a1727",
+   "#1a361e",
+   "#48290a",
+   "#102f60",
+   "#4d1d4d",
+   "#043638"
+  ]
+ },
+ {
+  "name": "Black Friday",
+  "light": false,
+  "colors": [
+   "#090b0d",
+   "#f8ead5",
+   "#d5868d",
+   "#86c964",
+   "#c9b064",
+   "#7a9ed1",
+   "#d27fcb",
+   "#64c9b0"
+  ]
+ },
+ {
+  "name": "Black Metal",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#486e6f",
+   "#dd9999",
+   "#a06666",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Bathory)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#fbcb97",
+   "#e78a53",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Burzum)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#ddeecc",
+   "#99bbaa",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Dark Funeral)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#d0dfee",
+   "#5f81a5",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Gorgoroth)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#9b8d7f",
+   "#8c7f70",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Immortal)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#7799bb",
+   "#556677",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Khold)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#eceee3",
+   "#974b46",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Marduk)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#a5aaa7",
+   "#626b67",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Mayhem)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#f3ecd4",
+   "#eecc6c",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Nile)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#aa9988",
+   "#777755",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Metal (Venom)",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#c1c1c1",
+   "#5f8787",
+   "#f8f7f2",
+   "#79241f",
+   "#888888",
+   "#999999",
+   "#aaaaaa"
+  ]
+ },
+ {
+  "name": "Black Tie Starlight",
+  "light": false,
+  "colors": [
+   "#15151d",
+   "#dedcd3",
+   "#eaa4b1",
+   "#b3d4b1",
+   "#edd098",
+   "#abc7f0",
+   "#d8b5ea",
+   "#99dcd6"
+  ]
+ },
+ {
+  "name": "Blade Runner",
+  "light": false,
+  "colors": [
+   "#141a28",
+   "#e8eef5",
+   "#f2245c",
+   "#34ba9a",
+   "#ffd088",
+   "#3878d0",
+   "#ff2870",
+   "#1db6bd"
+  ]
+ },
+ {
+  "name": "Blue Dolphin",
+  "light": false,
+  "colors": [
+   "#006984",
+   "#c5f2ff",
+   "#ff8288",
+   "#b4e88d",
+   "#f4d69f",
+   "#82aaff",
+   "#e9c1ff",
+   "#89ebff"
+  ]
+ },
+ {
+  "name": "Blue Hour Desk",
+  "light": false,
+  "colors": [
+   "#344858",
+   "#e2e1d9",
+   "#e0a8a8",
+   "#b4cba0",
+   "#e2c892",
+   "#aac7e5",
+   "#cbb4dc",
+   "#9dcec8"
+  ]
+ },
+ {
+  "name": "Blue on Blue Hour",
+  "light": true,
+  "colors": [
+   "#dce8f4",
+   "#34383a",
+   "#7b3237",
+   "#335131",
+   "#62431c",
+   "#2c4b70",
+   "#5e3e62",
+   "#1e5055"
+  ]
+ },
+ {
+  "name": "Blue Pill",
+  "light": false,
+  "colors": [
+   "#062b69",
+   "#dedcd3",
+   "#f1a1ab",
+   "#afd1b0",
+   "#e4d18c",
+   "#8dc5f6",
+   "#cab1e6",
+   "#98d7d9"
+  ]
+ },
+ {
+  "name": "Blue Ribbon Turkey",
+  "light": false,
+  "colors": [
+   "#172c46",
+   "#f8ead5",
+   "#d99e80",
+   "#abd571",
+   "#d5b371",
+   "#779ed6",
+   "#d571bc",
+   "#62d0b5"
+  ]
+ },
+ {
+  "name": "Bobby B",
+  "light": false,
+  "colors": [
+   "#202d38",
+   "#dedcd3",
+   "#d3a09b",
+   "#afbea3",
+   "#d8bf8c",
+   "#a7bed3",
+   "#c0adc8",
+   "#9cc4be"
+  ]
+ },
+ {
+  "name": "Bordeaux Bijou",
+  "light": false,
+  "colors": [
+   "#541e35",
+   "#dedcd3",
+   "#f0a6b5",
+   "#bbd49d",
+   "#eccc85",
+   "#aac6ee",
+   "#d7ade8",
+   "#96d8ca"
+  ]
+ },
+ {
+  "name": "Boxing Day Breather",
+  "light": true,
+  "colors": [
+   "#cfdfe6",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#7f5725",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Breadog",
+  "light": true,
+  "colors": [
+   "#f1ebe6",
+   "#362c24",
+   "#b10b00",
+   "#007232",
+   "#8b4c00",
+   "#005cb4",
+   "#9b0097",
+   "#006a78"
+  ]
+ },
+ {
+  "name": "Brogrammer",
+  "light": false,
+  "colors": [
+   "#131313",
+   "#d6dbe5",
+   "#f81118",
+   "#2dc55e",
+   "#ecba0f",
+   "#2a84d2",
+   "#4e5ab7",
+   "#1081d6"
+  ]
+ },
+ {
+  "name": "Burnished Copper",
+  "light": false,
+  "colors": [
+   "#49322b",
+   "#dedcd3",
+   "#e6ab98",
+   "#c1d0a5",
+   "#e7cc95",
+   "#b0c8df",
+   "#d5b8d8",
+   "#a4d5ca"
+  ]
+ },
+ {
+  "name": "Buttercup",
+  "light": true,
+  "colors": [
+   "#f1e4bb",
+   "#34383a",
+   "#98434d",
+   "#49613e",
+   "#805625",
+   "#3b6088",
+   "#7c507a",
+   "#28666b"
+  ]
+ },
+ {
+  "name": "Butternut Squash",
+  "light": true,
+  "colors": [
+   "#f8e5ca",
+   "#30251f",
+   "#79422a",
+   "#467127",
+   "#775a29",
+   "#2a5279",
+   "#792a6c",
+   "#28725f"
+  ]
+ },
+ {
+  "name": "Calamity",
+  "light": false,
+  "colors": [
+   "#2f2833",
+   "#d5ced9",
+   "#fc644d",
+   "#a5f69c",
+   "#e9d7a5",
+   "#3b79c7",
+   "#f92672",
+   "#74d3de"
+  ]
+ },
+ {
+  "name": "Callie",
+  "light": false,
+  "colors": [
+   "#1c1220",
+   "#e0d3df",
+   "#eaaba8",
+   "#9dcca3",
+   "#d6ba86",
+   "#a4beef",
+   "#e5aac1",
+   "#82cdcd"
+  ]
+ },
+ {
+  "name": "Callie Light",
+  "light": true,
+  "colors": [
+   "#fbf5f8",
+   "#55414e",
+   "#9e5251",
+   "#3f7b4a",
+   "#886518",
+   "#4b6ba6",
+   "#985270",
+   "#027c7d"
+  ]
+ },
+ {
+  "name": "Campfire",
+  "light": false,
+  "colors": [
+   "#0b0000",
+   "#efeadd",
+   "#e49376",
+   "#b6c292",
+   "#edb96a",
+   "#9eb4d0",
+   "#c7b1b2",
+   "#a8c9c7"
+  ]
+ },
+ {
+  "name": "Candle in the Window",
+  "light": false,
+  "colors": [
+   "#21243b",
+   "#dedcd3",
+   "#dda19a",
+   "#b7cca4",
+   "#f0d08a",
+   "#a8c7ef",
+   "#c5b3df",
+   "#a2d4da"
+  ]
+ },
+ {
+  "name": "Candlelit Table",
+  "light": false,
+  "colors": [
+   "#251522",
+   "#f8ead5",
+   "#e39096",
+   "#9bd558",
+   "#d5ab58",
+   "#7caade",
+   "#e28ac4",
+   "#58d5b6"
+  ]
+ },
+ {
+  "name": "Candy Cane",
+  "light": true,
+  "colors": [
+   "#fff5eb",
+   "#34383a",
+   "#903a41",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Carbon Bloom",
+  "light": false,
+  "colors": [
+   "#19171f",
+   "#dedcd3",
+   "#e0a0af",
+   "#b8cfa4",
+   "#dfc68d",
+   "#a4bfe4",
+   "#d0afe5",
+   "#9dd4cb"
+  ]
+ },
+ {
+  "name": "Carbonfox",
+  "light": false,
+  "colors": [
+   "#161616",
+   "#f2f4f8",
+   "#ee5396",
+   "#25be6a",
+   "#08bdba",
+   "#78a9ff",
+   "#be95ff",
+   "#33b1ff"
+  ]
+ },
+ {
+  "name": "Catppuccin Frappe",
+  "light": false,
+  "colors": [
+   "#303446",
+   "#c6d0f5",
+   "#e78284",
+   "#a6d189",
+   "#e5c890",
+   "#8caaee",
+   "#f4b8e4",
+   "#81c8be"
+  ]
+ },
+ {
+  "name": "Catppuccin Latte",
+  "light": true,
+  "colors": [
+   "#eff1f5",
+   "#4c4f69",
+   "#d20f39",
+   "#40a02b",
+   "#df8e1d",
+   "#1e66f5",
+   "#ea76cb",
+   "#179299"
+  ]
+ },
+ {
+  "name": "Catppuccin Macchiato",
+  "light": false,
+  "colors": [
+   "#24273a",
+   "#cad3f5",
+   "#ed8796",
+   "#a6da95",
+   "#eed49f",
+   "#8aadf4",
+   "#f5bde6",
+   "#8bd5ca"
+  ]
+ },
+ {
+  "name": "Catppuccin Mocha",
+  "light": false,
+  "colors": [
+   "#1e1e2e",
+   "#cdd6f4",
+   "#f38ba8",
+   "#a6e3a1",
+   "#f9e2af",
+   "#89b4fa",
+   "#f5c2e7",
+   "#94e2d5"
+  ]
+ },
+ {
+  "name": "Celadon Halo",
+  "light": true,
+  "colors": [
+   "#d5e7d4",
+   "#34383a",
+   "#753140",
+   "#3c5e40",
+   "#6b491f",
+   "#305176",
+   "#6a416e",
+   "#246269"
+  ]
+ },
+ {
+  "name": "CGA",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#aaaaaa",
+   "#aa0000",
+   "#00aa00",
+   "#aa5500",
+   "#0d0db7",
+   "#aa00aa",
+   "#00aaaa"
+  ]
+ },
+ {
+  "name": "Challenger Deep",
+  "light": false,
+  "colors": [
+   "#1e1c31",
+   "#cbe1e7",
+   "#ff5458",
+   "#62d196",
+   "#ffb378",
+   "#65b2ff",
+   "#906cff",
+   "#63f2f1"
+  ]
+ },
+ {
+  "name": "Champagne",
+  "light": true,
+  "colors": [
+   "#f1dfc8",
+   "#34383a",
+   "#823547",
+   "#3b6248",
+   "#755326",
+   "#355471",
+   "#6b4766",
+   "#286468"
+  ]
+ },
+ {
+  "name": "Champagne Buffer",
+  "light": true,
+  "colors": [
+   "#f5e9cd",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Cider Press",
+  "light": false,
+  "colors": [
+   "#3c2b16",
+   "#f8ead5",
+   "#d88765",
+   "#a1d558",
+   "#d5a758",
+   "#90b2e3",
+   "#dc74b9",
+   "#7edfbe"
+  ]
+ },
+ {
+  "name": "Citruszest",
+  "light": false,
+  "colors": [
+   "#121212",
+   "#bfbfbf",
+   "#ff5454",
+   "#00cc7a",
+   "#ffd400",
+   "#00bfff",
+   "#ff90fe",
+   "#48d1cc"
+  ]
+ },
+ {
+  "name": "Clay Notebook",
+  "light": true,
+  "colors": [
+   "#e6ccc5",
+   "#34383a",
+   "#903d4e",
+   "#415f40",
+   "#755028",
+   "#385a81",
+   "#704c72",
+   "#276067"
+  ]
+ },
+ {
+  "name": "Clear Paper",
+  "light": true,
+  "colors": [
+   "#faf7f0",
+   "#1a1713",
+   "#891919",
+   "#095225",
+   "#594300",
+   "#0a3c8c",
+   "#6b1a63",
+   "#004d61"
+  ]
+ },
+ {
+  "name": "Clearsight",
+  "light": false,
+  "colors": [
+   "#11151b",
+   "#dae0e7",
+   "#ff8a75",
+   "#75ddb9",
+   "#ffc77c",
+   "#7cc5ff",
+   "#ac93ff",
+   "#4bb6b2"
+  ]
+ },
+ {
+  "name": "Clearsight Light",
+  "light": true,
+  "colors": [
+   "#f2f0eb",
+   "#232933",
+   "#a42643",
+   "#006f57",
+   "#876200",
+   "#006eac",
+   "#613883",
+   "#006a56"
+  ]
+ },
+ {
+  "name": "Clearsight Soft",
+  "light": false,
+  "colors": [
+   "#1c2025",
+   "#ced3d9",
+   "#f38163",
+   "#97d6a5",
+   "#f0c495",
+   "#70c6f6",
+   "#ae96ff",
+   "#70b5b5"
+  ]
+ },
+ {
+  "name": "Coal in the Console",
+  "light": false,
+  "colors": [
+   "#18191b",
+   "#dedcd3",
+   "#e89194",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "Cobalt Next",
+  "light": false,
+  "colors": [
+   "#162c35",
+   "#d7deea",
+   "#ff527b",
+   "#8cc98f",
+   "#ffc64c",
+   "#409dd4",
+   "#cba3c7",
+   "#37b5b4"
+  ]
+ },
+ {
+  "name": "Cobalt Next Dark",
+  "light": false,
+  "colors": [
+   "#0b1c24",
+   "#d7deea",
+   "#f94967",
+   "#8cc98f",
+   "#ffc64c",
+   "#409dd4",
+   "#cba3c7",
+   "#37b5b4"
+  ]
+ },
+ {
+  "name": "Cobalt Next Minimal",
+  "light": false,
+  "colors": [
+   "#0b1c24",
+   "#d7deea",
+   "#ff657a",
+   "#8cc98f",
+   "#ffc64c",
+   "#409dd4",
+   "#cba3c7",
+   "#37b5b4"
+  ]
+ },
+ {
+  "name": "Cobalt Reverie",
+  "light": false,
+  "colors": [
+   "#233a67",
+   "#dedcd3",
+   "#e5a1ab",
+   "#b9d29e",
+   "#e9d093",
+   "#abc9ef",
+   "#d1b3e6",
+   "#a0d7d0"
+  ]
+ },
+ {
+  "name": "Comma Club",
+  "light": false,
+  "colors": [
+   "#101b30",
+   "#ece4d2",
+   "#df9692",
+   "#86c5a3",
+   "#e6c58b",
+   "#9cb5df",
+   "#c3a3cf",
+   "#8ecac6"
+  ]
+ },
+ {
+  "name": "Condo — Couple on Blue Striped Chair",
+  "light": true,
+  "colors": [
+   "#e5f5d9",
+   "#091b1f",
+   "#af2208",
+   "#207400",
+   "#8c5007",
+   "#0062ab",
+   "#a22c60",
+   "#006b85"
+  ]
+ },
+ {
+  "name": "Condo — Dancing to Miles",
+  "light": false,
+  "colors": [
+   "#240a0c",
+   "#e5ddd1",
+   "#e37e6a",
+   "#a3a17d",
+   "#c59455",
+   "#9a9ac3",
+   "#bf8da8",
+   "#82a7a6"
+  ]
+ },
+ {
+  "name": "Condo — Green and Purple Head",
+  "light": false,
+  "colors": [
+   "#270c3e",
+   "#eae3db",
+   "#f87453",
+   "#67b948",
+   "#bf9e3d",
+   "#949ae5",
+   "#bc87e2",
+   "#49b98f"
+  ]
+ },
+ {
+  "name": "Condo — Lost at Sea",
+  "light": false,
+  "colors": [
+   "#1c272b",
+   "#eae8e1",
+   "#fe825c",
+   "#7cbd89",
+   "#c7a92a",
+   "#7caaff",
+   "#b99bde",
+   "#41c1ba"
+  ]
+ },
+ {
+  "name": "Condo — Nude 33",
+  "light": false,
+  "colors": [
+   "#011a2d",
+   "#cfe5f3",
+   "#eb8373",
+   "#87b651",
+   "#c1a057",
+   "#55aee8",
+   "#d688b4",
+   "#5ab3c8"
+  ]
+ },
+ {
+  "name": "Condo — The Fallen Butler",
+  "light": false,
+  "colors": [
+   "#221227",
+   "#e3e1db",
+   "#eb7e63",
+   "#88b24b",
+   "#c49a4a",
+   "#7ba4d9",
+   "#b590d0",
+   "#74adb0"
+  ]
+ },
+ {
+  "name": "Condo — Untitled 1983",
+  "light": false,
+  "colors": [
+   "#141005",
+   "#f0dfc0",
+   "#f57055",
+   "#93a958",
+   "#e18528",
+   "#919bca",
+   "#e27a8c",
+   "#7aa9a8"
+  ]
+ },
+ {
+  "name": "Confetti Countdown",
+  "light": false,
+  "colors": [
+   "#352546",
+   "#dedcd3",
+   "#f1a0ae",
+   "#b9d19c",
+   "#efd28a",
+   "#a4bff0",
+   "#d8aced",
+   "#9ddcd7"
+  ]
+ },
+ {
+  "name": "Copper Cuvée",
+  "light": false,
+  "colors": [
+   "#51302e",
+   "#dedcd3",
+   "#f0a78e",
+   "#b7d19c",
+   "#e8c477",
+   "#a5c4eb",
+   "#d5aae2",
+   "#92d3c5"
+  ]
+ },
+ {
+  "name": "Coral Cameo",
+  "light": true,
+  "colors": [
+   "#edc8bb",
+   "#34383a",
+   "#8d334c",
+   "#3c5d3e",
+   "#764f20",
+   "#345783",
+   "#754476",
+   "#225f65"
+  ]
+ },
+ {
+  "name": "Corn",
+  "light": true,
+  "colors": [
+   "#f8df86",
+   "#30251f",
+   "#793e2a",
+   "#4d6a25",
+   "#795c2a",
+   "#2a4279",
+   "#792a76",
+   "#266d4f"
+  ]
+ },
+ {
+  "name": "Cornucopia",
+  "light": false,
+  "colors": [
+   "#281809",
+   "#f8ead5",
+   "#dc9688",
+   "#96cf5e",
+   "#cfaf5e",
+   "#8ba9dd",
+   "#dc8bdc",
+   "#5ecfa9"
+  ]
+ },
+ {
+  "name": "Cranberry Sauce",
+  "light": false,
+  "colors": [
+   "#50112f",
+   "#f8ead5",
+   "#d17a88",
+   "#8ec964",
+   "#c99f64",
+   "#7493cf",
+   "#cf74b8",
+   "#64c9b0"
+  ]
+ },
+ {
+  "name": "Crufty",
+  "light": false,
+  "colors": [
+   "#35372b",
+   "#dedcd3",
+   "#ce9b85",
+   "#b5bd8c",
+   "#d3ba83",
+   "#9db2c1",
+   "#bda4be",
+   "#8fb8ae"
+  ]
+ },
+ {
+  "name": "Cyberpunk",
+  "light": false,
+  "colors": [
+   "#332a57",
+   "#e5e5e5",
+   "#ff7092",
+   "#00fbac",
+   "#fffa6a",
+   "#00bfff",
+   "#df95ff",
+   "#86cbfe"
+  ]
+ },
+ {
+  "name": "Cypher",
+  "light": false,
+  "colors": [
+   "#3b1c1f",
+   "#dedcd3",
+   "#eb9789",
+   "#b2ca8b",
+   "#dec08a",
+   "#9bbacc",
+   "#caa0b2",
+   "#8bc5b0"
+  ]
+ },
+ {
+  "name": "Damson",
+  "light": false,
+  "colors": [
+   "#35263f",
+   "#dedcd3",
+   "#e0a0ac",
+   "#b7cba4",
+   "#dec28b",
+   "#a6bddf",
+   "#c8ade0",
+   "#96ccc6"
+  ]
+ },
+ {
+  "name": "Danger Island",
+  "light": false,
+  "colors": [
+   "#183e32",
+   "#fff3d9",
+   "#f39ba1",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "Danqing Ink (Dark)",
+  "light": false,
+  "colors": [
+   "#1b1d1b",
+   "#dcd6c8",
+   "#f0643f",
+   "#a3b47e",
+   "#e9b949",
+   "#4fb3c9",
+   "#cfa3c0",
+   "#7fc4b6"
+  ]
+ },
+ {
+  "name": "Danqing Paper (Light)",
+  "light": true,
+  "colors": [
+   "#ece5d4",
+   "#26282a",
+   "#b32d1e",
+   "#4a6526",
+   "#7e5500",
+   "#0f6680",
+   "#7a3f6a",
+   "#0e6a62"
+  ]
+ },
+ {
+  "name": "Dark 2026",
+  "light": false,
+  "colors": [
+   "#191a1b",
+   "#cccccc",
+   "#cd3131",
+   "#0dbc79",
+   "#e5e510",
+   "#2472c8",
+   "#bc3fbc",
+   "#11a8cd"
+  ]
+ },
+ {
+  "name": "Dark Modern",
+  "light": false,
+  "colors": [
+   "#1f1f1f",
+   "#cccccc",
+   "#cd3131",
+   "#0dbc79",
+   "#e5e510",
+   "#2472c8",
+   "#bc3fbc",
+   "#11a8cd"
+  ]
+ },
+ {
+  "name": "Dark+",
+  "light": false,
+  "colors": [
+   "#1e1e1e",
+   "#cccccc",
+   "#cd3131",
+   "#0dbc79",
+   "#e5e510",
+   "#2472c8",
+   "#bc3fbc",
+   "#11a8cd"
+  ]
+ },
+ {
+  "name": "Darkside",
+  "light": false,
+  "colors": [
+   "#222324",
+   "#bababa",
+   "#e8341c",
+   "#68c256",
+   "#f2d42c",
+   "#1c98e8",
+   "#8e69c9",
+   "#1c98e8"
+  ]
+ },
+ {
+  "name": "Dawnfox",
+  "light": true,
+  "colors": [
+   "#faf4ed",
+   "#575279",
+   "#b4637a",
+   "#618774",
+   "#ea9d34",
+   "#286983",
+   "#907aa9",
+   "#56949f"
+  ]
+ },
+ {
+  "name": "Dayfox",
+  "light": true,
+  "colors": [
+   "#f6f2ee",
+   "#3d2b5a",
+   "#a5222f",
+   "#396847",
+   "#ac5402",
+   "#2848a9",
+   "#6e33ce",
+   "#287980"
+  ]
+ },
+ {
+  "name": "Daylight",
+  "light": true,
+  "colors": [
+   "#f5ebe3",
+   "#141414",
+   "#616161",
+   "#9935a2",
+   "#4060a3",
+   "#7e5c05",
+   "#546903",
+   "#c5031f"
+  ]
+ },
+ {
+  "name": "De Amaral — Alquimia Plata",
+  "light": false,
+  "colors": [
+   "#1e1b06",
+   "#d8d4c6",
+   "#a67e44",
+   "#93a958",
+   "#d9ba70",
+   "#748c67",
+   "#94928a",
+   "#afb18d"
+  ]
+ },
+ {
+  "name": "De Amaral — Bruma D1",
+  "light": true,
+  "colors": [
+   "#3eacbc",
+   "#111e3b",
+   "#332647",
+   "#003d48",
+   "#374757",
+   "#051752",
+   "#241a54",
+   "#00435f"
+  ]
+ },
+ {
+  "name": "De Amaral — Cenit 2",
+  "light": false,
+  "colors": [
+   "#290602",
+   "#e4d0c1",
+   "#d95737",
+   "#bf965d",
+   "#e1b767",
+   "#9f7661",
+   "#cd7670",
+   "#c8a690"
+  ]
+ },
+ {
+  "name": "De Amaral — Lienzo B",
+  "light": false,
+  "colors": [
+   "#824717",
+   "#feeddb",
+   "#f6a88d",
+   "#edc5a2",
+   "#fddcae",
+   "#ccae94",
+   "#e6bcb2",
+   "#e4d5c3"
+  ]
+ },
+ {
+  "name": "De Amaral — Moya F",
+  "light": false,
+  "colors": [
+   "#001501",
+   "#cad9cb",
+   "#749156",
+   "#5ab757",
+   "#abc7a2",
+   "#438c60",
+   "#899789",
+   "#8fbb97"
+  ]
+ },
+ {
+  "name": "De Amaral — Nébula 8",
+  "light": false,
+  "colors": [
+   "#020f11",
+   "#c7d9d5",
+   "#88877c",
+   "#63b376",
+   "#b8c77c",
+   "#1d85b0",
+   "#7a9b8e",
+   "#53c1c7"
+  ]
+ },
+ {
+  "name": "De Amaral — Pirámide D",
+  "light": false,
+  "colors": [
+   "#95621c",
+   "#fffbf5",
+   "#ffcca1",
+   "#f3d4a5",
+   "#ffe7b0",
+   "#ecd3b4",
+   "#f2d0b8",
+   "#ebe0cb"
+  ]
+ },
+ {
+  "name": "Deep In Purple",
+  "light": false,
+  "colors": [
+   "#241650",
+   "#ebdff0",
+   "#ef819b",
+   "#a9cb8d",
+   "#e6ba6f",
+   "#a5a5f4",
+   "#d88de4",
+   "#88ccc5"
+  ]
+ },
+ {
+  "name": "Deep Laurel",
+  "light": false,
+  "colors": [
+   "#243c35",
+   "#dedcd3",
+   "#dea598",
+   "#b8cda9",
+   "#e1c993",
+   "#a8c4dd",
+   "#cbb5d7",
+   "#9cd2c4"
+  ]
+ },
+ {
+  "name": "Deep Orchard",
+  "light": false,
+  "colors": [
+   "#14271d",
+   "#dedcd3",
+   "#dea28f",
+   "#b5cfa2",
+   "#e0c48d",
+   "#a5bed3",
+   "#c8abc5",
+   "#a0cdc0"
+  ]
+ },
+ {
+  "name": "Demuth — Buildings Lancaster",
+  "light": true,
+  "colors": [
+   "#a0dffb",
+   "#0e2f86",
+   "#b70120",
+   "#5e5418",
+   "#755704",
+   "#00459b",
+   "#711b2b",
+   "#04628b"
+  ]
+ },
+ {
+  "name": "Demuth — Calla Lilies",
+  "light": false,
+  "colors": [
+   "#031d3a",
+   "#e8e5cf",
+   "#d38f66",
+   "#80b973",
+   "#e1bd53",
+   "#5992d7",
+   "#999bd6",
+   "#77c2af"
+  ]
+ },
+ {
+  "name": "Demuth — End of the Parade",
+  "light": true,
+  "colors": [
+   "#e9edf4",
+   "#1e1d17",
+   "#994f44",
+   "#67654b",
+   "#866426",
+   "#4b6085",
+   "#945964",
+   "#5d6b7b"
+  ]
+ },
+ {
+  "name": "Demuth — My Egypt",
+  "light": true,
+  "colors": [
+   "#f7f3eb",
+   "#1a1b1c",
+   "#e44919",
+   "#648b1f",
+   "#b07205",
+   "#0075d3",
+   "#d65072",
+   "#068ab0"
+  ]
+ },
+ {
+  "name": "Demuth — Provincetown Dunes",
+  "light": true,
+  "colors": [
+   "#fde4e7",
+   "#3d1a52",
+   "#cb1325",
+   "#6c6332",
+   "#915d01",
+   "#1d4fd3",
+   "#aa3791",
+   "#7057bb"
+  ]
+ },
+ {
+  "name": "Demuth — Sail in Two Movements",
+  "light": true,
+  "colors": [
+   "#d4dafc",
+   "#1d1d49",
+   "#833c67",
+   "#506076",
+   "#605797",
+   "#1d43a2",
+   "#77497f",
+   "#2a6394"
+  ]
+ },
+ {
+  "name": "Demuth — Welcome to Our City",
+  "light": true,
+  "colors": [
+   "#eed49f",
+   "#251f0f",
+   "#ab2913",
+   "#65581c",
+   "#7f5001",
+   "#5d321e",
+   "#822c2b",
+   "#6c584e"
+  ]
+ },
+ {
+  "name": "Dimidium",
+  "light": false,
+  "colors": [
+   "#141414",
+   "#bab7b6",
+   "#cf494c",
+   "#60b442",
+   "#db9c11",
+   "#0575d8",
+   "#af5ed2",
+   "#1db6bb"
+  ]
+ },
+ {
+  "name": "Disco Diff",
+  "light": false,
+  "colors": [
+   "#253b45",
+   "#dedcd3",
+   "#f1a0ae",
+   "#b9d19c",
+   "#efd28a",
+   "#a4bff0",
+   "#d8aced",
+   "#9ddcd7"
+  ]
+ },
+ {
+  "name": "Dogbody",
+  "light": false,
+  "colors": [
+   "#13251c",
+   "#efeadd",
+   "#d58b7c",
+   "#9cb58c",
+   "#dbb573",
+   "#8ca7b0",
+   "#b09aab",
+   "#8cb6a2"
+  ]
+ },
+ {
+  "name": "Don't Panic",
+  "light": false,
+  "colors": [
+   "#0d1930",
+   "#d2e7c7",
+   "#f18d87",
+   "#add867",
+   "#eacb64",
+   "#83adf0",
+   "#df95ce",
+   "#72ccc0"
+  ]
+ },
+ {
+  "name": "Doom One",
+  "light": false,
+  "colors": [
+   "#282c34",
+   "#bbc2cf",
+   "#ff6c6b",
+   "#98be65",
+   "#ecbe7b",
+   "#a9a1e1",
+   "#c678dd",
+   "#51afef"
+  ]
+ },
+ {
+  "name": "Doom Peacock",
+  "light": false,
+  "colors": [
+   "#2b2a27",
+   "#ede0ce",
+   "#cb4b16",
+   "#26a6a6",
+   "#bcd42a",
+   "#2a6cc6",
+   "#a9a1e1",
+   "#5699af"
+  ]
+ },
+ {
+  "name": "Dot Gov",
+  "light": false,
+  "colors": [
+   "#262c35",
+   "#ebebeb",
+   "#bf091d",
+   "#3d9751",
+   "#f6bb34",
+   "#17b2e0",
+   "#7830b0",
+   "#8bd2ed"
+  ]
+ },
+ {
+  "name": "Dozer",
+  "light": false,
+  "colors": [
+   "#29303a",
+   "#dedcd3",
+   "#dfa39c",
+   "#adc4a5",
+   "#d4bd8b",
+   "#a2bfe0",
+   "#c6accf",
+   "#95c6c8"
+  ]
+ },
+ {
+  "name": "Dracula",
+  "light": false,
+  "colors": [
+   "#282a36",
+   "#f8f8f2",
+   "#ff5555",
+   "#50fa7b",
+   "#f1fa8c",
+   "#bd93f9",
+   "#ff79c6",
+   "#8be9fd"
+  ]
+ },
+ {
+  "name": "Dreidel Spin",
+  "light": false,
+  "colors": [
+   "#29487b",
+   "#dedcd3",
+   "#efd3cf",
+   "#d8e3cd",
+   "#f7e4bd",
+   "#b0ccf1",
+   "#d3c6e7",
+   "#b5dde1"
+  ]
+ },
+ {
+  "name": "Drooper",
+  "light": true,
+  "colors": [
+   "#b68a48",
+   "#241a22",
+   "#4d1421",
+   "#162e1a",
+   "#3d2208",
+   "#0e2852",
+   "#421842",
+   "#042e2f"
+  ]
+ },
+ {
+  "name": "Duckbones",
+  "light": false,
+  "colors": [
+   "#0e101a",
+   "#ebefc0",
+   "#e03600",
+   "#5dcd97",
+   "#e39500",
+   "#00a3cb",
+   "#795ccc",
+   "#00a3cb"
+  ]
+ },
+ {
+  "name": "Duotone Dark",
+  "light": false,
+  "colors": [
+   "#1f1d27",
+   "#b7a1ff",
+   "#d9393e",
+   "#2dcd73",
+   "#d9b76e",
+   "#ffc284",
+   "#de8d40",
+   "#2488ff"
+  ]
+ },
+ {
+  "name": "Dusk in Cashmere",
+  "light": false,
+  "colors": [
+   "#3d2d38",
+   "#dedcd3",
+   "#e5a4b4",
+   "#bad0a5",
+   "#e7c98d",
+   "#abc3e4",
+   "#cfb0e4",
+   "#9bd1c5"
+  ]
+ },
+ {
+  "name": "Duskfox",
+  "light": false,
+  "colors": [
+   "#232136",
+   "#e0def4",
+   "#eb6f92",
+   "#a3be8c",
+   "#f6c177",
+   "#569fba",
+   "#c4a7e7",
+   "#9ccfd8"
+  ]
+ },
+ {
+  "name": "Duskwater",
+  "light": false,
+  "colors": [
+   "#1d393e",
+   "#dedcd3",
+   "#dca593",
+   "#b7ca9f",
+   "#e0c393",
+   "#a6bcd9",
+   "#caafd0",
+   "#99cec4"
+  ]
+ },
+ {
+  "name": "Edge Light",
+  "light": true,
+  "colors": [
+   "#fafafa",
+   "#4b505b",
+   "#d05858",
+   "#608e32",
+   "#be7e05",
+   "#5079be",
+   "#b05ccc",
+   "#3a8b84"
+  ]
+ },
+ {
+  "name": "Edo Cha (Dark)",
+  "light": false,
+  "colors": [
+   "#191410",
+   "#c2bdb5",
+   "#e66e68",
+   "#7aba7c",
+   "#dcba5c",
+   "#73abda",
+   "#c88ec3",
+   "#6cbec2"
+  ]
+ },
+ {
+  "name": "Edo Nezumi (Light)",
+  "light": true,
+  "colors": [
+   "#f2f0ec",
+   "#3a342f",
+   "#ac3031",
+   "#2f6d34",
+   "#7d5e07",
+   "#23588a",
+   "#793974",
+   "#086a73"
+  ]
+ },
+ {
+  "name": "Eight Bright Nights",
+  "light": false,
+  "colors": [
+   "#152b56",
+   "#dedcd3",
+   "#e2aea7",
+   "#b7cca4",
+   "#f0d08a",
+   "#a8c7ef",
+   "#c5b3df",
+   "#a2d4da"
+  ]
+ },
+ {
+  "name": "Electric Mayhem",
+  "light": false,
+  "colors": [
+   "#24174b",
+   "#dedcd3",
+   "#ff9eaf",
+   "#b5e894",
+   "#f9d777",
+   "#a3c7ff",
+   "#e5a7fa",
+   "#80e2d8"
+  ]
+ },
+ {
+  "name": "Electron Highlighter",
+  "light": false,
+  "colors": [
+   "#23283d",
+   "#a5b6d4",
+   "#ff6c8d",
+   "#00ffc3",
+   "#ffebb1",
+   "#77abff",
+   "#daa4f4",
+   "#00e5ff"
+  ]
+ },
+ {
+  "name": "Electron Highlighter Day",
+  "light": true,
+  "colors": [
+   "#eef0f5",
+   "#2f3b54",
+   "#f52a65",
+   "#10a877",
+   "#df8e1d",
+   "#366ff0",
+   "#8b4fe0",
+   "#0a9fbf"
+  ]
+ },
+ {
+  "name": "Embark",
+  "light": false,
+  "colors": [
+   "#1e1c31",
+   "#eeffff",
+   "#f0719b",
+   "#a1efd3",
+   "#ffe9aa",
+   "#57c7ff",
+   "#c792ea",
+   "#87dfeb"
+  ]
+ },
+ {
+  "name": "Emerald Encore",
+  "light": false,
+  "colors": [
+   "#123b2b",
+   "#dedcd3",
+   "#efa3a4",
+   "#a4dab0",
+   "#eccb81",
+   "#a5c4e7",
+   "#d8afe2",
+   "#8cd6c9"
+  ]
+ },
+ {
+  "name": "Espresso Afterglow",
+  "light": false,
+  "colors": [
+   "#30231e",
+   "#dedcd3",
+   "#dea38f",
+   "#b9c69e",
+   "#e6c28c",
+   "#a9bfd2",
+   "#caaac4",
+   "#9ac7bc"
+  ]
+ },
+ {
+  "name": "Evening Iris",
+  "light": false,
+  "colors": [
+   "#252c4b",
+   "#dedcd3",
+   "#e4aeb5",
+   "#bcd1ad",
+   "#e6cf9c",
+   "#b0caea",
+   "#d2b8e8",
+   "#a6d8d0"
+  ]
+ },
+ {
+  "name": "Everblush",
+  "light": false,
+  "colors": [
+   "#141b1e",
+   "#dadada",
+   "#e57474",
+   "#8ccf7e",
+   "#e5c76b",
+   "#67b0e8",
+   "#c47fd5",
+   "#6cbfbf"
+  ]
+ },
+ {
+  "name": "Everforest Dark Hard",
+  "light": false,
+  "colors": [
+   "#1e2326",
+   "#d3c6aa",
+   "#e67e80",
+   "#a7c080",
+   "#dbbc7f",
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
+ },
+ {
+  "name": "Everforest Dark Med",
+  "light": false,
+  "colors": [
+   "#232a2e",
+   "#d3c6aa",
+   "#e67e80",
+   "#a7c080",
+   "#dbbc7f",
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
+ },
+ {
+  "name": "Everforest Dark Soft",
+  "light": false,
+  "colors": [
+   "#293136",
+   "#d3c6aa",
+   "#e67e80",
+   "#a7c080",
+   "#dbbc7f",
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
+ },
+ {
+  "name": "Everforest Light Hard",
+  "light": true,
+  "colors": [
+   "#f2efdf",
+   "#5c6a72",
+   "#e67e80",
+   "#9ab373",
+   "#ceaf72",
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
+ },
+ {
+  "name": "Everforest Light Med",
+  "light": true,
+  "colors": [
+   "#efebd4",
+   "#5c6a72",
+   "#e67e80",
+   "#9ab373",
+   "#c1a266",
+   "#7fbbb3",
+   "#d699b6",
+   "#83c092"
+  ]
+ },
+ {
+  "name": "Everforest Light Soft",
+  "light": true,
+  "colors": [
+   "#e5dfc5",
+   "#5c6a72",
+   "#e67e80",
+   "#8da666",
+   "#c1a266",
+   "#72aea6",
+   "#c98ca9",
+   "#76b385"
+  ]
+ },
+ {
+  "name": "Evergreen Escape",
+  "light": false,
+  "colors": [
+   "#234d3c",
+   "#dedcd3",
+   "#eca2a4",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "everslate",
+  "light": false,
+  "colors": [
+   "#191f21",
+   "#ede6d5",
+   "#cf7677",
+   "#6e9e8b",
+   "#b7875a",
+   "#4196c7",
+   "#9583b8",
+   "#6997a7"
+  ]
+ },
+ {
+  "name": "Fairyfloss",
+  "light": false,
+  "colors": [
+   "#5a5475",
+   "#f8f8f2",
+   "#f92672",
+   "#c2ffdf",
+   "#e6c000",
+   "#c2ffdf",
+   "#ffb8d1",
+   "#c5a3ff"
+  ]
+ },
+ {
+  "name": "Farmhouse Dark",
+  "light": false,
+  "colors": [
+   "#1d2027",
+   "#e8e4e1",
+   "#ba0004",
+   "#549d00",
+   "#c87300",
+   "#0049e6",
+   "#9f1b61",
+   "#1fb65c"
+  ]
+ },
+ {
+  "name": "Farmhouse Light",
+  "light": true,
+  "colors": [
+   "#e8e4e1",
+   "#1d2027",
+   "#8d0003",
+   "#3a7d00",
+   "#a95600",
+   "#092ccd",
+   "#820046",
+   "#229256"
+  ]
+ },
+ {
+  "name": "Festival of Bytes",
+  "light": false,
+  "colors": [
+   "#315c78",
+   "#dedcd3",
+   "#ebc9c5",
+   "#c5d6b5",
+   "#f0d08a",
+   "#bad3f2",
+   "#d8cbe9",
+   "#acd9de"
+  ]
+ },
+ {
+  "name": "Fireside Feast",
+  "light": false,
+  "colors": [
+   "#2d1210",
+   "#f8ead5",
+   "#d69888",
+   "#9fc964",
+   "#c9a464",
+   "#81aad3",
+   "#d890c0",
+   "#64c9b0"
+  ]
+ },
+ {
+  "name": "First Frost",
+  "light": true,
+  "colors": [
+   "#edf5f4",
+   "#30251f",
+   "#832131",
+   "#235d18",
+   "#694c1b",
+   "#214983",
+   "#832183",
+   "#175b50"
+  ]
+ },
+ {
+  "name": "Fleegle",
+  "light": true,
+  "colors": [
+   "#d1b184",
+   "#241a22",
+   "#812138",
+   "#254e2b",
+   "#683a0e",
+   "#163f82",
+   "#6e296e",
+   "#064e50"
+  ]
+ },
+ {
+  "name": "Flexoki Dark",
+  "light": false,
+  "colors": [
+   "#100f0f",
+   "#cecdc3",
+   "#d14d41",
+   "#879a39",
+   "#d0a215",
+   "#4385be",
+   "#ce5d97",
+   "#3aa99f"
+  ]
+ },
+ {
+  "name": "Flexoki Light",
+  "light": true,
+  "colors": [
+   "#fffcf0",
+   "#100f0f",
+   "#af3029",
+   "#66800b",
+   "#ad8301",
+   "#205ea6",
+   "#a02f6f",
+   "#24837b"
+  ]
+ },
+ {
+  "name": "Freak Show",
+  "light": false,
+  "colors": [
+   "#491b3d",
+   "#dedcd3",
+   "#f58b9c",
+   "#badd88",
+   "#f0c675",
+   "#9ebff0",
+   "#dca1f1",
+   "#80d9ca"
+  ]
+ },
+ {
+  "name": "Fresh Page Pending",
+  "light": true,
+  "colors": [
+   "#f2f4ed",
+   "#34383a",
+   "#87373d",
+   "#385836",
+   "#6c4a1f",
+   "#30527a",
+   "#67446b",
+   "#21585e"
+  ]
+ },
+ {
+  "name": "Frosted Fern",
+  "light": true,
+  "colors": [
+   "#dbeae3",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Frosty the Snowterminal",
+  "light": true,
+  "colors": [
+   "#f2f8fa",
+   "#34383a",
+   "#8b383f",
+   "#3a5b38",
+   "#6f4c20",
+   "#32557e",
+   "#6a466e",
+   "#225b61"
+  ]
+ },
+ {
+  "name": "Galaxy",
+  "light": false,
+  "colors": [
+   "#1d2837",
+   "#ffffff",
+   "#f9555f",
+   "#21b089",
+   "#fef02a",
+   "#589df6",
+   "#944d95",
+   "#1f9ee7"
+  ]
+ },
+ {
+  "name": "Galizur",
+  "light": false,
+  "colors": [
+   "#071317",
+   "#ddeeff",
+   "#aa1122",
+   "#33aa11",
+   "#ccaa22",
+   "#2255cc",
+   "#7755aa",
+   "#22bbdd"
+  ]
+ },
+ {
+  "name": "Gelt Trip",
+  "light": true,
+  "colors": [
+   "#f3df9f",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Ghostty Default Style Dark",
+  "light": false,
+  "colors": [
+   "#282c34",
+   "#ffffff",
+   "#cc6566",
+   "#b6bd68",
+   "#f0c674",
+   "#82a2be",
+   "#b294bb",
+   "#8abeb7"
+  ]
+ },
+ {
+  "name": "Gift Wrap Party",
+  "light": false,
+  "colors": [
+   "#542b68",
+   "#dedcd3",
+   "#ef929a",
+   "#b1d49f",
+   "#f0cf83",
+   "#a6c9eb",
+   "#dbaae1",
+   "#98d5ca"
+  ]
+ },
+ {
+  "name": "Gilded Porcelain",
+  "light": true,
+  "colors": [
+   "#f5edd8",
+   "#34383a",
+   "#872e44",
+   "#2f553e",
+   "#684718",
+   "#2c4f76",
+   "#6c3c6e",
+   "#1c555b"
+  ]
+ },
+ {
+  "name": "Gilded-Forest-Dark",
+  "light": false,
+  "colors": [
+   "#0d1505",
+   "#f7d27d",
+   "#ec6c8b",
+   "#a5fcaf",
+   "#f3b46d",
+   "#658cf7",
+   "#ae7bff",
+   "#72bef9"
+  ]
+ },
+ {
+  "name": "Gingerbread Debugger",
+  "light": false,
+  "colors": [
+   "#4a3026",
+   "#dedcd3",
+   "#e89194",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "GitHub Dark",
+  "light": false,
+  "colors": [
+   "#101216",
+   "#8b949e",
+   "#f78166",
+   "#56d364",
+   "#e3b341",
+   "#6ca4f8",
+   "#db61a2",
+   "#2b7489"
+  ]
+ },
+ {
+  "name": "GitHub Dark Colorblind",
+  "light": false,
+  "colors": [
+   "#0d1117",
+   "#f0f6fc",
+   "#f0883e",
+   "#58a6ff",
+   "#d29922",
+   "#58a6ff",
+   "#be8fff",
+   "#39c5cf"
+  ]
+ },
+ {
+  "name": "GitHub Dark Default",
+  "light": false,
+  "colors": [
+   "#0d1117",
+   "#f0f6fc",
+   "#ff7b72",
+   "#3fb950",
+   "#d29922",
+   "#58a6ff",
+   "#be8fff",
+   "#39c5cf"
+  ]
+ },
+ {
+  "name": "GitHub Dark Dimmed",
+  "light": false,
+  "colors": [
+   "#212830",
+   "#d1d7e0",
+   "#f47067",
+   "#57ab5a",
+   "#c69026",
+   "#539bf5",
+   "#b083f0",
+   "#39c5cf"
+  ]
+ },
+ {
+  "name": "GitHub Dark High Contrast",
+  "light": false,
+  "colors": [
+   "#010409",
+   "#ffffff",
+   "#ff9492",
+   "#28d751",
+   "#f0b72f",
+   "#71b7ff",
+   "#cb9eff",
+   "#39c5cf"
+  ]
+ },
+ {
+  "name": "GitHub Light Colorblind",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#1f2328",
+   "#bc4c00",
+   "#0550ae",
+   "#4d2d00",
+   "#0969da",
+   "#8250df",
+   "#1b7c83"
+  ]
+ },
+ {
+  "name": "GitHub Light Default",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#1f2328",
+   "#cf222e",
+   "#116329",
+   "#4d2d00",
+   "#0969da",
+   "#8250df",
+   "#1b7c83"
+  ]
+ },
+ {
+  "name": "GitHub Light High Contrast",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#010409",
+   "#a0111f",
+   "#024c1a",
+   "#3f2200",
+   "#0349b4",
+   "#622cbc",
+   "#1b7c83"
+  ]
+ },
+ {
+  "name": "GitLab Dark",
+  "light": false,
+  "colors": [
+   "#28262b",
+   "#ffffff",
+   "#f57f6c",
+   "#52b87a",
+   "#d99530",
+   "#7fb6ed",
+   "#f88aaf",
+   "#32c5d2"
+  ]
+ },
+ {
+  "name": "GitLab Dark Grey",
+  "light": false,
+  "colors": [
+   "#222222",
+   "#ffffff",
+   "#f57f6c",
+   "#52b87a",
+   "#d99530",
+   "#7fb6ed",
+   "#f88aaf",
+   "#32c5d2"
+  ]
+ },
+ {
+  "name": "GitLab Light",
+  "light": true,
+  "colors": [
+   "#fafaff",
+   "#303030",
+   "#a31700",
+   "#0a7f3d",
+   "#af551d",
+   "#006cd8",
+   "#583cac",
+   "#00798a"
+  ]
+ },
+ {
+  "name": "Glacier",
+  "light": false,
+  "colors": [
+   "#0c1115",
+   "#ffffff",
+   "#bd0f2f",
+   "#35a770",
+   "#fb9435",
+   "#1f5872",
+   "#bd2523",
+   "#778397"
+  ]
+ },
+ {
+  "name": "Glacier Sorbet",
+  "light": true,
+  "colors": [
+   "#d0e7e8",
+   "#34383a",
+   "#733443",
+   "#3a6146",
+   "#6a4820",
+   "#34557e",
+   "#69406b",
+   "#245f65"
+  ]
+ },
+ {
+  "name": "Golden Hush",
+  "light": true,
+  "colors": [
+   "#f0e6c8",
+   "#34383a",
+   "#7b3042",
+   "#315037",
+   "#644218",
+   "#2d4b71",
+   "#643a69",
+   "#1d5056"
+  ]
+ },
+ {
+  "name": "Golden Stocking",
+  "light": true,
+  "colors": [
+   "#f3dcab",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Gotham Noir - Arkham Slate",
+  "light": false,
+  "colors": [
+   "#1d1f21",
+   "#dad5c7",
+   "#e37370",
+   "#88c082",
+   "#e6c15a",
+   "#80b0dc",
+   "#bc9cd9",
+   "#74bfbd"
+  ]
+ },
+ {
+  "name": "Gotham Noir - Batcomputer",
+  "light": false,
+  "colors": [
+   "#101215",
+   "#dce0e5",
+   "#ee6b78",
+   "#56cca0",
+   "#f5d042",
+   "#72b4f5",
+   "#bc9bf0",
+   "#5ecad6"
+  ]
+ },
+ {
+  "name": "Gotham Noir - Vengeance",
+  "light": false,
+  "colors": [
+   "#151417",
+   "#ddd8d5",
+   "#ef6c74",
+   "#6ec798",
+   "#e8be54",
+   "#7baee6",
+   "#be9ae6",
+   "#6fc2ca"
+  ]
+ },
+ {
+  "name": "Gotham Noir - Year One",
+  "light": false,
+  "colors": [
+   "#15171a",
+   "#d8d6cf",
+   "#e86a74",
+   "#63c794",
+   "#f0c946",
+   "#74aeeb",
+   "#b695e8",
+   "#68c5ce"
+  ]
+ },
+ {
+  "name": "Grand Terminal",
+  "light": false,
+  "colors": [
+   "#291d2d",
+   "#e9dfcf",
+   "#d58d91",
+   "#a6ba90",
+   "#dcb67a",
+   "#9eafcb",
+   "#c89dba",
+   "#8dbdb6"
+  ]
+ },
+ {
+  "name": "Gravy",
+  "light": false,
+  "colors": [
+   "#35251c",
+   "#f8ead5",
+   "#d27967",
+   "#a0cf5e",
+   "#cfa65e",
+   "#5e9acf",
+   "#d470aa",
+   "#5ecfa9"
+  ]
+ },
+ {
+  "name": "Great Hall",
+  "light": false,
+  "colors": [
+   "#39312f",
+   "#efeadd",
+   "#d69b8c",
+   "#aec59a",
+   "#d6bd89",
+   "#9fbbd2",
+   "#c5a2b7",
+   "#99c7be"
+  ]
+ },
+ {
+  "name": "Green Bean Casserole",
+  "light": false,
+  "colors": [
+   "#193a32",
+   "#f8ead5",
+   "#d2937f",
+   "#93cf74",
+   "#cdad6e",
+   "#7ea1d2",
+   "#d484c6",
+   "#6bcbb3"
+  ]
+ },
+ {
+  "name": "Gruber Darker",
+  "light": false,
+  "colors": [
+   "#181818",
+   "#e4e4ef",
+   "#f43841",
+   "#73c936",
+   "#ffdd33",
+   "#96a6c8",
+   "#9e95c7",
+   "#95a99f"
+  ]
+ },
+ {
+  "name": "Gruber Darker Legacy",
+  "light": false,
+  "colors": [
+   "#181818",
+   "#e4e4e4",
+   "#ff0a36",
+   "#42dc00",
+   "#ffdb00",
+   "#92a7cb",
+   "#a095cb",
+   "#90aa9e"
+  ]
+ },
+ {
+  "name": "Gruvbox Dark",
+  "light": false,
+  "colors": [
+   "#282828",
+   "#ebdbb2",
+   "#cc241d",
+   "#98971a",
+   "#d79921",
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
+ },
+ {
+  "name": "Gruvbox Dark Hard",
+  "light": false,
+  "colors": [
+   "#1d2021",
+   "#ebdbb2",
+   "#cc241d",
+   "#98971a",
+   "#d79921",
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
+ },
+ {
+  "name": "Gruvbox Light",
+  "light": true,
+  "colors": [
+   "#fbf1c7",
+   "#3c3836",
+   "#cc241d",
+   "#98971a",
+   "#d79921",
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
+ },
+ {
+  "name": "Gruvbox Light Hard",
+  "light": true,
+  "colors": [
+   "#f9f5d7",
+   "#3c3836",
+   "#cc241d",
+   "#98971a",
+   "#d79921",
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
+ },
+ {
+  "name": "Gruvbox Material",
+  "light": false,
+  "colors": [
+   "#1d2021",
+   "#d4be98",
+   "#ea6926",
+   "#c1d041",
+   "#eecf75",
+   "#6da3ec",
+   "#fd9bc1",
+   "#fe9d6e"
+  ]
+ },
+ {
+  "name": "Gruvbox Material Dark",
+  "light": false,
+  "colors": [
+   "#282828",
+   "#d4be98",
+   "#ea6962",
+   "#a9b665",
+   "#d8a657",
+   "#7daea3",
+   "#d3869b",
+   "#89b482"
+  ]
+ },
+ {
+  "name": "Gruvbox Material Light",
+  "light": true,
+  "colors": [
+   "#fbf1c7",
+   "#654735",
+   "#c14a4a",
+   "#6c782e",
+   "#b47109",
+   "#45707a",
+   "#945e80",
+   "#4c7a5d"
+  ]
+ },
+ {
+  "name": "Gujarat Navratri (Dark)",
+  "light": false,
+  "colors": [
+   "#18141f",
+   "#f2ece4",
+   "#ff7068",
+   "#7fdc78",
+   "#f5cf4a",
+   "#6fb8f5",
+   "#f28ac0",
+   "#4fd1c9"
+  ]
+ },
+ {
+  "name": "Gujarat Rann (Light)",
+  "light": true,
+  "colors": [
+   "#f5f7f8",
+   "#1e2226",
+   "#b0202a",
+   "#2e7a1e",
+   "#7a5800",
+   "#1a5fa8",
+   "#b0206a",
+   "#00756e"
+  ]
+ },
+ {
+  "name": "Hadal Bloom",
+  "light": false,
+  "colors": [
+   "#091923",
+   "#d6eaf0",
+   "#d97494",
+   "#65bfa7",
+   "#c7b87c",
+   "#6e9cd6",
+   "#a995ed",
+   "#4abfc6"
+  ]
+ },
+ {
+  "name": "Happy New Year",
+  "light": false,
+  "colors": [
+   "#161323",
+   "#dedcd3",
+   "#f09eac",
+   "#bdd49b",
+   "#f3d58b",
+   "#a7c4f0",
+   "#dda8eb",
+   "#9adcd7"
+  ]
+ },
+ {
+  "name": "Harvest Time Moon",
+  "light": false,
+  "colors": [
+   "#17142b",
+   "#f8ead5",
+   "#d79477",
+   "#a0cf5e",
+   "#cfad5e",
+   "#86a5db",
+   "#db87d4",
+   "#5ecfb8"
+  ]
+ },
+ {
+  "name": "Hearthside Pages",
+  "light": false,
+  "colors": [
+   "#482e34",
+   "#dedcd3",
+   "#d7a19d",
+   "#b2c8ae",
+   "#dcc58f",
+   "#a4c5e1",
+   "#c5b2dc",
+   "#a3d0ca"
+  ]
+ },
+ {
+  "name": "High Ocean",
+  "light": false,
+  "colors": [
+   "#1f2d3a",
+   "#e3e7ea",
+   "#ec8a7a",
+   "#9bcf86",
+   "#e3c07a",
+   "#78b2e8",
+   "#c39be0",
+   "#6fcfc4"
+  ]
+ },
+ {
+  "name": "Hivacruz",
+  "light": false,
+  "colors": [
+   "#132638",
+   "#ede4e4",
+   "#c94922",
+   "#ac9739",
+   "#c08b30",
+   "#3d8fd1",
+   "#6679cc",
+   "#22a2c9"
+  ]
+ },
+ {
+  "name": "Hmong Batik (Dark)",
+  "light": false,
+  "colors": [
+   "#111522",
+   "#c6cad4",
+   "#f07e80",
+   "#98d47a",
+   "#f2d152",
+   "#86aef5",
+   "#e08ada",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Hmong Hemp (Light)",
+  "light": true,
+  "colors": [
+   "#f2f0e9",
+   "#302e2b",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Holi Day",
+  "light": true,
+  "colors": [
+   "#fbf9f5",
+   "#2a2430",
+   "#d0213a",
+   "#2e7a32",
+   "#855800",
+   "#1a5fb4",
+   "#c2185b",
+   "#00756a"
+  ]
+ },
+ {
+  "name": "Holi Night",
+  "light": false,
+  "colors": [
+   "#1d1c1b",
+   "#ece4da",
+   "#ff5468",
+   "#93d38c",
+   "#f5c842",
+   "#72aaf6",
+   "#f2669c",
+   "#4fd0c2"
+  ]
+ },
+ {
+  "name": "Hopscotch",
+  "light": false,
+  "colors": [
+   "#322931",
+   "#b9b5b8",
+   "#dd464c",
+   "#8fc13e",
+   "#fdcc59",
+   "#1290bf",
+   "#c85e7c",
+   "#149b93"
+  ]
+ },
+ {
+  "name": "Hopscotch.256",
+  "light": false,
+  "colors": [
+   "#322931",
+   "#b9b5b8",
+   "#dd464c",
+   "#8fc13e",
+   "#fdcc59",
+   "#1290bf",
+   "#c85e7c",
+   "#149b93"
+  ]
+ },
+ {
+  "name": "Horizon",
+  "light": false,
+  "colors": [
+   "#1c1e26",
+   "#d5d8da",
+   "#e95678",
+   "#29d398",
+   "#fab795",
+   "#26bbd9",
+   "#ee64ac",
+   "#59e1e3"
+  ]
+ },
+ {
+  "name": "Horizon Bright",
+  "light": true,
+  "colors": [
+   "#fdf0ed",
+   "#16161d",
+   "#fc4777",
+   "#00ca86",
+   "#f2a682",
+   "#00bedd",
+   "#ff58b1",
+   "#00cdcb"
+  ]
+ },
+ {
+  "name": "Hybrid",
+  "light": false,
+  "colors": [
+   "#161719",
+   "#b7bcba",
+   "#b84d51",
+   "#b3bf5a",
+   "#e4b55e",
+   "#6e90b0",
+   "#a17eac",
+   "#7fbfb4"
+  ]
+ },
+ {
+  "name": "Hyper",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ffffff",
+   "#c51e14",
+   "#1dc121",
+   "#c7c329",
+   "#0a2fc4",
+   "#c839c5",
+   "#20c5c6"
+  ]
+ },
+ {
+  "name": "Iceberg Dark",
+  "light": false,
+  "colors": [
+   "#161821",
+   "#c6c8d1",
+   "#e27878",
+   "#b4be82",
+   "#e2a478",
+   "#84a0c6",
+   "#a093c7",
+   "#89b8c2"
+  ]
+ },
+ {
+  "name": "Iceberg Light",
+  "light": true,
+  "colors": [
+   "#e8e9ec",
+   "#33374c",
+   "#cc517a",
+   "#668e3d",
+   "#c57339",
+   "#2d539e",
+   "#7759b4",
+   "#3f83a6"
+  ]
+ },
+ {
+  "name": "iglass Dark",
+  "light": false,
+  "colors": [
+   "#17181c",
+   "#f7f8fd",
+   "#ff7f70",
+   "#32d74b",
+   "#ffd60a",
+   "#62a7ff",
+   "#d384ff",
+   "#64d2ff"
+  ]
+ },
+ {
+  "name": "iglass Light",
+  "light": true,
+  "colors": [
+   "#f5f5f7",
+   "#1d1d1f",
+   "#92000b",
+   "#00521b",
+   "#763200",
+   "#0035bb",
+   "#6a238a",
+   "#004a6e"
+  ]
+ },
+ {
+  "name": "Imani Dawn",
+  "light": true,
+  "colors": [
+   "#ebeee2",
+   "#34383a",
+   "#81343a",
+   "#355434",
+   "#67471e",
+   "#2e4f76",
+   "#634166",
+   "#1f5459"
+  ]
+ },
+ {
+  "name": "Inkstone",
+  "light": false,
+  "colors": [
+   "#12161d",
+   "#dedcd3",
+   "#da9c98",
+   "#a8c49d",
+   "#d7bd8d",
+   "#9bb7da",
+   "#c2a7d5",
+   "#91c4c0"
+  ]
+ },
+ {
+  "name": "Inside the Cabins",
+  "light": true,
+  "colors": [
+   "#a4937b",
+   "#232b24",
+   "#48211c",
+   "#1b311e",
+   "#3d280e",
+   "#1a2d45",
+   "#3b253a",
+   "#143033"
+  ]
+ },
+ {
+  "name": "Japanesque",
+  "light": false,
+  "colors": [
+   "#1e1e1e",
+   "#f7f6ec",
+   "#cf3f61",
+   "#7bb75b",
+   "#e9b32a",
+   "#4c9ad4",
+   "#a57fc4",
+   "#389aad"
+  ]
+ },
+ {
+  "name": "Jingle Bells",
+  "light": true,
+  "colors": [
+   "#e8c76a",
+   "#34383a",
+   "#8b383f",
+   "#3a5b38",
+   "#6f4c20",
+   "#32557f",
+   "#6b476e",
+   "#225b61"
+  ]
+ },
+ {
+  "name": "Juniper Glass",
+  "light": true,
+  "colors": [
+   "#d8e9e4",
+   "#34383a",
+   "#753a3e",
+   "#41644d",
+   "#6c4f26",
+   "#37577c",
+   "#6d4569",
+   "#28666b"
+  ]
+ },
+ {
+  "name": "Kalaallisuut Qaqortoq (Light)",
+  "light": true,
+  "colors": [
+   "#f3f3f0",
+   "#43474e",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Kalaallisuut Qernertoq (Dark)",
+  "light": false,
+  "colors": [
+   "#13171c",
+   "#a3aab3",
+   "#f07e7e",
+   "#8cc878",
+   "#eecc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Kalamkari Cotton (Light)",
+  "light": true,
+  "colors": [
+   "#f0e6cc",
+   "#2a2218",
+   "#a3301f",
+   "#46672a",
+   "#745200",
+   "#27408a",
+   "#892c5a",
+   "#1d6b63"
+  ]
+ },
+ {
+  "name": "Kalamkari Indigo (Dark)",
+  "light": false,
+  "colors": [
+   "#141c34",
+   "#ede3cf",
+   "#ee7a63",
+   "#a9c47f",
+   "#eac46a",
+   "#93aaeb",
+   "#de8fb0",
+   "#6ec6b6"
+  ]
+ },
+ {
+  "name": "Kanagawa Dragon",
+  "light": false,
+  "colors": [
+   "#181616",
+   "#c5c9c5",
+   "#c4746e",
+   "#8a9a7b",
+   "#c4b28a",
+   "#8ba4b0",
+   "#a292a3",
+   "#8ea4a2"
+  ]
+ },
+ {
+  "name": "Kanagawa Lotus",
+  "light": true,
+  "colors": [
+   "#f2ecbc",
+   "#545464",
+   "#c84053",
+   "#6f894e",
+   "#77713f",
+   "#4d699b",
+   "#b35b79",
+   "#597b75"
+  ]
+ },
+ {
+  "name": "Kanagawa Wave",
+  "light": false,
+  "colors": [
+   "#1f1f28",
+   "#dcd7ba",
+   "#c34043",
+   "#76946a",
+   "#c0a36e",
+   "#7e9cd8",
+   "#957fb8",
+   "#6a9589"
+  ]
+ },
+ {
+  "name": "Kanagawabones",
+  "light": false,
+  "colors": [
+   "#1f1f28",
+   "#ddd8bb",
+   "#e46a78",
+   "#98bc6d",
+   "#e5c283",
+   "#7eb3c9",
+   "#957fb8",
+   "#7eb3c9"
+  ]
+ },
+ {
+  "name": "Kanso Ink",
+  "light": false,
+  "colors": [
+   "#14171d",
+   "#c5c9c7",
+   "#c4746e",
+   "#8a9a7b",
+   "#c4b28a",
+   "#8ba4b0",
+   "#a292a3",
+   "#8ea4a2"
+  ]
+ },
+ {
+  "name": "Kanso Mist",
+  "light": false,
+  "colors": [
+   "#22262d",
+   "#c5c9c7",
+   "#c4746e",
+   "#8a9a7b",
+   "#c4b28a",
+   "#8ba4b0",
+   "#a292a3",
+   "#8ea4a2"
+  ]
+ },
+ {
+  "name": "Kanso Pearl",
+  "light": true,
+  "colors": [
+   "#f2f1ef",
+   "#22262d",
+   "#c84053",
+   "#6f894e",
+   "#77713f",
+   "#4d699b",
+   "#b35b79",
+   "#597b75"
+  ]
+ },
+ {
+  "name": "Kanso Zen",
+  "light": false,
+  "colors": [
+   "#090e13",
+   "#c5c9c7",
+   "#c4746e",
+   "#8a9a7b",
+   "#c4b28a",
+   "#8ba4b0",
+   "#a292a3",
+   "#8ea4a2"
+  ]
+ },
+ {
+  "name": "Karawang Industrial",
+  "light": false,
+  "colors": [
+   "#1e242b",
+   "#dce3ea",
+   "#e87a64",
+   "#34d399",
+   "#e5a952",
+   "#56b6c2",
+   "#b49bf5",
+   "#2dd4bf"
+  ]
+ },
+ {
+  "name": "Karawang Pakisjaya",
+  "light": true,
+  "colors": [
+   "#f7f5ee",
+   "#161b18",
+   "#b93829",
+   "#047857",
+   "#9a4809",
+   "#0369a1",
+   "#6d28d9",
+   "#0f766e"
+  ]
+ },
+ {
+  "name": "Karawang Sanggabuana",
+  "light": false,
+  "colors": [
+   "#090e0c",
+   "#e4ece7",
+   "#e87a64",
+   "#34d399",
+   "#e5b567",
+   "#56ccf2",
+   "#b49bf5",
+   "#2dd4bf"
+  ]
+ },
+ {
+  "name": "Karazuri Kami",
+  "light": true,
+  "colors": [
+   "#d2ccbc",
+   "#292830",
+   "#892d38",
+   "#36561d",
+   "#604e22",
+   "#2b497a",
+   "#523b83",
+   "#22564d"
+  ]
+ },
+ {
+  "name": "Karazuri Umi",
+  "light": false,
+  "colors": [
+   "#1a1a22",
+   "#e2dcc5",
+   "#e8707e",
+   "#a3c97a",
+   "#d6b77a",
+   "#82a8e8",
+   "#c4a8f5",
+   "#7fc4b4"
+  ]
+ },
+ {
+  "name": "Karazuri Yoru",
+  "light": false,
+  "colors": [
+   "#161514",
+   "#d2cdbf",
+   "#d9787f",
+   "#a3b58a",
+   "#c4ae84",
+   "#8ba4c7",
+   "#b8a3d6",
+   "#8fb8aa"
+  ]
+ },
+ {
+  "name": "Karma Dark",
+  "light": false,
+  "colors": [
+   "#0a0e14",
+   "#f7f1ff",
+   "#fc618d",
+   "#7bd88f",
+   "#fce566",
+   "#5ad4e6",
+   "#af98e6",
+   "#5ad4e6"
+  ]
+ },
+ {
+  "name": "Karma Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#0a0e14",
+   "#fc618d",
+   "#2d972f",
+   "#eeae11",
+   "#5688c7",
+   "#6f42c1",
+   "#5688c7"
+  ]
+ },
+ {
+  "name": "Kashubia Niebò (Light)",
+  "light": true,
+  "colors": [
+   "#f5f2ea",
+   "#1e1f24",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Kashubia Zemia (Dark)",
+  "light": false,
+  "colors": [
+   "#1c1814",
+   "#eee8dc",
+   "#f07e70",
+   "#95d27e",
+   "#e6c35c",
+   "#7fb0f5",
+   "#d795d8",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Kente Cadence",
+  "light": false,
+  "colors": [
+   "#58314f",
+   "#dedcd3",
+   "#e69a8b",
+   "#a9d29f",
+   "#e5c275",
+   "#9cbedd",
+   "#cea2cb",
+   "#91cbc1"
+  ]
+ },
+ {
+  "name": "Kerala Backwaters (Dark)",
+  "light": false,
+  "colors": [
+   "#0f2219",
+   "#f0eadb",
+   "#f27560",
+   "#a8d67a",
+   "#edcb5e",
+   "#6cb8f5",
+   "#ec8eba",
+   "#4fd1cc"
+  ]
+ },
+ {
+  "name": "Kerala Kasavu (Light)",
+  "light": true,
+  "colors": [
+   "#f9f5e8",
+   "#1f2420",
+   "#b0203a",
+   "#3a791e",
+   "#7a5a00",
+   "#1060a8",
+   "#9c3a8a",
+   "#007876"
+  ]
+ },
+ {
+  "name": "Kinara Glow",
+  "light": false,
+  "colors": [
+   "#4b201f",
+   "#dedcd3",
+   "#e69a8b",
+   "#a9d29f",
+   "#e5c275",
+   "#9cbedd",
+   "#cea2cb",
+   "#91cbc1"
+  ]
+ },
+ {
+  "name": "KIZZ",
+  "light": false,
+  "colors": [
+   "#141412",
+   "#eeebdd",
+   "#e9685b",
+   "#91b85c",
+   "#c6aa75",
+   "#8babc0",
+   "#b59bbc",
+   "#93b9ae"
+  ]
+ },
+ {
+  "name": "Knafeh",
+  "light": false,
+  "colors": [
+   "#262523",
+   "#efe7d5",
+   "#ffa992",
+   "#bbdc99",
+   "#ffd27c",
+   "#adbeff",
+   "#ccb6d6",
+   "#8bdff0"
+  ]
+ },
+ {
+  "name": "Knurl Brass Dark",
+  "light": false,
+  "colors": [
+   "#202020",
+   "#d4d4d4",
+   "#ff5c59",
+   "#64bd65",
+   "#cca539",
+   "#6eacff",
+   "#d5a901",
+   "#37b9c6"
+  ]
+ },
+ {
+  "name": "Knurl Brass Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#3d3d3d",
+   "#cd1526",
+   "#15761f",
+   "#8c6c00",
+   "#0063c9",
+   "#825901",
+   "#007d87"
+  ]
+ },
+ {
+  "name": "Knurl Enamel Dark",
+  "light": false,
+  "colors": [
+   "#202020",
+   "#d4d4d4",
+   "#ff5c59",
+   "#64bd65",
+   "#cca539",
+   "#6eacff",
+   "#8aadfe",
+   "#37b9c6"
+  ]
+ },
+ {
+  "name": "Knurl Enamel Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#3d3d3d",
+   "#cd1526",
+   "#15761f",
+   "#8c6c00",
+   "#0063c9",
+   "#294ecd",
+   "#007d87"
+  ]
+ },
+ {
+  "name": "Knurl Patina Dark",
+  "light": false,
+  "colors": [
+   "#202020",
+   "#d4d4d4",
+   "#ff5c59",
+   "#64bd65",
+   "#cca539",
+   "#6eacff",
+   "#5cc678",
+   "#37b9c6"
+  ]
+ },
+ {
+  "name": "Knurl Patina Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#3d3d3d",
+   "#cd1526",
+   "#15761f",
+   "#8c6c00",
+   "#0063c9",
+   "#006a2e",
+   "#007d87"
+  ]
+ },
+ {
+  "name": "Knurl Poster Dark",
+  "light": false,
+  "colors": [
+   "#202020",
+   "#d4d4d4",
+   "#ff5c59",
+   "#64bd65",
+   "#cca539",
+   "#6eacff",
+   "#ff8f79",
+   "#37b9c6"
+  ]
+ },
+ {
+  "name": "Knurl Poster Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#3d3d3d",
+   "#cd1526",
+   "#15761f",
+   "#8c6c00",
+   "#0063c9",
+   "#9d1c00",
+   "#007d87"
+  ]
+ },
+ {
+  "name": "Kujichagulia",
+  "light": false,
+  "colors": [
+   "#164e39",
+   "#dedcd3",
+   "#e8a496",
+   "#a9d29f",
+   "#e5c275",
+   "#9cbedd",
+   "#d1a8ce",
+   "#91cbc1"
+  ]
+ },
+ {
+  "name": "Kurayami Original",
+  "light": false,
+  "colors": [
+   "#0d0d12",
+   "#e2e2ee",
+   "#fb4934",
+   "#36f57a",
+   "#fabd2f",
+   "#83a598",
+   "#d3869b",
+   "#9ec0cc"
+  ]
+ },
+ {
+  "name": "Kuumba Canvas",
+  "light": true,
+  "colors": [
+   "#ecd5ba",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#7b5524",
+   "#365c89",
+   "#774e7b",
+   "#26656b"
+  ]
+ },
+ {
+  "name": "Las Posadas Lanterns",
+  "light": false,
+  "colors": [
+   "#63342a",
+   "#dedcd3",
+   "#dea094",
+   "#aec9a1",
+   "#e9ca88",
+   "#a6c3e1",
+   "#cdaad3",
+   "#9ccdc8"
+  ]
+ },
+ {
+  "name": "Last Save of the Year",
+  "light": false,
+  "colors": [
+   "#252525",
+   "#dedcd3",
+   "#f1a0ae",
+   "#b9d19c",
+   "#efd28a",
+   "#a4bff0",
+   "#d8aced",
+   "#9ddcd7"
+  ]
+ },
+ {
+  "name": "Latke Break",
+  "light": true,
+  "colors": [
+   "#d6b786",
+   "#34383a",
+   "#7b3237",
+   "#335031",
+   "#62431c",
+   "#2c4b70",
+   "#5e3e62",
+   "#1e5055"
+  ]
+ },
+ {
+  "name": "Laughing Loon",
+  "light": false,
+  "colors": [
+   "#0b250b",
+   "#efeadd",
+   "#d89588",
+   "#abc68b",
+   "#dcc58f",
+   "#a0bccb",
+   "#bea5c0",
+   "#91c4bb"
+  ]
+ },
+ {
+  "name": "Leftover Sandwich",
+  "light": true,
+  "colors": [
+   "#f6e8cf",
+   "#30251f",
+   "#7e2634",
+   "#3e7423",
+   "#785924",
+   "#264a7e",
+   "#7e2668",
+   "#23735f"
+  ]
+ },
+ {
+  "name": "Lemon Linen",
+  "light": true,
+  "colors": [
+   "#f4f0ce",
+   "#34383a",
+   "#803646",
+   "#3b5535",
+   "#684820",
+   "#334f76",
+   "#644367",
+   "#23555b"
+  ]
+ },
+ {
+  "name": "Light 2026",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#3b3b3b",
+   "#cd3131",
+   "#107c10",
+   "#949800",
+   "#0451a5",
+   "#bc05bc",
+   "#0598bc"
+  ]
+ },
+ {
+  "name": "Light Owl",
+  "light": true,
+  "colors": [
+   "#fbfbfb",
+   "#403f53",
+   "#de3d3b",
+   "#08916a",
+   "#e0af02",
+   "#288ed7",
+   "#d6438a",
+   "#2aa298"
+  ]
+ },
+ {
+  "name": "Lilac Chandelier",
+  "light": true,
+  "colors": [
+   "#e6d7f4",
+   "#34383a",
+   "#722c41",
+   "#2f4a2f",
+   "#5b3e17",
+   "#2c436b",
+   "#5f3364",
+   "#1b4a4f"
+  ]
+ },
+ {
+  "name": "Lilac Paper",
+  "light": true,
+  "colors": [
+   "#e9e3f1",
+   "#34383a",
+   "#99495b",
+   "#4b653c",
+   "#805e26",
+   "#425d90",
+   "#80517c",
+   "#316b70"
+  ]
+ },
+ {
+  "name": "Longest Night",
+  "light": false,
+  "colors": [
+   "#101c29",
+   "#dedcd3",
+   "#d7a19d",
+   "#b2c8ae",
+   "#dcc58f",
+   "#a4c5e1",
+   "#c5b2dc",
+   "#a3d0ca"
+  ]
+ },
+ {
+  "name": "Łowicz Kodra (Light)",
+  "light": true,
+  "colors": [
+   "#f8f7f3",
+   "#1e1d1b",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Łowicz Wycinanka (Dark)",
+  "light": false,
+  "colors": [
+   "#171616",
+   "#eeebe4",
+   "#f07e70",
+   "#95d27e",
+   "#edd660",
+   "#7fb0f5",
+   "#d795d8",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Lucky Thirteen Hundred",
+  "light": false,
+  "colors": [
+   "#29213f",
+   "#dedcd3",
+   "#f0adbd",
+   "#bed8ac",
+   "#f0d28a",
+   "#adc9f0",
+   "#d9b9ef",
+   "#a1ded2"
+  ]
+ },
+ {
+  "name": "Lumina Aurora Dark",
+  "light": false,
+  "colors": [
+   "#041212",
+   "#d6e3e2",
+   "#d86f66",
+   "#6cd79d",
+   "#e9d487",
+   "#c5d8ed",
+   "#e7ade1",
+   "#84d2db"
+  ]
+ },
+ {
+  "name": "Lumina Aurora Light",
+  "light": true,
+  "colors": [
+   "#f2faf9",
+   "#163236",
+   "#942a28",
+   "#026d43",
+   "#9f6116",
+   "#425b7a",
+   "#894c84",
+   "#007386"
+  ]
+ },
+ {
+  "name": "Lumina Canopy Dark",
+  "light": false,
+  "colors": [
+   "#0c1b10",
+   "#d8e3d6",
+   "#d57068",
+   "#99d0a4",
+   "#d1cca8",
+   "#9acaf1",
+   "#e2acdd",
+   "#86cfd7"
+  ]
+ },
+ {
+  "name": "Lumina Canopy Light",
+  "light": true,
+  "colors": [
+   "#f1f9ef",
+   "#1e3323",
+   "#860c2c",
+   "#337545",
+   "#905705",
+   "#046aa7",
+   "#864c82",
+   "#007184"
+  ]
+ },
+ {
+  "name": "Lumina Cherenkov Dark",
+  "light": false,
+  "colors": [
+   "#021129",
+   "#d7e7f5",
+   "#db6c64",
+   "#9ad8a6",
+   "#ead293",
+   "#4ca1ff",
+   "#ecafe6",
+   "#8fe7fd"
+  ]
+ },
+ {
+  "name": "Lumina Cherenkov Light",
+  "light": true,
+  "colors": [
+   "#f5f8ff",
+   "#1f2e53",
+   "#a32224",
+   "#227a3e",
+   "#a35f00",
+   "#0a4fcc",
+   "#90478a",
+   "#087181"
+  ]
+ },
+ {
+  "name": "Lumina Dusk Dark",
+  "light": false,
+  "colors": [
+   "#1a1825",
+   "#e0dcea",
+   "#d0746c",
+   "#a0d1a9",
+   "#efcb7b",
+   "#9bbef2",
+   "#e1b0dc",
+   "#90cfd7"
+  ]
+ },
+ {
+  "name": "Lumina Dusk Light",
+  "light": true,
+  "colors": [
+   "#f6f3fe",
+   "#2e2945",
+   "#872423",
+   "#357545",
+   "#9e611b",
+   "#3163ad",
+   "#874d82",
+   "#007185"
+  ]
+ },
+ {
+  "name": "Lumina Ember Dark",
+  "light": false,
+  "colors": [
+   "#171511",
+   "#e4ddd0",
+   "#cb7870",
+   "#a9cc97",
+   "#e5cc88",
+   "#94bedc",
+   "#d7a2c6",
+   "#91c7cd"
+  ]
+ },
+ {
+  "name": "Lumina Ember Light",
+  "light": true,
+  "colors": [
+   "#f9f4ea",
+   "#372b1e",
+   "#811d1d",
+   "#437329",
+   "#a06116",
+   "#256b99",
+   "#96437b",
+   "#007285"
+  ]
+ },
+ {
+  "name": "Lumina Espresso Dark",
+  "light": false,
+  "colors": [
+   "#1e150e",
+   "#e5dfd6",
+   "#cd766e",
+   "#95d3b1",
+   "#efca86",
+   "#96bfe9",
+   "#dbadd6",
+   "#90cad1"
+  ]
+ },
+ {
+  "name": "Lumina Espresso Light",
+  "light": true,
+  "colors": [
+   "#fcf0e3",
+   "#39261b",
+   "#842120",
+   "#15744d",
+   "#6d4e36",
+   "#2868a3",
+   "#864b81",
+   "#007083"
+  ]
+ },
+ {
+  "name": "Lumina Harbor Dark",
+  "light": false,
+  "colors": [
+   "#0d111d",
+   "#dde1eb",
+   "#d0756c",
+   "#9bd8b4",
+   "#eace8c",
+   "#91c5ea",
+   "#d3a9dd",
+   "#91cfd6"
+  ]
+ },
+ {
+  "name": "Lumina Harbor Light",
+  "light": true,
+  "colors": [
+   "#fbf5ec",
+   "#1c2d4f",
+   "#8c1c1d",
+   "#19784d",
+   "#a25f06",
+   "#0468a4",
+   "#8b499a",
+   "#046871"
+  ]
+ },
+ {
+  "name": "Lumina Lagoon Dark",
+  "light": false,
+  "colors": [
+   "#042930",
+   "#d7e6e7",
+   "#d3726a",
+   "#9fd4a9",
+   "#e7cf94",
+   "#8ec3f9",
+   "#e5b0df",
+   "#5ad3d6"
+  ]
+ },
+ {
+  "name": "Lumina Lagoon Light",
+  "light": true,
+  "colors": [
+   "#e9fafa",
+   "#0b323b",
+   "#8f2121",
+   "#2e6147",
+   "#a1600d",
+   "#185ca9",
+   "#894984",
+   "#006e71"
+  ]
+ },
+ {
+  "name": "Lumina Nebula Dark",
+  "light": false,
+  "colors": [
+   "#161826",
+   "#dde1ec",
+   "#d57068",
+   "#8fdcba",
+   "#f3c085",
+   "#c6d6e8",
+   "#e5aedf",
+   "#88d2da"
+  ]
+ },
+ {
+  "name": "Lumina Nebula Light",
+  "light": true,
+  "colors": [
+   "#f8f4ff",
+   "#2d2c46",
+   "#932222",
+   "#007650",
+   "#955b01",
+   "#3f5777",
+   "#894884",
+   "#016e90"
+  ]
+ },
+ {
+  "name": "Lumina Olive Dark",
+  "light": false,
+  "colors": [
+   "#1a1b0c",
+   "#e1dfce",
+   "#d3726a",
+   "#b5d5c6",
+   "#ebc27c",
+   "#a2c4f0",
+   "#d5a2d0",
+   "#8bcfd7"
+  ]
+ },
+ {
+  "name": "Lumina Olive Light",
+  "light": true,
+  "colors": [
+   "#f7f6e5",
+   "#302e16",
+   "#8a1f1f",
+   "#30624e",
+   "#a16010",
+   "#3264a3",
+   "#8e4c89",
+   "#006f83"
+  ]
+ },
+ {
+  "name": "Lumina Oxblood Dark",
+  "light": false,
+  "colors": [
+   "#200f16",
+   "#e8d6dc",
+   "#db6c63",
+   "#7dc797",
+   "#f9c875",
+   "#9ac3f8",
+   "#ddb7ed",
+   "#6fcad4"
+  ]
+ },
+ {
+  "name": "Lumina Oxblood Light",
+  "light": true,
+  "colors": [
+   "#fef2f4",
+   "#42222f",
+   "#9b2827",
+   "#237742",
+   "#a1600a",
+   "#3166a6",
+   "#82469d",
+   "#087380"
+  ]
+ },
+ {
+  "name": "Lumina Parchment Dark",
+  "light": false,
+  "colors": [
+   "#2a2116",
+   "#efe5d0",
+   "#d47169",
+   "#92d3b9",
+   "#e0ba6a",
+   "#97bdf4",
+   "#d4a3dc",
+   "#85cbd3"
+  ]
+ },
+ {
+  "name": "Lumina Parchment Light",
+  "light": true,
+  "colors": [
+   "#f9efda",
+   "#352516",
+   "#912918",
+   "#2d7341",
+   "#654935",
+   "#2e5fb0",
+   "#87418e",
+   "#006e81"
+  ]
+ },
+ {
+  "name": "Lumina Polaire Dark",
+  "light": false,
+  "colors": [
+   "#0f1a21",
+   "#d7e1e8",
+   "#cd776f",
+   "#a9d6b1",
+   "#e2c682",
+   "#aeccf2",
+   "#e6b8e1",
+   "#8cd9f4"
+  ]
+ },
+ {
+  "name": "Lumina Polaire Light",
+  "light": true,
+  "colors": [
+   "#f0f9fa",
+   "#17323f",
+   "#882322",
+   "#327645",
+   "#965a1c",
+   "#3e5372",
+   "#884c84",
+   "#06677c"
+  ]
+ },
+ {
+  "name": "Lumina Quartz Dark",
+  "light": false,
+  "colors": [
+   "#161719",
+   "#ccd0d3",
+   "#c57c74",
+   "#9dd7b7",
+   "#dfcfb0",
+   "#b6ceed",
+   "#e4bddf",
+   "#a8d5db"
+  ]
+ },
+ {
+  "name": "Lumina Quartz Light",
+  "light": true,
+  "colors": [
+   "#f5f7fa",
+   "#30353b",
+   "#7d2b28",
+   "#217550",
+   "#9a642c",
+   "#446894",
+   "#82527e",
+   "#007092"
+  ]
+ },
+ {
+  "name": "Lumina Rayleigh Dark",
+  "light": false,
+  "colors": [
+   "#091d30",
+   "#d4dfeb",
+   "#d96d65",
+   "#96d2a2",
+   "#f1cc79",
+   "#6fc3ff",
+   "#eea3c9",
+   "#afdee6"
+  ]
+ },
+ {
+  "name": "Lumina Rayleigh Light",
+  "light": true,
+  "colors": [
+   "#edf8ff",
+   "#1d2f47",
+   "#94171b",
+   "#1e773b",
+   "#a35f00",
+   "#0160a7",
+   "#8d4487",
+   "#056271"
+  ]
+ },
+ {
+  "name": "Lumina Vitrail Dark",
+  "light": false,
+  "colors": [
+   "#070912",
+   "#f1eee6",
+   "#ff763b",
+   "#76d983",
+   "#fbca3f",
+   "#7299ff",
+   "#d19cdf",
+   "#4de0f7"
+  ]
+ },
+ {
+  "name": "Lumina Vitrail Light",
+  "light": true,
+  "colors": [
+   "#fcfaf4",
+   "#0f141d",
+   "#752200",
+   "#00490f",
+   "#7c4700",
+   "#1729b2",
+   "#62127e",
+   "#005b72"
+  ]
+ },
+ {
+  "name": "Malachite Moon",
+  "light": false,
+  "colors": [
+   "#17382e",
+   "#dedcd3",
+   "#ebb4b7",
+   "#b3d6af",
+   "#e8cd91",
+   "#aec8eb",
+   "#d4b8e5",
+   "#9cd6ca"
+  ]
+ },
+ {
+  "name": "Maple Glaze",
+  "light": false,
+  "colors": [
+   "#38221b",
+   "#f8ead5",
+   "#d88164",
+   "#96d558",
+   "#d5a758",
+   "#85b2e0",
+   "#d968b3",
+   "#73dcc2"
+  ]
+ },
+ {
+  "name": "Maramureș Cânepă (Light)",
+  "light": true,
+  "colors": [
+   "#f2eee4",
+   "#2e2a26",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Maramureș Zadie (Dark)",
+  "light": false,
+  "colors": [
+   "#141312",
+   "#c2bcb0",
+   "#f07e6e",
+   "#8cc878",
+   "#eecc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Mashed Potatoes",
+  "light": true,
+  "colors": [
+   "#fff9eb",
+   "#30251f",
+   "#832921",
+   "#388020",
+   "#836521",
+   "#214983",
+   "#832162",
+   "#207f67"
+  ]
+ },
+ {
+  "name": "Material",
+  "light": true,
+  "colors": [
+   "#eaeaea",
+   "#232322",
+   "#b7141f",
+   "#457b24",
+   "#f6981e",
+   "#134eb2",
+   "#560088",
+   "#0e717c"
+  ]
+ },
+ {
+  "name": "Material Darker",
+  "light": false,
+  "colors": [
+   "#212121",
+   "#eeffff",
+   "#ff5370",
+   "#c3e88d",
+   "#ffcb6b",
+   "#82aaff",
+   "#c792ea",
+   "#89ddff"
+  ]
+ },
+ {
+  "name": "Material Design Colors",
+  "light": false,
+  "colors": [
+   "#1d262a",
+   "#e7ebed",
+   "#fc3841",
+   "#5cf19e",
+   "#fed032",
+   "#37b6ff",
+   "#fc226e",
+   "#59ffd1"
+  ]
+ },
+ {
+  "name": "Material Ocean",
+  "light": false,
+  "colors": [
+   "#0f111a",
+   "#8f93a2",
+   "#ff5370",
+   "#c3e88d",
+   "#ffcb6b",
+   "#82aaff",
+   "#c792ea",
+   "#89ddff"
+  ]
+ },
+ {
+  "name": "Matrix",
+  "light": false,
+  "colors": [
+   "#0f191c",
+   "#426644",
+   "#23755a",
+   "#82d967",
+   "#ffd700",
+   "#3f5242",
+   "#409931",
+   "#50b45a"
+  ]
+ },
+ {
+  "name": "Mauve Mirage",
+  "light": true,
+  "colors": [
+   "#e0cddf",
+   "#34383a",
+   "#8a354e",
+   "#3a5a3b",
+   "#765123",
+   "#34557d",
+   "#714378",
+   "#215c63"
+  ]
+ },
+ {
+  "name": "Maya Corte (Dark)",
+  "light": false,
+  "colors": [
+   "#13162a",
+   "#c8cada",
+   "#f07e70",
+   "#8cd47e",
+   "#f2cf5a",
+   "#7cb4f2",
+   "#e08ada",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Maya Huipil (Light)",
+  "light": true,
+  "colors": [
+   "#f6f4ee",
+   "#403e39",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Mayflower",
+  "light": false,
+  "colors": [
+   "#173344",
+   "#f8ead5",
+   "#d98468",
+   "#8cd558",
+   "#d5ab58",
+   "#58a1d5",
+   "#dd77ba",
+   "#58d5c0"
+  ]
+ },
+ {
+  "name": "Mazao Morning",
+  "light": true,
+  "colors": [
+   "#e3c17b",
+   "#34383a",
+   "#86363d",
+   "#385836",
+   "#6a491f",
+   "#30527a",
+   "#67446b",
+   "#21585d"
+  ]
+ },
+ {
+  "name": "Melange Dark",
+  "light": false,
+  "colors": [
+   "#292522",
+   "#ece1d7",
+   "#bd8183",
+   "#78997a",
+   "#e49b5d",
+   "#7f91b2",
+   "#b380b0",
+   "#7b9695"
+  ]
+ },
+ {
+  "name": "Melange Light",
+  "light": true,
+  "colors": [
+   "#f1f1f1",
+   "#54433a",
+   "#c77b8b",
+   "#6e9b72",
+   "#bc5c00",
+   "#7892bd",
+   "#be79bb",
+   "#739797"
+  ]
+ },
+ {
+  "name": "Mellifluous",
+  "light": false,
+  "colors": [
+   "#1a1a1a",
+   "#dadada",
+   "#d29393",
+   "#b3b393",
+   "#cbaa89",
+   "#a8a1be",
+   "#b39fb0",
+   "#c0af8c"
+  ]
+ },
+ {
+  "name": "Mellow",
+  "light": false,
+  "colors": [
+   "#161617",
+   "#c9c7cd",
+   "#f5a191",
+   "#90b99f",
+   "#e6b99d",
+   "#aca1cf",
+   "#e29eca",
+   "#ea83a5"
+  ]
+ },
+ {
+  "name": "Miasma",
+  "light": false,
+  "colors": [
+   "#222222",
+   "#c2c2b0",
+   "#685742",
+   "#5f875f",
+   "#b36d43",
+   "#78824b",
+   "#bb7744",
+   "#c9a554"
+  ]
+ },
+ {
+  "name": "Micro Ventures",
+  "light": false,
+  "colors": [
+   "#46613d",
+   "#fff3d9",
+   "#f9c9cc",
+   "#c0df8e",
+   "#f4d084",
+   "#c1d5f7",
+   "#edc9ef",
+   "#a6dfd5"
+  ]
+ },
+ {
+  "name": "Midnight Commit",
+  "light": false,
+  "colors": [
+   "#141322",
+   "#dedcd3",
+   "#f1a0ae",
+   "#b9d19c",
+   "#efd28a",
+   "#a4bff0",
+   "#d8aced",
+   "#9ddcd7"
+  ]
+ },
+ {
+  "name": "Midwinter Moss",
+  "light": false,
+  "colors": [
+   "#364d3d",
+   "#dedcd3",
+   "#dcaeaa",
+   "#b2c8ae",
+   "#dcc58f",
+   "#a4c5e1",
+   "#c5b2dc",
+   "#a3d0ca"
+  ]
+ },
+ {
+  "name": "Mistletoe Mode",
+  "light": true,
+  "colors": [
+   "#dde7d1",
+   "#34383a",
+   "#7a3237",
+   "#3e623c",
+   "#6e4c20",
+   "#2f5178",
+   "#6a466d",
+   "#26656b"
+  ]
+ },
+ {
+  "name": "mistpine",
+  "light": false,
+  "colors": [
+   "#0b1f27",
+   "#c4c9d0",
+   "#be7356",
+   "#8a9a5b",
+   "#c2a55b",
+   "#6f8fa8",
+   "#9a88a8",
+   "#5f9a96"
+  ]
+ },
+ {
+  "name": "Molokai",
+  "light": false,
+  "colors": [
+   "#121212",
+   "#bbbbbb",
+   "#fa2573",
+   "#98e123",
+   "#dfd460",
+   "#1080d0",
+   "#8700ff",
+   "#43a8d0"
+  ]
+ },
+ {
+  "name": "Monet — Brume",
+  "light": false,
+  "colors": [
+   "#31413b",
+   "#e0dacc",
+   "#ff8d6a",
+   "#9bbba1",
+   "#ccab7f",
+   "#8db8ce",
+   "#d5a2a1",
+   "#8dbcb8"
+  ]
+ },
+ {
+  "name": "Monet — Crépuscule",
+  "light": false,
+  "colors": [
+   "#340321",
+   "#d7d0e4",
+   "#e66e68",
+   "#a6a266",
+   "#d8953d",
+   "#8693d6",
+   "#c67bb6",
+   "#7b9bc3"
+  ]
+ },
+ {
+  "name": "Monet — Effet du Matin",
+  "light": false,
+  "colors": [
+   "#26264d",
+   "#e9d4bc",
+   "#cf8073",
+   "#7da47e",
+   "#bf9002",
+   "#7192f4",
+   "#bf7fb9",
+   "#61a2c0"
+  ]
+ },
+ {
+  "name": "Monet — Lumière Dorée",
+  "light": true,
+  "colors": [
+   "#fbe4ad",
+   "#3f2d5b",
+   "#a23100",
+   "#446b00",
+   "#864f02",
+   "#4851b0",
+   "#88358e",
+   "#006b74"
+  ]
+ },
+ {
+  "name": "Monet — Nymphéas",
+  "light": false,
+  "colors": [
+   "#052942",
+   "#ddcee1",
+   "#ce7e84",
+   "#2eb27a",
+   "#a59a56",
+   "#639be1",
+   "#c077d1",
+   "#56a7b0"
+  ]
+ },
+ {
+  "name": "Monet — Plein Soleil",
+  "light": true,
+  "colors": [
+   "#ebe9dc",
+   "#3d3f2e",
+   "#ad411c",
+   "#556930",
+   "#9d7b2a",
+   "#3b6692",
+   "#8e4c5c",
+   "#387076"
+  ]
+ },
+ {
+  "name": "Monet — Soleil Couchant",
+  "light": false,
+  "colors": [
+   "#0a1844",
+   "#dcdab1",
+   "#e4734f",
+   "#95b162",
+   "#caa647",
+   "#54a2cd",
+   "#c987a6",
+   "#60afa5"
+  ]
+ },
+ {
+  "name": "Moonfly",
+  "light": false,
+  "colors": [
+   "#080808",
+   "#bdbdbd",
+   "#ff5454",
+   "#8cc85f",
+   "#e3c78a",
+   "#80a0ff",
+   "#cf87e8",
+   "#79dac8"
+  ]
+ },
+ {
+  "name": "Moonlit Graphite",
+  "light": false,
+  "colors": [
+   "#222c37",
+   "#dedcd3",
+   "#e2abac",
+   "#b4cba5",
+   "#e1c891",
+   "#a4c2e2",
+   "#cab3dd",
+   "#9ad1ca"
+  ]
+ },
+ {
+  "name": "Morocco Majorelle (Dark)",
+  "light": false,
+  "colors": [
+   "#161f66",
+   "#f4eedd",
+   "#ff7a8a",
+   "#86e0a0",
+   "#f6c945",
+   "#8fb0ff",
+   "#ff8fbf",
+   "#4fe0d4"
+  ]
+ },
+ {
+  "name": "Morocco Marrakech (Dark)",
+  "light": false,
+  "colors": [
+   "#4f1d14",
+   "#f7edde",
+   "#ffa0a0",
+   "#a6e6a0",
+   "#ffd84d",
+   "#8fc6ff",
+   "#f5a3c0",
+   "#5fddd2"
+  ]
+ },
+ {
+  "name": "Morocco Zellige (Dark)",
+  "light": false,
+  "colors": [
+   "#0a4036",
+   "#f1f0e3",
+   "#ffa48c",
+   "#9eeba8",
+   "#ffe27a",
+   "#93b8ff",
+   "#f5a3d0",
+   "#6ee3da"
+  ]
+ },
+ {
+  "name": "Morpheus",
+  "light": false,
+  "colors": [
+   "#211b21",
+   "#dedcd3",
+   "#d99289",
+   "#b6c493",
+   "#d8b675",
+   "#9fbed1",
+   "#c09ccb",
+   "#91cab9"
+  ]
+ },
+ {
+  "name": "Moss & Ember",
+  "light": false,
+  "colors": [
+   "#18231f",
+   "#e9ddc6",
+   "#c5755e",
+   "#829d69",
+   "#c6a667",
+   "#799ca0",
+   "#ad8a9b",
+   "#72a69b"
+  ]
+ },
+ {
+  "name": "Moss Rose",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#cbc8bc",
+   "#c26e6d",
+   "#5da07a",
+   "#b59f6f",
+   "#5b8cb6",
+   "#9d8db4",
+   "#82b4bf"
+  ]
+ },
+ {
+  "name": "Moss Rose Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#393a34",
+   "#ae3c36",
+   "#1e754f",
+   "#946a2b",
+   "#2d6198",
+   "#725d99",
+   "#3d808c"
+  ]
+ },
+ {
+  "name": "Mosslight",
+  "light": false,
+  "colors": [
+   "#304536",
+   "#dedcd3",
+   "#dfa493",
+   "#bdcea1",
+   "#e1c892",
+   "#abc1dd",
+   "#ceb3d0",
+   "#a2d1c5"
+  ]
+ },
+ {
+  "name": "Mouse",
+  "light": false,
+  "colors": [
+   "#343025",
+   "#dedcd3",
+   "#dea093",
+   "#b8c997",
+   "#e2c17f",
+   "#9fbed6",
+   "#c8a7d0",
+   "#94cec1"
+  ]
+ },
+ {
+  "name": "Mudhif Qasab (Light)",
+  "light": true,
+  "colors": [
+   "#f4eedc",
+   "#463c28",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Mudhif Qir (Dark)",
+  "light": false,
+  "colors": [
+   "#17140e",
+   "#c2b596",
+   "#f07e6e",
+   "#8cc878",
+   "#eecc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Mughal Night",
+  "light": false,
+  "colors": [
+   "#1d1a16",
+   "#ede4d0",
+   "#f2785c",
+   "#7ccba6",
+   "#e8c25e",
+   "#8e9cfa",
+   "#e592b4",
+   "#7cc6e6"
+  ]
+ },
+ {
+  "name": "Mughal Wasli (Light)",
+  "light": true,
+  "colors": [
+   "#f7f1e3",
+   "#221f2b",
+   "#b0301e",
+   "#1e6e55",
+   "#7a5800",
+   "#2b3ba6",
+   "#992d82",
+   "#136a8f"
+  ]
+ },
+ {
+  "name": "Mulberry Room",
+  "light": false,
+  "colors": [
+   "#412638",
+   "#dedcd3",
+   "#e19dab",
+   "#bbc79e",
+   "#e3c18f",
+   "#adc0df",
+   "#cba7dd",
+   "#9dccc3"
+  ]
+ },
+ {
+  "name": "Mulberry Static",
+  "light": false,
+  "colors": [
+   "#321e2d",
+   "#dedcd3",
+   "#eea4b2",
+   "#b5d4a8",
+   "#e8cc91",
+   "#acc7e8",
+   "#d4b0e4",
+   "#9bd5c9"
+  ]
+ },
+ {
+  "name": "Ndebele Mhlophe (Light)",
+  "light": true,
+  "colors": [
+   "#f4f2ec",
+   "#46453f",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Ndebele Nzima (Dark)",
+  "light": false,
+  "colors": [
+   "#161615",
+   "#bdbbb3",
+   "#f07e70",
+   "#8cd47e",
+   "#f2cf5a",
+   "#7cb4f2",
+   "#e08ada",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Nebuchadnezzar",
+  "light": false,
+  "colors": [
+   "#122630",
+   "#dedcd3",
+   "#dda298",
+   "#a4c5ac",
+   "#d7c391",
+   "#9ac6e4",
+   "#b9add2",
+   "#8fcfcf"
+  ]
+ },
+ {
+  "name": "Neo",
+  "light": false,
+  "colors": [
+   "#0a100e",
+   "#dedcd3",
+   "#ed9290",
+   "#76e596",
+   "#d9d88a",
+   "#8dbfd5",
+   "#bea5cf",
+   "#77d6bf"
+  ]
+ },
+ {
+  "name": "Neobones Dark",
+  "light": false,
+  "colors": [
+   "#0f191f",
+   "#c6d5cf",
+   "#de6e7c",
+   "#90ff6b",
+   "#b77e64",
+   "#8190d4",
+   "#b279a7",
+   "#66a5ad"
+  ]
+ },
+ {
+  "name": "Neobones Light",
+  "light": true,
+  "colors": [
+   "#e5ede6",
+   "#202e18",
+   "#a8334c",
+   "#567a30",
+   "#944927",
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
+ },
+ {
+  "name": "Neon Raincheck",
+  "light": false,
+  "colors": [
+   "#101522",
+   "#dce6f5",
+   "#e36b8d",
+   "#70c6ad",
+   "#e2c179",
+   "#789de8",
+   "#b58deb",
+   "#51b9cd"
+  ]
+ },
+ {
+  "name": "Neon Raincheck: After Hours",
+  "light": false,
+  "colors": [
+   "#0b1019",
+   "#b8c9d9",
+   "#b95c7b",
+   "#609d8c",
+   "#b8a46b",
+   "#6586c0",
+   "#9679c5",
+   "#4c9faf"
+  ]
+ },
+ {
+  "name": "Nephrite Forest",
+  "light": false,
+  "colors": [
+   "#0d1c14",
+   "#e0ebe5",
+   "#ffa09c",
+   "#4dbf74",
+   "#d9bb5c",
+   "#89c3fe",
+   "#d0aafc",
+   "#43d5dc"
+  ]
+ },
+ {
+  "name": "Nephrite Jade",
+  "light": false,
+  "colors": [
+   "#132e20",
+   "#e7f2eb",
+   "#ffaaa7",
+   "#4dbf74",
+   "#e0c262",
+   "#96c9fe",
+   "#d5b2ff",
+   "#4cdbe3"
+  ]
+ },
+ {
+  "name": "Nephrite Mint",
+  "light": true,
+  "colors": [
+   "#edfbf3",
+   "#192e23",
+   "#ad4b4b",
+   "#048149",
+   "#866c02",
+   "#2672b7",
+   "#8058ab",
+   "#017b80"
+  ]
+ },
+ {
+  "name": "Nia by Night",
+  "light": false,
+  "colors": [
+   "#1d2520",
+   "#dedcd3",
+   "#e79d8e",
+   "#a9d29f",
+   "#e5c275",
+   "#9cbedd",
+   "#cea2cb",
+   "#91cbc1"
+  ]
+ },
+ {
+  "name": "Night Owl",
+  "light": false,
+  "colors": [
+   "#011627",
+   "#d6deeb",
+   "#ef5350",
+   "#22da6e",
+   "#addb67",
+   "#82aaff",
+   "#c792ea",
+   "#21c7a8"
+  ]
+ },
+ {
+  "name": "Night Owlish Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#403f53",
+   "#d3423e",
+   "#2aa298",
+   "#daaa01",
+   "#4876d6",
+   "#403f53",
+   "#08916a"
+  ]
+ },
+ {
+  "name": "Nightfox",
+  "light": false,
+  "colors": [
+   "#192330",
+   "#cdcecf",
+   "#c94f6d",
+   "#81b29a",
+   "#dbc074",
+   "#719cd6",
+   "#9d79d6",
+   "#63cdcf"
+  ]
+ },
+ {
+  "name": "Nightjar",
+  "light": false,
+  "colors": [
+   "#221d35",
+   "#dedcd3",
+   "#dea1aa",
+   "#b7cba6",
+   "#dfc58f",
+   "#a5bde0",
+   "#ccaddc",
+   "#9fcec9"
+  ]
+ },
+ {
+  "name": "Noctis",
+  "light": false,
+  "colors": [
+   "#052529",
+   "#b2cacd",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Azureus",
+  "light": false,
+  "colors": [
+   "#07273b",
+   "#becfda",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Bordo",
+  "light": false,
+  "colors": [
+   "#322a2d",
+   "#cbbec2",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Hibernus",
+  "light": true,
+  "colors": [
+   "#f4f6f6",
+   "#005661",
+   "#e34e1c",
+   "#00b368",
+   "#f49725",
+   "#0094f0",
+   "#ff5792",
+   "#00bdd6"
+  ]
+ },
+ {
+  "name": "Noctis Lilac",
+  "light": true,
+  "colors": [
+   "#f2f1f8",
+   "#0c006b",
+   "#e34e1c",
+   "#00b368",
+   "#f49725",
+   "#0094f0",
+   "#ff5792",
+   "#00bdd6"
+  ]
+ },
+ {
+  "name": "Noctis Lux",
+  "light": true,
+  "colors": [
+   "#fef8ec",
+   "#005661",
+   "#e34e1c",
+   "#00b368",
+   "#f49725",
+   "#0094f0",
+   "#ff5792",
+   "#00bdd6"
+  ]
+ },
+ {
+  "name": "Noctis Minimus",
+  "light": false,
+  "colors": [
+   "#1b2932",
+   "#c5cdd3",
+   "#c08872",
+   "#72c09f",
+   "#c8a984",
+   "#6196b8",
+   "#c28097",
+   "#72b7c0"
+  ]
+ },
+ {
+  "name": "Noctis Obscuro",
+  "light": false,
+  "colors": [
+   "#031417",
+   "#b2cacd",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Sereno",
+  "light": false,
+  "colors": [
+   "#062e32",
+   "#b2cacd",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Uva",
+  "light": false,
+  "colors": [
+   "#292640",
+   "#c5c2d6",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Noctis Viola",
+  "light": false,
+  "colors": [
+   "#30243d",
+   "#ccbfd9",
+   "#e66533",
+   "#49e9a6",
+   "#e4b781",
+   "#49ace9",
+   "#df769b",
+   "#49d6e9"
+  ]
+ },
+ {
+  "name": "Nord",
+  "light": false,
+  "colors": [
+   "#2e3440",
+   "#d8dee9",
+   "#bf616a",
+   "#a3be8c",
+   "#ebcb8b",
+   "#81a1c1",
+   "#b48ead",
+   "#88c0d0"
+  ]
+ },
+ {
+  "name": "Nord Light",
+  "light": true,
+  "colors": [
+   "#e5e9f0",
+   "#414858",
+   "#bf616a",
+   "#96b17f",
+   "#c5a565",
+   "#81a1c1",
+   "#b48ead",
+   "#7bb3c3"
+  ]
+ },
+ {
+  "name": "Nord Wave",
+  "light": false,
+  "colors": [
+   "#212121",
+   "#d8dee9",
+   "#bf616a",
+   "#a3be8c",
+   "#ebcb8b",
+   "#81a1c1",
+   "#b48ead",
+   "#88c0d0"
+  ]
+ },
+ {
+  "name": "Nordfox",
+  "light": false,
+  "colors": [
+   "#2e3440",
+   "#cdcecf",
+   "#bf616a",
+   "#a3be8c",
+   "#ebcb8b",
+   "#81a1c1",
+   "#b48ead",
+   "#88c0d0"
+  ]
+ },
+ {
+  "name": "North Pole Post Office",
+  "light": true,
+  "colors": [
+   "#bfdcd7",
+   "#34383a",
+   "#973d44",
+   "#3e623c",
+   "#795323",
+   "#365c89",
+   "#754d79",
+   "#256369"
+  ]
+ },
+ {
+  "name": "North Woods",
+  "light": true,
+  "colors": [
+   "#fefeff",
+   "#232b24",
+   "#9a4b41",
+   "#0c553e",
+   "#84622b",
+   "#315f7d",
+   "#795773",
+   "#28696a"
+  ]
+ },
+ {
+  "name": "NOTT Dagr",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#17171b",
+   "#d33e0d",
+   "#0d7c59",
+   "#8e6c0b",
+   "#3764cd",
+   "#bc1f4f",
+   "#137c96"
+  ]
+ },
+ {
+  "name": "NOTT Nótt",
+  "light": false,
+  "colors": [
+   "#151517",
+   "#ececf0",
+   "#fd7d55",
+   "#71e5ac",
+   "#f6d768",
+   "#99c1fd",
+   "#fd86a6",
+   "#61eded"
+  ]
+ },
+ {
+  "name": "NOTT Rökkr",
+  "light": false,
+  "colors": [
+   "#242424",
+   "#eeeeee",
+   "#fd7d55",
+   "#71e5ac",
+   "#f6d768",
+   "#99c1fd",
+   "#fd86a6",
+   "#61eded"
+  ]
+ },
+ {
+  "name": "November Night",
+  "light": false,
+  "colors": [
+   "#101c32",
+   "#f8ead5",
+   "#da9983",
+   "#96cf5e",
+   "#cfa95e",
+   "#81add9",
+   "#dd8ed0",
+   "#5ecfb3"
+  ]
+ },
+ {
+  "name": "Nudisia",
+  "light": true,
+  "colors": [
+   "#f7efe6",
+   "#382d31",
+   "#a23d47",
+   "#52652b",
+   "#855619",
+   "#46538d",
+   "#79416f",
+   "#276867"
+  ]
+ },
+ {
+  "name": "Numix Dark",
+  "light": false,
+  "colors": [
+   "#282828",
+   "#efefef",
+   "#9c3528",
+   "#61bc3b",
+   "#f3b43a",
+   "#0d68a8",
+   "#744560",
+   "#288e9c"
+  ]
+ },
+ {
+  "name": "Numix Light",
+  "light": true,
+  "colors": [
+   "#f9f9f9",
+   "#282828",
+   "#9c3528",
+   "#61bc3b",
+   "#e6a72d",
+   "#0d68a8",
+   "#744560",
+   "#288e9c"
+  ]
+ },
+ {
+  "name": "Nvim Dark",
+  "light": false,
+  "colors": [
+   "#14161b",
+   "#e0e2ea",
+   "#ffc0b9",
+   "#b3f6c0",
+   "#fce094",
+   "#a6dbff",
+   "#ffcaff",
+   "#8cf8f7"
+  ]
+ },
+ {
+  "name": "Nvim Light",
+  "light": true,
+  "colors": [
+   "#e0e2ea",
+   "#14161b",
+   "#590008",
+   "#005523",
+   "#6b5300",
+   "#004c73",
+   "#470045",
+   "#007373"
+  ]
+ },
+ {
+  "name": "Oatmilk",
+  "light": true,
+  "colors": [
+   "#f3ebdd",
+   "#34383a",
+   "#963f43",
+   "#45653c",
+   "#855b24",
+   "#365d88",
+   "#79547d",
+   "#276c69"
+  ]
+ },
+ {
+  "name": "Obsidian Afterhours",
+  "light": false,
+  "colors": [
+   "#151c21",
+   "#dedcd3",
+   "#dda1a5",
+   "#b2cca7",
+   "#dec58f",
+   "#a3bfe3",
+   "#c5afe0",
+   "#98d0c5"
+  ]
+ },
+ {
+  "name": "Oceanic Material",
+  "light": false,
+  "colors": [
+   "#1c262b",
+   "#c2c8d7",
+   "#ee2b2a",
+   "#40a33f",
+   "#ffea2e",
+   "#1e80f0",
+   "#8800a0",
+   "#16afca"
+  ]
+ },
+ {
+  "name": "Oceanic Next",
+  "light": false,
+  "colors": [
+   "#162c35",
+   "#c0c5ce",
+   "#ec5f67",
+   "#99c794",
+   "#fac863",
+   "#6699cc",
+   "#c594c5",
+   "#5fb3b3"
+  ]
+ },
+ {
+  "name": "Olive Grove",
+  "light": false,
+  "colors": [
+   "#3b412d",
+   "#dedcd3",
+   "#e3aa9f",
+   "#c2d2ac",
+   "#e7cf9d",
+   "#b3c9e3",
+   "#d7bfdf",
+   "#abd8cc"
+  ]
+ },
+ {
+  "name": "Ōmisoka Quiet",
+  "light": false,
+  "colors": [
+   "#252f39",
+   "#dedcd3",
+   "#e4b0a6",
+   "#aec9a1",
+   "#e9ca88",
+   "#a6c3e1",
+   "#d2b2d7",
+   "#9ccdc8"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Cool",
+  "light": false,
+  "colors": [
+   "#242b38",
+   "#a5b0c5",
+   "#ef5f6b",
+   "#97ca72",
+   "#ebc275",
+   "#5ab0f6",
+   "#ca72e4",
+   "#4dbdcb"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Cool Light",
+  "light": true,
+  "colors": [
+   "#f6faff",
+   "#323b4a",
+   "#ed4b3f",
+   "#45a345",
+   "#9c6600",
+   "#3775ff",
+   "#ac09ab",
+   "#0084c4"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Dark",
+  "light": false,
+  "colors": [
+   "#282c34",
+   "#abb2bf",
+   "#e86671",
+   "#98c379",
+   "#e5c07b",
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Darker",
+  "light": false,
+  "colors": [
+   "#1f2329",
+   "#a0a8b7",
+   "#e55561",
+   "#8ebd6b",
+   "#e2b86b",
+   "#4fa6ed",
+   "#bf68d9",
+   "#48b0bd"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Darker Light",
+  "light": true,
+  "colors": [
+   "#ededed",
+   "#31353d",
+   "#d94c40",
+   "#479846",
+   "#8f5f00",
+   "#376ee8",
+   "#9c189a",
+   "#007bb2"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Deep",
+  "light": false,
+  "colors": [
+   "#1a212e",
+   "#93a4c3",
+   "#f65866",
+   "#8bcd5b",
+   "#efbd5d",
+   "#41a7fc",
+   "#c75ae8",
+   "#34bfd0"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Deep Light",
+  "light": true,
+  "colors": [
+   "#e7edf9",
+   "#29354d",
+   "#ea2f28",
+   "#2c9c30",
+   "#975b00",
+   "#2467ff",
+   "#a800a7",
+   "#007bc1"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Light",
+  "light": true,
+  "colors": [
+   "#fafafa",
+   "#383a42",
+   "#e45649",
+   "#50a14f",
+   "#986801",
+   "#4078f2",
+   "#a626a4",
+   "#0184bc"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Warm",
+  "light": false,
+  "colors": [
+   "#2c2d30",
+   "#b1b4b9",
+   "#e16d77",
+   "#99bc80",
+   "#dfbe81",
+   "#68aee8",
+   "#c27fd7",
+   "#5fafb9"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Warm Light",
+  "light": true,
+  "colors": [
+   "#fffaed",
+   "#3f3934",
+   "#db6052",
+   "#599f58",
+   "#946a21",
+   "#497be5",
+   "#a0359d",
+   "#2883b4"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Warmer",
+  "light": false,
+  "colors": [
+   "#232326",
+   "#a7aab0",
+   "#de5d68",
+   "#8fb573",
+   "#dbb671",
+   "#57a5e5",
+   "#bb70d2",
+   "#51a8b3"
+  ]
+ },
+ {
+  "name": "One Dark Classic - Warmer Light",
+  "light": true,
+  "colors": [
+   "#f6ecd7",
+   "#3a342f",
+   "#d0564a",
+   "#50954f",
+   "#8b6115",
+   "#4071db",
+   "#962b94",
+   "#1b7aab"
+  ]
+ },
+ {
+  "name": "One Half Dark",
+  "light": false,
+  "colors": [
+   "#282c34",
+   "#dcdfe4",
+   "#e06c75",
+   "#98c379",
+   "#e5c07b",
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "One Half Light",
+  "light": true,
+  "colors": [
+   "#fafafa",
+   "#383a42",
+   "#e45649",
+   "#50a14f",
+   "#c18401",
+   "#0184bc",
+   "#a626a4",
+   "#0997b3"
+  ]
+ },
+ {
+  "name": "One More Candle",
+  "light": true,
+  "colors": [
+   "#edf4fc",
+   "#34383a",
+   "#87373d",
+   "#3e623c",
+   "#7a5423",
+   "#365c89",
+   "#774f7b",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "OneDark-Pro",
+  "light": false,
+  "colors": [
+   "#282c34",
+   "#abb2bf",
+   "#e05561",
+   "#8cc265",
+   "#d18f52",
+   "#4aa5f0",
+   "#c162de",
+   "#42b3c2"
+  ]
+ },
+ {
+  "name": "Onenord",
+  "light": false,
+  "colors": [
+   "#2e3440",
+   "#e5e9f0",
+   "#e06c75",
+   "#9ec183",
+   "#ebcb8b",
+   "#81a1c1",
+   "#b988b0",
+   "#88c0d0"
+  ]
+ },
+ {
+  "name": "Onenord Light",
+  "light": true,
+  "colors": [
+   "#f7f8fa",
+   "#2e3440",
+   "#cb4f53",
+   "#48a53d",
+   "#ee5e25",
+   "#3879c5",
+   "#9f4aca",
+   "#3ea1ad"
+  ]
+ },
+ {
+  "name": "Opaline Hour",
+  "light": true,
+  "colors": [
+   "#dceaf0",
+   "#34383a",
+   "#7b3140",
+   "#315137",
+   "#644318",
+   "#2d4c71",
+   "#643a6b",
+   "#1c5156"
+  ]
+ },
+ {
+  "name": "Open Sky",
+  "light": true,
+  "colors": [
+   "#eaf2f7",
+   "#34383a",
+   "#7b3c42",
+   "#3c5635",
+   "#684a21",
+   "#345174",
+   "#644565",
+   "#26565b"
+  ]
+ },
+ {
+  "name": "OpenCode Dark",
+  "light": false,
+  "colors": [
+   "#0a0a0a",
+   "#eeeeee",
+   "#e06c75",
+   "#7fd88f",
+   "#f5a742",
+   "#5c9cf5",
+   "#9d7cd8",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "OpenCode Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#1a1a1a",
+   "#c20f26",
+   "#1f8c44",
+   "#c7811e",
+   "#226bcc",
+   "#6b47a7",
+   "#077786"
+  ]
+ },
+ {
+  "name": "Operator Mono Dark",
+  "light": false,
+  "colors": [
+   "#191919",
+   "#c3cac2",
+   "#ca372d",
+   "#4d7b3a",
+   "#d4d697",
+   "#4387cf",
+   "#b86cb4",
+   "#72d5c6"
+  ]
+ },
+ {
+  "name": "Overnight Slumber",
+  "light": false,
+  "colors": [
+   "#0e1729",
+   "#ced2d6",
+   "#ffa7c4",
+   "#85cc95",
+   "#ffcb8b",
+   "#8dabe1",
+   "#c792eb",
+   "#78ccf0"
+  ]
+ },
+ {
+  "name": "Overprint Night",
+  "light": false,
+  "colors": [
+   "#100d16",
+   "#f4f0f5",
+   "#ffa4b2",
+   "#9ece6a",
+   "#e0af68",
+   "#7aa2f7",
+   "#bb9af7",
+   "#85cdc7"
+  ]
+ },
+ {
+  "name": "Oxocarbon",
+  "light": false,
+  "colors": [
+   "#161616",
+   "#f2f4f8",
+   "#00dfdb",
+   "#00b4ff",
+   "#ff4297",
+   "#00c15a",
+   "#c693ff",
+   "#ff74b8"
+  ]
+ },
+ {
+  "name": "Oxocarbon Grey",
+  "light": false,
+  "colors": [
+   "#1b1c1f",
+   "#dde1e6",
+   "#ee5396",
+   "#42be65",
+   "#be95ff",
+   "#78a9ff",
+   "#ff7eb6",
+   "#08bdba"
+  ]
+ },
+ {
+  "name": "Paper Crane",
+  "light": true,
+  "colors": [
+   "#f5f1e8",
+   "#353b3a",
+   "#a74e45",
+   "#53765e",
+   "#8a6c2b",
+   "#4c688f",
+   "#805b83",
+   "#3e7b7a"
+  ]
+ },
+ {
+  "name": "Paper Crane: Midnight Ink",
+  "light": false,
+  "colors": [
+   "#20272a",
+   "#e6e2d6",
+   "#b9685c",
+   "#7d9e85",
+   "#c1a06b",
+   "#819cbd",
+   "#aa88a7",
+   "#79a9a5"
+  ]
+ },
+ {
+  "name": "Paul Millr",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#f2f2f2",
+   "#ff0000",
+   "#79ff0f",
+   "#e7bf00",
+   "#396bd7",
+   "#b449be",
+   "#66ccff"
+  ]
+ },
+ {
+  "name": "Peach Parasol",
+  "light": true,
+  "colors": [
+   "#f2d7be",
+   "#34383a",
+   "#7f3446",
+   "#42613f",
+   "#745023",
+   "#2f4c70",
+   "#633e68",
+   "#235e64"
+  ]
+ },
+ {
+  "name": "Peacock Soirée",
+  "light": false,
+  "colors": [
+   "#10454e",
+   "#dedcd3",
+   "#f0a0a6",
+   "#a8d3b3",
+   "#f0cb83",
+   "#a7c8f0",
+   "#d9b0eb",
+   "#8bdccf"
+  ]
+ },
+ {
+  "name": "Pecan Pie",
+  "light": false,
+  "colors": [
+   "#21170e",
+   "#f8ead5",
+   "#df927f",
+   "#92d558",
+   "#d5a158",
+   "#6bacda",
+   "#e28abd",
+   "#58d5ab"
+  ]
+ },
+ {
+  "name": "Pelton — Ahmi in Egypt",
+  "light": false,
+  "colors": [
+   "#12163b",
+   "#eec865",
+   "#f44f5d",
+   "#37b085",
+   "#e9a129",
+   "#578ef8",
+   "#c372db",
+   "#2bb3b7"
+  ]
+ },
+ {
+  "name": "Pelton — Messengers",
+  "light": false,
+  "colors": [
+   "#0b2737",
+   "#cadbe2",
+   "#d48871",
+   "#74b3a2",
+   "#ceb75e",
+   "#6899e2",
+   "#9f94d2",
+   "#7bb4ce"
+  ]
+ },
+ {
+  "name": "Pelton — Orbits",
+  "light": false,
+  "colors": [
+   "#020c18",
+   "#d3d2e6",
+   "#e65d76",
+   "#4fb772",
+   "#e4a429",
+   "#517df4",
+   "#ac7cec",
+   "#33c6d9"
+  ]
+ },
+ {
+  "name": "Pelton — Sea Change",
+  "light": false,
+  "colors": [
+   "#021c22",
+   "#cde0d5",
+   "#d37640",
+   "#5bc19d",
+   "#d0c967",
+   "#2692e1",
+   "#7d88e6",
+   "#48b8b9"
+  ]
+ },
+ {
+  "name": "Pelton — Tall Ginger",
+  "light": false,
+  "colors": [
+   "#351216",
+   "#f4cdc7",
+   "#e3645c",
+   "#4b9b50",
+   "#e1b75c",
+   "#779bc9",
+   "#e276a0",
+   "#77b39e"
+  ]
+ },
+ {
+  "name": "Pelton — The Fountains",
+  "light": true,
+  "colors": [
+   "#f5eeca",
+   "#2a4246",
+   "#a93f53",
+   "#53741c",
+   "#806715",
+   "#15699e",
+   "#7b52a4",
+   "#177479"
+  ]
+ },
+ {
+  "name": "Pelton — Winter",
+  "light": true,
+  "colors": [
+   "#f0ebfc",
+   "#383e58",
+   "#ae3e2e",
+   "#187760",
+   "#8e6115",
+   "#3262ac",
+   "#9a3e92",
+   "#187482"
+  ]
+ },
+ {
+  "name": "Pencil Dark",
+  "light": false,
+  "colors": [
+   "#212121",
+   "#f1f1f1",
+   "#c30771",
+   "#10a778",
+   "#a89c14",
+   "#008ec4",
+   "#5f4986",
+   "#20a5ba"
+  ]
+ },
+ {
+  "name": "Pencil Light",
+  "light": true,
+  "colors": [
+   "#f1f1f1",
+   "#424242",
+   "#c30771",
+   "#10a778",
+   "#a89c14",
+   "#008ec4",
+   "#523c79",
+   "#20a5ba"
+  ]
+ },
+ {
+  "name": "Penumbra Dark",
+  "light": false,
+  "colors": [
+   "#2c2e31",
+   "#8b8b8b",
+   "#ba5b78",
+   "#759122",
+   "#b47632",
+   "#007fba",
+   "#836fae",
+   "#008b7c"
+  ]
+ },
+ {
+  "name": "Penumbra Dark (Semantic 6)",
+  "light": false,
+  "colors": [
+   "#2c2e31",
+   "#8b8b8b",
+   "#ba616a",
+   "#4f9158",
+   "#948a1d",
+   "#0081b4",
+   "#9c67a1",
+   "#008986"
+  ]
+ },
+ {
+  "name": "Penumbra Dark+",
+  "light": false,
+  "colors": [
+   "#1d2024",
+   "#999999",
+   "#cd6584",
+   "#81a026",
+   "#c68237",
+   "#008ccd",
+   "#917bbf",
+   "#009989"
+  ]
+ },
+ {
+  "name": "Penumbra Dark+ (Semantic 6)",
+  "light": false,
+  "colors": [
+   "#1d2024",
+   "#999999",
+   "#cd6b76",
+   "#58a061",
+   "#a39720",
+   "#008fc6",
+   "#ac72b2",
+   "#009894"
+  ]
+ },
+ {
+  "name": "Penumbra Dark++",
+  "light": false,
+  "colors": [
+   "#101317",
+   "#a9a9a9",
+   "#e27092",
+   "#8eb02a",
+   "#da8f3e",
+   "#009be2",
+   "#a088d3",
+   "#00aa98"
+  ]
+ },
+ {
+  "name": "Penumbra Dark++ (Semantic 6)",
+  "light": false,
+  "colors": [
+   "#101317",
+   "#a9a9a9",
+   "#e17782",
+   "#62b06c",
+   "#b4a724",
+   "#009edb",
+   "#be7fc4",
+   "#00a8a4"
+  ]
+ },
+ {
+  "name": "Penumbra Light",
+  "light": true,
+  "colors": [
+   "#efe8dd",
+   "#8b8b8b",
+   "#bb5c78",
+   "#759221",
+   "#b57632",
+   "#0080bb",
+   "#8470af",
+   "#008c7d"
+  ]
+ },
+ {
+  "name": "Penumbra Light (Semantic 6)",
+  "light": true,
+  "colors": [
+   "#efe8dd",
+   "#8b8b8b",
+   "#bb626b",
+   "#509259",
+   "#958a1c",
+   "#0082b5",
+   "#9d68a2",
+   "#008a87"
+  ]
+ },
+ {
+  "name": "Peppermint Plot",
+  "light": true,
+  "colors": [
+   "#fff4ed",
+   "#34383a",
+   "#993e45",
+   "#3e623c",
+   "#805825",
+   "#365c89",
+   "#79507d",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Periwinkle Postscript",
+  "light": true,
+  "colors": [
+   "#dfe3f7",
+   "#34383a",
+   "#76323f",
+   "#354e31",
+   "#5f421e",
+   "#31486c",
+   "#5b3e5f",
+   "#1f4f52"
+  ]
+ },
+ {
+  "name": "Peru Kulli (Dark)",
+  "light": false,
+  "colors": [
+   "#480f50",
+   "#f8ece0",
+   "#ff7e76",
+   "#93e195",
+   "#f4d660",
+   "#80bdfb",
+   "#f19fd6",
+   "#73dfdf"
+  ]
+ },
+ {
+  "name": "Peru Puka (Dark)",
+  "light": false,
+  "colors": [
+   "#720041",
+   "#f8ece0",
+   "#ff9e96",
+   "#97ed9a",
+   "#f4e382",
+   "#92c9ff",
+   "#e8b6f3",
+   "#7ae6e5"
+  ]
+ },
+ {
+  "name": "Petrol Hours",
+  "light": false,
+  "colors": [
+   "#143941",
+   "#dedcd3",
+   "#e49d91",
+   "#b5cca0",
+   "#e4c58c",
+   "#a1c3e3",
+   "#cdb0d8",
+   "#94d3c5"
+  ]
+ },
+ {
+  "name": "Phosglow",
+  "light": false,
+  "colors": [
+   "#050a05",
+   "#29e050",
+   "#e8512f",
+   "#1fa83a",
+   "#d9a32b",
+   "#1b7a52",
+   "#5fb88a",
+   "#3fd6a0"
+  ]
+ },
+ {
+  "name": "Pigment Ink",
+  "light": false,
+  "colors": [
+   "#231a11",
+   "#ece7da",
+   "#da6653",
+   "#73915f",
+   "#bc8a2c",
+   "#7488bd",
+   "#ad7d6a",
+   "#748d8e"
+  ]
+ },
+ {
+  "name": "Pigment Paper",
+  "light": true,
+  "colors": [
+   "#f5f1e6",
+   "#26221b",
+   "#b93c27",
+   "#586f49",
+   "#82601e",
+   "#34446e",
+   "#5e4034",
+   "#465a5c"
+  ]
+ },
+ {
+  "name": "Pilgrim Hat",
+  "light": false,
+  "colors": [
+   "#171920",
+   "#f8ead5",
+   "#d06161",
+   "#7acf5e",
+   "#cfad5e",
+   "#6182d0",
+   "#cf5ebc",
+   "#5ecfb3"
+  ]
+ },
+ {
+  "name": "Pilgrim Linen",
+  "light": true,
+  "colors": [
+   "#f4efe1",
+   "#30251f",
+   "#7e2634",
+   "#397824",
+   "#795925",
+   "#26437e",
+   "#7e266f",
+   "#247762"
+  ]
+ },
+ {
+  "name": "Pistachio Prive",
+  "light": true,
+  "colors": [
+   "#dde6bf",
+   "#34383a",
+   "#7a3044",
+   "#3d5d37",
+   "#70491b",
+   "#2e4d71",
+   "#613f6a",
+   "#236063"
+  ]
+ },
+ {
+  "name": "Podhale Kłobuk (Dark)",
+  "light": false,
+  "colors": [
+   "#161413",
+   "#ece5d8",
+   "#f07e70",
+   "#95d27e",
+   "#e2b95e",
+   "#7fb0f5",
+   "#d795d8",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Podhale Sukno (Light)",
+  "light": true,
+  "colors": [
+   "#f5f1e8",
+   "#1c1a18",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Poimandres",
+  "light": false,
+  "colors": [
+   "#1a1e28",
+   "#a6accd",
+   "#d0679d",
+   "#5de4c7",
+   "#fffac2",
+   "#89ddff",
+   "#fcc5e9",
+   "#add7ff"
+  ]
+ },
+ {
+  "name": "Poimandres Darker",
+  "light": false,
+  "colors": [
+   "#16161e",
+   "#a6accd",
+   "#d0679d",
+   "#5de4c7",
+   "#fffac2",
+   "#89ddff",
+   "#fcc5e9",
+   "#add7ff"
+  ]
+ },
+ {
+  "name": "Poimandres Storm",
+  "light": false,
+  "colors": [
+   "#252b37",
+   "#a6accd",
+   "#d0679d",
+   "#5de4c7",
+   "#fffac2",
+   "#89ddff",
+   "#f087bd",
+   "#89ddff"
+  ]
+ },
+ {
+  "name": "Poimandres White",
+  "light": true,
+  "colors": [
+   "#fefeff",
+   "#969cbd",
+   "#ff2090",
+   "#01dab2",
+   "#e5ba4e",
+   "#8abacd",
+   "#eb8394",
+   "#8abacd"
+  ]
+ },
+ {
+  "name": "Pomelo Terrace",
+  "light": true,
+  "colors": [
+   "#f1e9b5",
+   "#34383a",
+   "#9a3d51",
+   "#48613a",
+   "#80531f",
+   "#385d85",
+   "#7c4e80",
+   "#25646b"
+  ]
+ },
+ {
+  "name": "Popping And Locking",
+  "light": false,
+  "colors": [
+   "#181921",
+   "#ebdbb2",
+   "#cc241d",
+   "#98971a",
+   "#d79921",
+   "#458588",
+   "#b16286",
+   "#689d6a"
+  ]
+ },
+ {
+  "name": "Porcelain Field",
+  "light": true,
+  "colors": [
+   "#faf9f2",
+   "#34383a",
+   "#853e45",
+   "#3e5b39",
+   "#6e4e1f",
+   "#3c547e",
+   "#6f456d",
+   "#265c5f"
+  ]
+ },
+ {
+  "name": "Precious Pupp",
+  "light": true,
+  "colors": [
+   "#c2a07b",
+   "#241a22",
+   "#6c1c2f",
+   "#1f4124",
+   "#57310c",
+   "#143874",
+   "#5c225c",
+   "#054143"
+  ]
+ },
+ {
+  "name": "Presents Tense",
+  "light": false,
+  "colors": [
+   "#174b3c",
+   "#dedcd3",
+   "#f09aa1",
+   "#b1d49f",
+   "#f0cf83",
+   "#a6c9eb",
+   "#dbaae1",
+   "#98d5ca"
+  ]
+ },
+ {
+  "name": "Primary",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#000000",
+   "#db4437",
+   "#0f9d58",
+   "#f4b400",
+   "#4285f4",
+   "#db4437",
+   "#4285f4"
+  ]
+ },
+ {
+  "name": "Pumpkin Pie",
+  "light": false,
+  "colors": [
+   "#48281f",
+   "#f8ead5",
+   "#d28868",
+   "#9acf5e",
+   "#cfa65e",
+   "#6a9ed3",
+   "#d87cb2",
+   "#5ecfb3"
+  ]
+ },
+ {
+  "name": "Punjab Basant (Light)",
+  "light": true,
+  "colors": [
+   "#f8f1d2",
+   "#22241a",
+   "#b0202e",
+   "#3a7018",
+   "#7a5200",
+   "#1f55a8",
+   "#a3207a",
+   "#00756e"
+  ]
+ },
+ {
+  "name": "Punjab Phulkari (Dark)",
+  "light": false,
+  "colors": [
+   "#241612",
+   "#f4ebdd",
+   "#ff7a72",
+   "#9ed46a",
+   "#f7c548",
+   "#7fa8f5",
+   "#f08ac8",
+   "#4fd0c8"
+  ]
+ },
+ {
+  "name": "Quiet Momentum",
+  "light": false,
+  "colors": [
+   "#172230",
+   "#dedcd3",
+   "#d99496",
+   "#acc29b",
+   "#dcc08d",
+   "#9dbce0",
+   "#bfa8d8",
+   "#8ecbc4"
+  ]
+ },
+ {
+  "name": "Quiet Momentum Lavender",
+  "light": true,
+  "colors": [
+   "#e4daf0",
+   "#3e344c",
+   "#783a48",
+   "#456345",
+   "#6e4f26",
+   "#38567e",
+   "#6d4976",
+   "#28676b"
+  ]
+ },
+ {
+  "name": "Quiet Sage",
+  "light": true,
+  "colors": [
+   "#dfe8de",
+   "#34383a",
+   "#754040",
+   "#426347",
+   "#6d512a",
+   "#395977",
+   "#6e4a6b",
+   "#29676b"
+  ]
+ },
+ {
+  "name": "Rain on Zinc",
+  "light": false,
+  "colors": [
+   "#344651",
+   "#dedcd3",
+   "#e8b0ab",
+   "#c2d9b4",
+   "#edd5a4",
+   "#b9d3ef",
+   "#dec6eb",
+   "#b0ded6"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns",
+  "light": false,
+  "colors": [
+   "#0e0e13",
+   "#e6e3d8",
+   "#e0453f",
+   "#62bb47",
+   "#fcb827",
+   "#1d9be3",
+   "#bb62c0",
+   "#35c9be"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Arcade",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ededed",
+   "#ff2a4d",
+   "#39ff14",
+   "#fff01f",
+   "#1f8bff",
+   "#ff2cf0",
+   "#00f0ff"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Den",
+  "light": false,
+  "colors": [
+   "#1e150d",
+   "#ebd9b8",
+   "#d9583b",
+   "#9db85c",
+   "#e0a030",
+   "#6f9fb8",
+   "#b87a9a",
+   "#7fb0a0"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns EGA 85",
+  "light": false,
+  "colors": [
+   "#050507",
+   "#aaaaaa",
+   "#cc3b3b",
+   "#2fb84a",
+   "#c2782e",
+   "#4a6cf0",
+   "#c24bc2",
+   "#2bb8b8"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Mane",
+  "light": false,
+  "colors": [
+   "#14131a",
+   "#e9e7f2",
+   "#eb413a",
+   "#68c44a",
+   "#fede3c",
+   "#3092e2",
+   "#b866d6",
+   "#45c8c0"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Miami",
+  "light": false,
+  "colors": [
+   "#1b1433",
+   "#f9ecf5",
+   "#ff5c8a",
+   "#7cf0a8",
+   "#ffe27a",
+   "#6fb7ff",
+   "#ff6fd8",
+   "#3fe0d0"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Paper White",
+  "light": true,
+  "colors": [
+   "#efede6",
+   "#1b1b1f",
+   "#c2272d",
+   "#2f7d1f",
+   "#8a6100",
+   "#0b6fa6",
+   "#8a2f8c",
+   "#0b7f78"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Sorbet",
+  "light": false,
+  "colors": [
+   "#241b2f",
+   "#f3e8f5",
+   "#ff9eb5",
+   "#a8e6c3",
+   "#ffe8a3",
+   "#a7c7ff",
+   "#d7b3ff",
+   "#9fe8e6"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns VHS",
+  "light": false,
+  "colors": [
+   "#101b45",
+   "#f2ebdd",
+   "#ff6b6b",
+   "#8fe3a0",
+   "#f7d774",
+   "#7fb2ff",
+   "#d59cff",
+   "#7fe3e0"
+  ]
+ },
+ {
+  "name": "Rainbows and Unicorns Workbench",
+  "light": false,
+  "colors": [
+   "#00408f",
+   "#ffffff",
+   "#ffa79b",
+   "#a6ee8e",
+   "#ffd978",
+   "#9ad2ff",
+   "#f0b0f2",
+   "#8cece2"
+  ]
+ },
+ {
+  "name": "Rajasthan Blue City (Dark)",
+  "light": false,
+  "colors": [
+   "#13273c",
+   "#f2eadf",
+   "#f2707a",
+   "#8fd47a",
+   "#f2c75c",
+   "#6cc0ff",
+   "#e486d9",
+   "#4fd6c8"
+  ]
+ },
+ {
+  "name": "Rajasthan Pink City (Light)",
+  "light": true,
+  "colors": [
+   "#f6e6df",
+   "#2a2026",
+   "#b3203f",
+   "#337012",
+   "#7f5800",
+   "#1d62b0",
+   "#a3207f",
+   "#056f64"
+  ]
+ },
+ {
+  "name": "Rapture",
+  "light": false,
+  "colors": [
+   "#111e2a",
+   "#c0c9e5",
+   "#fc644d",
+   "#7afde1",
+   "#fff09b",
+   "#6c9bf5",
+   "#ff4fa1",
+   "#64e0ff"
+  ]
+ },
+ {
+  "name": "Rebecca",
+  "light": false,
+  "colors": [
+   "#292a44",
+   "#e8e6ed",
+   "#dd7755",
+   "#04dbb5",
+   "#f2e7b7",
+   "#7aa5ff",
+   "#bf9cf9",
+   "#56d3c2"
+  ]
+ },
+ {
+  "name": "Red Pill",
+  "light": false,
+  "colors": [
+   "#851f2b",
+   "#dedcd3",
+   "#f4b0a3",
+   "#bfd6a4",
+   "#f2d08e",
+   "#afd0e8",
+   "#ddbade",
+   "#a3ddd1"
+  ]
+ },
+ {
+  "name": "Red Planet",
+  "light": false,
+  "colors": [
+   "#222222",
+   "#c2b790",
+   "#8c3432",
+   "#728271",
+   "#e8bf6a",
+   "#69819e",
+   "#896492",
+   "#5b8390"
+  ]
+ },
+ {
+  "name": "Relaxed",
+  "light": false,
+  "colors": [
+   "#353a44",
+   "#d9d9d9",
+   "#bc5653",
+   "#909d63",
+   "#ebc17a",
+   "#6a8799",
+   "#b06698",
+   "#c9dfff"
+  ]
+ },
+ {
+  "name": "Returning Light",
+  "light": true,
+  "colors": [
+   "#f4e7cb",
+   "#34383a",
+   "#86363d",
+   "#3e623c",
+   "#785323",
+   "#305279",
+   "#6b476e",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Ribbon & Return",
+  "light": false,
+  "colors": [
+   "#8b2635",
+   "#dedcd3",
+   "#eeaeb0",
+   "#a8cea6",
+   "#eac17f",
+   "#a0c2e3",
+   "#d9b2d6",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "Riley — Cataract",
+  "light": false,
+  "colors": [
+   "#111417",
+   "#e2e1db",
+   "#f66140",
+   "#68a796",
+   "#b49168",
+   "#7e9cb5",
+   "#b98993",
+   "#00abc0"
+  ]
+ },
+ {
+  "name": "Riley — Fall",
+  "light": false,
+  "colors": [
+   "#161613",
+   "#e8e9e0",
+   "#96968f",
+   "#aeaea7",
+   "#d1d2c9",
+   "#898a83",
+   "#a2a29b",
+   "#bebeb6"
+  ]
+ },
+ {
+  "name": "Riley — Ka",
+  "light": false,
+  "colors": [
+   "#09264a",
+   "#f7e6c7",
+   "#fa8565",
+   "#66c093",
+   "#dd9d30",
+   "#7cafe8",
+   "#df8db5",
+   "#51b9e0"
+  ]
+ },
+ {
+  "name": "Riley — Late Morning",
+  "light": true,
+  "colors": [
+   "#f0f1e9",
+   "#17202b",
+   "#b91600",
+   "#21771a",
+   "#825b00",
+   "#3d5abd",
+   "#973f6f",
+   "#006f84"
+  ]
+ },
+ {
+  "name": "Riley — Nataraja",
+  "light": false,
+  "colors": [
+   "#04160e",
+   "#efe4c7",
+   "#ea6b5e",
+   "#72ab42",
+   "#c78b09",
+   "#8a8fe1",
+   "#cd76b0",
+   "#599fd8"
+  ]
+ },
+ {
+  "name": "Riley — Red with Red 1",
+  "light": true,
+  "colors": [
+   "#f97d9e",
+   "#001437",
+   "#951600",
+   "#005724",
+   "#694200",
+   "#003fb7",
+   "#890085",
+   "#005261"
+  ]
+ },
+ {
+  "name": "Riley — To a Summer's Day",
+  "light": false,
+  "colors": [
+   "#111119",
+   "#ede5e9",
+   "#dc9da1",
+   "#98ba9e",
+   "#c7ad70",
+   "#9ab1da",
+   "#afa9dd",
+   "#88bac6"
+  ]
+ },
+ {
+  "name": "Roast Turkey",
+  "light": false,
+  "colors": [
+   "#2d211b",
+   "#f8ead5",
+   "#c97864",
+   "#a7c964",
+   "#c9a764",
+   "#649fc9",
+   "#cc6da4",
+   "#64c9b0"
+  ]
+ },
+ {
+  "name": "Rose Pine",
+  "light": false,
+  "colors": [
+   "#191724",
+   "#e0def4",
+   "#eb6f92",
+   "#31748f",
+   "#f6c177",
+   "#9ccfd8",
+   "#c4a7e7",
+   "#ebbcba"
+  ]
+ },
+ {
+  "name": "Rose Pine Dawn",
+  "light": true,
+  "colors": [
+   "#faf4ed",
+   "#575279",
+   "#b4637a",
+   "#286983",
+   "#ea9d34",
+   "#56949f",
+   "#907aa9",
+   "#d7827e"
+  ]
+ },
+ {
+  "name": "Rose Pine Moon",
+  "light": false,
+  "colors": [
+   "#232136",
+   "#e0def4",
+   "#eb6f92",
+   "#3e8fb0",
+   "#f6c177",
+   "#9ccfd8",
+   "#c4a7e7",
+   "#ea9a97"
+  ]
+ },
+ {
+  "name": "Rose Quartz Fizz",
+  "light": true,
+  "colors": [
+   "#f0d2dc",
+   "#34383a",
+   "#97334e",
+   "#3e624c",
+   "#7c5622",
+   "#365d8f",
+   "#7f4a84",
+   "#22656c"
+  ]
+ },
+ {
+  "name": "Rosewater",
+  "light": true,
+  "colors": [
+   "#f0dde4",
+   "#34383a",
+   "#954050",
+   "#43613f",
+   "#80592c",
+   "#3d5e86",
+   "#78507a",
+   "#29666a"
+  ]
+ },
+ {
+  "name": "Rosewood Ink",
+  "light": false,
+  "colors": [
+   "#38282c",
+   "#dedcd3",
+   "#dc9692",
+   "#b2c098",
+   "#dcc18f",
+   "#9fb9cb",
+   "#caa2bb",
+   "#91c2b7"
+  ]
+ },
+ {
+  "name": "Rothko — Black and Gray",
+  "light": false,
+  "colors": [
+   "#2e2922",
+   "#d1d4da",
+   "#ab8b75",
+   "#a09e99",
+   "#c5bcae",
+   "#7f94b1",
+   "#8e929b",
+   "#a0b0c1"
+  ]
+ },
+ {
+  "name": "Rothko — Blue and Gray",
+  "light": false,
+  "colors": [
+   "#131032",
+   "#ded2c7",
+   "#8a7bb7",
+   "#a59c99",
+   "#ccbaab",
+   "#7376da",
+   "#9e89a8",
+   "#9fafcb"
+  ]
+ },
+ {
+  "name": "Rothko — Blue Divided by Blue",
+  "light": false,
+  "colors": [
+   "#1b647b",
+   "#e4f1f5",
+   "#7dcaeb",
+   "#7bdad9",
+   "#d7f3f6",
+   "#8cc3fc",
+   "#b5cbf3",
+   "#a4dce8"
+  ]
+ },
+ {
+  "name": "Rothko — Four Darks in Red",
+  "light": false,
+  "colors": [
+   "#34120f",
+   "#e1d0cb",
+   "#e15a50",
+   "#a79d91",
+   "#e8af96",
+   "#a77971",
+   "#c8787b",
+   "#cca2a0"
+  ]
+ },
+ {
+  "name": "Rothko — No. 4",
+  "light": false,
+  "colors": [
+   "#130915",
+   "#ddd0d8",
+   "#af6f8e",
+   "#af96a3",
+   "#ccb7be",
+   "#85749a",
+   "#ae82a3",
+   "#b3aaba"
+  ]
+ },
+ {
+  "name": "Rothko — Untitled 1957",
+  "light": false,
+  "colors": [
+   "#012f1c",
+   "#cad8cf",
+   "#7c9781",
+   "#3bb974",
+   "#a7c8aa",
+   "#44a080",
+   "#769f6d",
+   "#87bbaa"
+  ]
+ },
+ {
+  "name": "Rothko — Untitled 1969",
+  "light": false,
+  "colors": [
+   "#060505",
+   "#d7d3d4",
+   "#a57785",
+   "#9e9e9e",
+   "#c5bbba",
+   "#797986",
+   "#a38a97",
+   "#adadb3"
+  ]
+ },
+ {
+  "name": "Rouge 2",
+  "light": false,
+  "colors": [
+   "#17182b",
+   "#a2a3aa",
+   "#c6797e",
+   "#969e92",
+   "#dbcdab",
+   "#6e94b9",
+   "#4c4e78",
+   "#8ab6c1"
+  ]
+ },
+ {
+  "name": "Rudolph the Red-Nosed Renderer",
+  "light": false,
+  "colors": [
+   "#553425",
+   "#dedcd3",
+   "#ef929a",
+   "#b1d49f",
+   "#f0cf83",
+   "#a6c9eb",
+   "#dbaae1",
+   "#98d5ca"
+  ]
+ },
+ {
+  "name": "Ryuuko",
+  "light": false,
+  "colors": [
+   "#2c3941",
+   "#ececec",
+   "#865f5b",
+   "#66907d",
+   "#b1a990",
+   "#6a8e95",
+   "#b18a73",
+   "#88b2ac"
+  ]
+ },
+ {
+  "name": "Sage Stuffing",
+  "light": false,
+  "colors": [
+   "#24322a",
+   "#f8ead5",
+   "#da906b",
+   "#91d760",
+   "#d5ab58",
+   "#7fa7df",
+   "#dc74c2",
+   "#69d9bd"
+  ]
+ },
+ {
+  "name": "Saint Lucia Morning",
+  "light": true,
+  "colors": [
+   "#fff5d9",
+   "#34383a",
+   "#8e3a40",
+   "#3e623c",
+   "#805825",
+   "#345984",
+   "#744d78",
+   "#26666c"
+  ]
+ },
+ {
+  "name": "Sandstone",
+  "light": true,
+  "colors": [
+   "#e8dece",
+   "#34383a",
+   "#93434a",
+   "#45603e",
+   "#7d562b",
+   "#3b5f84",
+   "#795277",
+   "#286369"
+  ]
+ },
+ {
+  "name": "Santa Syntax",
+  "light": false,
+  "colors": [
+   "#b51f2a",
+   "#dfddd4",
+   "#f8cfd3",
+   "#c8e1bb",
+   "#f2d796",
+   "#c5dcf2",
+   "#ebd1ef",
+   "#b7e2da"
+  ]
+ },
+ {
+  "name": "Sapphire Marquee",
+  "light": false,
+  "colors": [
+   "#183568",
+   "#dedcd3",
+   "#ef9dae",
+   "#aad7ac",
+   "#f0d080",
+   "#a4cdf4",
+   "#d7b0f0",
+   "#8dd9d8"
+  ]
+ },
+ {
+  "name": "Sardinia Camisa (Light)",
+  "light": true,
+  "colors": [
+   "#f7f4ec",
+   "#2b2724",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Sardinia Orbace (Dark)",
+  "light": false,
+  "colors": [
+   "#1a1817",
+   "#d3ccc1",
+   "#f07e70",
+   "#95d27e",
+   "#f0b23e",
+   "#7fb0f5",
+   "#d795d8",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Sea Glass",
+  "light": true,
+  "colors": [
+   "#e0efe5",
+   "#34383a",
+   "#7b363e",
+   "#395335",
+   "#664621",
+   "#2f4e6f",
+   "#604165",
+   "#215358"
+  ]
+ },
+ {
+  "name": "Secret Squirrel",
+  "light": false,
+  "colors": [
+   "#26232b",
+   "#fff3d9",
+   "#f39ba1",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "Selenized Black",
+  "light": false,
+  "colors": [
+   "#181818",
+   "#b9b9b9",
+   "#ed4a46",
+   "#70b433",
+   "#dbb32d",
+   "#368aeb",
+   "#eb6eb7",
+   "#3fc5b7"
+  ]
+ },
+ {
+  "name": "Selenized Dark",
+  "light": false,
+  "colors": [
+   "#103c48",
+   "#adbcbc",
+   "#fa5750",
+   "#75b938",
+   "#dbb32d",
+   "#4695f7",
+   "#f275be",
+   "#41c7b9"
+  ]
+ },
+ {
+  "name": "Selenized Light",
+  "light": true,
+  "colors": [
+   "#fbf3db",
+   "#53676d",
+   "#d2212d",
+   "#489100",
+   "#ad8900",
+   "#0072d4",
+   "#ca4898",
+   "#009c8f"
+  ]
+ },
+ {
+  "name": "Seoulbones Dark",
+  "light": false,
+  "colors": [
+   "#4b4b4b",
+   "#dddddd",
+   "#e388a3",
+   "#98bd99",
+   "#ffdf9b",
+   "#97bdde",
+   "#a5a6c5",
+   "#6fbdbe"
+  ]
+ },
+ {
+  "name": "Seoulbones Light",
+  "light": true,
+  "colors": [
+   "#e2e2e2",
+   "#555555",
+   "#dc5284",
+   "#628562",
+   "#c48562",
+   "#0084a3",
+   "#896788",
+   "#008586"
+  ]
+ },
+ {
+  "name": "Serendipity Midnight",
+  "light": false,
+  "colors": [
+   "#151726",
+   "#dee0ef",
+   "#ee8679",
+   "#5ba2d0",
+   "#a78bfa",
+   "#94b8ff",
+   "#9ccfd8",
+   "#f8d2c9"
+  ]
+ },
+ {
+  "name": "Serendipity Morning",
+  "light": true,
+  "colors": [
+   "#f6f7fb",
+   "#3f4363",
+   "#c25a4d",
+   "#2f7aab",
+   "#785fd0",
+   "#6288d8",
+   "#629aa5",
+   "#e58678"
+  ]
+ },
+ {
+  "name": "Serendipity Sunset",
+  "light": false,
+  "colors": [
+   "#202231",
+   "#dee0ef",
+   "#d1918f",
+   "#709bbd",
+   "#a392dc",
+   "#a0b6e8",
+   "#aac9d4",
+   "#d6b4b4"
+  ]
+ },
+ {
+  "name": "Seti",
+  "light": false,
+  "colors": [
+   "#111213",
+   "#cacecd",
+   "#c22832",
+   "#8ec43d",
+   "#e0c64f",
+   "#43a5d5",
+   "#8b57b5",
+   "#8ec43d"
+  ]
+ },
+ {
+  "name": "Shades Of Purple",
+  "light": false,
+  "colors": [
+   "#1e1d40",
+   "#ffffff",
+   "#d90429",
+   "#3ad900",
+   "#ffe700",
+   "#6943ff",
+   "#ff2c70",
+   "#00c5c7"
+  ]
+ },
+ {
+  "name": "Shaker Plaster (Light)",
+  "light": true,
+  "colors": [
+   "#f5f3ee",
+   "#34302c",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Shaker Prussian (Dark)",
+  "light": false,
+  "colors": [
+   "#0f1c28",
+   "#b8bec2",
+   "#f07e6e",
+   "#8cc878",
+   "#eecc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Shirley's Shop",
+  "light": true,
+  "colors": [
+   "#c99a6c",
+   "#232b24",
+   "#5f2432",
+   "#1e3e2a",
+   "#50310d",
+   "#1e3765",
+   "#51255d",
+   "#053e44"
+  ]
+ },
+ {
+  "name": "Shuimo Day",
+  "light": true,
+  "colors": [
+   "#f4f3ef",
+   "#2a2a28",
+   "#b03a2e",
+   "#476444",
+   "#7b5f1b",
+   "#3d5f7a",
+   "#6e4e6b",
+   "#2c6565"
+  ]
+ },
+ {
+  "name": "Shuimo Night",
+  "light": false,
+  "colors": [
+   "#171716",
+   "#c8c6c0",
+   "#d75e51",
+   "#8aa886",
+   "#c9a24e",
+   "#8faac2",
+   "#b491b0",
+   "#71abaa"
+  ]
+ },
+ {
+  "name": "Silent Night Shift",
+  "light": false,
+  "colors": [
+   "#101d38",
+   "#dedcd3",
+   "#e89295",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "SilkCircuit Dawn",
+  "light": true,
+  "colors": [
+   "#faf8ff",
+   "#2b2540",
+   "#c1272d",
+   "#1d6e46",
+   "#796100",
+   "#1454dc",
+   "#b40077",
+   "#006e72"
+  ]
+ },
+ {
+  "name": "SilkCircuit Glow",
+  "light": false,
+  "colors": [
+   "#0a0816",
+   "#ffffff",
+   "#ff2244",
+   "#00ff00",
+   "#ffff00",
+   "#0099ff",
+   "#ff00ff",
+   "#00ffff"
+  ]
+ },
+ {
+  "name": "SilkCircuit Neon",
+  "light": false,
+  "colors": [
+   "#12101a",
+   "#f8f8f2",
+   "#ff6363",
+   "#50fa7b",
+   "#f1fa8c",
+   "#82aaff",
+   "#ff00ff",
+   "#80ffea"
+  ]
+ },
+ {
+  "name": "SilkCircuit Soft",
+  "light": false,
+  "colors": [
+   "#1a1626",
+   "#f8f8f2",
+   "#ff6677",
+   "#66ff99",
+   "#ffe699",
+   "#92aaff",
+   "#ff99ff",
+   "#99ffee"
+  ]
+ },
+ {
+  "name": "SilkCircuit Vibrant",
+  "light": false,
+  "colors": [
+   "#0f0c1a",
+   "#f8f8f2",
+   "#ff3366",
+   "#00ff66",
+   "#ffcc00",
+   "#6699ff",
+   "#ff00cc",
+   "#00ffcc"
+  ]
+ },
+ {
+  "name": "Silver Shamash",
+  "light": true,
+  "colors": [
+   "#e8edf2",
+   "#34383a",
+   "#81343a",
+   "#355434",
+   "#66461e",
+   "#2e4f75",
+   "#634166",
+   "#1f5459"
+  ]
+ },
+ {
+  "name": "Skylark",
+  "light": true,
+  "colors": [
+   "#d2e4f0",
+   "#34383a",
+   "#73353d",
+   "#426044",
+   "#6a4a25",
+   "#36577f",
+   "#67466c",
+   "#28636a"
+  ]
+ },
+ {
+  "name": "Sleigh Ride",
+  "light": false,
+  "colors": [
+   "#142f48",
+   "#dedcd3",
+   "#f2a8ae",
+   "#b1d49f",
+   "#f0cf83",
+   "#a6c9eb",
+   "#dcabe1",
+   "#98d5ca"
+  ]
+ },
+ {
+  "name": "Smartphone",
+  "light": true,
+  "colors": [
+   "#e8ecf1",
+   "#34383a",
+   "#862c3f",
+   "#2e5539",
+   "#654718",
+   "#294e79",
+   "#693a71",
+   "#19545c"
+  ]
+ },
+ {
+  "name": "Smyck",
+  "light": false,
+  "colors": [
+   "#1b1b1b",
+   "#f7f7f7",
+   "#b84131",
+   "#7da900",
+   "#c4a500",
+   "#62a3c4",
+   "#ba8acc",
+   "#207383"
+  ]
+ },
+ {
+  "name": "Snazzy",
+  "light": false,
+  "colors": [
+   "#1e1f29",
+   "#ebece6",
+   "#fc4346",
+   "#50fb7c",
+   "#f0fb8c",
+   "#49baff",
+   "#fc4cb4",
+   "#8be9fe"
+  ]
+ },
+ {
+  "name": "Snazzy Soft",
+  "light": false,
+  "colors": [
+   "#282a36",
+   "#eff0eb",
+   "#ff5c57",
+   "#5af78e",
+   "#f3f99d",
+   "#57c7ff",
+   "#ff6ac1",
+   "#9aedfe"
+  ]
+ },
+ {
+  "name": "Snipe",
+  "light": false,
+  "colors": [
+   "#1c2945",
+   "#efeadd",
+   "#e49da0",
+   "#aac797",
+   "#e7c475",
+   "#9ebeeb",
+   "#c7aedb",
+   "#8bcbd0"
+  ]
+ },
+ {
+  "name": "Snorky",
+  "light": true,
+  "colors": [
+   "#b0acb2",
+   "#241a22",
+   "#761f33",
+   "#224727",
+   "#5f350d",
+   "#153d7e",
+   "#6e244a",
+   "#064749"
+  ]
+ },
+ {
+  "name": "Snowglobe Stories",
+  "light": true,
+  "colors": [
+   "#e6f2f1",
+   "#34383a",
+   "#84353c",
+   "#375635",
+   "#69481e",
+   "#2f5078",
+   "#654368",
+   "#20565b"
+  ]
+ },
+ {
+  "name": "Solarized Dark",
+  "light": false,
+  "colors": [
+   "#002b36",
+   "#839496",
+   "#dc322f",
+   "#859900",
+   "#b58900",
+   "#268bd2",
+   "#d33682",
+   "#2aa198"
+  ]
+ },
+ {
+  "name": "Solarized Light",
+  "light": true,
+  "colors": [
+   "#fdf6e3",
+   "#657b83",
+   "#dc322f",
+   "#859900",
+   "#b58900",
+   "#268bd2",
+   "#d33682",
+   "#2aa198"
+  ]
+ },
+ {
+  "name": "Solarized Osaka Night",
+  "light": false,
+  "colors": [
+   "#1a1b26",
+   "#c0caf5",
+   "#f7768e",
+   "#9ece6a",
+   "#e0af68",
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
+ },
+ {
+  "name": "Sonokai",
+  "light": false,
+  "colors": [
+   "#2c2e34",
+   "#e2e2e3",
+   "#fc5d7c",
+   "#9ed072",
+   "#e7c664",
+   "#76cce0",
+   "#b39df3",
+   "#f39660"
+  ]
+ },
+ {
+  "name": "Sonoran Afterglow",
+  "light": false,
+  "colors": [
+   "#201a2b",
+   "#ede1d9",
+   "#d66d73",
+   "#83ad89",
+   "#d9ae69",
+   "#819cd3",
+   "#b78ec5",
+   "#67b8b0"
+  ]
+ },
+ {
+  "name": "Sonoran Blue Hour",
+  "light": false,
+  "colors": [
+   "#171d35",
+   "#e9dcd8",
+   "#cb777d",
+   "#83adab",
+   "#d4ae85",
+   "#799bd6",
+   "#a894cb",
+   "#72bfc6"
+  ]
+ },
+ {
+  "name": "Sour Grapes",
+  "light": false,
+  "colors": [
+   "#35203f",
+   "#fff3d9",
+   "#f39ba1",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "Spacedust",
+  "light": false,
+  "colors": [
+   "#0a1e24",
+   "#ecf0c1",
+   "#e35b00",
+   "#5cab96",
+   "#e3cd7b",
+   "#0f548b",
+   "#e35b00",
+   "#06afc7"
+  ]
+ },
+ {
+  "name": "Spacegray",
+  "light": false,
+  "colors": [
+   "#20242d",
+   "#b3b8c3",
+   "#b04b57",
+   "#87b379",
+   "#e5c179",
+   "#7d8fa4",
+   "#a47996",
+   "#85a7a5"
+  ]
+ },
+ {
+  "name": "Spacegray Bright",
+  "light": false,
+  "colors": [
+   "#2a2e3a",
+   "#f3f3f3",
+   "#bc5553",
+   "#a0b56c",
+   "#f6c987",
+   "#7baec1",
+   "#b98aae",
+   "#85c9b8"
+  ]
+ },
+ {
+  "name": "Spacegray Eighties",
+  "light": false,
+  "colors": [
+   "#222222",
+   "#bdbaae",
+   "#ec5f67",
+   "#81a764",
+   "#fec254",
+   "#5486c0",
+   "#bf83c1",
+   "#57c2c1"
+  ]
+ },
+ {
+  "name": "Spacegray Eighties Dull",
+  "light": false,
+  "colors": [
+   "#222222",
+   "#c9c6bc",
+   "#b24a56",
+   "#92b477",
+   "#c6735a",
+   "#7c8fa5",
+   "#a5789e",
+   "#80cdcb"
+  ]
+ },
+ {
+  "name": "Splits Clubhouse",
+  "light": false,
+  "colors": [
+   "#48235c",
+   "#fff3d9",
+   "#f39ba1",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "Squirrelsong Dark",
+  "light": false,
+  "colors": [
+   "#372920",
+   "#b19b89",
+   "#ba4138",
+   "#468336",
+   "#d4b139",
+   "#4395c6",
+   "#855fb8",
+   "#2f9794"
+  ]
+ },
+ {
+  "name": "Srcery",
+  "light": false,
+  "colors": [
+   "#1c1b19",
+   "#fce8c3",
+   "#ef2f27",
+   "#519f50",
+   "#fbb829",
+   "#2c78bf",
+   "#e02c6d",
+   "#0aaeb3"
+  ]
+ },
+ {
+  "name": "Stag Dark",
+  "light": false,
+  "colors": [
+   "#1a1a1b",
+   "#d0d3cf",
+   "#9e3a3e",
+   "#4a9e5c",
+   "#d9be8e",
+   "#7f9cf5",
+   "#c9a0dc",
+   "#f2b43c"
+  ]
+ },
+ {
+  "name": "Starlight",
+  "light": false,
+  "colors": [
+   "#242424",
+   "#ffffff",
+   "#f62b5a",
+   "#47b413",
+   "#e3c401",
+   "#24acd4",
+   "#f2affd",
+   "#13c299"
+  ]
+ },
+ {
+  "name": "Stillwater",
+  "light": false,
+  "colors": [
+   "#1a4148",
+   "#dedcd3",
+   "#e3a195",
+   "#bad0a6",
+   "#e5cb94",
+   "#a9c9e6",
+   "#d2b4de",
+   "#9bd4cc"
+  ]
+ },
+ {
+  "name": "Stone",
+  "light": false,
+  "colors": [
+   "#4e4f4e",
+   "#dedcd5",
+   "#c29b91",
+   "#aeb59a",
+   "#c3b38d",
+   "#9fafb9",
+   "#b3a2ae",
+   "#9fb5ae"
+  ]
+ },
+ {
+  "name": "Stranger Theme Dimension X",
+  "light": false,
+  "colors": [
+   "#1e1a1a",
+   "#e8d5d5",
+   "#ff6b6b",
+   "#8fae7e",
+   "#d19a66",
+   "#c678dd",
+   "#ff55aa",
+   "#7fb5b0"
+  ]
+ },
+ {
+  "name": "Stranger Theme Hawkins",
+  "light": false,
+  "colors": [
+   "#2c2218",
+   "#e8dcc8",
+   "#bf616a",
+   "#a3be8c",
+   "#ebcb8b",
+   "#81a1c1",
+   "#b48ead",
+   "#88c0d0"
+  ]
+ },
+ {
+  "name": "Stranger Theme Starcourt",
+  "light": false,
+  "colors": [
+   "#1a1a2e",
+   "#eaeaea",
+   "#ff6b6b",
+   "#00fa9a",
+   "#ffd700",
+   "#ba55d3",
+   "#ff1493",
+   "#00ced1"
+  ]
+ },
+ {
+  "name": "Stranger Theme The Lab",
+  "light": false,
+  "colors": [
+   "#1a1d26",
+   "#e0e5ec",
+   "#ff4136",
+   "#2ecc40",
+   "#ffdc00",
+   "#7fdbff",
+   "#b10dc9",
+   "#39cccc"
+  ]
+ },
+ {
+  "name": "Stranger Theme Tigers",
+  "light": false,
+  "colors": [
+   "#181e18",
+   "#f5f5f5",
+   "#cc6666",
+   "#b5bd68",
+   "#f0c674",
+   "#81a2be",
+   "#b294bb",
+   "#8abeb7"
+  ]
+ },
+ {
+  "name": "Stranger Theme Upside Down",
+  "light": false,
+  "colors": [
+   "#0d1117",
+   "#f8f8f2",
+   "#e06c75",
+   "#98c379",
+   "#e5c07b",
+   "#61afef",
+   "#c678dd",
+   "#56b6c2"
+  ]
+ },
+ {
+  "name": "Sublette",
+  "light": false,
+  "colors": [
+   "#202535",
+   "#ccced0",
+   "#ee5577",
+   "#55ee77",
+   "#ffdd88",
+   "#5588ff",
+   "#ff77cc",
+   "#44eeee"
+  ]
+ },
+ {
+  "name": "Subliminal",
+  "light": false,
+  "colors": [
+   "#282c35",
+   "#d4d4d4",
+   "#e15a60",
+   "#a9cfa4",
+   "#ffe2a9",
+   "#6699cc",
+   "#f1a5ab",
+   "#5fb3b3"
+  ]
+ },
+ {
+  "name": "Sugarplum",
+  "light": false,
+  "colors": [
+   "#111147",
+   "#db7ddd",
+   "#5ca8dc",
+   "#53b397",
+   "#249a84",
+   "#db7ddd",
+   "#d0beee",
+   "#f9f3f9"
+  ]
+ },
+ {
+  "name": "Sugarplum Syntax",
+  "light": false,
+  "colors": [
+   "#422946",
+   "#dedcd3",
+   "#e89194",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "Sumi Ink",
+  "light": false,
+  "colors": [
+   "#1e1b18",
+   "#e6dcc6",
+   "#c0503f",
+   "#7f9a6a",
+   "#c9a45c",
+   "#6f86a8",
+   "#a66b86",
+   "#6fa39a"
+  ]
+ },
+ {
+  "name": "Sweet Potato Casserole",
+  "light": false,
+  "colors": [
+   "#4b2634",
+   "#f8ead5",
+   "#cc8d6d",
+   "#96c964",
+   "#c9a764",
+   "#759fcf",
+   "#d482ab",
+   "#64c9b0"
+  ]
+ },
+ {
+  "name": "Switch",
+  "light": true,
+  "colors": [
+   "#eff1de",
+   "#34383a",
+   "#823541",
+   "#36553e",
+   "#654a24",
+   "#33516a",
+   "#634462",
+   "#225657"
+  ]
+ },
+ {
+  "name": "Synthwave Everything",
+  "light": false,
+  "colors": [
+   "#2a2139",
+   "#f0eff1",
+   "#f97e72",
+   "#72f1b8",
+   "#fede5d",
+   "#6d77b3",
+   "#c792ea",
+   "#f772e0"
+  ]
+ },
+ {
+  "name": "Tamil Kolam (Dark)",
+  "light": false,
+  "colors": [
+   "#181c1c",
+   "#f2efe6",
+   "#ee6e80",
+   "#9cd86a",
+   "#ebc35a",
+   "#7aa8f5",
+   "#d98ae0",
+   "#45c6d6"
+  ]
+ },
+ {
+  "name": "Tamil Olai (Light)",
+  "light": true,
+  "colors": [
+   "#f3ebd2",
+   "#1f1c16",
+   "#9c1f4a",
+   "#366a14",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0b6672"
+  ]
+ },
+ {
+  "name": "Tanaka — Electric Dress",
+  "light": false,
+  "colors": [
+   "#0e0f14",
+   "#eeebdf",
+   "#ff2e30",
+   "#36b92b",
+   "#fca601",
+   "#4475f6",
+   "#fb3a7f",
+   "#03c3c3"
+  ]
+ },
+ {
+  "name": "Tanaka — Gate of Hell",
+  "light": false,
+  "colors": [
+   "#2c0a0c",
+   "#f0dec9",
+   "#ed4b43",
+   "#a3b738",
+   "#f09c17",
+   "#9a76d4",
+   "#df4e92",
+   "#69aed5"
+  ]
+ },
+ {
+  "name": "Tanaka — Late Clarity",
+  "light": true,
+  "colors": [
+   "#f9f6f4",
+   "#122955",
+   "#ac2f3b",
+   "#396f64",
+   "#826401",
+   "#1762b6",
+   "#804f7c",
+   "#2b6b89"
+  ]
+ },
+ {
+  "name": "Tanaka — Neon District",
+  "light": true,
+  "colors": [
+   "#f5f5f5",
+   "#1a1a1e",
+   "#ef021b",
+   "#00a22b",
+   "#eba002",
+   "#0039fe",
+   "#d101cb",
+   "#00a1cb"
+  ]
+ },
+ {
+  "name": "Tanaka — Red and Black",
+  "light": true,
+  "colors": [
+   "#f8ecde",
+   "#231714",
+   "#ab0b01",
+   "#516b56",
+   "#896027",
+   "#3860ac",
+   "#924958",
+   "#4a6875"
+  ]
+ },
+ {
+  "name": "Tanaka — Thanks Sam",
+  "light": false,
+  "colors": [
+   "#0d216a",
+   "#f4f2e9",
+   "#ff5b37",
+   "#66b27c",
+   "#f6ae2f",
+   "#5f8df3",
+   "#f46286",
+   "#7cb7d6"
+  ]
+ },
+ {
+  "name": "Tanaka — The Void",
+  "light": false,
+  "colors": [
+   "#0f3243",
+   "#edded0",
+   "#f66d67",
+   "#63b376",
+   "#d18e35",
+   "#6ea1e2",
+   "#d87da2",
+   "#5cadb6"
+  ]
+ },
+ {
+  "name": "Tank",
+  "light": false,
+  "colors": [
+   "#172c30",
+   "#dedcd3",
+   "#dfa38e",
+   "#a7c69a",
+   "#dbc18a",
+   "#98c2d6",
+   "#c4b0c7",
+   "#91cebd"
+  ]
+ },
+ {
+  "name": "Tearout",
+  "light": false,
+  "colors": [
+   "#34392d",
+   "#f4d2ae",
+   "#cc967b",
+   "#97976d",
+   "#6c9861",
+   "#b5955e",
+   "#c9a554",
+   "#d7c483"
+  ]
+ },
+ {
+  "name": "Terafox",
+  "light": false,
+  "colors": [
+   "#152528",
+   "#e6eaea",
+   "#e85c51",
+   "#7aa4a1",
+   "#fda47f",
+   "#5a93aa",
+   "#ad5c7c",
+   "#a1cdd8"
+  ]
+ },
+ {
+  "name": "Terracotta Radio",
+  "light": true,
+  "colors": [
+   "#dca995",
+   "#34383a",
+   "#75283c",
+   "#304b32",
+   "#603d14",
+   "#274669",
+   "#603463",
+   "#194b52"
+  ]
+ },
+ {
+  "name": "Thankful Twilight",
+  "light": false,
+  "colors": [
+   "#35233f",
+   "#f8ead5",
+   "#de987a",
+   "#9bda6e",
+   "#d9b367",
+   "#89aee1",
+   "#da6db6",
+   "#74dcc2"
+  ]
+ },
+ {
+  "name": "The Adventures of Gulliver",
+  "light": false,
+  "colors": [
+   "#165568",
+   "#fff3d9",
+   "#f6b0b5",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e5b1e8",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "The Construct",
+  "light": true,
+  "colors": [
+   "#f5f6ee",
+   "#34383a",
+   "#912d34",
+   "#365942",
+   "#6c4b27",
+   "#385476",
+   "#684767",
+   "#235a5d"
+  ]
+ },
+ {
+  "name": "The Great Road",
+  "light": true,
+  "colors": [
+   "#b1a093",
+   "#232b24",
+   "#582a24",
+   "#213f12",
+   "#4d3214",
+   "#23394e",
+   "#4a2f44",
+   "#203d36"
+  ]
+ },
+ {
+  "name": "The Hillbilly Bears",
+  "light": false,
+  "colors": [
+   "#315573",
+   "#fff3d9",
+   "#f6b8bc",
+   "#b9db82",
+   "#f3cc7b",
+   "#aec9f5",
+   "#e7b9eb",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "The Matrix",
+  "light": false,
+  "colors": [
+   "#030b06",
+   "#6fea91",
+   "#ef8d80",
+   "#39eb79",
+   "#c9e975",
+   "#80c5ba",
+   "#b2be91",
+   "#55ddb2"
+  ]
+ },
+ {
+  "name": "The New Adventures of Huckleberry Finn",
+  "light": true,
+  "colors": [
+   "#bdd5c2",
+   "#241a22",
+   "#8b243c",
+   "#28552f",
+   "#744110",
+   "#163f82",
+   "#6f296f",
+   "#075557"
+  ]
+ },
+ {
+  "name": "The Oracle",
+  "light": true,
+  "colors": [
+   "#d8debf",
+   "#34383a",
+   "#703a30",
+   "#3a6044",
+   "#6a4924",
+   "#325167",
+   "#61455e",
+   "#26615c"
+  ]
+ },
+ {
+  "name": "The Three Musketeers",
+  "light": false,
+  "colors": [
+   "#632335",
+   "#fff3d9",
+   "#f39ba1",
+   "#b9db82",
+   "#f3cc7b",
+   "#a8c5f4",
+   "#e1a6e5",
+   "#8bd6c8"
+  ]
+ },
+ {
+  "name": "The Waterfront",
+  "light": false,
+  "colors": [
+   "#26363e",
+   "#efeadd",
+   "#d79b8b",
+   "#afc48d",
+   "#d4bb82",
+   "#a4c2d5",
+   "#c1a9c8",
+   "#8dbfba"
+  ]
+ },
+ {
+  "name": "This One Goes to 11",
+  "light": false,
+  "colors": [
+   "#10100f",
+   "#f0e6ce",
+   "#d96a58",
+   "#89b67c",
+   "#d6aa4a",
+   "#82a8c8",
+   "#b49ac7",
+   "#78b8b0"
+  ]
+ },
+ {
+  "name": "Tideglass",
+  "light": false,
+  "colors": [
+   "#101e26",
+   "#dce8e6",
+   "#e58e8e",
+   "#91c6a2",
+   "#d9bd83",
+   "#91a9e8",
+   "#c4a1d9",
+   "#7bc5c3"
+  ]
+ },
+ {
+  "name": "Tinsel Town",
+  "light": false,
+  "colors": [
+   "#123d32",
+   "#dedcd3",
+   "#f0babb",
+   "#add1ab",
+   "#eac180",
+   "#afcbe7",
+   "#debedc",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "TokyoNight",
+  "light": false,
+  "colors": [
+   "#1a1b26",
+   "#c0caf5",
+   "#f7768e",
+   "#9ece6a",
+   "#e0af68",
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
+ },
+ {
+  "name": "TokyoNight Day",
+  "light": true,
+  "colors": [
+   "#e1e2e7",
+   "#3760bf",
+   "#f52a65",
+   "#587539",
+   "#8c6c3e",
+   "#2e7de9",
+   "#9854f1",
+   "#007197"
+  ]
+ },
+ {
+  "name": "TokyoNight Moon",
+  "light": false,
+  "colors": [
+   "#222436",
+   "#c8d3f5",
+   "#ff757f",
+   "#c3e88d",
+   "#ffc777",
+   "#82aaff",
+   "#c099ff",
+   "#86e1fc"
+  ]
+ },
+ {
+  "name": "TokyoNight Night",
+  "light": false,
+  "colors": [
+   "#1a1b26",
+   "#c0caf5",
+   "#f7768e",
+   "#9ece6a",
+   "#e0af68",
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
+ },
+ {
+  "name": "TokyoNight Storm",
+  "light": false,
+  "colors": [
+   "#24283b",
+   "#c0caf5",
+   "#f7768e",
+   "#9ece6a",
+   "#e0af68",
+   "#7aa2f7",
+   "#bb9af7",
+   "#7dcfff"
+  ]
+ },
+ {
+  "name": "Tomorrow",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#4d4d4c",
+   "#c82829",
+   "#718c00",
+   "#eab700",
+   "#4271ae",
+   "#8959a8",
+   "#3e999f"
+  ]
+ },
+ {
+  "name": "Tomorrow Night",
+  "light": false,
+  "colors": [
+   "#1d1f21",
+   "#c5c8c6",
+   "#cc6666",
+   "#b5bd68",
+   "#f0c674",
+   "#81a2be",
+   "#b294bb",
+   "#8abeb7"
+  ]
+ },
+ {
+  "name": "Tomorrow Night Blue",
+  "light": false,
+  "colors": [
+   "#002451",
+   "#ffffff",
+   "#ff9da4",
+   "#d1f1a9",
+   "#ffeead",
+   "#bbdaff",
+   "#ebbbff",
+   "#99ffff"
+  ]
+ },
+ {
+  "name": "Tomorrow Night Bright",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#eaeaea",
+   "#d54e53",
+   "#b9ca4a",
+   "#e7c547",
+   "#7aa6da",
+   "#c397d8",
+   "#70c0b1"
+  ]
+ },
+ {
+  "name": "Tomorrow Night Burns",
+  "light": false,
+  "colors": [
+   "#151515",
+   "#a1b0b8",
+   "#832e31",
+   "#a63c40",
+   "#d3494e",
+   "#fc595f",
+   "#df9395",
+   "#ba8586"
+  ]
+ },
+ {
+  "name": "Tomorrow Night Eighties",
+  "light": false,
+  "colors": [
+   "#2d2d2d",
+   "#cccccc",
+   "#f2777a",
+   "#99cc99",
+   "#ffcc66",
+   "#6699cc",
+   "#cc99cc",
+   "#66cccc"
+  ]
+ },
+ {
+  "name": "Towering Pines",
+  "light": false,
+  "colors": [
+   "#0c553e",
+   "#efeadd",
+   "#e5b1a1",
+   "#c1d59b",
+   "#e8d2a5",
+   "#b4cddd",
+   "#d4b8ce",
+   "#a8dad0"
+  ]
+ },
+ {
+  "name": "Tra La La",
+  "light": true,
+  "colors": [
+   "#ffe16b",
+   "#241a22",
+   "#8b243c",
+   "#28552f",
+   "#744110",
+   "#163f82",
+   "#6f296f",
+   "#075557"
+  ]
+ },
+ {
+  "name": "Trinity",
+  "light": false,
+  "colors": [
+   "#0b1116",
+   "#dedcd3",
+   "#e899a6",
+   "#9cd5be",
+   "#d0dba2",
+   "#9abee4",
+   "#b8add8",
+   "#85ddd1"
+  ]
+ },
+ {
+  "name": "Turkey Trot",
+  "light": false,
+  "colors": [
+   "#0e2922",
+   "#f8ead5",
+   "#dda29d",
+   "#9fc964",
+   "#ceac71",
+   "#91b4d9",
+   "#dd9dcd",
+   "#64c9a7"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Air Force",
+  "light": false,
+  "colors": [
+   "#00308f",
+   "#eef4fd",
+   "#f1a5af",
+   "#bcdaac",
+   "#f0d18e",
+   "#a8c8f2",
+   "#d0b7ec",
+   "#a3dad9"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Army",
+  "light": false,
+  "colors": [
+   "#4b5320",
+   "#efe8d3",
+   "#e7b9b1",
+   "#baca95",
+   "#e3c06f",
+   "#afc6d9",
+   "#d5bccf",
+   "#a3ccbb"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Coast Guard",
+  "light": true,
+  "colors": [
+   "#f7fafc",
+   "#183a50",
+   "#b42d35",
+   "#37654c",
+   "#8c541b",
+   "#145b90",
+   "#794a83",
+   "#17666d"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Marine Corps",
+  "light": false,
+  "colors": [
+   "#990000",
+   "#fff0d8",
+   "#f5aca1",
+   "#bddaa3",
+   "#f5d16d",
+   "#b6c9ef",
+   "#e7b1d6",
+   "#b7ddda"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Navy",
+  "light": false,
+  "colors": [
+   "#03285c",
+   "#e5eced",
+   "#eb9c91",
+   "#a6ccad",
+   "#e6c475",
+   "#9cbce8",
+   "#c9acd6",
+   "#85ccd0"
+  ]
+ },
+ {
+  "name": "🇺🇸 U.S. Space Force",
+  "light": false,
+  "colors": [
+   "#080a10",
+   "#d5dce5",
+   "#d98f9e",
+   "#a4c6ad",
+   "#c9bb8c",
+   "#8fade0",
+   "#bea4da",
+   "#80c8d0"
+  ]
+ },
+ {
+  "name": "Ujamaa Market",
+  "light": true,
+  "colors": [
+   "#f3e3c6",
+   "#34383a",
+   "#84353c",
+   "#3e623c",
+   "#775223",
+   "#2f5077",
+   "#69456c",
+   "#25646a"
+  ]
+ },
+ {
+  "name": "Ujima Workshop",
+  "light": false,
+  "colors": [
+   "#a84b31",
+   "#eeede8",
+   "#f9e5e1",
+   "#deeeda",
+   "#f5e8cb",
+   "#e0ebf4",
+   "#f2e6f1",
+   "#daedea"
+  ]
+ },
+ {
+  "name": "Umoja Afterglow",
+  "light": false,
+  "colors": [
+   "#172b24",
+   "#dedcd3",
+   "#e8a395",
+   "#a9d29f",
+   "#e5c275",
+   "#9cbedd",
+   "#d0a7ce",
+   "#91cbc1"
+  ]
+ },
+ {
+  "name": "Vague",
+  "light": false,
+  "colors": [
+   "#141415",
+   "#cdcdcd",
+   "#d8647e",
+   "#7fa563",
+   "#f3be7c",
+   "#6e94b2",
+   "#bb9dbd",
+   "#aeaed1"
+  ]
+ },
+ {
+  "name": "Vaughn",
+  "light": false,
+  "colors": [
+   "#25234f",
+   "#dcdccc",
+   "#705050",
+   "#60b48a",
+   "#dfaf8f",
+   "#5555ff",
+   "#f08cc3",
+   "#8cd0d3"
+  ]
+ },
+ {
+  "name": "Velvet Noel",
+  "light": false,
+  "colors": [
+   "#561d2b",
+   "#dedcd3",
+   "#e89194",
+   "#a8cea6",
+   "#eac17f",
+   "#9bbee1",
+   "#d6add3",
+   "#9cd4cb"
+  ]
+ },
+ {
+  "name": "Velvet Slate",
+  "light": false,
+  "colors": [
+   "#252a34",
+   "#dedcd3",
+   "#d89391",
+   "#9ab89e",
+   "#d4b886",
+   "#98aed1",
+   "#bfa1ce",
+   "#86bdbb"
+  ]
+ },
+ {
+  "name": "Velvet Undertow",
+  "light": false,
+  "colors": [
+   "#18343d",
+   "#dedcd3",
+   "#eda1aa",
+   "#afd0aa",
+   "#e6c88b",
+   "#a5c5ea",
+   "#d0b1e5",
+   "#95d6cc"
+  ]
+ },
+ {
+  "name": "Vesper",
+  "light": false,
+  "colors": [
+   "#101010",
+   "#ffffff",
+   "#f5a191",
+   "#90b99f",
+   "#e6b99d",
+   "#aca1cf",
+   "#e29eca",
+   "#ea83a5"
+  ]
+ },
+ {
+  "name": "Vimbones",
+  "light": true,
+  "colors": [
+   "#f0f0ca",
+   "#353535",
+   "#a8334c",
+   "#4f6c31",
+   "#944927",
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
+ },
+ {
+  "name": "Wake Up Bell",
+  "light": true,
+  "colors": [
+   "#f5e6bd",
+   "#232b24",
+   "#9b4b3f",
+   "#436440",
+   "#835f1c",
+   "#396a89",
+   "#7f5a78",
+   "#346d69"
+  ]
+ },
+ {
+  "name": "Warm Burnout Dark",
+  "light": false,
+  "colors": [
+   "#1a1510",
+   "#bfbdb6",
+   "#f06b73",
+   "#70bf56",
+   "#fdb04c",
+   "#4fbfff",
+   "#d0a1ff",
+   "#93e2c8"
+  ]
+ },
+ {
+  "name": "Warm Burnout Light",
+  "light": true,
+  "colors": [
+   "#f5ede0",
+   "#3a3630",
+   "#b82820",
+   "#2d6a14",
+   "#8a6000",
+   "#2060a0",
+   "#8a3090",
+   "#146858"
+  ]
+ },
+ {
+  "name": "Wasteland Terminal",
+  "light": false,
+  "colors": [
+   "#050b05",
+   "#18ff62",
+   "#26b34f",
+   "#18ff62",
+   "#a1d64b",
+   "#3e9b67",
+   "#64b879",
+   "#60e899"
+  ]
+ },
+ {
+  "name": "Whimsy",
+  "light": false,
+  "colors": [
+   "#29283b",
+   "#b3b0d6",
+   "#ef6487",
+   "#5eca89",
+   "#fdd877",
+   "#65aef7",
+   "#aa7ff0",
+   "#43c1be"
+  ]
+ },
+ {
+  "name": "Wild Cherry",
+  "light": false,
+  "colors": [
+   "#1f1726",
+   "#dafaff",
+   "#d94085",
+   "#2ab250",
+   "#ffd16f",
+   "#883cdc",
+   "#ececec",
+   "#c1b8b7"
+  ]
+ },
+ {
+  "name": "Wishbone",
+  "light": true,
+  "colors": [
+   "#fffcee",
+   "#30251f",
+   "#7e3126",
+   "#33601d",
+   "#6d5121",
+   "#26437e",
+   "#7e266f",
+   "#1d6054"
+  ]
+ },
+ {
+  "name": "Wisteria Waltz",
+  "light": true,
+  "colors": [
+   "#ddd0eb",
+   "#34383a",
+   "#963c55",
+   "#42613f",
+   "#785324",
+   "#3a5b86",
+   "#774a7f",
+   "#25636a"
+  ]
+ },
+ {
+  "name": "Wixárika Haramara (Dark)",
+  "light": false,
+  "colors": [
+   "#121113",
+   "#c4c2c8",
+   "#f07e70",
+   "#8cd47e",
+   "#f2cf5a",
+   "#7cb4f2",
+   "#e08ada",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Wixárika Wirikuta (Light)",
+  "light": true,
+  "colors": [
+   "#f5f1e6",
+   "#3f3d38",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Wuxing Day",
+  "light": true,
+  "colors": [
+   "#f6f0e1",
+   "#2b3040",
+   "#b0362b",
+   "#2a7244",
+   "#7a5200",
+   "#2456b4",
+   "#7b3fa6",
+   "#0a727e"
+  ]
+ },
+ {
+  "name": "Wuxing Night",
+  "light": false,
+  "colors": [
+   "#171b26",
+   "#e6dcc8",
+   "#e8705f",
+   "#8cc88e",
+   "#e8be52",
+   "#7ea8f2",
+   "#c59be3",
+   "#45bfc8"
+  ]
+ },
+ {
+  "name": "X",
+  "light": false,
+  "colors": [
+   "#050505",
+   "#f7f1ff",
+   "#fc618d",
+   "#7bd88f",
+   "#fce566",
+   "#fd9353",
+   "#948ae3",
+   "#5ad4e6"
+  ]
+ },
+ {
+  "name": "X Berlin",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#cccccc",
+   "#999999",
+   "#bbbbbb",
+   "#dddddd",
+   "#888888",
+   "#aaaaaa",
+   "#cccccc"
+  ]
+ },
+ {
+  "name": "X Bogota",
+  "light": false,
+  "colors": [
+   "#200b0a",
+   "#f7f1ff",
+   "#fc618d",
+   "#7bd88f",
+   "#ffed89",
+   "#47e6ff",
+   "#ff9999",
+   "#47e6ff"
+  ]
+ },
+ {
+  "name": "X Helsinki",
+  "light": true,
+  "colors": [
+   "#f8fafe",
+   "#544d40",
+   "#1faa9e",
+   "#733d9a",
+   "#2e70ad",
+   "#b55a0f",
+   "#3e9d21",
+   "#bd4c3d"
+  ]
+ },
+ {
+  "name": "X Lahabana",
+  "light": false,
+  "colors": [
+   "#19191a",
+   "#f7f1ff",
+   "#fc618d",
+   "#7bd88f",
+   "#e5ff9d",
+   "#fd9353",
+   "#948ae3",
+   "#5ad4e6"
+  ]
+ },
+ {
+  "name": "Xcode Dark",
+  "light": false,
+  "colors": [
+   "#292a30",
+   "#dfdfe0",
+   "#ff8170",
+   "#78c2b3",
+   "#d9c97c",
+   "#4eb0cc",
+   "#ff7ab2",
+   "#b281eb"
+  ]
+ },
+ {
+  "name": "Xcode Dark hc",
+  "light": false,
+  "colors": [
+   "#1f1f24",
+   "#ffffff",
+   "#ff8a7a",
+   "#83c9bc",
+   "#d9c668",
+   "#4ec4e6",
+   "#ff85b8",
+   "#cda1ff"
+  ]
+ },
+ {
+  "name": "Xcode Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#262626",
+   "#d12f1b",
+   "#3e8087",
+   "#78492a",
+   "#0f68a0",
+   "#ad3da4",
+   "#804fb8"
+  ]
+ },
+ {
+  "name": "Xcode Light hc",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#000000",
+   "#ad1805",
+   "#355d61",
+   "#78492a",
+   "#0058a1",
+   "#9c2191",
+   "#703daa"
+  ]
+ },
+ {
+  "name": "Xcode WWDC",
+  "light": false,
+  "colors": [
+   "#292c36",
+   "#e7e8eb",
+   "#bb383a",
+   "#94c66e",
+   "#d28e5d",
+   "#8884c5",
+   "#b73999",
+   "#00aba4"
+  ]
+ },
+ {
+  "name": "Yolŋu Galawu (Dark)",
+  "light": false,
+  "colors": [
+   "#1f1712",
+   "#ac9f90",
+   "#f07e6e",
+   "#8cc878",
+   "#f0cc5a",
+   "#82aef0",
+   "#de8ad0",
+   "#6cccd0"
+  ]
+ },
+ {
+  "name": "Yolŋu Gapaṉ (Light)",
+  "light": true,
+  "colors": [
+   "#f1ede5",
+   "#66594f",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Yule Log On",
+  "light": false,
+  "colors": [
+   "#36251f",
+   "#dedcd3",
+   "#d7a19d",
+   "#b2c8ae",
+   "#dcc58f",
+   "#a4c5e1",
+   "#c5b2dc",
+   "#a3d0ca"
+  ]
+ },
+ {
+  "name": "Zacess Cream",
+  "light": true,
+  "colors": [
+   "#fdf6e3",
+   "#000000",
+   "#c1000a",
+   "#016f1b",
+   "#815601",
+   "#015ac2",
+   "#a901a6",
+   "#016969"
+  ]
+ },
+ {
+  "name": "Zacess Dark",
+  "light": false,
+  "colors": [
+   "#121212",
+   "#f5f5f5",
+   "#ffa79b",
+   "#1bdb41",
+   "#f0b40b",
+   "#90c1ff",
+   "#f7a0f1",
+   "#37d2cf"
+  ]
+ },
+ {
+  "name": "Zacess Deep Contrast Dark",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ffffff",
+   "#ff5f5f",
+   "#00cd00",
+   "#cdcd00",
+   "#8888ff",
+   "#ff2aff",
+   "#00cdcd"
+  ]
+ },
+ {
+  "name": "Zacess Deep Contrast Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#000000",
+   "#960101",
+   "#005519",
+   "#6d3d00",
+   "#0030cf",
+   "#840284",
+   "#025058"
+  ]
+ },
+ {
+  "name": "Zacess High Contrast Dark",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ffffff",
+   "#ff9e94",
+   "#26f444",
+   "#f5c400",
+   "#8fd0ff",
+   "#f2a6ff",
+   "#00f4e0"
+  ]
+ },
+ {
+  "name": "Zacess High Contrast Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#000000",
+   "#960101",
+   "#015518",
+   "#634200",
+   "#0142a4",
+   "#84007e",
+   "#035251"
+  ]
+ },
+ {
+  "name": "Zacess Light",
+  "light": true,
+  "colors": [
+   "#ffffff",
+   "#111111",
+   "#ca010e",
+   "#01751c",
+   "#885a00",
+   "#005fcc",
+   "#b301ae",
+   "#026f6f"
+  ]
+ },
+ {
+  "name": "Zacess Warm Dark",
+  "light": false,
+  "colors": [
+   "#211b17",
+   "#e5d5b6",
+   "#fc9a8d",
+   "#a2be6f",
+   "#e4b35b",
+   "#88b9e3",
+   "#dfa1ca",
+   "#73c2b8"
+  ]
+ },
+ {
+  "name": "Zacess Warm Light",
+  "light": true,
+  "colors": [
+   "#f4ead5",
+   "#342410",
+   "#8c1a16",
+   "#275200",
+   "#6a4603",
+   "#014b79",
+   "#742c60",
+   "#05514d"
+  ]
+ },
+ {
+  "name": "Zacess Yellow on Black",
+  "light": false,
+  "colors": [
+   "#000000",
+   "#ffeb3b",
+   "#ffa79b",
+   "#01dc3f",
+   "#edb618",
+   "#90c1ff",
+   "#fd9cf8",
+   "#1fd3d3"
+  ]
+ },
+ {
+  "name": "Zalipie Sadza (Dark)",
+  "light": false,
+  "colors": [
+   "#1c1b1a",
+   "#e6e2da",
+   "#f07e70",
+   "#95d27e",
+   "#ead06c",
+   "#7fb0f5",
+   "#d795d8",
+   "#6dcfd8"
+  ]
+ },
+ {
+  "name": "Zalipie Wapno (Light)",
+  "light": true,
+  "colors": [
+   "#f2f4f3",
+   "#242220",
+   "#a3201e",
+   "#2d6b26",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a90",
+   "#0a6a78"
+  ]
+ },
+ {
+  "name": "Zenbones",
+  "light": true,
+  "colors": [
+   "#f0edec",
+   "#2c363c",
+   "#a8334c",
+   "#4f6c31",
+   "#944927",
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
+ },
+ {
+  "name": "Zenbones Dark",
+  "light": false,
+  "colors": [
+   "#1c1917",
+   "#b4bdc3",
+   "#de6e7c",
+   "#819b69",
+   "#b77e64",
+   "#6099c0",
+   "#b279a7",
+   "#66a5ad"
+  ]
+ },
+ {
+  "name": "Zenburned",
+  "light": false,
+  "colors": [
+   "#404040",
+   "#f0e4cf",
+   "#e3716e",
+   "#819b69",
+   "#b77e64",
+   "#6099c0",
+   "#b279a7",
+   "#66a5ad"
+  ]
+ },
+ {
+  "name": "Zenwritten Dark",
+  "light": false,
+  "colors": [
+   "#191919",
+   "#bbbbbb",
+   "#de6e7c",
+   "#819b69",
+   "#b77e64",
+   "#6099c0",
+   "#b279a7",
+   "#66a5ad"
+  ]
+ },
+ {
+  "name": "Zenwritten Light",
+  "light": true,
+  "colors": [
+   "#eeeeee",
+   "#353535",
+   "#a8334c",
+   "#4f6c31",
+   "#944927",
+   "#286486",
+   "#88507d",
+   "#3b8992"
+  ]
+ },
+ {
+  "name": "Złotnica Aksamit (Dark)",
+  "light": false,
+  "colors": [
+   "#10201a",
+   "#c6cbc4",
+   "#f08080",
+   "#8fd496",
+   "#e8c35e",
+   "#8db4f0",
+   "#da9ad8",
+   "#74d0d0"
+  ]
+ },
+ {
+  "name": "Złotnica Płótno (Light)",
+  "light": true,
+  "colors": [
+   "#f6f2e6",
+   "#383b38",
+   "#a82a2a",
+   "#2f6b2f",
+   "#7a5800",
+   "#1f55a8",
+   "#8e2a80",
+   "#0a6a70"
+  ]
+ },
+ {
+  "name": "Zoomie",
+  "light": false,
+  "colors": [
+   "#124d67",
+   "#dedcd3",
+   "#ffa8a4",
+   "#bbe29a",
+   "#f4d58a",
+   "#aed6fa",
+   "#e1b6f5",
+   "#99e1d1"
+  ]
+ }
+]
