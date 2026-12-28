@@ -99,7 +99,7 @@
    "quiet_block.text": "No account and no telemetry. With one window open, Oriterm uses about {memory_open} MB of memory for itself, measured in version {memory_version}. See {figures} for how it was measured."
   },
   "data": {
-   "commands": "162",
+   "commands": "177",
    "memory_open": "41",
    "memory_version": "0.9.1",
    "figures": "[Benchmarks](/benchmarks/)",
@@ -280,7 +280,7 @@
   },
   "data": {
    "settings": "Ctrl+,",
-   "settings_all": "136",
+   "settings_all": "141",
    "guide": "[Settings](/docs/configuration/)",
    "fonts": "[Fonts](/docs/font-config/)",
    "looks": "[Colors and appearance](/docs/theming/)",
@@ -519,7 +519,7 @@
    "start.heading": "Startup before the driver",
    "start.text": "When a new window opens, the CPU draws it while the graphics driver starts. The window does not wait for the driver to be ready.",
    "idle.heading": "Idle windows",
-   "idle.text": "Nothing is drawn while nothing changes. By default, the cursor stays still; it blinks only if a program asks for it or if the `cursor.blink` setting is `always`. A blinking cursor stops 15 seconds after the last key press, leaving no timer running.",
+   "idle.text": "Oriterm draws nothing while nothing changes. By default, the cursor blinks only if a program asks for it; blinking stops 15 seconds after the last key press, leaving no timer running. With `cursor.blink` set to `always`, the cursor blinks in the active window without stopping.",
    "rows.heading": "Changed rows",
    "rows.text": "To prepare a row of text, Oriterm chooses each character's shape and puts it in place. When a program changes one row, only the changed row is prepared again; every other row reuses what was done before. A tab that is not visible draws nothing, no matter how much output its programs print.",
    "sharp.heading": "Text at any scale",
@@ -622,7 +622,7 @@
    "mac.text": "Mac keyboards have their own default shortcuts, most with Command: {mac_palette} opens the command palette, {mac_settings} the settings, and {mac_new_tab} a new tab. See {shortcuts} for the full list, with one column for Linux and Windows and one for macOS. Shortcuts work on keyboard layouts with other letters."
   },
   "data": {
-   "commands": "162",
+   "commands": "177",
    "shortcuts": "[Shortcuts](/docs/keybindings/)",
    "mac_palette": "Command+Shift+P",
    "mac_settings": "Command+,",
@@ -1112,7 +1112,7 @@
    ]
   },
   "data": {
-   "commands": "162",
+   "commands": "177",
    "history": "[Open scrollback in text editor](/docs/all-commands/#scrollback.edit)",
    "mirror": "[Open a new window sharing this tab](/docs/all-commands/#tab.show_again)",
    "watch": "[Toggle read-only pane](/docs/all-commands/#pane.watch)",
@@ -1205,7 +1205,7 @@
    "shaders.text": "Oriterm runs GLSL shaders as people share them for Ghostty and Shadertoy. The graphics driver draws them on the GPU where there is one. On Linux without a GPU, they still work: Oriterm loads a driver that draws on the CPU for shaders and windows with reduced opacity."
   },
   "data": {
-   "commands": "162",
+   "commands": "177",
    "events": "32",
    "plugins": "[Plugins](/docs/plugins/)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
@@ -1351,7 +1351,7 @@
    "page.lead": "Choose how much Oriterm brings back, and save named workspaces. Programs keep running through a crash.",
    "page.description": "Oriterm restores windows, tabs, splits, names, and folders after a restart, keeps programs running through a crash, and saves named workspaces.",
    "restart.heading": "Restarts",
-   "restart.text": "Restarting Oriterm or the computer restores windows, tabs, splits, names, and folders. What was running in a pane waits at its prompt, and pressing Enter runs it again.",
+   "restart.text": "After Oriterm or the computer restarts, windows, tabs, groups, splits, names, colors, and folders come back. Any command that was running in a pane waits at the prompt. Press Enter to run it again.",
    "how_much.heading": "Amount restored",
    "how_much.text": "The `app.restore` setting controls how much Oriterm saves and brings back.",
    "how_much.point": [
@@ -1458,7 +1458,7 @@
    },
    {
     "id": "prompt.select",
-    "title": "Select command output",
+    "title": "Select last command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+S",
@@ -1500,8 +1500,8 @@
  "feature_tabs": {
   "texts": {
    "page.heading": "Tabs",
-   "page.lead": "Drag tabs across windows or into splits, duplicate or reopen them, see activity marks, and move the tab bar.",
-   "page.description": "Oriterm tabs on Linux, Windows, and macOS: open any installed shell, drag tabs into splits or windows, duplicate or reopen them, and move the tab bar.",
+   "page.lead": "Group, color, name, and duplicate tabs. Drag them into splits or windows, and put the tab bar on any side.",
+   "page.description": "Tabs in Oriterm, a terminal emulator for Linux, Windows, and macOS: groups, colors, titles, marks, duplication, and dragging into splits or windows.",
    "open.heading": "Opening and switching",
    "open.point": [
     "{new_tab} opens a new tab.",
@@ -1511,6 +1511,14 @@
    ],
    "move.heading": "Dragging tabs",
    "move.text": "Drag a tab along the tab bar, onto another window's tab bar, into a split, or out into its own window. Programs in the tab keep running while it moves.",
+   "groups.heading": "Tab groups",
+   "groups.text": "A group holds tabs under a name and a color, in both the tab bar and a side list. Clicking a group header collapses the group to that header to make room in the tab bar, keeping the active tab visible, and another click expands it. Drag the header to move the whole group, including into another window. Oriterm never creates groups automatically.",
+   "several.heading": "Selecting multiple tabs",
+   "several.text": "Click tabs while holding Ctrl, or Command on a Mac, to select or deselect them one by one. Shift-clicking a tab selects every tab up to it. Selected tabs can then be closed, colored, grouped, dragged, or moved into their own window together.",
+   "colors.heading": "Tab colors",
+   "colors.text": "A tab's stripe, background, and text can use a color from the color scheme. Setting a color on a profile applies it to every tab opened with that profile, so tabs for a remote host stand out. The text lightens or darkens to stay readable on the background.",
+   "titles.heading": "Title formats",
+   "titles.text": "A tab title can combine parts such as the folder, running program, user, and host, with a separate format while ssh runs in the tab. The format letters match Konsole, so anyone who has set titles there already knows them. Setting a name on the tab overrides the title format.",
    "preview.heading": "Live preview",
    "preview.text": "Resting the pointer on an inactive tab shows a live preview of that tab.",
    "marks.heading": "Marks on tabs",
@@ -1520,7 +1528,7 @@
    "names.heading": "Names and numbers",
    "names.text": "Double-click a tab to set its name. Setting `tabs.numbers` to `always` puts the shortcut digit on tabs 1 to 8, and 9 on the last tab when nine or more are open. The default is `never`.",
    "copy.heading": "Duplicating a tab",
-   "copy.text": "{duplicate}, in a tab's right-click menu and the command palette, opens a copy beside the tab with its splits, folders, profile, name, and color. Output and unrun input stay behind, and tmux tabs cannot be duplicated. A running program's command waits for Enter at the copy's prompt, but not in `cmd` on Windows or for full screen programs like editors. Only a command run instead of a shell starts on its own.",
+   "copy.text": "{duplicate} is only in a tab's right-click menu and the command palette. It opens a copy beside the tab with its splits, folders, profile, name, colors, and group, without output or typed lines not run. When a program runs, even a full screen one, its command waits for Enter at the prompt, which stays empty in `cmd` on Windows. Only a command run instead of a shell starts on its own; tmux tabs cannot be duplicated.",
    "back.heading": "Closed tabs",
    "back.text": "{reopen} reopens a closed tab. See {daemon} for how long its programs keep running.",
    "side.heading": "Tab bar position",
@@ -1903,7 +1911,6 @@
     "Tried: development builds on a Mac with an M4 processor; finished packages in virtual machines."
    ],
    "front_ready.text": "All downloads, SHA-256 checksums, and system requirements on the install page.",
-   "front_name.text": "Oriterm appears as Ori Term in Linux and Windows menus and in Applications on macOS.",
    "none.heading": "No downloads yet",
    "none.text": "Version {version} has no files to download yet. A Linux installer, a Windows installer, and a macOS disk image are planned.",
    "ready.heading": "Downloads for version {version}",
@@ -1913,7 +1920,7 @@
    "check.text": "To verify a downloaded file, print its SHA-256 checksum and confirm it matches the sum under the button. Pass the file name to `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash` in PowerShell on Windows.",
    "remove.label": "Removing Oriterm",
    "by_hand.heading": "Updates",
-   "by_hand.text": "Oriterm does not check for newer versions or update itself. Download new releases from this page. On Linux and Windows, run the new installer over the installed version. On macOS, quit Ori Term first, drag the new app from the disk image onto Applications, and choose Replace. Settings stay on all three systems.",
+   "by_hand.text": "Oriterm does not update itself or check for newer versions. Download updates here. On Linux and Windows, run the installer over the old version. On macOS, quit Oriterm first, drag the app from the disk image onto Applications, and click Replace if Finder asks. Any old `Ori Term.app` can go to the Trash. Settings stay on all three systems.",
    "win_why.text": "If you have Oriterm 0.11.0 or older, update to 0.11.1 or later. In 0.11.0, Ctrl+C does not end a program running in a pane while the setting `Shells survive crashes` is on (the default); in 0.11.1 and later, Ctrl+C does. Install the new version, close Oriterm, and start it again. Choosing \"Keep running in background\" when closing leaves old tabs with the fault, so close each old tab or pane and open a new one.",
    "by_hand.label": "Installation help",
    "source.heading": "Source code",
@@ -1935,20 +1942,20 @@
     "When the Oriterm installer opens, click Install."
    ],
    "win_other.text": "A company can block Run anyway, so that button may be missing. Where Smart App Control is on, the installer may not run at all.",
-   "mac_first.text": "Oriterm is not signed with an Apple developer certificate yet, so macOS refuses the first attempt to open each version you install. In Applications and system messages, the app appears as Ori Term.",
+   "mac_first.text": "Because Oriterm is not signed with an Apple developer certificate yet, macOS refuses the first attempt to open each version from Applications and says Apple cannot check it for malicious software.",
    "mac_14.text": "On macOS 14, these steps were tried on 14.8.9:",
    "mac_14.point": [
-    "Double-click Ori Term in Applications and click OK when macOS refuses the attempt. This refusal is expected, and the next step works only after it.",
-    "Right-click Ori Term in Applications and choose Open.",
+    "Double-click Oriterm in Applications and click OK when macOS refuses. This refusal is expected, and the next step works only after it.",
+    "Right-click Oriterm and choose Open.",
     "Click Open in the message that appears; macOS does not ask for a password."
    ],
    "win_first.seek": "unsigned smartscreen defender warning blocked refused unrecognized publisher commonly signature security",
    "mac_first.seek": "unsigned notarized gatekeeper quarantine malicious malware unidentified verify blocked warning signature",
    "mac_15.text": "For macOS 15 and later, the steps below follow Apple's guide and have not been tried:",
    "mac_15.point": [
-    "Open Ori Term from Applications; macOS refuses the attempt.",
+    "Open Oriterm from Applications; macOS refuses to open it.",
     "Within about an hour, open System Settings, go to Privacy & Security, and click Open Anyway.",
-    "Enter your password."
+    "Enter your password when macOS asks."
    ],
    "mac_guide.label": "Apple's guide on opening apps",
    "earlier.heading": "Earlier terminal",
@@ -1956,7 +1963,7 @@
    "earlier.label": "0.2.0-alpha builds on GitHub"
   },
   "data": {
-   "version": "0.11.1"
+   "version": "0.12.0"
   },
   "keys": [],
   "code": {}
@@ -1998,7 +2005,7 @@
    "size.heading": "Font size",
    "size.text": "{larger} increases the font size, {smaller} decreases it, and {reset} returns it to its starting size.",
    "settings.heading": "Settings",
-   "settings.text": "Open settings with {settings} or the button with three sliders after the last tab. No settings file is needed."
+   "settings.text": "Open settings with {settings} or the gear button beside the window controls. No settings file is needed."
   },
   "data": {
    "settings": "Ctrl+,",
@@ -2330,7 +2337,7 @@
    "files.text": "Settings, color schemes, plugins, and workspaces are files in `~/.config/ori-term` on Linux and macOS, and `%APPDATA%\\ori-term` on Windows. Save on the settings screen writes the settings file; you can edit all four by hand. Copy that folder to take them to another computer. Oriterm saves its own data, such as windows to reopen, in `~/.local/state/ori-term` on Linux and macOS, and `%LOCALAPPDATA%\\ori-term` on Windows. `XDG_CONFIG_HOME` and `XDG_STATE_HOME` apply if set.",
    "files.seek": "dotfiles backup restore migrate sync export config configuration repository git directory paths location xdg",
    "first.heading": "First start",
-   "first.text": "Open Oriterm like any other app, under the name Ori Term: from the desktop menu on Linux, the Start menu on Windows, or Applications on macOS. A window opens with your usual shell; no settings file is needed. If macOS warns on first start or Windows warns on the installer, read {get}. For what comes next, see {start}. In a shell, the command below prints the installed version.",
+   "first.text": "Open Oriterm like any other app: from the desktop menu on Linux, the Start menu on Windows, or Applications on macOS. A window opens with your usual shell. No settings file is needed. See {start} for what comes next. In a shell, the command below prints the installed version.",
    "default.heading": "Default terminal",
    "default.point": [
     "Linux: when you first install Oriterm, the installer asks whether to make it the desktop's default terminal; pressing Enter answers yes. It does not ask on updates or with `--quiet`. On KDE Plasma, the shortcut Ctrl+Alt+T still opens Konsole.",
@@ -2346,13 +2353,14 @@
    ],
    "update_mac.text": "To update Oriterm on macOS:",
    "update_mac.point": [
-    "Quit Oriterm. If a program is still running, Oriterm asks before quitting; choose Keep running in background to keep it. Idle shells close.",
-    "Drag the new app to Applications and choose Replace. Finder does not replace a running app, so this step works only after you quit Oriterm.",
-    "Open Oriterm. macOS asks about the new version, as on first start; see {install} for how to continue. Your previous windows and tabs open again."
+    "Quit Oriterm. If a program is still running, Oriterm asks before quitting; choose Keep running in background instead of stopping it. Idle shells close.",
+    "Drag the new app to Applications and choose Replace. The Finder replaces the old app only after you quit Oriterm. Trying again while it is open does not help.",
+    "Open Oriterm from Applications. macOS asks about the new version as on the first start; see {install}. Your previous windows and tabs reopen.",
+    "Updating from before 0.12.0: the old app is called `Ori Term.app` and is not replaced. Oriterm asks once on start whether to move it to the Trash. An old Dock icon is not changed; put the new app in the Dock by hand."
    ],
    "update.seek": "upgrade upgrading update updating newer latest releases reinstall overwrite automatic auto autoupdate check",
    "menu.heading": "Windows folder menu",
-   "menu.text": "The Windows installer can add Open in Ori Term to the right-click menu on a folder and on empty space inside one. On Windows 11, the entry is under Show more options.",
+   "menu.text": "The Windows installer can add `Open in Oriterm` to the right-click menu for a folder and for the empty space inside one. On Windows 11, it appears under Show more options.",
    "remove.heading": "Removal",
    "remove.point": [
     "Linux: run the installer with `--remove`. Settings, plugins, and saved data stay; pass `--settings` as well to delete them. The previous default terminal is restored unless another terminal was chosen since.",
@@ -2686,23 +2694,44 @@
  "help_tabs": {
   "texts": {
    "page.name": "Tabs, windows, and the quick terminal | Oriterm",
-   "page.description": "Tabs, windows, and the quick terminal in Oriterm: shortcuts, dragging, live previews, tab search, reopening closed tabs, and tab bar settings.",
+   "page.description": "Shortcuts and settings for Oriterm tabs, groups, titles, colors, windows, the tab bar, and the quick terminal, including duplicating and reopening.",
    "page.heading": "Tabs and windows",
-   "page.lead": "Open, drag, find, and reopen tabs and windows, move or hide the tab bar, and set up the quick terminal.",
+   "page.lead": "Shortcuts and settings for tabs, groups, titles, colors, windows, the tab bar, and the quick terminal.",
    "open.heading": "New tabs and switching",
    "open.text": "Open a tab with {new_tab}; it starts in the folder of the active pane. {next_tab} moves to the next tab, {last_tab} moves to the previous one, and {new_window} opens a new window. Right-click the plus button after the tabs to list every installed shell.",
    "drag.heading": "Tab dragging",
    "drag.text": "Drag a tab along the tab bar, onto another window's tab bar, into a split, or out as a new window; its programs keep running. Pressing Escape during a drag puts the tab back. Set `tabs.tear_off` to `false` to keep tabs from leaving the bar. Without the mouse, {left} moves the active tab one place to the left, and {right} to the right. The action {out} has no shortcut by default; run it in the command palette to move the tab to a new window.",
+   "groups.heading": "Tab groups",
+   "groups.text": "{group} asks for a name and puts a tab in a new group; {join} adds it to an existing one. Both actions are in a tab's right-click menu and the command palette. You can also drag a tab into or out of a group.",
+   "groups.point": [
+    "Click a group header to collapse or expand it; from the keyboard, use the action {fold}. Shortcuts that switch tabs skip collapsed groups.",
+    "Right-click a group header to rename the group, choose its color, open a new tab in it, move it to a new window, ungroup its tabs, or close them. A group disappears with its last tab.",
+    "Drag a group header to move the whole group.",
+    "`tabs.new_tab_in_group` is `false` by default: new tabs open at the end of the tab bar, outside all groups. Set it to `true` to open new tabs as the last tab in the active tab's group."
+   ],
+   "several.heading": "Tab selection",
+   "several.text": "Ctrl-click a tab, or Command-click on a Mac, to add it to the selection or remove it. Shift-click selects all tabs from the active tab to the clicked one. Selected tabs show a check mark. The right-click menu on any selected tab, and dragging one, then apply to all of them: closing, coloring, grouping, and moving. Escape or a plain click ends the selection.",
+   "colors.heading": "Tab colors",
+   "colors.text": "For a single tab, use the actions {stripe}, {back}, and {letters} in its right-click menu or the command palette. `tabs.color`, `tabs.background`, and `tabs.text` do the same for all tabs, or inside a profile for its tabs. Each takes `none` or a color from the color scheme: `red`, `yellow`, `green`, `cyan`, `blue`, or `magenta`. A color set on one tab overrides the settings. The example below gives all tabs in a profile for example.org a red background.",
+   "titles.heading": "Tab titles",
+   "titles.text": "`tabs.title` formats local titles; `tabs.title_remote` applies while ssh runs or the shell reports another host, using `tabs.title` if empty. Both are empty by default, keeping the usual titles. {format} in a tab's right-click menu sets its format and lists placeholders; empty ones drop adjacent punctuation. A manual name comes first, then a tab's format, then the settings. The window title follows. The example below uses folder and program locally; user and host for ssh.",
+   "titles.point": [
+    "`%n`: running program; `%d`: folder name; `%D`: full folder path.",
+    "`%w`: title set by the program; `%#`: tab number.",
+    "`%u`: user; `%h`: short host name; `%H`: full host name with port.",
+    "`%p`: profile name.",
+    "`%c`: command typed after the host (ssh only). Anyone who sees the screen can read a password in that command."
+   ],
    "again.heading": "Starting Oriterm again",
    "again.text": "`app.new_start` is `window` by default: starting Oriterm while it is running opens a new window. With `tab`, as in the example below, Oriterm opens a tab in the last-used window; the starting folder and command go along. That window comes to the front, on Windows and macOS even if minimized. Run `ori-term --new-window` to open a window instead. When `tab` is set, any program running under your account can run commands in new tabs, as the settings screen also says.",
    "copy.heading": "Tab duplication",
-   "copy.text": "Right-click a tab and choose {duplicate}, or run it in the command palette. A copy opens right beside the original tab, with the same splits, folders, profile, name, and color.",
+   "copy.text": "Run the action {duplicate} from a tab's right-click menu or the command palette to open a copy of the tab right beside it. The copy keeps the tab's splits, folders, profile, name, colors, and group.",
    "copy.point": [
-    "Existing output stays in the original tab, along with any line typed but not run.",
-    "When a program is running in a pane, its command is placed at the prompt in the copy and waits for Enter.",
-    "The prompt stays empty in `cmd` on Windows and for programs that fill the screen, such as editors.",
-    "A command starts on its own in the copy only if the original pane was opened with that command instead of a shell.",
-    "On Windows, if a pane's folder is not known, the copy opens where the tab started.",
+    "Previous output stays behind, along with any line typed but not run.",
+    "When a program runs in a pane, including an editor or another full screen program, its command is placed at the copy's prompt and waits for Enter.",
+    "In `cmd` on Windows, that prompt stays empty.",
+    "Only a command the pane was opened with, instead of a shell, starts again by itself.",
+    "On Windows, when a pane's current folder is not known, the copy opens in the folder where the tab started.",
     "Tabs from a tmux session cannot be duplicated."
    ],
    "names.heading": "Names, numbers, and previews",
@@ -2716,13 +2745,20 @@
     "Dragging a tab to the end of the tab bar moves it onto the next page. The mouse wheel over the bar does nothing."
    ],
    "closed.heading": "Closed tabs and windows",
-   "closed.text": "Press {reopen} to reopen the last closed tab or pane, or a closed window while another window is open. For 10 seconds, its programs keep running; after that, it starts fresh in the same folder. `tabs.keep_closed` sets that time. Closing the last window or quitting ends Oriterm and stops its programs at once, unless you choose to keep them running when Oriterm asks. See {sessions}.",
+   "closed.text": "{reopen} brings back the last closed tab, pane, or window while another window is open. For 10 seconds its programs keep running; after that, it starts fresh in the same folder. `tabs.keep_closed` sets that time. What was closed shortly before a crash can still be reopened afterward: the time counts from the next start, a tab returns at the end of the tab bar, and a pane from a split returns as a tab. Closing the last window or quitting ends Oriterm and its programs at once, unless you choose to keep them running when asked. See {sessions}.",
    "side.heading": "Tab bar position",
    "side.text": "`tabs.side` moves the tab bar to the bottom or a side; the example below puts it on the left. On Linux and Windows, setting `tabs.bar` to `several` hides the bar while only one tab is open. On macOS, that setting does nothing: the bar stays visible because it holds the window buttons.",
    "drop.heading": "Quick terminal",
    "drop.text": "The quick terminal hangs from an edge of the screen and appears at once without sliding. It has no shortcut by default; set `dropdown.key`, as in the example below, to show and hide it from any program while Oriterm is running. Pick a shortcut the desktop does not use: Ctrl+Alt+T, for example, opens the desktop's own terminal on many desktops. On Wayland, the desktop may ask before allowing the shortcut, and only KDE lets the quick terminal choose its place on the screen. A window rule can place it on other Wayland desktops."
   },
   "data": {
+   "group": "[Add tab to new tab group](/docs/all-commands/#group.new)",
+   "join": "[Add tab to existing tab group](/docs/all-commands/#group.add)",
+   "fold": "[Collapse or expand current tab group](/docs/all-commands/#group.fold)",
+   "stripe": "[Set tab stripe color](/docs/all-commands/#tab.color)",
+   "back": "[Set tab background color](/docs/all-commands/#tab.color)",
+   "letters": "[Set tab text color](/docs/all-commands/#tab.color)",
+   "format": "[Set tab title format](/docs/all-commands/#tab.format)",
    "duplicate": "[Duplicate tab](/docs/all-commands/#tab.duplicate)",
    "left": "Ctrl+Shift+PageUp",
    "right": "Ctrl+Shift+PageDown",
@@ -2737,9 +2773,15 @@
    "reopen": "Ctrl+Shift+Z"
   },
   "keys": [
+   "back",
    "duplicate",
+   "fold",
+   "format",
+   "group",
+   "join",
    "last_tab",
    "left",
+   "letters",
    "list",
    "new_tab",
    "new_window",
@@ -2748,9 +2790,12 @@
    "rename",
    "reopen",
    "right",
-   "sessions"
+   "sessions",
+   "stripe"
   ],
   "code": {
+   "colors": "[profiles.server]\nshell.host = \"example.org\"\ntabs.background = \"red\"",
+   "titles": "[tabs]\ntitle = \"%d : %n\"\ntitle_remote = \"(%u) %h\"",
    "again": "[app]\nnew_start = \"tab\"",
    "side": "[tabs]\nside = \"left\"",
    "drop": "[dropdown]\nkey = \"ctrl+alt+j\""
@@ -3173,7 +3218,7 @@
    },
    {
     "id": "prompt.select",
-    "title": "Select command output",
+    "title": "Select last command output",
     "keys": [
      {
       "keys": "Ctrl+Shift+S",
@@ -3417,7 +3462,7 @@
    "kept.text": "The {take} action in the command palette also brings back background sessions. Set `app.on_close` to `leave` to keep programs running without asking.",
    "single.text": "Leaving programs running applies only to windows and quitting. For a single tab or pane, the question has two answers: close and cancel. If you close it, its programs run for 10 seconds, then end. Press {reopen} during that time to bring it back as it was. `tabs.keep_closed` sets the time.",
    "restart.heading": "Computer restarts",
-   "restart.text": "After a computer restart, Oriterm restores windows, tabs, splits, names, and folders. What was running in a pane waits at the prompt; press Enter to run it again. `app.restore` can be `layout`, `text`, or `nothing`. The default is `layout`. `text` also brings back the last 2,000 lines of each pane. With `nothing`, Oriterm does not save anything about the windows.",
+   "restart.text": "After a computer restart, windows, tabs, groups, splits, names, colors, and folders return by default. Windows from background sessions come back the same way. Any command that was running in a pane waits at the prompt. Press Enter to run it again. `app.restore` can be `layout`, `text`, or `nothing`; the default is `layout`. `text` also restores the last 2,000 lines of each pane. With `nothing`, Oriterm does not write anything about the windows to disk.",
    "workspace.heading": "Workspaces",
    "workspace.text": "A workspace is one window or all windows saved under a name. The command palette lists the {save} and {open} actions. Each workspace is a JSON file in the `workspaces` folder beside the settings file. Commands wait at the prompt until you press Enter, unless the workspace file sets them to run automatically. The workspace list shows how many run automatically; check that count before opening a file from someone else. `ori-term --workspace` with a name opens that workspace at startup instead of the windows from last time. To start Oriterm with the shop workspace:",
    "remote.heading": "Remote hosts",
@@ -3521,7 +3566,7 @@
    "write.text": "A plugin is a folder with `plugin.toml` and `init.lua`, kept in the `plugins` folder beside the settings file. For how to write one, from a first small example to everything plugins can do, see {writing}."
   },
   "data": {
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.1/extensions)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.0/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)",
    "writing": "[Writing plugins](/docs/writing-plugins/)"
   },
@@ -3576,8 +3621,8 @@
   "data": {
    "commands": "[Actions](/docs/all-commands/)",
    "events": "[Events](/docs/all-events/)",
-   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.11.1/assets/plugins)",
-   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.11.1/extensions)",
+   "included": "[assets/plugins](https://github.com/upstat-io/ori-term/tree/v0.12.0/assets/plugins)",
+   "examples": "[extensions](https://github.com/upstat-io/ori-term/tree/v0.12.0/extensions)",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3655,7 +3700,7 @@
    "side.label": "Documentation pages"
   },
   "data": {
-   "version": "0.11.1"
+   "version": "0.12.0"
   },
   "keys": [],
   "code": {}
@@ -3690,7 +3735,7 @@
    "no_keys.label": "No default"
   },
   "data": {
-   "version": "0.11.1",
+   "version": "0.12.0",
    "scripts": "[Scripts and language models](/docs/command-line/)"
   },
   "keys": [
@@ -3760,6 +3805,7 @@
    "shell_environment.text": "Variables for programs in panes, as a table of names and values, such as `{ EDITOR = \"vim\" }`. Applies to panes opened after the change.",
    "links_editor.text": "Program that opens file links, given as a list: the program first, then one entry per argument. In those entries, `{file}`, `{line}`, and `{column}` are replaced. When empty, the editor from `$VISUAL` or `$EDITOR` opens in a new tab.",
    "mouse_menu.text": "Right-click menu entries, listed as action names such as `edit.copy`, or with a direction like `pane.split right`. In programs that use the mouse, hold Shift and right-click to open the menu.",
+   "input_keys.text": "Custom shortcuts, as a table of keys and actions, such as `\"ctrl+shift+d\" = \"tab.close\"`. Entries override default shortcuts. For a key sequence like `ctrl+a c`, put a space between two steps; you press them one after the other. A default shortcut set to `false` is turned off, and its keys go to the program in the pane.",
    "input_unbound.text": "Actions whose default shortcuts are turned off, listed by name such as `tab.new`. Their keys go to the program in the pane.",
    "plugins_enabled.text": "Which added plugins are on, each with its allowed permissions, such as `clock = [\"processes\"]`. Plugins sit in the `plugins` folder beside the settings file. Any plugin asking for more permissions than allowed stays off.",
    "mouse_motion.text": "How text moves when you scroll. Oriterm draws more often only while text moves.",
@@ -3807,7 +3853,7 @@
    "variable_name.text": "Name of the value that changed.",
    "theme_color.text": "Sets one color in the color scheme editor; programs run this action.",
    "settings_edit_id.text": "Name of a setting to jump to in the settings file. When omitted, the file opens at the start.",
-   "theme_import_format.text": "Program the color scheme file comes from, needed only if Oriterm does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+   "theme_import_format.text": "Name of the program a color scheme file comes from. Needed only if Oriterm does not recognize the file. Accepts Oriterm, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, or escape sequences."
   },
   "data": {},
   "keys": [],
@@ -3860,7 +3906,7 @@
    "search.alt": "An Oriterm window with 400 printed orders, then test output. A search bar opens at the bottom. Typing the word refused updates text matches and scrollbar marks with each letter until 18 remain, the last selected. Enter steps to the previous match three times; Escape closes search. A shortcut jumps to the prompt where the orders begin, and another collapses that output to one line with its line count. The tests appear below.",
    "settings.label": "Settings changed and undone",
    "settings.caption": "The `tabs.side` setting moves the tabs to the left edge. Nothing changes before Save is pressed: Cancel drops the choice, Save moves them at once without a restart, and Undo last save puts them back.",
-   "settings.alt": "An Oriterm window, two tabs at the top. A key opens the settings screen over it. Typing `tabs.side` in search leaves only the tab placement setting. Choosing Left shows a line for one unsaved change, and Cancel resets it. Left is chosen again and saved; the tabs move to the left edge at once. The screen closes, showing the window with tabs on the left. The screen reopens, Undo last save is pressed, and the tabs return to the top.",
+   "settings.alt": "An Oriterm window, two tabs at the top. Clicking the gear beside the window buttons opens the settings screen over it. Typing `tabs.side` in search leaves only the tab position setting. Left is chosen; a line notes one unsaved change. Cancel resets it. Left is chosen again, and Save moves the tabs to the left edge at once. The screen closes, showing the tabs on the left. It opens again, and Undo last save returns them to the top.",
    "floating.label": "Floating pane toggled",
    "floating.caption": "A shortcut hides and shows the floating pane while its program keeps running. The pointer moves it, and an action from the command palette makes it a split. In this video, the pane is set to 60 percent of the tab's width and height. The default is 80 percent.",
    "floating.alt": "An Oriterm window with a Python file in vim. A key opens a floating pane in the middle, where a program prints made-up orders, four a second. The same key hides the pane, and in vim the cursor moves to another line. Another press shows the pane again; orders kept printing. The pointer drags it by its upper edge to the lower right. An action from the command palette makes it an ordinary split. Orders continue.",
@@ -3873,6 +3919,15 @@
    "duplicate.label": "Tab duplicated",
    "duplicate.caption": "Choosing Duplicate tab opens a copy with the same splits and folders, without the earlier output. Where a program is running in the first tab, its command waits at the prompt. Enter runs it.",
    "duplicate.alt": "An Oriterm window, a tab named shop, three panes: left, a shell in the shop folder with commits; top right, a program prints made-up orders; below, a shell in the garden folder. A right-click opens the tab menu; Duplicate tab adds a copy: same name, panes, and folders, no prior output. `python3 orders.py` waits at the prompt. Enter starts orders from the first one. The first tab has a mark; its program still prints.",
+   "groups.label": "Tabs grouped and collapsed",
+   "groups.caption": "Three tabs are selected and grouped at once; the group gets a name and a color. A fourth tab is dragged in. Clicking the header collapses the group, keeping the active tab visible. Another click opens it again.",
+   "groups.alt": "An Oriterm window, five tabs: prices, tests, orders, garden, and log; prices active. Ctrl-clicking tests and orders puts check marks on all three. A right-click menu picks Group 3 tabs; typing shop adds a header. In its menu, Change tab group color sets green; a green line runs along the group. Dragging log in makes it the fourth. Clicking the header collapses the group: active tab log, ungrouped garden, and the header with 3 stay. Another click opens it.",
+   "titles.label": "Tab color and title",
+   "titles.caption": "A tab gets a blue background from its menu, then the title format `%d : %n`. A preview shows the title as the format is typed. After Enter, the title follows the folder and the running program.",
+   "titles.alt": "An Oriterm window, two tabs, the second a shell in the shop folder. A right-click menu picks a blue background for that tab. Its text turns dark so it can be read. The menu opens again; title format shows a list of letters, meanings, and samples. Typing `%d : %n`, for folder and running program, previews the title on the first line. Enter sets the title to shop : bash. Going to the garden folder makes it garden : bash; starting Python, garden : python3.",
+   "back.label": "Tabs and panes restored",
+   "back.caption": "Oriterm is quit, and its programs are stopped. When Oriterm starts again, the tabs, group, colors, panes, and folders are back, without the earlier output. The command that was running waits at the prompt, and Enter starts it again.",
+   "back.alt": "An Oriterm window, two tabs: orders, in a green shop group, has a shell pane with commits and one printing orders; garden is blue. On quit, Oriterm asks; Quit and stop programs closes the window, leaving a drawn landscape desktop for a second. Oriterm starts again: same tabs, group, colors, panes, and folders, no output. `python3 orders.py` waits at the prompt. Enter starts orders from the first. Clicking garden shows its shell in the garden folder.",
    "themes.label": "Color schemes and editing",
    "themes.caption": "Moving down the color scheme list recolors the whole window at each step. Next, one color is changed in the scheme editor, which reports its contrast. The pane text gets the new color only on Save.",
    "themes.alt": "An Oriterm window with `git log` output. Typing in the command palette finds the action listing color schemes. Moving down recolors the window, bars, and list: one light, then four dark. Enter keeps nord. The command palette opens the scheme editor on the right. Yellow is set to light cyan. A click darkens it; the editor reports 2.7 to 1 contrast and offers a more readable color. Undo restores light cyan. Only on Save does yellow text turn cyan.",
@@ -4095,37 +4150,33 @@
    "speed.point": "Reach first place in every speed benchmark table on this website.",
    "memory.point": "Bring memory use down to the lowest in the benchmarks.",
    "delay.point": "Reduce the delay between a key press and the change on screen to the shortest in the benchmarks.",
-   "suites.point": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
+   "suites.point": "Running the public vttest and esctest terminal test suites, with fixes for the problems found.",
    "bar.point": "Compact form for the tab bar and a choice of which buttons to show.",
-   "win_shells.point": "Tabs and panes on this computer with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
-   "win_images.point": "Images passed through shared memory for kitty's protocol on Windows, matching Linux and macOS.",
-   "remote_files.point": "Dragging files out of a program on another computer to this computer, with file transfer progress and a way to stop.",
-   "asked_files.point": "File transfer requested by a program, with files picked in the system dialog.",
-   "tab_groups.point": "Tab groups with a name and a color, each collapsible and movable as a whole.",
-   "tab_look.point": "Individual text and background colors for each tab, kept readable.",
-   "tab_title.point": "Tab titles built from chosen parts such as program, folder, and user, with a separate form for shells on a remote host.",
-   "tab_return.point": "Window restore also bringing back each tab's group, text and background colors, and title format.",
-   "ssh_split.point": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing Oriterm on that host.",
-   "pane_colors.point": "Per-pane colors, also set by rules matching the host.",
-   "paste_picture.point": "Pasting an image into a text-only program by saving a private file and typing its file path.",
-   "prompt.point": "Command duration and timestamp shown at each prompt.",
-   "trail.point": "Cursor trail setting, off by default.",
+   "win_shells.point": "Tabs and panes with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
+   "win_images.point": "Shared-memory support for images using kitty's protocol on Windows, as on Linux and macOS.",
+   "remote_files.point": "Dragging files out of a program on a remote host to this computer, with progress and a way to stop the transfer.",
+   "asked_files.point": "Program requests for files, answered by picking them in the system file dialog.",
+   "ssh_split.point": "Opening a new split or tab over ssh on the same remote host and in the same folder as the pane beside it, without Oriterm installed on that host.",
+   "pane_colors.point": "Separate colors for each pane, including rules based on the host.",
+   "paste_picture.point": "Pasting an image into a text-only program by saving it as a private file and typing its path.",
+   "prompt.point": "Command timestamp and duration shown at each prompt.",
+   "trail.point": "Cursor trail, off by default.",
    "keys.point": "Running several actions in order from one shortcut.",
-   "own_links.point": "Clickable links in output for custom patterns, such as ticket numbers, opening a web page in the browser at an address built from the matched text.",
-   "plugins.point": "More plugins bundled with Oriterm alongside the existing three, starting with a list of ssh hosts.",
-   "win_default.point": "Oriterm as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
-   "win_start.point": "Faster restore of many tabs on Windows by creating their consoles in parallel.",
-   "mac_rights.point": "macOS permission requests from programs in a pane for the microphone, camera, photos, and local network, with the reason shown.",
-   "care.point": "Warnings for look-alike letters in a link address and for invisible or text-reversing characters in pasted text.",
-   "hidden_input.point": "Input broadcast stopped at any pane hiding typed input, such as for a password.",
-   "tmux_ask.point": "Confirmation before opening a tmux session as tabs unless started directly in the pane, such as when requested by a remote host over ssh or by program output.",
-   "signs.point": "A sign on each pane running as root, on a remote host, or in a container, plus a setting for a colored line around the pane with keyboard focus.",
-   "put_right.point": "Reset action to recover a pane left by a crashed program with a hidden cursor or captured mouse while keeping its text.",
-   "private.point": "Private windows writing nothing to disk, plus an action to delete everything saved by Oriterm from other windows.",
+   "own_links.point": "Clickable links in output from custom patterns, such as ticket numbers, opening a page in the browser at an address built from the match.",
+   "plugins.point": "More plugins included with Oriterm alongside the existing three, starting with a list of ssh hosts.",
+   "win_default.point": "Oriterm as the default terminal on Windows 11, opening console programs started from Win+R or a Windows shortcut.",
+   "win_start.point": "Faster reopening of many tabs on Windows by creating their consoles in parallel.",
+   "mac_rights.point": "macOS permission requests for programs in a pane to access the microphone, camera, photos, and local network, explaining why.",
+   "care.point": "Warnings for look-alike letters in the address of a link and for invisible or text-reversing characters in pasted text.",
+   "hidden_input.point": "Input broadcast stopping at a pane hiding typed text, such as for a password.",
+   "tmux_ask.point": "Confirmation before opening a tmux session as tabs when not started directly in the pane, as with requests from a remote host or printed output.",
+   "signs.point": "Visual cues on panes running as root, on a remote host, or in a container, plus a setting for a colored outline around the pane with keyboard focus.",
+   "put_right.point": "One action to restore a pane left with a hidden cursor or captured mouse by a crashed program, keeping its text.",
+   "private.point": "Private windows writing nothing to disk, and one action to delete all saved data from other windows.",
    "find_all.point": "Search across all tabs.",
-   "behind.point": "Viewing and copying from the ordinary screen behind a program running in full screen.",
-   "pane_wait.point": "Scripts opening a pane to run a command, waiting for it to finish, and getting its exit code.",
-   "unwrapped.point": "Long lines kept unwrapped, with sideways scrolling in the pane.",
+   "behind.point": "Looking at the ordinary screen behind a program running in full screen, and copying from it.",
+   "pane_wait.point": "Scripts opening a pane with a command, waiting for it to finish, and getting its exit code.",
+   "unwrapped.point": "Keeping long lines unwrapped, with sideways scrolling in the pane.",
    "updates.point": "Signed self-updates with rollback to the previous version.",
    "packages.point": "Automated builds and tests of the existing Linux and Windows installers and the macOS disk image for every version.",
    "files.point": "File transfer over ZMODEM and trzsz.",
@@ -4153,7 +4204,7 @@
    "pages.label": "Pages"
   },
   "data": {
-   "version": "0.11.1"
+   "version": "0.12.0"
   },
   "keys": [],
   "code": {}

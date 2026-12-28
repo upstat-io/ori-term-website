@@ -11,9 +11,12 @@ export type Size = keyof typeof made.sizes;
 const PLACES: Record<string, [string, string?]> = {
   killed: ['daemon'],
   day: ['multiplexer'],
+  groups: ['tabs', 'groups'],
   tear: ['multi-window'],
   search: ['search'],
   themes: ['themes'],
+  titles: ['tabs', 'titles'],
+  back: ['sessions'],
   tmux: ['multiplexer', 'tmux'],
   settings: ['configuration'],
   floating: ['floating-panes'],

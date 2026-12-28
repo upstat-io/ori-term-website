@@ -24,7 +24,6 @@ const tried = words['front_tried.point'].split('\n');
     ) : (
       <ul class="files"><li><a href={`${base}/install/`}>{words['front_none.label']}</a></li></ul>
     )}
-    {files.length > 0 && <p>{words['front_name.text']}</p>}
     <p>{files.length ? <a href={`${base}/install/`}>{fill(words['front_ready.text'], release)}</a> : fill(words['front_none.text'], release)}</p>
   </div>
 </section>

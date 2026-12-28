@@ -1,28 +1,5 @@
 [
  {
-  "version": "0.12.0",
-  "until": null,
-  "released": false,
-  "entries": [
-   {
-    "text": "Tab groups with a name and a color, each collapsible and movable as a whole.",
-    "state": "doing"
-   },
-   {
-    "text": "Individual text and background colors for each tab, kept readable.",
-    "state": "doing"
-   },
-   {
-    "text": "Tab titles built from chosen parts such as program, folder, and user, with a separate form for shells on a remote host.",
-    "state": "doing"
-   },
-   {
-    "text": "Window restore also bringing back each tab's group, text and background colors, and title format.",
-    "state": "doing"
-   }
-  ]
- },
- {
   "version": "0.13.0",
   "until": null,
   "released": false,
@@ -32,27 +9,27 @@
     "state": "planned"
    },
    {
-    "text": "New splits and tabs on the same remote host over ssh and in the same folder as the neighboring pane, without installing Oriterm on that host.",
+    "text": "Opening a new split or tab over ssh on the same remote host and in the same folder as the pane beside it, without Oriterm installed on that host.",
     "state": "planned"
    },
    {
-    "text": "Per-pane colors, also set by rules matching the host.",
+    "text": "Separate colors for each pane, including rules based on the host.",
     "state": "planned"
    },
    {
-    "text": "A sign on each pane running as root, on a remote host, or in a container, plus a setting for a colored line around the pane with keyboard focus.",
+    "text": "Visual cues on panes running as root, on a remote host, or in a container, plus a setting for a colored outline around the pane with keyboard focus.",
     "state": "planned"
    },
    {
-    "text": "Pasting an image into a text-only program by saving a private file and typing its file path.",
+    "text": "Pasting an image into a text-only program by saving it as a private file and typing its path.",
     "state": "planned"
    },
    {
-    "text": "Command duration and timestamp shown at each prompt.",
+    "text": "Command timestamp and duration shown at each prompt.",
     "state": "planned"
    },
    {
-    "text": "Cursor trail setting, off by default.",
+    "text": "Cursor trail, off by default.",
     "state": "planned"
    },
    {
@@ -60,63 +37,63 @@
     "state": "planned"
    },
    {
-    "text": "Clickable links in output for custom patterns, such as ticket numbers, opening a web page in the browser at an address built from the matched text.",
+    "text": "Clickable links in output from custom patterns, such as ticket numbers, opening a page in the browser at an address built from the match.",
     "state": "planned"
    },
    {
-    "text": "More plugins bundled with Oriterm alongside the existing three, starting with a list of ssh hosts.",
+    "text": "More plugins included with Oriterm alongside the existing three, starting with a list of ssh hosts.",
     "state": "planned"
    },
    {
-    "text": "Dragging files out of a program on another computer to this computer, with file transfer progress and a way to stop.",
+    "text": "Dragging files out of a program on a remote host to this computer, with progress and a way to stop the transfer.",
     "state": "planned"
    },
    {
-    "text": "File transfer requested by a program, with files picked in the system dialog.",
+    "text": "Program requests for files, answered by picking them in the system file dialog.",
     "state": "planned"
    },
    {
-    "text": "Warnings for look-alike letters in a link address and for invisible or text-reversing characters in pasted text.",
+    "text": "Warnings for look-alike letters in the address of a link and for invisible or text-reversing characters in pasted text.",
     "state": "planned"
    },
    {
-    "text": "Input broadcast stopped at any pane hiding typed input, such as for a password.",
+    "text": "Input broadcast stopping at a pane hiding typed text, such as for a password.",
     "state": "planned"
    },
    {
-    "text": "Confirmation before opening a tmux session as tabs unless started directly in the pane, such as when requested by a remote host over ssh or by program output.",
+    "text": "Confirmation before opening a tmux session as tabs when not started directly in the pane, as with requests from a remote host or printed output.",
     "state": "planned"
    },
    {
-    "text": "Reset action to recover a pane left by a crashed program with a hidden cursor or captured mouse while keeping its text.",
+    "text": "One action to restore a pane left with a hidden cursor or captured mouse by a crashed program, keeping its text.",
     "state": "planned"
    },
    {
-    "text": "Oriterm as the default terminal on Windows 11 for console programs started from Win+R or a Windows shortcut.",
+    "text": "Oriterm as the default terminal on Windows 11, opening console programs started from Win+R or a Windows shortcut.",
     "state": "planned"
    },
    {
-    "text": "Faster restore of many tabs on Windows by creating their consoles in parallel.",
+    "text": "Faster reopening of many tabs on Windows by creating their consoles in parallel.",
     "state": "planned"
    },
    {
-    "text": "Tabs and panes on this computer with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
+    "text": "Tabs and panes with shells running on a Windows remote host, reached over the Windows OpenSSH server.",
     "state": "planned"
    },
    {
-    "text": "Images passed through shared memory for kitty's protocol on Windows, matching Linux and macOS.",
+    "text": "Shared-memory support for images using kitty's protocol on Windows, as on Linux and macOS.",
     "state": "planned"
    },
    {
-    "text": "macOS permission requests from programs in a pane for the microphone, camera, photos, and local network, with the reason shown.",
+    "text": "macOS permission requests for programs in a pane to access the microphone, camera, photos, and local network, explaining why.",
     "state": "planned"
    },
    {
-    "text": "Running the public terminal test suites vttest and esctest and fixing the problems found.",
+    "text": "Running the public vttest and esctest terminal test suites, with fixes for the problems found.",
     "state": "planned"
    },
    {
-    "text": "Long lines kept unwrapped, with sideways scrolling in the pane.",
+    "text": "Keeping long lines unwrapped, with sideways scrolling in the pane.",
     "state": "planned"
    },
    {
@@ -124,15 +101,15 @@
     "state": "planned"
    },
    {
-    "text": "Viewing and copying from the ordinary screen behind a program running in full screen.",
+    "text": "Looking at the ordinary screen behind a program running in full screen, and copying from it.",
     "state": "planned"
    },
    {
-    "text": "Private windows writing nothing to disk, plus an action to delete everything saved by Oriterm from other windows.",
+    "text": "Private windows writing nothing to disk, and one action to delete all saved data from other windows.",
     "state": "planned"
    },
    {
-    "text": "Scripts opening a pane to run a command, waiting for it to finish, and getting its exit code.",
+    "text": "Scripts opening a pane with a command, waiting for it to finish, and getting its exit code.",
     "state": "planned"
    }
   ]

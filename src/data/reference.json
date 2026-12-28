@@ -82,7 +82,7 @@
    "id": "text.highlights",
    "group": "colors/reading",
    "title": "Word coloring",
-   "help": "Use a name, regular expression and `text`, `back` or both: `{ pattern = 'error', text = \"red\" }`. Does not apply in full-screen programs.",
+   "help": "Sets rules to color matching text in any program's output. Each rule has a name you pick, a regular expression in `pattern`, and one or both colors: `back` for the background and `text` for the letters. Both take a name from the color scheme, such as `red` or `bright red`, or a hex code such as `#1e2030`. Lowercase patterns match capital letters too. Rules do not apply in full-screen programs. Example: `errors = { pattern = 'error', text = \"red\" }`.",
    "default": null,
    "words": "color highlight triggers regex output rules colors reading",
    "heading": "Contrast and word coloring"
@@ -182,7 +182,7 @@
    "id": "text.ranges",
    "group": "text/letters",
    "title": "Per-character fonts",
-   "help": "Put hexadecimal code points, ranges with a hyphen, or single characters on the left. Separate parts with commas, like `U+E0A0-U+E0D4, U+2665`. Those characters use the font on the right even if the main font has them. When entries overlap, the narrower one wins. Character width in columns does not change. Any character the font lacks is drawn as usual. The table allows up to 256 parts. This applies to panes only.",
+   "help": "Draws chosen characters in another font, even if the main font has them. Pair characters before `=` with a font name after (`U+E0A0-U+E0D4 = \"Hack\"`). Use hex code points, hyphenated ranges, or single characters, comma-separated (`U+E0A0-U+E0D4, U+2665`), up to 256 parts total. If entries overlap, the narrower one wins. Characters the font lacks are drawn as usual; width in columns stays the same. Applies only to pane text, not the tab bar or status bar.",
    "default": null,
    "words": "typeface face unicode code points symbols icons nerd powerline emoji chinese japanese korean cjk text letters",
    "heading": "Font styles and features"
@@ -251,7 +251,7 @@
    "id": "cursor.blink",
    "group": "text/cursor",
    "title": "Blink",
-   "help": "Stops on its own after a while without typing.",
+   "help": "Follow program: blinking pauses to save power after 15 idle seconds, until the next key or click. On: it never pauses in the active window.",
    "options": [
     {
      "name": "program",
@@ -259,7 +259,7 @@
     },
     {
      "name": "always",
-     "help": "Blinks unless a program asks it to stay steady."
+     "help": "Keeps blinking even when you are not typing, unless a program sets a steady cursor."
     },
     {
      "name": "never",
@@ -381,9 +381,9 @@
    "id": "window.effects",
    "group": "background/effects",
    "title": "Files",
-   "help": "Uses GLSL files in Shadertoy or Ghostty format, applied in order, each on top of the last. Needs a GPU.",
+   "help": "Use GLSL shader files in Shadertoy or Ghostty format. They are applied in order, each on top of the previous one. Shaders run on the GPU. Without a GPU, they run more slowly on the CPU if a graphics driver supports it. If not, the window shows without them.",
    "default": null,
-   "words": "shader glsl crt custom background effects",
+   "words": "shader glsl crt custom gpu background effects",
    "heading": "Shaders"
   },
   {
@@ -432,7 +432,7 @@
    "id": "window.frame",
    "group": "window/frame",
    "title": "Title bar",
-   "help": "Not used on macOS. The system always draws it.",
+   "help": "Linux and Windows only. Choose whether tabs and the title bar share one row, the system draws its usual title bar, or the window has none.",
    "options": [
     {
      "name": "ours",
@@ -459,7 +459,7 @@
    "id": "window.buttons",
    "group": "window/frame",
    "title": "Title bar buttons",
-   "help": "Applies only when the title bar is combined with the tab bar. Not used on macOS.",
+   "help": "Linux and Windows only. Choose whether the window's close, minimize, and maximize buttons match the system style or look plain. This has an effect only when tabs and the title bar share one row.",
    "options": [
     {
      "name": "system",
@@ -573,7 +573,7 @@
    "id": "dropdown.key",
    "group": "window/dropdown",
    "title": "Shortcut",
-   "help": "Works in any program if the app is running (like `ctrl+alt+j`, not F12 on Windows). Run `ori-term --dropdown --hidden` at login so it is ready.",
+   "help": "Shows and hides the quick terminal from any program while the app is running. Use a format like `ctrl+alt+j`. F12 alone cannot be used on Windows, which reserves it for debuggers. Run `ori-term --dropdown --hidden` at login so the quick terminal is ready.",
    "default": null,
    "words": "quake global hotkey summon dropdown show window dropdown",
    "heading": "Quick terminal"
@@ -717,6 +717,24 @@
    "heading": "Tab bar"
   },
   {
+   "id": "tabs.title",
+   "group": "tabs/bar",
+   "title": "Tab title format",
+   "help": "Sets the title format for tabs on this computer. Use `%d` for the current folder, `%n` for the running program, `%w` for the program's title, and `%#` for the tab number. Run the Set tab title format action to see every placeholder. The default is empty, which keeps the usual tab titles. A renamed tab comes first, then a tab's own format, then this setting. Empty placeholders drop the punctuation and spaces around them. Each profile can set its own.",
+   "default": null,
+   "words": "name label placeholder folder program konsole profile tabs bar",
+   "heading": "Tab bar"
+  },
+  {
+   "id": "tabs.title_remote",
+   "group": "tabs/bar",
+   "title": "SSH title format",
+   "help": "Sets the title format while ssh runs in a tab, or while the shell reports a remote host. Use `%u` for the user, `%h` for the short host name, and `%H` for the full host name with its port. The default is empty, which uses Tab title format instead. Each profile can set its own. Warning: `%c` shows the command typed after the host address. Anyone who sees the screen can read passwords or keys in it.",
+   "default": null,
+   "words": "name label placeholder remote host user konsole profile tabs bar",
+   "heading": "Tab bar"
+  },
+  {
    "id": "tabs.color",
    "group": "tabs/bar",
    "title": "Default tab color",
@@ -756,10 +774,88 @@
    "heading": "Tab bar"
   },
   {
+   "id": "tabs.background",
+   "group": "tabs/bar",
+   "title": "Tab background color",
+   "help": "Colors the whole tab, not just the stripe. The current tab shows the full color. Other tabs are fainter so the current one stands out. Colors come from the color scheme and update with it. Text and icons lighten or darken to stay readable. A color set for one tab takes priority. Changes apply to open tabs right away.",
+   "options": [
+    {
+     "name": "none",
+     "help": ""
+    },
+    {
+     "name": "red",
+     "help": ""
+    },
+    {
+     "name": "yellow",
+     "help": ""
+    },
+    {
+     "name": "green",
+     "help": ""
+    },
+    {
+     "name": "cyan",
+     "help": ""
+    },
+    {
+     "name": "blue",
+     "help": ""
+    },
+    {
+     "name": "magenta",
+     "help": ""
+    }
+   ],
+   "default": "\"none\"",
+   "words": "colour fill bg profile tell apart tabs bar None Red Yellow Green Cyan Blue Magenta",
+   "heading": "Tab bar"
+  },
+  {
+   "id": "tabs.text",
+   "group": "tabs/bar",
+   "title": "Tab text color",
+   "help": "Colors the text on each tab. The color comes from the color scheme and updates with it. The text lightens or darkens to stay readable against the tab background. A color set for one tab takes priority. Changes apply to open tabs right away.",
+   "options": [
+    {
+     "name": "none",
+     "help": ""
+    },
+    {
+     "name": "red",
+     "help": ""
+    },
+    {
+     "name": "yellow",
+     "help": ""
+    },
+    {
+     "name": "green",
+     "help": ""
+    },
+    {
+     "name": "cyan",
+     "help": ""
+    },
+    {
+     "name": "blue",
+     "help": ""
+    },
+    {
+     "name": "magenta",
+     "help": ""
+    }
+   ],
+   "default": "\"none\"",
+   "words": "colour title name foreground fg profile tabs bar None Red Yellow Green Cyan Blue Magenta",
+   "heading": "Tab bar"
+  },
+  {
    "id": "tabs.progress",
    "group": "tabs/bar",
    "title": "Progress",
-   "help": "Shown only for programs that report it.",
+   "help": "Shows reported progress beside the tab name, in percent or as three dots if a program does not say how much is left. Errors appear in the danger color. Programs that report nothing show nothing.",
    "default": "true",
    "words": "percent osc 9 tabs bar",
    "heading": "Tab bar"
@@ -781,6 +877,15 @@
    ],
    "default": "\"never\"",
    "words": "digit index badge keys position tabs bar Never Always",
+   "heading": "Tab bar"
+  },
+  {
+   "id": "tabs.new_tab_in_group",
+   "group": "tabs/bar",
+   "title": "Inherit tab group",
+   "help": "When on, a new tab joins the current tab's tab group as its last tab. When off, it opens at the end of the tab bar, outside all tab groups. The same happens if the current tab is not in a tab group. You can still open tabs in a tab group from its header menu.",
+   "default": "false",
+   "words": "join current plus button tabs bar",
    "heading": "Tab bar"
   },
   {
@@ -858,11 +963,11 @@
    "id": "panes.ended",
    "group": "tabs/panes",
    "title": "Keep exited panes",
-   "help": "When a pane is kept after its program exits, it shows the last output, the exit code, and two keys: Enter to run the program again and Ctrl+D to close. A failure is an exit code other than 0. A shell you typed in and then exited does not count as a failure, whatever its exit code.",
+   "help": "Sets what happens to a pane when its program ends. A kept pane shows the last output, the exit code, and two keys. Enter runs the program again. Ctrl+D closes the pane. A failure is an exit code other than 0. \"On failure\" works only if you typed nothing in the pane. Once you type, it closes even on failure. That applies to any program, not just a shell.",
    "options": [
     {
      "name": "failed",
-     "help": "The pane stays open if the program fails, and closes otherwise."
+     "help": "The pane stays open if its program exits with a code other than 0 and you typed nothing. Otherwise it closes."
     },
     {
      "name": "always",
@@ -1115,7 +1220,7 @@
    "id": "app.default_terminal",
    "group": "start/start",
    "title": "Default terminal",
-   "help": "On macOS, turning this off restores the previous app for these files and links, except where another app has been chosen since.",
+   "help": "macOS only. When on, the system opens .command files, .tool files, and ssh: links in this app. When turned off again, each returns to the app that opened it before, except where you have since chosen another app.",
    "default": "false",
    "words": "default terminal macos command tool ssh link double click handler start start",
    "systems": [
@@ -1526,7 +1631,7 @@
    "id": "input.keys",
    "group": "keys/own",
    "title": "Custom keys",
-   "help": "Override built-in ones. Settings file: `\"ctrl+shift+d\" = \"tab.close\"`. `ctrl+a c` is a key sequence; `false` sends a key to the program.",
+   "help": "Custom shortcuts, as a table of keys and actions, such as `\"ctrl+shift+d\" = \"tab.close\"`. Entries override default shortcuts. For a key sequence like `ctrl+a c`, put a space between two steps; you press them one after the other. A default shortcut set to `false` is turned off, and its keys go to the program in the pane.",
    "default": null,
    "words": "shortcuts hotkeys keybindings bindings actions keymap keys own",
    "heading": "Custom shortcuts"
@@ -1544,7 +1649,7 @@
    "id": "mouse.focus",
    "group": "mouse/pointer",
    "title": "Focus on hover",
-   "help": "Type without clicking. Only happens when the mouse moves.",
+   "help": "Sends keyboard input to a pane when you move the pointer over it, without clicking. A pane does not take input if it ends up under a pointer that is not moving, for example when the layout changes. Off by default.",
    "default": "false",
    "words": "focus follows mouse hover keyboard pane mouse pointer",
    "heading": "Mouse and pointer"
@@ -2227,6 +2332,247 @@
    ]
   },
   {
+   "id": "group.add",
+   "group": "Tabs",
+   "title": "Add tab to existing tab group",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "tabs",
+     "help": "List of tab IDs to act on at once. If empty, the action uses `tab` instead. IDs of tabs that are already closed are skipped."
+    },
+    {
+     "name": "group",
+     "help": "ID of the tab group to add the tab to. If left out, a list opens so you can choose one."
+    }
+   ]
+  },
+  {
+   "id": "group.close",
+   "group": "Tabs",
+   "title": "Close all tabs in tab group",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    }
+   ]
+  },
+  {
+   "id": "group.color",
+   "group": "Tabs",
+   "title": "Change tab group color",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "color",
+     "help": "Color from the color scheme (red, yellow, green, cyan, blue, magenta) or a hex code like `#33aa55`. An empty string removes the color. Omit to pick from a list."
+    }
+   ]
+  },
+  {
+   "id": "group.dissolve",
+   "group": "Tabs",
+   "title": "Ungroup tabs",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    }
+   ]
+  },
+  {
+   "id": "group.fold",
+   "group": "Tabs",
+   "title": "Collapse or expand tab group",
+   "names": [
+    {
+     "name": "Collapse or expand current tab group",
+     "value": false
+    },
+    {
+     "name": "Collapse or expand all tab groups",
+     "value": true
+    }
+   ],
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "folded",
+     "help": "Use `true` to collapse the tab group or `false` to expand it. If left out, the tab group switches between collapsed and expanded."
+    },
+    {
+     "name": "all",
+     "help": "Apply to all tab groups in the window instead of only one."
+    }
+   ]
+  },
+  {
+   "id": "group.go",
+   "group": "Tabs",
+   "title": "Switch to tab group",
+   "names": [
+    {
+     "name": "Switch to next tab group",
+     "value": 1
+    },
+    {
+     "name": "Switch to previous tab group",
+     "value": -1
+    }
+   ],
+   "arguments": [
+    {
+     "name": "by",
+     "help": "Number of tab groups to step right when switching. Negative numbers step left."
+    },
+    {
+     "name": "number",
+     "help": "Position of the tab group in the window, starting at 1. Use -1 for the last tab group. If given, `by` is ignored."
+    }
+   ]
+  },
+  {
+   "id": "group.menu",
+   "group": "Tabs",
+   "title": "Open tab group menu",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    }
+   ]
+  },
+  {
+   "id": "group.move",
+   "group": "Tabs",
+   "title": "Move tab group",
+   "names": [
+    {
+     "name": "Move tab group right",
+     "value": 1
+    },
+    {
+     "name": "Move tab group left",
+     "value": -1
+    }
+   ],
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "by",
+     "help": "Number of positions to move the tab group along the tab bar. Another tab group counts as one position. Negative numbers move it left."
+    }
+   ]
+  },
+  {
+   "id": "group.new",
+   "group": "Tabs",
+   "title": "Add tab to new tab group",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "tabs",
+     "help": "IDs of tabs to group, all from the same window. They move to the first tab's position. If the list is empty, only the tab given by `tab` is grouped."
+    },
+    {
+     "name": "name",
+     "help": "Name for the tab group. An empty string leaves it unnamed. If left out, a dialog asks for a name."
+    },
+    {
+     "name": "color",
+     "help": "Tab group color: red, yellow, green, cyan, blue, or magenta from the color scheme, or a hex code such as `#33aa55`. If left out, the tab group has no color."
+    }
+   ]
+  },
+  {
+   "id": "group.new_tab",
+   "group": "Tabs",
+   "title": "Open new tab in tab group",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "directory",
+     "help": "Folder where the shell or program starts."
+    },
+    {
+     "name": "command",
+     "help": "Program and arguments to run instead of the shell."
+    },
+    {
+     "name": "profile",
+     "help": "Name of the profile to use."
+    },
+    {
+     "name": "host",
+     "help": "Remote host to run on, as you would type it after `ssh`. An empty string uses this computer."
+    }
+   ]
+  },
+  {
+   "id": "group.remove",
+   "group": "Tabs",
+   "title": "Remove tab from tab group",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "tabs",
+     "help": "List of tab IDs to act on at once. If empty, the action uses `tab` instead. IDs of tabs that are already closed are skipped."
+    }
+   ]
+  },
+  {
+   "id": "group.rename",
+   "group": "Tabs",
+   "title": "Rename tab group",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "name",
+     "help": "New name for the tab group. An empty string removes the name. If left out, a dialog asks for a name."
+    }
+   ]
+  },
+  {
+   "id": "group.to_window",
+   "group": "Tabs",
+   "title": "Move tab group to new window",
+   "arguments": [
+    {
+     "name": "group",
+     "help": "ID of the tab group to act on. Defaults to the tab group the current tab is in."
+    },
+    {
+     "name": "window",
+     "help": "ID of the window to move it to. If omitted, a new window opens."
+    }
+   ]
+  },
+  {
    "id": "input.drop",
    "group": "Scripting",
    "help": "Simulates dragging and dropping files onto a pane.",
@@ -2348,7 +2694,7 @@
   {
    "id": "input.wheel",
    "group": "Scripting",
-   "help": "Scrolls as if using a mouse or trackpad.",
+   "title": "Scroll the window at a point, like a mouse wheel or touchpad",
    "arguments": [
     {
      "name": "notches",
@@ -3267,18 +3613,18 @@
   {
    "id": "prompt.select",
    "group": "Edit",
-   "title": "Select last command output",
+   "title": "Select from last command",
    "names": [
     {
-     "name": "Select command output",
+     "name": "Select last command output",
      "value": "output"
     },
     {
-     "name": "Select typed command",
+     "name": "Select last command",
      "value": "command"
     },
     {
-     "name": "Select command and output",
+     "name": "Select last command and output",
      "value": "both"
     }
    ],
@@ -3596,6 +3942,21 @@
    "arguments": []
   },
   {
+   "id": "tab.choose",
+   "group": "Tabs",
+   "title": "Select or deselect tab",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to select or deselect. Required."
+    },
+    {
+     "name": "through",
+     "help": "Set to `true` to select every tab from the current tab through `tab` and deselect all others. Tabs in collapsed tab groups are skipped."
+    }
+   ]
+  },
+  {
    "id": "tab.close",
    "group": "Tabs",
    "title": "Close tab",
@@ -3603,6 +3964,10 @@
     {
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "tabs",
+     "help": "List of tab IDs to act on at once. If empty, the action uses `tab` instead. IDs of tabs that are already closed are skipped."
     }
    ]
   },
@@ -3610,14 +3975,36 @@
    "id": "tab.color",
    "group": "Tabs",
    "title": "Set tab color",
+   "names": [
+    {
+     "name": "Set tab stripe color",
+     "value": "stripe"
+    },
+    {
+     "name": "Set tab background color",
+     "value": "background"
+    },
+    {
+     "name": "Set tab text color",
+     "value": "text"
+    }
+   ],
    "arguments": [
     {
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
     },
     {
+     "name": "tabs",
+     "help": "List of tab IDs to act on at once. If empty, the action uses `tab` instead. IDs of tabs that are already closed are skipped."
+    },
+    {
      "name": "color",
      "help": "Color from the color scheme (red, yellow, green, cyan, blue, magenta) or a hex code like `#33aa55`. An empty string removes the color. Omit to pick from a list."
+    },
+    {
+     "name": "part",
+     "help": "Which part of the tab to color: `stripe`, `background`, or `text`. Defaults to `stripe`."
     }
    ]
   },
@@ -3629,6 +4016,25 @@
     {
      "name": "tab",
      "help": "ID of the tab to act on. Defaults to the current tab."
+    }
+   ]
+  },
+  {
+   "id": "tab.format",
+   "group": "Tabs",
+   "title": "Set tab title format",
+   "arguments": [
+    {
+     "name": "tab",
+     "help": "ID of the tab to act on. Defaults to the current tab."
+    },
+    {
+     "name": "local",
+     "help": "Local title format, such as `%d : %n` (up to 256 characters). An empty string removes the tab's format so settings apply. Omit both arguments to open the list."
+    },
+    {
+     "name": "remote",
+     "help": "SSH title format for remote hosts, such as `(%u) %H` (up to 256 characters). An empty string removes the tab's format so settings apply."
     }
    ]
   },
@@ -3783,6 +4189,10 @@
      "help": "ID of the tab to act on. Defaults to the current tab."
     },
     {
+     "name": "tabs",
+     "help": "List of tab IDs to act on at once. If empty, the action uses `tab` instead. IDs of tabs that are already closed are skipped."
+    },
+    {
      "name": "window",
      "help": "ID of the window to move it to. If omitted, a new window opens."
     }
@@ -3852,7 +4262,7 @@
     },
     {
      "name": "format",
-     "help": "Program the color scheme file comes from, needed only if Oriterm does not recognize the file. Accepted values: Ori Term, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, escape sequences."
+     "help": "Name of the program a color scheme file comes from. Needed only if Oriterm does not recognize the file. Accepts Oriterm, kitty, Ghostty, Alacritty, foot, WezTerm, Windows Terminal, iTerm2, Terminal (macOS), Warp, Konsole, Ptyxis, Tilix, Terminator, GNOME Terminal, Xfce Terminal, Rio, Tabby, Hyper, mintty, MobaXterm, PuTTY, Windows console, Termux, Remmina or Termite, LXTerminal, Tilda, X resources, base16, base24, Visual Studio Code, Gogh, COSMIC Terminal, Contour, pywal, Royal TS, electerm, Otty, termframe, Zed, FreeBSD console, or escape sequences."
     },
     {
      "name": "replace",
@@ -4351,7 +4761,7 @@
   {
    "keys": "Ctrl+Shift+S",
    "id": "prompt.select",
-   "title": "Select command output",
+   "title": "Select last command output",
    "arguments": {},
    "selected": false
   },
@@ -4794,7 +5204,7 @@
   {
    "keys": "Command+S",
    "id": "prompt.select",
-   "title": "Select command output",
+   "title": "Select last command output",
    "arguments": {},
    "selected": false
   },

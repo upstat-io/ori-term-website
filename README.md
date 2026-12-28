@@ -1,2 +1,2 @@
 # ori-term-website
-Website for the Ori Terminal app
+Website for the Oriterm app

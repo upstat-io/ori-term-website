@@ -1,5 +1,71 @@
 [
  {
+  "version": "0.12.0",
+  "date": "2026-12-27",
+  "summary": "Version 0.12.0 of Oriterm centers on tabs. They can now be grouped, selected several at once, given their own background and text colors, and titled from a format.",
+  "points": [
+   "Tabs can be grouped with a name and a color in the tab bar and the list on the side; groups are created only by hand. Click a group header to collapse or expand it, right-click for its menu, drag the header to move the whole group, or drag tabs into or out of a group. With `tabs.new_tab_in_group`, off by default, new tabs open in the current tab's group.",
+   "Select several tabs at once with Ctrl+click (Command+click on a Mac) to add or remove a tab, or Shift+click to select all tabs up to the clicked one. Once selected, those tabs can be closed, colored, grouped, dragged, or moved to a new window together. Escape ends the selection.",
+   "A tab now supports its own background color and text color in addition to the existing stripe, and text stays readable on the tab. For all tabs of a profile, `tabs.background` and `tabs.text` set both colors.",
+   "Tab title formats now combine parts such as the folder, the running program, the user, and the host using Konsole's format letters. Use `tabs.title` for local shells, `tabs.title_remote` for ssh, or `Set tab title format` in a tab's menu for one tab. A tab name given by hand overrides any format, and the window title follows the tab title.",
+   "Duplicating a tab keeps the copy in the same group as the original tab. When the original tab runs a program that fills the screen, such as an editor, its command now waits at the copy's prompt too. Before, that prompt stayed empty.",
+   "Tabs, panes, and windows closed shortly before a crash can still be reopened afterward, with their name, color, and shell.",
+   "When Oriterm is closed with its programs left running, the windows and tabs from that moment come back even if the computer restarts before Oriterm is opened again.",
+   "On Linux and macOS, Oriterm now asks before closing a tab, closing a window, or quitting, even when a loop is running in a shell that does not report its commands. Such shells include the old bash shipped with macOS. In those shells, loops using only the shell's own commands were previously ended without asking.",
+   "Windows that reopen on startup are shifted slightly if they would sit directly behind another window, so each one can be seen.",
+   "The settings button is now a gear icon next to the window buttons, replacing the three-slider icon after the last tab.",
+   "The cursor now keeps blinking in the active window when `cursor.blink` is set to `always`. Previously, it stopped after 15 seconds without a key press.",
+   "Menus, windows, and messages now show Oriterm instead of Ori Term. The command `ori-term`, the settings folder, and the names of downloaded files are unchanged.",
+   "On Linux and Windows, the installer now shows a notice after an update if a window from the previous version is still open. That window keeps running the older version until it is closed and reopened. Passing `--quiet` omits this notice.",
+   "macOS: The app is now `Oriterm.app`, so it does not replace an older `Ori Term.app`; both sit side by side. The new app uses existing settings and takes over running shells. Links and `.command` files open in it. On launch, `Oriterm.app` asks once whether to move `Ori Term.app` to the Trash. A Dock icon for the older app is not updated. Add `Oriterm.app` to the Dock manually.",
+   "Windows: An existing taskbar pin still works and opens the new version, but keeps the old name.",
+   "Windows: Ctrl+Break now reaches the program in the pane instead of holding up the output and swallowing the next key. In a Git Bash tab, it ends the shell and closes the tab, as in the Windows console."
+  ],
+  "groups": [
+   {
+    "label": "Additions and improvements",
+    "points": [
+     "Tabs can be grouped with a name and a color in the tab bar and the list on the side; groups are created only by hand. Click a group header to collapse or expand it, right-click for its menu, drag the header to move the whole group, or drag tabs into or out of a group. With `tabs.new_tab_in_group`, off by default, new tabs open in the current tab's group.",
+     "Select several tabs at once with Ctrl+click (Command+click on a Mac) to add or remove a tab, or Shift+click to select all tabs up to the clicked one. Once selected, those tabs can be closed, colored, grouped, dragged, or moved to a new window together. Escape ends the selection.",
+     "A tab now supports its own background color and text color in addition to the existing stripe, and text stays readable on the tab. For all tabs of a profile, `tabs.background` and `tabs.text` set both colors.",
+     "Tab title formats now combine parts such as the folder, the running program, the user, and the host using Konsole's format letters. Use `tabs.title` for local shells, `tabs.title_remote` for ssh, or `Set tab title format` in a tab's menu for one tab. A tab name given by hand overrides any format, and the window title follows the tab title.",
+     "Duplicating a tab keeps the copy in the same group as the original tab. When the original tab runs a program that fills the screen, such as an editor, its command now waits at the copy's prompt too. Before, that prompt stayed empty.",
+     "Tabs, panes, and windows closed shortly before a crash can still be reopened afterward, with their name, color, and shell.",
+     "The settings button is now a gear icon next to the window buttons, replacing the three-slider icon after the last tab."
+    ]
+   },
+   {
+    "label": "Upgrading",
+    "points": [
+     "Menus, windows, and messages now show Oriterm instead of Ori Term. The command `ori-term`, the settings folder, and the names of downloaded files are unchanged.",
+     "On Linux and Windows, the installer now shows a notice after an update if a window from the previous version is still open. That window keeps running the older version until it is closed and reopened. Passing `--quiet` omits this notice."
+    ]
+   },
+   {
+    "label": "Windows",
+    "points": [
+     "An existing taskbar pin still works and opens the new version, but keeps the old name.",
+     "Ctrl+Break now reaches the program in the pane instead of holding up the output and swallowing the next key. In a Git Bash tab, it ends the shell and closes the tab, as in the Windows console."
+    ]
+   },
+   {
+    "label": "macOS",
+    "points": [
+     "The app is now `Oriterm.app`, so it does not replace an older `Ori Term.app`; both sit side by side. The new app uses existing settings and takes over running shells. Links and `.command` files open in it. On launch, `Oriterm.app` asks once whether to move `Ori Term.app` to the Trash. A Dock icon for the older app is not updated. Add `Oriterm.app` to the Dock manually."
+    ]
+   },
+   {
+    "label": "Fixes",
+    "points": [
+     "When Oriterm is closed with its programs left running, the windows and tabs from that moment come back even if the computer restarts before Oriterm is opened again.",
+     "On Linux and macOS, Oriterm now asks before closing a tab, closing a window, or quitting, even when a loop is running in a shell that does not report its commands. Such shells include the old bash shipped with macOS. In those shells, loops using only the shell's own commands were previously ended without asking.",
+     "Windows that reopen on startup are shifted slightly if they would sit directly behind another window, so each one can be seen.",
+     "The cursor now keeps blinking in the active window when `cursor.blink` is set to `always`. Previously, it stopped after 15 seconds without a key press."
+    ]
+   }
+  ]
+ },
+ {
   "version": "0.11.1",
   "date": "2026-12-27",
   "summary": "Oriterm 0.11.1 is a small release: Ctrl+C stops programs on Windows again.",
