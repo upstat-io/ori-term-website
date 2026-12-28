@@ -21,6 +21,8 @@ export function GET() {
     [
       '# Oriterm',
       '',
+      common['experimental.text'],
+      '',
       `> ${fill(words['about.text'], release)} ${words[release.files.length ? 'ready.text' : 'none.text']}`,
       '',
       words['earlier.text'],

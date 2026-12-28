@@ -26,6 +26,7 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
     <a href={`${base}/`} class="logo" aria-current={path === '' ? 'page' : undefined}>
       <img src={`${base}/favicon.svg`} alt="" width="20" height="20" />
       <span><span class="logo-bracket" aria-hidden="true">[</span> <span class="logo-name">Oriterm</span> <span class="logo-bracket" aria-hidden="true">]</span></span>
+      <span class="logo-tag">{words['experimental.label']}</span>
     </a>
     <!-- On a narrow screen the links fold behind a button, which needs no script. -->
     <details class="nav-fold">
@@ -103,6 +104,22 @@ const strips = [[0, 4, 1], [4, 3.5, -1.5], [7.5, 3.5, 1], [11, 4, -0.5]];
 
   .logo-bracket {
     color: var(--text-muted);
+  }
+
+  .logo-tag {
+    padding: 1px 8px;
+    font-size: var(--small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warn);
+    border: var(--border-weight) solid var(--warn);
+  }
+
+  /* On a phone the bar has no room for it; the band under the bar says the same. */
+  @media (max-width: 520px) {
+    .logo-tag {
+      display: none;
+    }
   }
 
   .logo-name {

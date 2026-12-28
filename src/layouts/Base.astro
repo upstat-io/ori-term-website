@@ -91,6 +91,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <a class="skip" href="#content">{words['skip.label']}</a>
     <Nav />
     <main id={inner ? undefined : 'content'} tabindex={inner ? undefined : '-1'}>
+      <p class="experimental">{words['experimental.text']}</p>
       <slot />
     </main>
     <Footer />
@@ -111,6 +112,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   main:focus {
     outline: none;
+  }
+
+  /* In a color that the site uses for nothing else, so that nobody takes it for part of the page. */
+  .experimental {
+    /* The whole width, past the measure that paragraphs are held to. */
+    max-width: none;
+    padding: 14px var(--gutter);
+    font-size: var(--copy);
+    font-weight: 700;
+    text-align: center;
+    color: var(--bg);
+    background: var(--warn);
   }
 
   .skip {
